@@ -1,5 +1,8 @@
 name: Deploy to GitHub Pages
-# FORGE SIGNAL is served at the site root. The previous Next.js FORGE site is preserved on branch archive/main-site.
+# Two versions are served from one Pages site:
+#   /         -> main (submitted Nov 21, 2026 version)
+#   /latest/  -> branch latest/main-2026-11-29 (newest work)
+# To refresh /latest/ after that branch changes, run this workflow manually (Actions > Run workflow).
 on:
   push:
     branches: [main, redesign]
@@ -16,9 +19,19 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with: { path: main-src }
+      - uses: actions/checkout@v4
+        with:
+          ref: latest/main-2026-11-29
+          path: latest-src
       - uses: actions/configure-pages@v5
+      - name: Assemble site
+        run: |
+          mkdir -p _site/latest
+          cp -r main-src/public/signal/. _site/
+          cp -r latest-src/public/signal/. _site/latest/
       - uses: actions/upload-pages-artifact@v3
-        with: { path: public/signal }
+        with: { path: _site }
   deploy:
     needs: build
     if: github.ref == 'refs/heads/main'

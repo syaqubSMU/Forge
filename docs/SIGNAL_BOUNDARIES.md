@@ -43,3 +43,18 @@ To provide trust, context, and accountability.
 2. SIGNAL never invents a deadline, eligibility rule, award amount, or faculty interest. Missing stays "Not stated."
 3. A person owns every outward-facing message and every rating used for outreach.
 4. No Restricted data (SMU Policy 8.6) is entered.
+
+## Learning Mode (planned, not built)
+Applies only if and when Learning Mode is built (`docs/PRD_v0.2.md` section 14.1, `docs/LEARNING_MODE.md`). The boundaries above still govern it.
+
+**May:** record feedback on a result; let the RD or an admin turn feedback into a verified correction (a rubric factor, an allowed value and a quote from the public text); use approved corrections to adjust retrieval ranking, to give the model a few labelled verified examples, and to propose worked examples for the rubric tests; measure results against a held-out set of verified cases; show which learning version produced a result.
+
+**May not:**
+1. Change a tier, a date, an eligibility status or a rule by itself. Tiers come from the rubric in code; a rubric change is a versioned change a person publishes.
+2. Act on anything a user typed until a person has verified and approved it. User text never reaches a model prompt, a retrieval term list or a rubric.
+3. Hide a Low or unverified opportunity from the RD's view. Down-weighting changes order, not visibility.
+4. Turn one institution's correction into an assumption about eligibility, limited-submission status or internal deadlines for anyone else; those stay entered by the RD, never inferred.
+5. Send, submit or commit anyone to anything.
+6. Accept Restricted data (SMU Policy 8.6) or personal data in feedback.
+7. Say or imply that SIGNAL "learns", "improves with use" or "is accurate" without a dated evaluation result with its number of cases.
+

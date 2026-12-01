@@ -380,3 +380,6 @@ Career stage [Not stated]   Positioning rules [..]
 4. Tell me the daily cap you want for live testing in T2.
 
 No code, backend setting or branch other than this working branch was changed. The one local thing I did beyond writing these files was run the backend on port 8000 with the mock model and a throwaway SQLite file in a scratch folder, then stop it.
+
+## Learning Mode: pointer only (1 Dec 2026)
+Planned, not built. See `docs/PRD_v0.2.md` section 14.1 (A9), `docs/ARCHITECTURE.md` DR-10 and `docs/LEARNING_MODE.md`. No page, label or copy may suggest that SIGNAL learns or improves with use; the UI/UX session will add its own section later.

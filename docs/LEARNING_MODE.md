@@ -133,7 +133,7 @@ The rubric is binding. Mapping the relevant criteria to this proposal:
 | AI-use statement and contributions | Learning Mode design was drafted with AI assistance (this document) and needs the owner's review; the statement should say so | Owner to include |
 
 **Conflicts and document changes.**
-- PRD v0.2 FR-24 (annotations to build gold-set accuracy figures) is the nearest requirement. Learning Mode extends it. Proposed addition to PRD section 14 (amendment A9): "Learning Mode is a roadmap capability described in docs/LEARNING_MODE.md. It is not built and not part of the pilot." The architect will draft this only after the owner decides.
+- PRD v0.2 FR-24 (annotations to build gold-set accuracy figures) is the nearest requirement. Learning Mode extends it. PRD section 14.1 (amendment A9), `docs/ARCHITECTURE.md` DR-10 and the Learning Mode section of `docs/SIGNAL_BOUNDARIES.md` now record it as planned, not built, at the owner's request (drafted 1 Dec, awaiting owner review).
 - No conflict with DR-8 (budget) provided Phase 1b cost is counted in the existing budget stop.
 - A small tension with "AI proposes, person decides": a down-weighted opportunity is still shown (not hidden), per SIGNAL_BOUNDARIES. This is deliberate.
 - Time: the rubric's deliverables (slides Dec 7, report Dec 9) take precedence. Learning Mode work must not displace the hosted engine, the rehearsal or the deliverables.

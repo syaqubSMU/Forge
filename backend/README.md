@@ -116,6 +116,7 @@ Run ids are 32 hex characters for new runs; the 12-character ids of earlier runs
 
 ## Running the Neon smoke test (owner, on your own computer or the dev service)
 Use a **dev or scratch Neon branch with its own password, never production.** The sandbox the engineers work in cannot safely hold a database password and may not reach Postgres at all, so you run this yourself. The scripts never print the database address or password.
+0. Check out the branch `latest/main-2026-11-29` (`git checkout latest/main-2026-11-29`) before running anything below: `main` does not contain the current engine or these scripts' current code. (This is the git branch of this repository, not the Neon branch in the next step.)
 1. In Neon, create a branch named `dev-smoke` from your project. Open its connection details and copy the **direct** connection string (host without `-pooler`), not the pooled one: the migration lock does not work through the pooler.
 2. On your computer, in a terminal, from the `backend/` folder: `pip install -r requirements.txt`.
 3. Put the string in an environment variable for this terminal only (do not put it on the command line): macOS or Linux `export FORGE_DB='postgresql://...'`; Windows PowerShell `$env:FORGE_DB='postgresql://...'`.

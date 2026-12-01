@@ -32,7 +32,7 @@ New tables via a numbered migration (additive; the existing mechanism, SQLite an
 
 | Table | Purpose | Key fields |
 |---|---|---|
-| `learning_events` | One row per piece of user feedback | `id`, `at`, `run_id`, `opportunity_id` (stored-copy record id), `kind` (`agree`, `disagree`, `missed_opportunity`, `wrong_quote`, `wrong_deadline`, `other`), `suggested_tier` (optional, from the rubric's tier names), `note` (length-limited, see section 8), `submitter_ref` (access code label or "public"; never a name or email), `status` (`new`, `reviewed`, `rejected`, `promoted`) |
+| `learning_events` | One row per piece of user feedback | `id`, `at`, `run_id`, `opportunity_id` (stored-copy record id), `kind` (`agree`, `disagree`, `missed_opportunity`, `wrong_quote`, `wrong_deadline`, `other`), `suggested_tier` (optional, from the rubric's tier names), `note` (280 characters, see section 6), optional `suggested_factor`, `suggested_value`, `suggested_quote` (unverified suggestion; see section 2.1), `submitter_ref` (access code label or "public"; never a name or email), `status` (`new`, `reviewed`, `rejected`, `promoted`) |
 | `verified_corrections` | A reviewed, approved correction | `id`, `event_id` (source, optional), `opportunity_id`, `factor` (a rubric factor name), `value` (one of the factor's allowed values), `quote` and `source_id` (must pass the quote validator against the stored text), `scope` (`this_opportunity`, `this_sponsor`, `general`), `reviewer`, `approved_at`, `approved_by`, `learning_version` (set when released), `retired_at` |
 | `learning_versions` | Release record | `version`, `created_at`, `status` (`draft`, `evaluated`, `released`, `retired`), `corrections` (ids), `ranking_settings` (JSON, section 4), `eval_before`, `eval_after` (JSON), `note` |
 | `eval_results` | Gold-set run results | `id`, `at`, `learning_version`, `rubric_version`, `model`, `gold_set_id`, `n_cases`, `recall_at_k`, `tier_agreement`, `per_case` (JSON), `mock` (boolean) |
@@ -42,6 +42,11 @@ Notes:
 - The existing `annotations` table (run id, label, note) is the starting point. Phase 0 migrates its meaning: annotations become `learning_events` of kind `agree` or `disagree`; keep the old table read-only.
 - A correction is **factor-level**, not "this was a High": it says which factor value a quote supports. The tier follows from the rubric. This keeps the rubric as the only source of tiers.
 - `submitter_ref` must not allow tracing a person. Public submissions are stored with no address and no hash beyond the existing daily cap counter.
+
+### 2.1 Reconciled inputs (1 Dec; adopted by the architect)
+1. **Free text: 280 characters** (UI/UX figure; shorter text means less personal data and less injection surface).
+2. **Public wording: both.** The visible controls are Agree, Disagree and Missed something. A person may also tick "Suggest a correction" and name a factor, a value and paste a quote. That is stored as an unverified suggestion (`suggested_*`); the quote is checked against the stored text when submitted so reviewers are not shown quotes that do not exist. It still changes nothing until the owner or admin verifies it into a `verified_corrections` row.
+3. **Judging-prompt examples (1b) move later.** Adopt the engineer's position: not in Phase 1. Phase 1 is ranking signals (1a) and rubric tests (1c) only. Labelled examples in the prompt come only after a labelled evaluation exists and 1a has been measured, because they change what the model sees, add tokens and widen the injection surface.
 
 ## 3. How learning works without retraining
 
@@ -55,7 +60,7 @@ Four mechanisms, each independently switchable and each reported in the run's le
 
 Retrieval is a cost control, not a fit judgment (existing design). Changes here affect which records reach the model, so they are evaluated by recall at k.
 
-**3.2 Verified corrections as labelled context for the judging prompt (Phase 1b).** The judging prompt may include a **limited** set (for example at most 3 per judgment, chosen by sponsor or topic similarity) of verified corrections, each rendered as: `Verified example (reviewed <date>, opportunity <id>): factor <name> = <value>; supported by this quote: "<quote>"`.
+**3.2 Verified corrections as labelled context for the judging prompt (later phase, 1b; not in Phase 1).** The judging prompt may include a **limited** set (for example at most 3 per judgment, chosen by sponsor or topic similarity) of verified corrections, each rendered as: `Verified example (reviewed <date>, opportunity <id>): factor <name> = <value>; supported by this quote: "<quote>"`.
 - Only verified corrections, never feedback notes.
 - Clearly labelled as examples, not instructions, and placed in a fixed section so the model cannot mistake them for the opportunity text.
 - The quote validator still requires the model's own quote from the opportunity it is judging. An example is never accepted as evidence for a different opportunity.
@@ -86,7 +91,7 @@ Retrieval is a cost control, not a fit judgment (existing design). Changes here 
 |---|---|---|---|---|
 | **0. Capture and corrections log** | Feedback buttons, `learning_events`, admin review screen, `verified_corrections`, CSV export, gold-set builder (cases only, no automatic use) | `annotations`, admin audit, run log | 3 to 4 engineer days plus about 1 UX day (screen reader pass included) | At least 30 reviewed events, 15 verified corrections |
 | **1a. Retrieval and ranking** | `ranking_settings` in BM25, learning version, evaluation gate on mock for recall | `retrieval.py`, mock adapter | 3 to 4 days | Gold set at least 30 cases; recall measured before and after |
-| **1b. Labelled context** | Verified examples in the judging prompt, limited and labelled | adapters, pipeline | 2 to 3 days plus evaluation spend about $1 per run | Tier agreement measured before and after |
+| **1b. Labelled context (later; after a labelled evaluation exists and 1a is measured)** | Verified examples in the judging prompt, limited and labelled | adapters, pipeline | 2 to 3 days plus evaluation spend about $1 per run | Tier agreement measured before and after |
 | **1c. Rubric tests from corrections** | Workflow from a correction to a draft rubric with worked examples; existing publish gate | `rubric.py` | 1 to 2 days | Existing gate passes |
 | **2. Fine-tuning (option only)** | Not planned. Considered only when all criteria below hold | n/a | Not estimated; separate proposal and cost | Criteria below |
 
@@ -95,7 +100,7 @@ Retrieval is a cost control, not a fit judgment (existing design). Changes here 
 ## 6. Privacy and policy
 
 - **Data classes (SMU Policy 8.6).** Public and Private data are allowed; Restricted is not. Feedback forms say so and carry the existing "No Restricted data" rule. Researcher profiles in gold cases are fictional or have written consent and are Private at most. Free-text notes are the main leakage path (people paste names, emails, grant numbers of unfunded applications, even student data).
-- **No personal data in feedback.** Structured fields (kind, tier word, factor, a quote from the public opportunity text) carry the signal. The free-text note is optional, short (500 characters), warned, passed through a pattern check for emails, phone numbers and long digit strings (flagged, not silently altered), and shown only to the reviewer. It is never put in a prompt, a ranking or a gold case.
+- **No personal data in feedback.** Structured fields (kind, tier word, factor, a quote from the public opportunity text) carry the signal. The free-text note is optional, short (280 characters), warned, passed through a pattern check for emails, phone numbers and long digit strings (flagged, not silently altered), and shown only to the reviewer. It is never put in a prompt, a ranking or a gold case.
 - **Retention.** Events: 12 months, then deleted or reduced to counts unless promoted. Verified corrections and gold cases: kept while used; each has a retire date. The owner sets these; defaults above are proposals.
 - **Who can see what.** Submitters see their own feedback receipt only. Reviewers see events. Only the owner or named admin approves corrections.
 - **Tenant separation for several institutions (later).** Every table above gets an `institution_id` from the start (a single constant now). A correction from one institution is never used for another unless that institution's admin and the originating admin both opt in. This is cheap to add now and expensive later.
@@ -142,7 +147,7 @@ The rubric is binding. Mapping the relevant criteria to this proposal:
 
 1. **Scope and timing.** Confirm Learning Mode is roadmap only for the demo and the report, and whether Phase 0 is the first slice after Dec 9. (Architect recommends: yes to both.)
 2. **Who verifies.** Owner only, or named reviewers (and who). Recommended: owner only for the first 15 corrections, then named reviewers with a second-person check on anything that changes ranking.
-3. **Free-text feedback.** Allow it (reviewer-only, 500 characters, warned and pattern-checked) or structured feedback only. Recommended: allow, reviewer-only.
+3. **Free-text feedback.** Allow it (reviewer-only, 280 characters, warned and pattern-checked) or structured feedback only. Recommended: allow, reviewer-only.
 4. **Retention.** Confirm 12 months for events, retire dates for corrections.
 5. **Gold set size and consent.** Fictional profiles only, or researchers who consent in writing. Recommended: fictional until consent is documented.
 6. **Phase 2 criteria.** Confirm the thresholds in section 5, or change them.

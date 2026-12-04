@@ -1,5 +1,5 @@
 """Run log plus admin settings, audit trail, rubric versions and the stored public Grants.gov copy (`opportunities`, `api_calls`; customer-approved for the demo, see docs/ARCHITECTURE.md DR-1). No faculty or researcher-profile tables (hard rule 1)."""
-import json, sqlite3, threading, uuid
+import json, sqlite3, threading, time, uuid
 from .migrations import MIGRATIONS
 from datetime import datetime, timedelta, timezone
 
@@ -59,14 +59,21 @@ class Database:
 
     # schema versions ------------------------------------------------------
     def schema_version(self) -> int:
+        """Highest applied migration, 0 if the table does not exist yet. Reconnects like the normal query path: a hosted
+        database (Neon) drops an idle connection, and this used to fail forever after that (see _safe_rollback)."""
         with self.lock:
-            try:
-                rows = self.conn.execute("SELECT MAX(version) v FROM schema_migrations").fetchall()
-            except Exception:
-                if self.pg: self.conn.rollback()
-                return 0
-            if self.pg: self.conn.commit()
-            return int((rows[0]["v"] if rows else 0) or 0)
+            for attempt in (1, 2):
+                try:
+                    rows = self.conn.execute("SELECT MAX(version) v FROM schema_migrations").fetchall()
+                    if self.pg: self.conn.commit()
+                    return int((rows[0]["v"] if rows else 0) or 0)
+                except Exception as e:
+                    self._safe_rollback()
+                    if self.pg and isinstance(e, self._psycopg.OperationalError):
+                        if attempt == 1:
+                            self._reconnect(); continue
+                        raise                                   # still unreachable after a reconnect: say so, never report version 0
+                    return 0                                    # the table is not there yet (a fresh database)
 
     def migrate(self, target=None) -> list:
         """Apply pending migrations in order, each in its own transaction. Returns the versions applied.
@@ -89,23 +96,45 @@ class Database:
                     self.conn.execute(self._ins(), (version, name, now()))
                     self.conn.commit()
                 except Exception:
-                    self.conn.rollback()
+                    self._safe_rollback()
                     raise
                 applied.append(version)
         finally:
             if self.pg:
-                self.conn.execute("SELECT pg_advisory_unlock(727274)"); self.conn.commit()
+                try:
+                    self.conn.execute("SELECT pg_advisory_unlock(727274)"); self.conn.commit()
+                except Exception:
+                    self._safe_rollback()           # the lock dies with the connection; never hide the migration's own error
         return applied
 
     def _ins(self):
         return "INSERT INTO schema_migrations(version,name,applied_at) VALUES(" + ("%s,%s,%s" if self.pg else "?,?,?") + ")"
+
+    def _safe_rollback(self):
+        """Roll back, ignoring a failure: on a dead connection rollback raises 'the connection is lost', and letting that
+        escape hides the error that mattered."""
+        try:
+            self.conn.rollback()
+        except Exception:
+            pass
+
+    def _reconnect(self, tries=3):
+        """Open a new connection, retrying with a short backoff: a serverless database (Neon) can take a moment to wake."""
+        for i in range(tries):
+            try:
+                self._connect(); return
+            except Exception:
+                if i == tries - 1: raise
+                time.sleep(0.5 * (2 ** i))
 
     def _connect(self):
         if self.pg:
             import psycopg                                   # imported lazily: SQLite users do not need it
             from psycopg.rows import dict_row
             self._psycopg = psycopg
-            self.conn = psycopg.connect(self.target, row_factory=dict_row, connect_timeout=15)
+            # TCP keepalives let the operating system notice a connection the server dropped while idle
+            self.conn = psycopg.connect(self.target, row_factory=dict_row, connect_timeout=15,
+                                        keepalives=1, keepalives_idle=30, keepalives_interval=10, keepalives_count=3)
         else:
             self.conn = sqlite3.connect(self.target, check_same_thread=False)
             self.conn.row_factory = sqlite3.Row
@@ -121,10 +150,9 @@ class Database:
                     return n
                 except Exception as e:
                     if not self.pg: raise
-                    try: self.conn.rollback()
-                    except Exception: pass
+                    self._safe_rollback()
                     if attempt == 1 and isinstance(e, self._psycopg.OperationalError):
-                        self._connect(); continue
+                        self._reconnect(); continue
                     raise
 
     def _run(self, sql, args):
@@ -145,11 +173,10 @@ class Database:
                     break
                 except Exception as e:
                     if not self.pg: raise
-                    try: self.conn.rollback()
-                    except Exception: pass
-                    # An idle serverless Postgres drops connections; reconnect once, then give up.
+                    self._safe_rollback()
+                    # An idle serverless Postgres drops connections; reconnect (with retries), then run the query once more.
                     if attempt == 1 and isinstance(e, self._psycopg.OperationalError):
-                        self._connect(); continue
+                        self._reconnect(); continue
                     raise
         return (rows[0] if rows else None) if one else rows
 

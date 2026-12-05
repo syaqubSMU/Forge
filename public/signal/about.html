@@ -7,7 +7,7 @@
 <meta name="description" content="What FORGE SIGNAL does, what it deliberately does not do, and where human judgment is required.">
 <link rel="icon" href="assets/forge-signal-icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="app.css">
-</head>
+<style>@media(max-width:800px){.mockgrid{grid-template-columns:1fr!important}}</style></head>
 <body data-page="about">
 <a class="skip" href="#main">Skip to main content</a>
 <p class="mock-banner" role="region" aria-label="Preview notice"><strong>Preview.</strong> Every figure on these pages is fictional sample data.</p>
@@ -17,20 +17,29 @@
 </div></header>
 <main id="main">
 <section class="hero"><div class="wrap">
- <p class="eyebrow">About</p>
- <h1>What SIGNAL does</h1>
- <p class="lead">SIGNAL compresses the slowest part of finding funding: reading long announcements and judging whether they fit a particular researcher. It does the first pass. People make the decisions.</p>
- <ul class="toc" aria-label="On this page"><li><a href="#explainer">Video overview</a></li><li><a href="#why">Why it matters</a></li><li><a href="#how">How it works</a></li><li><a href="#collab">AI &amp; human collaboration</a></li><li><a href="#trust">What you can check</a></li><li><a href="#limits">Limits</a></li><li><a href="#rating">How a rating is produced</a></li><li><a href="#data">Data &amp; privacy</a></li><li><a href="#built">Who built this</a></li></ul>
+<div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center" class="mockgrid">
+ <div>
+  <p class="eyebrow">About</p>
+  <h1 style="font-size:2rem;line-height:1.25">FORGE SIGNAL screens federal funding announcements against the research areas a person provides, surfaces opportunities that may fit, and shows the sentence behind each rating.</h1>
+  <p class="lead" style="font-weight:600">AI handles the first pass. People make the decisions.</p>
+  <p class="btn-row"><a class="btn" href="match.html">Find opportunities</a><a class="btn ghost" href="results.html">See the recorded example</a></p>
+ </div>
+ <div>
+  <figure class="hero-video" style="margin:0">
+  <video id="hv" muted loop playsinline preload="metadata" poster="assets/poster.jpg" aria-label="Animated overview, 21 seconds, no sound. A text version follows the video." aria-describedby="vtext"><source src="assets/forge-signal-explainer.mp4" type="video/mp4"></video>
+  <button class="vctl" id="vb" type="button" aria-pressed="false">Pause video</button>
+ </figure>
+  <p style="margin:8px 0 0"><a href="#vtext">Text version of the video</a> &middot; an early concept animation; SIGNAL shows no percentages</p>
+ </div>
+</div>
+<ul class="toc" aria-label="On this page" style="margin-top:28px"><li><a href="#why">Why it matters</a></li><li><a href="#how">How it works</a></li><li><a href="#collab">AI &amp; human collaboration</a></li><li><a href="#trust">What you can check</a></li><li><a href="#limits">Limits</a></li><li><a href="#rating">How a rating is produced</a></li><li><a href="#data">Data &amp; privacy</a></li><li><a href="#built">Who built this</a></li></ul>
 </div></section>
 
 <div class="wrap">
 <section id="explainer" aria-labelledby="explainer-h">
  <div class="sec-head"><p class="eyebrow">Video overview</p><h2 id="explainer-h">A 21-second animated overview</h2>
  <p>A silent animation about the problem SIGNAL is built for. It is an early concept, not a recording of the app. To see real output, <a href="results.html">open the recorded example</a>.</p></div>
- <figure class="hero-video">
-  <video id="hv" muted loop playsinline preload="metadata" poster="assets/poster.jpg" aria-label="Animated overview, 21 seconds, no sound. A text version follows the video." aria-describedby="vtext"><source src="assets/forge-signal-explainer.mp4" type="video/mp4"></video>
-  <button class="vctl" id="vb" type="button" aria-pressed="false">Pause video</button>
- </figure>
+ 
  <div class="card mt2" id="vtext">
   <h3>Text version of the video</h3>
   <p class="hint">The video has no sound and nothing in it is needed to use SIGNAL. This is what it shows, in order:</p>

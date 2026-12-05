@@ -1,0 +1,19 @@
+[1 Opening hook (0 to 10 s), version A (name only)]
+I'm Shazia Yaqub. Funding announcements are long, and one sentence can decide whether you may apply. Reading them all takes time.
+[21 words, 2.10 words per second]
+
+[1 Opening hook (0 to 10 s), version B (name and programme; only if the programme name is confirmed; drops "takes time" to stay within the pace)]
+I'm Shazia Yaqub, an MS student in AI in Business. Funding announcements are long, and one sentence can decide if you may apply.
+[23 words, 2.30 words per second]
+
+[2 Core value and vision (10 to 22 s)]
+SIGNAL reads public announcements against a researcher's areas, and shows the exact sentence behind each rating. Code checks, a person decides, nothing is sent. For research development offices and grant consultants.
+[31 words, 2.58 words per second]
+
+[3 Closing hook (22 to 30 s)]
+Would this help your office? Try it at the link on screen. It is a class capstone project.
+[18 words, 2.25 words per second]
+
+TOTAL: version A 70 words, version B 72 words, over 30 seconds (limit 75).
+
+ON-SCREEN END CARD (text, not spoken): "A class capstone project. Not an approved or endorsed university service. No accuracy has been measured. Results vary." with the FORGE SIGNAL logo and forge-signal.onrender.com. No email.

@@ -30,3 +30,11 @@ Total about 6 hours with tests; all six fit before a freeze on the evening of 6 
 - Documents and decisions: no new claims about speed or accuracy (the architect removed speed figures); DR-8 recorded view unchanged; DR-9 access states unchanged; no new data collected; the only new request is a read-only health check to our own origin; no inline script or style (CSP rule).
 - Tests I would rerun for each: required, open, example and fold, recorded-pages, live-deploy, footer, CSP scan, axe at 320, 1280 and 1920.
 - Owner ask in plain words: "Approve six small changes to the Find funding page so the live demo is smoother: wake the service while the form is filled, give a recorded-example exit if a search stalls, make the example path one keypress, and clearer labels. All before the freeze on 6 December."
+
+## Status after build (5 Dec 2026)
+Built on branch `feat/ux-input-page`, one commit per item, plus one follow-up commit for the architect's conditions. Notes the architect asked to record:
+- **Waking up.** The "may be waking up" message is keyed to the health check made when the page opens, not to the search: it shows only if that check is unanswered after 8 seconds (the project manager accepted 8 seconds), and the same sentence appears in the waiting card only while that health check is still unanswered. A normal search takes about 20 to 30 seconds (about 40 seconds round trip), so nothing is ever keyed to how long the search takes. A failing health check stays silent.
+- **When the Render engine serves the pages, loading the page already wakes it** (the first request to the host starts it). The health ping adds value for a tab that was left open past the host's idle time.
+- **Leaving does not cancel a search.** The 60-second text says so; the search may still finish and count against today's limit.
+- **Expectation line (exact):** "Results show each rated opportunity with the sentence behind its rating, a deadline calendar and a draft alert for you to review. Some searches find none."
+- **Tests:** a real second search with the same access code while the first is in flight is refused with the engine's message word for word, and a retry after the first finishes works and leaves the right number of runs.

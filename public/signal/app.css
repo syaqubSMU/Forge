@@ -868,3 +868,16 @@ body[data-page="match"] .pt-main{padding-top:16px}
   body[data-page="match"] #p-pi .field .hint{margin:2px 0 0;font-size:13px}
   body[data-page="match"] #lanes{height:104px;min-height:96px}
 }
+
+/* About: two-column hero (copy left, video right) */
+.hero.about-hero{padding:36px 0 32px}
+body[data-page=about] .hero.about-hero h1{max-width:none;font-size:clamp(22px,2.5vw,36px);line-height:1.18;letter-spacing:-.02em;font-weight:700}
+.hero.about-hero .lead{font-size:18px;margin-top:var(--s3)}
+.about-hero .hero-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center}
+.about-hero .btn-row{margin-top:var(--s4)}
+.about-hero .hero-video{max-width:none;margin:0}
+.vcap{margin:var(--s2) 0 0;font-size:14px;color:var(--muted)}
+.vcap a{color:var(--blue);text-decoration:underline;text-underline-offset:3px;font-weight:600}
+.hero.about-hero .toc{margin-top:var(--s4)}
+@media(max-width:900px){.hero.about-hero{padding:24px 0 24px}.about-hero .hero-video{order:0}body[data-page=about] .hero.about-hero h1{font-size:20px}.hero.about-hero .lead{font-size:16px;margin-top:var(--s2)}.about-hero .hero-grid{grid-template-columns:1fr;gap:16px}.about-hero .btn-row{margin-top:var(--s3)}}
+@media(max-width:600px){.about-hero .btn-row{gap:8px;flex-wrap:nowrap}.about-hero .btn-row .btn{flex:1 1 0;justify-content:center;text-align:center;padding:10px 8px;font-size:14px}}

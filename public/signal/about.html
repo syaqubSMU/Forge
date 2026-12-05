@@ -16,10 +16,21 @@
  <nav aria-label="Main"><ul><li><a href="index.html">Home</a></li><li><a href="match.html">Find funding</a></li><li><a href="about.html" aria-current="page">About</a></li><li><a class="iconlink" href="settings.html" aria-label="Settings (admin preview)" title="Settings (admin preview)"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></a></li></ul></nav>
 </div></header>
 <main id="main">
-<section class="hero"><div class="wrap">
- <p class="eyebrow">About</p>
- <h1>What SIGNAL does</h1>
- <p class="lead">SIGNAL compresses the slowest part of finding funding: reading long announcements and judging whether they fit a particular researcher. It does the first pass. People make the decisions.</p>
+<section class="hero about-hero"><div class="wrap">
+ <div class="hero-grid">
+  <div class="about-copy">
+   <h1>FORGE SIGNAL screens federal funding announcements against the research areas a person provides, surfaces opportunities that may fit, and shows the sentence behind each rating.</h1>
+   <p class="lead">AI handles the first pass. People make the decisions.</p>
+   <div class="btn-row"><a class="btn" href="match.html">Find opportunities</a><a class="btn ghost" href="results.html">See the recorded example</a></div>
+  </div>
+  <div class="about-media">
+ <figure class="hero-video">
+    <video id="hv" muted loop playsinline preload="metadata" poster="assets/poster.jpg" aria-label="Animated overview, 21 seconds, no sound. A text version follows the video." aria-describedby="vtext"><source src="assets/forge-signal-explainer.mp4" type="video/mp4"></video>
+    <button class="vctl" id="vb" type="button" aria-pressed="false">Pause video</button>
+   </figure>
+   <p class="vcap"><a href="#vtext">Text version of the video</a> &middot; an early concept animation; SIGNAL shows no percentages</p>
+  </div>
+ </div>
  <ul class="toc" aria-label="On this page"><li><a href="#explainer">Video overview</a></li><li><a href="#why">Why it matters</a></li><li><a href="#how">How it works</a></li><li><a href="#collab">AI &amp; human collaboration</a></li><li><a href="#trust">What you can check</a></li><li><a href="#limits">Limits</a></li><li><a href="#rating">How a rating is produced</a></li><li><a href="#data">Data &amp; privacy</a></li><li><a href="#built">Who built this</a></li></ul>
 </div></section>
 
@@ -27,10 +38,6 @@
 <section id="explainer" aria-labelledby="explainer-h">
  <div class="sec-head"><p class="eyebrow">Video overview</p><h2 id="explainer-h">A 21-second animated overview</h2>
  <p>A silent animation about the problem SIGNAL is built for. It is an early concept, not a recording of the app. To see real output, <a href="results.html">open the recorded example</a>.</p></div>
- <figure class="hero-video">
-  <video id="hv" muted loop playsinline preload="metadata" poster="assets/poster.jpg" aria-label="Animated overview, 21 seconds, no sound. A text version follows the video." aria-describedby="vtext"><source src="assets/forge-signal-explainer.mp4" type="video/mp4"></video>
-  <button class="vctl" id="vb" type="button" aria-pressed="false">Pause video</button>
- </figure>
  <div class="card mt2" id="vtext">
   <h3>Text version of the video</h3>
   <p class="hint">The video has no sound and nothing in it is needed to use SIGNAL. This is what it shows, in order:</p>

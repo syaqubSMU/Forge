@@ -1,0 +1,21 @@
+{
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "crossfade_s": 0.4,
+  "lead_s": 0.3,
+  "tail_s": 0.6,
+  "sentence_gap_s": 0.15,
+  "scenes": [
+    {"id": 1, "target": [0, 8],   "page": "index.html",    "caption": "Long notices. One sentence can decide who may apply."},
+    {"id": 2, "target": [8, 18],  "page": "about.html",    "caption": "AI proposes. Code checks. A person decides."},
+    {"id": 3, "target": [18, 24], "page": "match.html",    "caption": "A fictional researcher, described by research areas."},
+    {"id": 4, "target": [24, 35], "page": "results.html",  "caption": "A rating word, with the sentence behind it. Silent notice: Needs verification."},
+    {"id": 5, "target": [35, 43], "page": "calendar.html", "caption": "Dates are worked out by code, never by the AI."},
+    {"id": 6, "target": [43, 52], "page": "review.html",   "caption": "Review: SIGNAL sends nothing. A person confirms."},
+    {"id": 7, "target": [52, 64], "page": "about.html",    "caption": "A class capstone project, not an approved or endorsed university service. Do not enter restricted data."},
+    {"id": 8, "target": [64, 70], "page": "about.html",    "caption": "forge-signal.onrender.com", "end_card_s": 2.0}
+  ],
+  "show_contact_on_end_card": false,
+  "address": "forge-signal.onrender.com"
+}

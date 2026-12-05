@@ -30,7 +30,7 @@
    <label class="choice"><input type="radio" name="mode" value="pi" data-panel="p-pi" checked>
     <span><strong>A researcher</strong><span class="hint">Find opportunities that fit one person.</span></span></label>
    <label class="choice"><input type="radio" name="mode" value="project" data-panel="p-project">
-    <span><strong>A project description</strong><span class="hint">Paste an abstract or summary; SIGNAL pulls the key terms.</span></span></label>
+    <span><strong>A project description</strong><span class="hint">Paste an abstract or summary. SIGNAL uses it as written; it does not pick out key terms.</span></span></label>
    <label class="choice"><input type="radio" name="mode" value="keywords" data-panel="p-keywords">
     <span><strong>Keywords</strong><span class="hint">A straightforward topic search.</span></span></label>
   </fieldset>
@@ -80,7 +80,7 @@ Defense only where sensing or biophysics is central</textarea>
     <select id="minfit"><option>High only</option><option>Medium and above</option><option selected>All</option></select></div>
    </div></details>
    <button class="btn full" type="submit" id="runbtn">Find opportunities</button>
-   <p class="hint mt1" id="runhint">A search reads current announcements and checks the best candidates. In two tests with 25 candidates and nobody else using the service, a search took 22 and 44 seconds; times vary, and it can take longer when several people search at once. Nothing is sent or submitted.</p>
+   <p class="hint mt1" id="runhint">A search reads announcements and checks the best candidates. It can take some time, and longer when several people search at once. Keep this tab open. Nothing is sent or submitted.</p>
    <div id="runstatus" class="mt2">
     <div class="status err" id="runerror" role="alert" tabindex="-1" hidden></div>
     <div class="status wait" id="progress" hidden>
@@ -101,7 +101,7 @@ Defense only where sensing or biophysics is central</textarea>
     <li>The full text of each candidate is read.</li><li>Each is checked against the research areas you entered.</li>
     <li>Every quote is checked against its source; unsupported quotes are discarded.</li><li>Ratings are calculated from the published rubric.</li></ol></div></details>
   </div>
-  <div class="mt2"><div class="notice live-only"><strong>Runs are logged.</strong> Runs, inputs and calendars are logged for the preview report, kept for 90 days, then archived. Only the administrator can see them.</div><div class="notice warn mt1"><strong>Public and private data only.</strong> Do not enter student records, health information, financial account details or anything else your institution classifies as restricted.</div></div>
+  <div class="mt2"><div class="notice live-only"><strong>Runs are logged.</strong> Runs, inputs and calendars are logged for the pilot report, kept for 90 days, then archived. Only the administrator can see them.</div><div class="notice warn mt1"><strong>Public and private data only.</strong> Do not enter student records, health information, financial account details or anything else your institution classifies as restricted.</div></div>
  </aside>
 </div>
 </form>

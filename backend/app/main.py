@@ -287,14 +287,16 @@ def create_app(db_path: str = None, lister=None, detailer=None, openalex_client=
         code_row = access_gate(s, vh, x_access_code) if (s["require_access_code"] or x_access_code) else None
         hour_ago = (datetime.now(timezone.utc) - timedelta(hours=1)).isoformat(timespec="seconds")
         day_start = datetime.now(timezone.utc).strftime("%Y-%m-%dT00:00:00")
-        if db.count_runs_since(vh, hour_ago) >= s["rate_limit_per_hour"]: raise HTTPException(429, "Too many runs from this visitor. Try again later.")
-        if db.count_runs_since(None, day_start) >= s["daily_cap"]: raise HTTPException(503, "The daily run limit has been reached. Please try again tomorrow.")
+        if db.count_runs_since(vh, hour_ago) >= s["rate_limit_per_hour"]: raise HTTPException(429, "Too many searches from this visitor in the last hour. Please try again later, or look at the recorded example.")
+        if db.count_runs_since(None, day_start) >= s["daily_cap"]: raise HTTPException(503, "The pilot's daily search limit has been reached. Please try again tomorrow, or look at the recorded example. For additional searches, please contact Shazia Yaqub through the ITOM 6216 course.")
         if code_row is None and db.count_runs_since(None, day_start, public_only=True) >= s["public_daily_cap"]:
             # searches without a code have their own, smaller daily cap, so a public rush can never block code holders
-            raise HTTPException(503, {"code": "public_cap_reached", "recorded_example": True, "message": "Today's live searches without an access code have all been used. You can look at the recorded example run instead, or use an access code if you have one: codes still work. The count restarts at 18:00 Central."})
+            raise HTTPException(503, {"code": "public_cap_reached", "recorded_example": True, "message": (f"The pilot allows {s['public_daily_cap']} live searches each day without an access code, and today's have all been used. "
+                       "You can look at the recorded example instead, or use an access code if you have one. "
+                       "For additional searches, please contact Shazia Yaqub through the ITOM 6216 course. The count restarts at 18:00 Central.")})
         bs = budget_state(s)
         if bs["state"] == "reached":
-            raise HTTPException(503, {"code": "budget_reached", "message": "The pilot's AI budget has been used up, so live runs are paused. You can look at the recorded example run instead."})
+            raise HTTPException(503, {"code": "budget_reached", "message": "The pilot's AI budget has been used up, so live searches are paused. You can look at the recorded example instead. For additional searches, please contact Shazia Yaqub through the ITOM 6216 course."})
         if code_row is None and bs["state"] == "active":
             # a public run must not eat the budget reserved to code holders: recorded spend + runs still reserved + this run must fit
             if reservation(s)["total_usd"] + estimated_run_cost(s) > s["pilot_budget_usd"] + 1e-9:

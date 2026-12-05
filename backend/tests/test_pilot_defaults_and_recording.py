@@ -128,7 +128,7 @@ def test_budget_stop_refuses_live_runs_once_the_recorded_estimate_reaches_the_li
         db.set_setting(k, v)
     assert c.post("/api/runs", json=BODY).status_code == 200           # first run records a cost above the tiny limit
     r = c.post("/api/runs", json=BODY)
-    assert r.status_code == 503 and r.json()["detail"]["code"] == "budget_reached" and "recorded example run" in r.json()["detail"]["message"]
+    assert r.status_code == 503 and r.json()["detail"]["code"] == "budget_reached" and r.json()["detail"]["message"] == ("The pilot's AI budget has been used up, so live searches are paused. You can look at the recorded example instead. For additional searches, please contact Shazia Yaqub through the ITOM 6216 course.")
     assert c.get("/api/admin/environment", headers={"X-Admin-Token": "t"}).json()["budget_stop"]["state"] == "reached"
     db.set_setting("pilot_budget_usd", 1e9)                            # raising the limit reopens runs
     assert c.post("/api/runs", json=BODY).status_code == 200

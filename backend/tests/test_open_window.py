@@ -67,7 +67,9 @@ def test_public_runs_have_their_own_cap_and_code_holders_are_not_blocked(window)
     assert [run(window).status_code for _ in range(4)] == [200, 200, 200, 200]
     r = run(window); d = err(r)
     assert r.status_code == 503 and d["code"] == "public_cap_reached" and d["recorded_example"] is True
-    assert "codes still work" in d["message"] and "18:00 Central" in d["message"]
+    assert "allows 4 live searches each day without an access code" in d["message"] and "18:00 Central" in d["message"]
+    assert "recorded example" in d["message"] and "Shazia Yaqub through the ITOM 6216 course" in d["message"]
+    assert "@" not in d["message"] and "http" not in d["message"]                        # no email, no link
     assert run(window, out["code"]).status_code == 200                                  # the public rush did not block the code holder
 
 
@@ -137,3 +139,23 @@ def test_production_lookup_limits_are_twenty_an_hour_and_two_hundred_a_day():
 def test_code_required_mode_still_refuses_a_public_run(window):
     window.db.set_setting("require_access_code", True)
     assert err(run(window))["code"] == "missing"
+
+
+def test_public_cap_message_follows_the_setting(window):
+    window.db.set_setting("public_daily_cap", 2)
+    assert [run(window).status_code for _ in range(2)] == [200, 200]
+    d = run(window).json()["detail"]
+    assert d["code"] == "public_cap_reached" and "allows 2 live searches each day" in d["message"]
+    assert "allows 4" not in d["message"] and "allows 10" not in d["message"]
+
+
+def test_other_limit_messages_have_the_approved_wording(window):
+    window.db.set_setting("daily_cap", 1)
+    assert run(window).status_code == 200
+    r = run(window)
+    assert r.status_code == 503 and r.json()["detail"] == ("The pilot's daily search limit has been reached. Please try again tomorrow, "
+        "or look at the recorded example. For additional searches, please contact Shazia Yaqub through the ITOM 6216 course.")
+    window.db.set_setting("daily_cap", 12); window.db.set_setting("rate_limit_per_hour", 1)
+    r = run(window)
+    assert r.status_code == 429 and r.json()["detail"] == ("Too many searches from this visitor in the last hour. "
+        "Please try again later, or look at the recorded example.")

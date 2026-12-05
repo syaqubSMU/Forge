@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Technical documentation for reviewers | FORGE SIGNAL</title>
+<meta name="description" content="How FORGE SIGNAL works, what it does with data, and how it was checked, for reviewers.">
+<link rel="icon" href="assets/forge-signal-icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="technical.css">
+</head>
+<body data-page="technical">
+<a class="skip" href="#main">Skip to main content</a>
+<p class="mock-banner" role="region" aria-label="Preview notice"><strong>Preview.</strong> Every figure on these pages is fictional sample data.</p>
+<header class="nav"><div class="wrap">
+ <a class="brand" href="index.html" aria-label="FORGE SIGNAL home"><img src="assets/forge-signal-logo.svg" alt="" width="189" height="46"></a>
+ <nav aria-label="Main"><ul><li><a href="index.html">Home</a></li><li><a href="match.html">Find funding</a></li><li><a href="about.html">About</a></li><li><a class="iconlink" href="settings.html" aria-label="Settings (admin preview)" title="Settings (admin preview)"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></a></li></ul></nav>
+</div></header>
+<main id="main">
+<section class="pagehead tech-head"><div class="wrap">
+ <p class="eyebrow">For reviewers</p>
+ <h1>Technical documentation for reviewers</h1>
+ <p class="lead">How FORGE SIGNAL works, what it does with data, and how it was checked.</p>
+ <p class="tech-meta"><span>Version <span class="todo-inline" data-todo>[version]</span></span> <span>Last updated <span class="todo-inline" data-todo>[date]</span></span> <button type="button" class="btn ghost s" id="print">Print this page</button></p>
+</div></section>
+
+<div class="wrap tech-wrap">
+ <nav class="tech-toc" aria-label="On this page">
+  <details class="toc-details" open>
+   <summary>On this page</summary>
+   <ol>
+    <li><a href="#what">What it is and is not</a></li>
+    <li><a href="#search">How a search works</a></li>
+    <li><a href="#data-flow">Where data goes</a></li>
+    <li><a href="#model">The model, the prompt and the schema</a></li>
+    <li><a href="#limits">Controls and limits</a></li>
+    <li><a href="#privacy">Data and privacy</a></li>
+    <li><a href="#security">Security</a></li>
+    <li><a href="#testing">What was and was not tested</a></li>
+    <li><a href="#a11y">Accessibility</a></li>
+    <li><a href="#running">Running it</a></li>
+    <li><a href="#known">Known limits</a></li>
+    <li><a href="#sources">Source documents</a></li>
+   </ol>
+  </details>
+ </nav>
+
+ <div class="tech-body">
+  <section id="start" aria-labelledby="start-h">
+   <h2 id="start-h">Start here</h2>
+   <div class="paths">
+    <div class="card"><h3>Ten-minute read</h3>
+     <ol class="rule-list"><li><a href="#what">What it is and is not</a></li><li><a href="#search">How a search works</a></li><li><a href="#privacy">Data and privacy</a></li><li><a href="#limits">Controls and limits</a></li><li><a href="#testing">What was and was not tested</a></li></ol></div>
+    <div class="card"><h3>One-hour read</h3>
+     <p>Every section below, in order, then the <a href="#sources">source documents</a>.</p></div>
+   </div>
+  </section>
+
+  <section id="what" aria-labelledby="what-h"><h2 id="what-h">What it is and is not</h2>
+   <p class="todo" data-todo>Content from docs/TECHNICAL_DOCUMENTATION.md.</p></section>
+
+  <section id="search" aria-labelledby="search-h"><h2 id="search-h">How a search works</h2>
+   <p class="todo" data-todo>Intro from the content file.</p>
+   <ol class="flow tech-flow" aria-label="Steps of a search">
+    <li><strong>Step one</strong><span class="who">Code</span>Text from the content file.</li>
+    <li><strong>Step two</strong><span class="who">Model</span>Text from the content file.</li>
+    <li class="human"><strong>Final step</strong><span class="who">Person</span>Text from the content file.</li>
+   </ol>
+   <p class="legend"><span>Done by code or by the model</span><span class="h">Human decision</span></p>
+  </section>
+
+  <section id="data-flow" aria-labelledby="data-h"><h2 id="data-h">Where data goes</h2>
+   <figure class="diagram">
+    <svg viewBox="0 0 640 120" role="img" aria-labelledby="df-t df-d" focusable="false">
+     <title id="df-t">Data flow</title>
+     <desc id="df-d">Placeholder. The real description comes with the content and matches the table below.</desc>
+     <rect x="10" y="30" width="110" height="60" rx="8" fill="none" stroke="currentColor"/><text x="65" y="65" text-anchor="middle" font-size="14" fill="currentColor">Browser</text>
+     <rect x="265" y="30" width="110" height="60" rx="8" fill="none" stroke="currentColor"/><text x="320" y="65" text-anchor="middle" font-size="14" fill="currentColor">Engine</text>
+     <rect x="520" y="30" width="110" height="60" rx="8" fill="none" stroke="currentColor"/><text x="575" y="65" text-anchor="middle" font-size="14" fill="currentColor">Other</text>
+     <path d="M120 60H265M375 60H520" stroke="currentColor" stroke-width="2"/>
+    </svg>
+    <figcaption>Placeholder diagram. The table below is the accessible version and always carries the same facts.</figcaption>
+   </figure>
+   <div class="table-scroll" tabindex="0" role="region" aria-label="Where data goes (table, scrolls sideways)">
+    <table class="stack"><caption>Where data goes</caption>
+     <thead><tr><th scope="col">From</th><th scope="col">To</th><th scope="col">What is sent</th><th scope="col">Why</th><th scope="col">Stored or not</th></tr></thead>
+     <tbody><tr><td data-label="From">&hellip;</td><td data-label="To">&hellip;</td><td data-label="What is sent">&hellip;</td><td data-label="Why">&hellip;</td><td data-label="Stored or not">&hellip;</td></tr></tbody></table>
+   </div>
+  </section>
+
+  <section id="model" aria-labelledby="model-h"><h2 id="model-h">The model, the prompt and the schema</h2>
+   <p class="todo" data-todo>Intro from the content file.</p>
+   <div class="codepair">
+    <div class="codebox">
+     <h3 id="prompt-h">System prompt</h3>
+     <pre tabindex="0" role="region" aria-labelledby="prompt-h" data-source="factor_system"><code id="prompt-code">Placeholder: the exact prompt text goes here.</code></pre>
+     <div class="copyrow"><button type="button" class="btn ghost s copybtn" data-target="prompt-code" aria-describedby="prompt-h">Copy</button><span class="copystatus" role="status" aria-live="polite"></span></div>
+    </div>
+    <div class="plain"><h3>In plain words</h3><p class="todo" data-todo>Plain-language explanation from the content file.</p></div>
+   </div>
+   <div class="codepair">
+    <div class="codebox">
+     <h3 id="schema-h">Answer schema</h3>
+     <pre tabindex="0" role="region" aria-labelledby="schema-h" data-source="rubric"><code id="schema-code">Placeholder: the exact schema goes here.</code></pre>
+     <div class="copyrow"><button type="button" class="btn ghost s copybtn" data-target="schema-code" aria-describedby="schema-h">Copy</button><span class="copystatus" role="status" aria-live="polite"></span></div>
+    </div>
+    <div class="plain"><h3>In plain words</h3><p class="todo" data-todo>Plain-language explanation from the content file.</p></div>
+   </div>
+  </section>
+
+  <section id="limits" aria-labelledby="limits-h"><h2 id="limits-h">Controls and limits</h2>
+   <div class="table-scroll" tabindex="0" role="region" aria-label="Controls and limits (table, scrolls sideways)">
+    <table class="stack"><caption>Controls and limits</caption>
+     <thead><tr><th scope="col">Control</th><th scope="col">Value</th><th scope="col">What it protects</th></tr></thead>
+     <tbody><tr><td data-label="Control">&hellip;</td><td data-label="Value">&hellip;</td><td data-label="What it protects">&hellip;</td></tr></tbody></table>
+   </div>
+  </section>
+
+  <section id="privacy" aria-labelledby="privacy-h"><h2 id="privacy-h">Data and privacy</h2><p class="todo" data-todo>Content from the content file.</p></section>
+  <section id="security" aria-labelledby="security-h"><h2 id="security-h">Security</h2><p class="todo" data-todo>Content from the content file.</p></section>
+  <section id="testing" aria-labelledby="testing-h"><h2 id="testing-h">What was and was not tested</h2><p class="todo" data-todo>Content from the content file.</p></section>
+  <section id="a11y" aria-labelledby="a11y-h"><h2 id="a11y-h">Accessibility</h2><p class="todo" data-todo>Content from the content file.</p></section>
+  <section id="running" aria-labelledby="running-h"><h2 id="running-h">Running it</h2><p class="todo" data-todo>Hosting, budget, access codes: content from the content file.</p></section>
+  <section id="known" aria-labelledby="known-h"><h2 id="known-h">Known limits</h2><p class="todo" data-todo>Content from the content file.</p></section>
+
+  <section id="sources" aria-labelledby="sources-h"><h2 id="sources-h">Source documents</h2>
+   <ul class="rule-list">
+    <li><a href="https://github.com/syaqubSMU/Forge/blob/latest/main-2026-11-29/docs/PRD_v0.2.md" target="_blank" rel="noopener noreferrer" aria-label="Product requirements document, PRD (opens in a new tab)">Product requirements document (PRD)</a></li>
+    <li><a href="https://github.com/syaqubSMU/Forge/blob/latest/main-2026-11-29/docs/ARCHITECTURE.md" target="_blank" rel="noopener noreferrer" aria-label="Architecture and decision records (opens in a new tab)">Architecture and decision records</a></li>
+   </ul>
+   <p class="hint">These open on the public repository. This page loads nothing from it.</p>
+  </section>
+ </div>
+</div>
+</main>
+<footer><div class="wrap"><p>FORGE SIGNAL &middot; capstone project, SMU Cox MS in AI in Business. Not an approved or endorsed university service, and not a replacement for university systems. <a href="about.html">About</a> &middot; <a href="technical.html">For reviewers</a></p><p class="copyright">&copy; 2026&ndash;2030 Shazia Yaqub. For more information, contact <a href="mailto:syaqub@smu.edu">syaqub@smu.edu</a></p></div></footer>
+<script src="config.js"></script>
+<script src="app.js"></script>
+<script src="technical.js"></script>
+</body>
+</html>

@@ -881,3 +881,18 @@ body[data-page=about] .hero.about-hero h1{max-width:none;font-size:clamp(22px,2.
 .hero.about-hero .toc{margin-top:var(--s4)}
 @media(max-width:900px){.hero.about-hero{padding:24px 0 24px}.about-hero .hero-video{order:0}body[data-page=about] .hero.about-hero h1{font-size:20px}.hero.about-hero .lead{font-size:16px;margin-top:var(--s2)}.about-hero .hero-grid{grid-template-columns:1fr;gap:16px}.about-hero .btn-row{margin-top:var(--s3)}}
 @media(max-width:600px){.about-hero .btn-row{gap:8px;flex-wrap:nowrap}.about-hero .btn-row .btn{flex:1 1 0;justify-content:center;text-align:center;padding:10px 8px;font-size:14px}}
+
+/* Find funding: one action row, quiet Options row */
+body[data-page="match"] details.opts{border:0;border-top:1px solid var(--border);border-radius:0;margin-top:var(--s4);background:transparent}
+body[data-page="match"] details.opts>summary{padding:var(--s3) 0;font-weight:600;font-size:14px;color:var(--ink)}
+body[data-page="match"] details.opts>summary::before{color:var(--blue)}
+body[data-page="match"] details.opts .body{padding:0 0 var(--s3)}
+.actions{display:flex;gap:12px;flex-wrap:wrap;align-items:stretch;margin-top:var(--s3)}
+.actions .btn{flex:1 1 180px;justify-content:center;text-align:center;min-height:48px}
+@media(max-width:480px){.actions .btn{flex-basis:100%}}
+.actions{flex-direction:column;align-items:stretch;gap:6px}
+.actions .btn{flex:0 0 auto}
+.actions .btn.ghost{border:0;background:transparent;text-transform:none;letter-spacing:0;font-size:14px;font-weight:600;min-height:40px;text-decoration:underline;text-underline-offset:3px}
+.actions .btn.ghost:hover{background:var(--soft)}
+body[data-page="match"] details.opts>summary{align-items:flex-start;line-height:1.4}
+body[data-page="match"] details.opts>summary::before{margin-top:4px}

@@ -1,29 +1,33 @@
 # Baseline comparison: what a person reads without SIGNAL and with it
 
-Counts only, not accuracy. Free: no network, no model call, no spend. Read-only on the stored copy.
+Counts only, not accuracy. Free: no network, no model call, no spend. The database is opened read-only (`mode=ro`).
 
-**Reproduce:** `cd backend && python scripts/baseline_comparison.py --db <stored copy> --today 2026-12-05` (SQLite file; same rules the engine uses: posted status, deadline within 3 months, BM25 from `app/retrieval.py`, cap 15 judged).
+**Reproduce:** `cd backend && python scripts/baseline_comparison.py --db <stored copy> --today 2026-11-25` (SQLite file; same rules as the engine: posted status, deadline 0 to 91 days from the run date, BM25 from `app/retrieval.py`, cap 15 judged).
 
-**Data:** the local stored copy, ingested 25 Nov 2026: 1,376 records, all with full text (787 posted, 589 forecasted). The engine reads posted records only. **Hosted engine: I do not hold its figures** (no hosted calls; I have no admin access). `GET /api/admin/environment` does not list record counts; the stored-copy status endpoint or a read of the hosted `opportunities` table gives them. The local and hosted copies were both ingested from the same Grants.gov list, but not necessarily on the same day, so the counts below are for the local copy only.
+**Profile:** the exact three research areas of the recorded run (run `6790215d...`): *Cancer early detection and biomarkers; Tumor imaging and image-guided therapy; Artificial intelligence for cancer imaging and pathology*. Figures for any other profile will differ.
+
+**Data:** the LOCAL stored copy ingested 25 Nov 2026 (1,376 records, all with full text; 787 posted). It is not the hosted copy (hosted: ingested 4 Dec; figures to be supplied by the PM). Counts on the hosted copy will differ.
 
 ## Method
-1. Window: posted records with a deadline 0 to 91 days from the run date (3 months; the engine's rule). Run date 5 Dec 2026: **222** records. As of the copy's date, 25 Nov: 253.
-2. Keyword rule (ours): the content words of the three research areas (joining words removed), matched as lowercase text in title + description. "Any" = at least one word. "All" = every word of at least one single area. "Phrase" = a whole area sentence appears verbatim.
-3. SIGNAL: BM25 over title and text against the areas; records with no overlap are never judged; the top 15 go to the model (production cap).
-4. "Mention eligibility": text (title, description, eligibility field) contains "eligible" or "eligibility", i.e. a person must read it for conditions.
+1. Window: posted records with a deadline within 3 months of the run date.
+2. A person's search: a word typed into title + description, matched as lowercase text (so "cancer" also matches inside longer words). One distinctive word, then two.
+3. SIGNAL: BM25 over title and text against the research areas. Records sharing no term with the areas are never judged. The model sees only the top 15 of the overlapping records.
+4. "Mention eligibility": text (title, description, eligibility field) contains "eligible" or "eligibility", so a person must read it for conditions.
 
-## Counts (window: 5 Dec 2026, 222 records)
-| | Example A (cancer / imaging) | Example B (ML / health data) |
-|---|---|---|
-| Keyword filter, any word | 159 | 188 |
-| ...of which mention eligibility | 122 | 146 |
-| Keyword filter, all words of one area | 1 | 0 |
-| Exact area phrase | 0 | 0 |
-| SIGNAL: records with any BM25 overlap | 157 | 185 |
-| SIGNAL: records judged by the model | 15 | 15 |
-| ...of which mention eligibility | 14 | 12 |
+## Counts, window of 25 Nov 2026 (matches the recorded run's counters)
+| Step | Records |
+|---|---|
+| Posted, deadline inside the window | 253 |
+| A person types `cancer` | 14 (all 14 mention eligibility) |
+| A person types `cancer AND imaging` | 2 (both mention eligibility) |
+| SIGNAL: no term overlap with the research areas, never judged | 192 |
+| SIGNAL: records overlapping the areas | 61 |
+| SIGNAL: judged by the model (top 15 by BM25) | 15 (13 mention eligibility) |
+| SIGNAL: overlapping, ranked lower, **not judged** | 46 |
 
-**What a person reads:** without SIGNAL, 159 or 188 records, of which 122 or 146 need an eligibility read, to find the few that fit (a stricter filter returns 0 or 1, so a person must use the loose one). With SIGNAL: 15 records are checked by the model, and the person reads the rated results with quoted evidence (the recorded run on a different profile returned 7 results and 8 excluded of 15 judged; the PM's note says 9 results: I could not confirm that figure from my records). At the 25 Nov window the same method gives 176 / 212 keyword hits and 15 judged.
+**SIGNAL does not read the other 46.** The 15 are the best BM25 matches, not a complete answer, and a record ranked 16th or lower can be a fit. The recorded run on this profile (a different date and window from the counts above) showed 7 results and excluded 8, of 15 judged. Run on 5 Dec the same method gives a window of 222, 164 with no overlap, 58 overlapping, 15 judged and 43 not judged.
+
+What the table says: a person who types one distinctive word reads 14 records, with 2 for two words, and may miss fits that use other words (for example a profile area such as "pathology" or "biomarkers" never typed). SIGNAL checks 15 chosen from 61 overlapping, quotes evidence and applies the eligibility rules. These are counts of records to read; no percent-fewer-records figure is claimed and none should be quoted.
 
 ## Limits (read before quoting)
-There are no human labels, so this says how many records must be read, not which were right; a keyword filter might include records SIGNAL ranks lower, and the reverse. There is no timed study of a person reading, so no minutes are claimed. The keyword rule is ours: a person might search smarter (phrases, one distinctive word, funder lists), and common words such as "data", "science", "methods", "health" and "research" inflate the any-word count. The "eligib*" word test is crude (a record can mention eligibility trivially). BM25 shortlists are a ranking of 157 and 185 overlapping records, from which the model sees only 15, so records ranked 16 and below are not judged. The figures come from one copy on one date and one pair of example profiles; they are a baseline for the argument that a model is needed to check fit and eligibility, not proof of accuracy.
+There are no human labels, so this shows how many records are read, not which are right: the person's two-word search may include records SIGNAL ranks lower, and the reverse. There is no timed study, so no minutes are claimed. The search rows are what we imagine a person types; a person may type differently. The "eligib*" word test is crude (a record can mention eligibility trivially). Only 15 of 61 overlapping records are judged, which is a limit of SIGNAL, not of the baseline. The figures come from one local copy, one date and one profile.

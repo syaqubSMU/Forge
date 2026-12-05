@@ -9,27 +9,16 @@ from app import retrieval
 from app.pipeline import rank_candidates
 from app.sources import grants_gov as gg
 
-PROFILES = {
-    "A": ["Cancer early detection and biomarkers", "Tumor imaging and image-guided therapy",
-          "Translation of imaging and data science methods into clinical tools"],
-    "B": ["Machine learning for medical imaging", "Data science methods for health records",
-          "Health equity and community-based research"],
-}
-GENERIC = {"and", "for", "of", "into", "the", "methods", "science", "data"}   # words too common to be a keyword rule on their own
-
-
-def keywords(areas):
-    """The plain keyword rule: every word of the areas, lower-cased, without joining words (and, for, of, into)."""
-    out = []
-    for a in areas:
-        for w in re.findall(r"[a-z]+", a.lower()):
-            if w not in {"and", "for", "of", "into", "the"} and w not in out:
-                out.append(w)
-    return out
+# The EXACT three research areas of the recorded run (run 6790215d...), so the counts compare with its counters.
+# Any other profile gives different figures.
+AREAS = ["Cancer early detection and biomarkers", "Tumor imaging and image-guided therapy",
+         "Artificial intelligence for cancer imaging and pathology"]
+# What a person would realistically type: one distinctive word, then two.
+REALISTIC = [("cancer",), ("cancer", "imaging")]
 
 
 def load(db_path, status="posted"):
-    c = sqlite3.connect(db_path); c.row_factory = sqlite3.Row
+    c = sqlite3.connect("file:" + os.path.abspath(db_path) + "?mode=ro", uri=True); c.row_factory = sqlite3.Row
     rows = c.execute("SELECT * FROM opportunities WHERE LOWER(status)=? AND detail IS NOT NULL", (status,)).fetchall()
     out, total = [], c.execute("SELECT COUNT(*) FROM opportunities").fetchone()[0]
     for r in rows:
@@ -45,22 +34,16 @@ def main():
     window = gg.shortlist(recs, horizon_months=3, include_undated=False, limit=None, today=today)
     print(f"stored records: {total}; with full text: {with_text}; posted with full text: {len(recs)}; "
           f"posted, deadline inside 3 months of {today}: {len(window)}")
-    for name, areas in PROFILES.items():
-        kws = keywords(areas)
-        text = lambda d: ((d.get("title") or "") + " " + (d.get("description") or "")).lower()
-        full = lambda d: " ".join(x for x in (d.get("title"), d.get("description"), d.get("eligibility_text")) if x).lower()
-        any_hit = [d for d in window if any(k in text(d) for k in kws)]
-        all_area = [d for d in window if any(all(k in text(d) for k in keywords([ar])) for ar in areas)]
-        phrase = [d for d in window if any(ar.lower() in text(d) for ar in areas)]
-        elig = lambda d: re.search(r"\belig(ible|ibility)\b", full(d)) is not None
-        ranked, _, no_overlap = rank_candidates(window, {"lanes": areas}, 15)
-        bm25_pos = len(window) - no_overlap
-        print(f"\nExample {name}  keywords: {', '.join(kws)}")
-        print(f"  keyword filter, ANY word in title/description: {len(any_hit)}  (mention eligib*: {sum(map(elig, any_hit))})")
-        print(f"  keyword filter, ALL words of at least one area: {len(all_area)}  (mention eligib*: {sum(map(elig, all_area))})")
-        print(f"  exact area phrase in title/description: {len(phrase)}")
-        print(f"  BM25 records with any overlap: {bm25_pos}; judged by the model (cap 15): {len(ranked)}"
-              f"  (mention eligib*: {sum(elig(d) for d, _ in ranked)})")
+    text = lambda d: ((d.get("title") or "") + " " + (d.get("description") or "")).lower()
+    full = lambda d: " ".join(x for x in (d.get("title"), d.get("description"), d.get("eligibility_text")) if x).lower()
+    elig = lambda d: re.search(r"\belig(ible|ibility)\b", full(d)) is not None
+    print("research areas:", "; ".join(AREAS))
+    for words in REALISTIC:
+        hits = [d for d in window if all(w in text(d) for w in words)]
+        print(f"  person types {' AND '.join(words)!r} (title+description): {len(hits)}  (mention eligib*: {sum(map(elig, hits))})")
+    ranked, not_judged, no_overlap = rank_candidates(window, {"lanes": AREAS}, 15)
+    print(f"  SIGNAL: window {len(window)}; no term overlap {no_overlap}; overlapping {len(window) - no_overlap}; "
+          f"judged by the model {len(ranked)} (mention eligib*: {sum(elig(d) for d, _ in ranked)}); overlapping but not judged {not_judged}")
 
 
 if __name__ == "__main__":

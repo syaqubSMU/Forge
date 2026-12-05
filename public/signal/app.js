@@ -317,6 +317,7 @@
     var body = { options: { horizon_months: firstNumber($("horizon").value, 3), lead_time_days: firstNumber($("lead").value, 14) } };
     var input = { minfit: $("minfit").value, funders: $("funders").value, name: "", lanes: [], type: "" };
     clearInvalid(); $("runerror").hidden = true; $("done").hidden = true;
+    var dup0 = $("rec-offer"); if (dup0) dup0.hidden = false;
 
     var bad = [];
     if (panel === "p-pi") {
@@ -432,7 +433,7 @@
       var h0 = el("h2", { id: "access-head", class: "sr", tabindex: "-1" }, ["Access code"]);
       var open = el("button", { class: "linkbtn", type: "button" }, ["I have an access code"]);
       open.addEventListener("click", function () { renderAccess("entry", null, true); });
-      host.appendChild(h0); host.appendChild(el("p", {}, [open, document.createTextNode(" Searching without a code also works; searches without a code are limited each day.")]));
+      host.appendChild(h0); host.appendChild(el("p", {}, [document.createTextNode("Searching without a code also works; searches without a code are limited each day. "), open]));
       setRun(true); return;
     }
     var ok = kind === "accepted";
@@ -708,6 +709,26 @@
     rest.insertBefore(panel, form); rest.removeChild(form);   // the live form is removed, not just hidden
   }
 
+  /* A fictional researcher (the one in the recorded example) so a first-time visitor can try a search without writing anything. */
+  var EXAMPLE = {
+    name: "Dr. Sample Researcher (fictional)",
+    stage: "Established investigator",
+    lanes: ["Cancer early detection and biomarkers", "Tumor imaging and image-guided therapy", "Artificial intelligence for cancer imaging and pathology"],
+    rules: ["Clinical trials only where a named clinical collaborator is in place", "Population-science programs only where an imaging or biomarker component is central"]
+  };
+  function setupExample() {
+    var row = $("example-row"), btn = $("example"); if (!row || !btn) return;
+    row.hidden = false;
+    btn.addEventListener("click", function () {
+      var pi = document.querySelector('[data-panel="p-pi"]');
+      if (pi && !pi.checked) { pi.checked = true; pi.dispatchEvent(new Event("change", { bubbles: true })); }
+      clearInvalid(); $("runerror").hidden = true;
+      $("pi-name").value = EXAMPLE.name; $("lanes").value = EXAMPLE.lanes.join("\n"); $("rules").value = EXAMPLE.rules.join("\n");
+      var st = $("stage"); if (st) st.value = EXAMPLE.stage;
+      $("example-note").textContent = "Example filled in. This researcher is fictional. Change anything you like, then choose Find opportunities.";
+    });
+  }
+
   function chooseRecorded() { setMode("recorded"); window.location.href = "results.html"; }
   function offerRecorded() {
     var after = $("runhint"); if (!after || $("rec-offer")) return;
@@ -717,6 +738,7 @@
       el("p", { class: "hint" }, ["Live searches are limited in this pilot. If one is not available, you can look at a recorded example instead."]), b]), after.nextSibling);
   }
   function offerInError() {
+    var dup = $("rec-offer"); if (dup) dup.hidden = true;      // the message below already offers the recorded example
     var b = el("button", { class: "btn ghost", type: "button" }, ["See the recorded example"]);
     b.addEventListener("click", chooseRecorded);
     $("runerror").appendChild(el("div", { class: "btn-row" }, [b]));
@@ -969,7 +991,7 @@
     match: function () {
       var form = $("runform");
       if (RMODE) { recordedInputPanel(form); return; }
-      if (isLive()) setupAccess();
+      if (isLive()) { setupAccess(); setupExample(); }
       if (LIVE) {
         /* real runs start from an empty form: the pre-filled researcher is fictional sample content */
         ["pi-name", "lanes", "rules"].forEach(function (id) { var f = $(id); if (f) f.value = ""; });

@@ -31,7 +31,7 @@ Grants.gov (public)                                  Researcher (browser)
 | Component | Where it runs | What it holds | Source |
 |---|---|---|---|
 | Static pages (HTML, CSS, JavaScript) | GitHub Pages: `/` is the owner's submitted Nov 21 version, `/latest/` is the current work | No user data. Sample and recorded-run content only. `config.js` holds the engine address | `public/signal/`, `docs/BRANCH_FLOW.md` |
-| Engine (FastAPI, Python) | Render service (free plan, Python 3.14), deployed from branch `latest/main-2026-11-29` (as of 5 Dec 2026) | Nothing on disk that matters; settings and the log are in the database. The model key is a server environment variable | `backend/app/`, `docs/DEV_SETUP_CHECKLIST.md` |
+| Engine (FastAPI, Python) | Render service (free plan, Python 3.14), deployed by the owner from branch `latest/main-2026-11-29`; it runs the version last deployed, which can be older than the release branch described here until the owner redeploys (as of 5 Dec 2026) | Nothing on disk that matters; settings and the log are in the database. The model key is a server environment variable | `backend/app/`, `docs/DEV_SETUP_CHECKLIST.md` |
 | Database | Neon Postgres, free plan, schema version 3 (as of 5 Dec 2026); SQLite file when run locally | Run log, stored Grants.gov copy, access-code hashes, settings, audit trail | `backend/app/migrations.py` |
 | AI model | Anthropic API (Claude), called by the engine with the owner's key | Receives the notice text and the researcher's typed research areas for each judgment (see section 6) | `backend/app/adapters/claude.py` |
 | OpenAlex (researcher lookup, optional) | Public API called by the engine | Receives a researcher's name only after the user types it into the lookup | `backend/app/sources/openalex.py` |
@@ -234,7 +234,7 @@ The redesigned pages were scanned with axe-core 4.10.2 and Playwright by the pro
 
 | Item | Status |
 |---|---|
-| Hosting | Pages on GitHub Pages; engine on Render and database on Neon, deployed by the owner from branch `latest/main-2026-11-29`; `main` holds the owner's Nov 21 version (`docs/BRANCH_FLOW.md`) |
+| Hosting | Pages on GitHub Pages; engine on Render and database on Neon, deployed by the owner from branch `latest/main-2026-11-29` (the hosted engine can lag the release branch until the owner redeploys); `main` holds the owner's Nov 21 version (`docs/BRANCH_FLOW.md`) |
 | Cold start | The engine runs on Render's free plan, which spins down after idle; Render's own notice says the first request can be delayed by 50 seconds or more (as of 5 Dec 2026). Neon's free plan suspends idle connections; the engine reconnects (fix `2d6b311`) |
 | Backups | None are configured by this project. Whatever Neon's free plan provides applies; **Unknown** what that is. Do not rely on it |
 | Spend ceiling | USD 20 for the whole pilot (owner decision); the model is fixed for the pilot |
@@ -251,7 +251,7 @@ The redesigned pages were scanned with axe-core 4.10.2 and Playwright by the pro
 - Branch and release rules: `docs/BRANCH_FLOW.md`; deployment checklist: `docs/DEV_SETUP_CHECKLIST.md`
 - Learning Mode is a planned roadmap item and is not built. Design: `docs/LEARNING_MODE.md`
 
-The repository address is to be added by the owner (the repository is public).
+The documents and code named on this page are in the project's public repository; its address is given in the course submission.
 
 ## Internal notes (NOT part of the page; the page builder leaves this section out)
 

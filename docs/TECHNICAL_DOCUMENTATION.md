@@ -1,0 +1,208 @@
+# FORGE SIGNAL: Technical documentation for reviewers
+
+Source text for the public technical documentation page. Written for an IT reviewer (for example OIT) who is not a developer. Draft by the architect session, 5 Dec 2026, checked against the code on branch `latest/main-2026-11-29` at commit `282ebce` (4 Dec 2026). Every statement below points to a file or a document in the repository. Anything that could not be confirmed is marked **Unknown** or **Not decided**. Nothing here is an accuracy claim.
+
+> **Pending permission (sections 4 and 5).** The exact prompt and the fit rubric are the customer's method. Publishing them on the page needs the customer's written permission. Both sections stay marked "pending permission" until the project manager says otherwise. Note for the owner: the repository is public, so `backend/app/adapters/base.py` and `backend/rubrics/default.json` can already be read there. The permission question is about showing them on the page.
+
+## 1. Summary and data flow
+
+FORGE SIGNAL helps a university research office screen public funding opportunities against a researcher's stated research areas. It reads the public Grants.gov listings, shortlists them with plain word matching, asks an AI model (Claude) to report a few factual factors from the notice text with exact quotes, checks every quote against the source text in code, and then a fixed rubric in code turns the checked factors into a rating and a calendar. The AI proposes. Code computes the rating and the dates. A person reviews and decides. Nothing is sent to anyone and nothing is submitted anywhere.
+
+```
+Grants.gov (public)                                  Researcher (browser)
+      |  list + notice text, refreshed on demand            |  types research areas
+      v                                                      v
+ Stored copy in the database  --->  Engine (Render)  <--- Static pages (GitHub Pages)
+ (Neon Postgres)                      |
+                                      | 1. keep notices that close inside the window      [code]
+                                      | 2. rank by word matching (BM25), keep top 15      [code]
+                                      | 3. for each: ask Claude for factor values + quotes [AI]
+                                      | 4. check each quote exists in the source text      [code]
+                                      | 5. rubric turns checked factors into a tier         [code]
+                                      | 6. dates, calendar, exports; write the run log      [code]
+                                      v
+                          Rated list with quotes, "Needs verification" where unknown
+                                      v
+                          A person (the research development officer) reviews
+```
+
+## 2. Components, where they run, what data they hold
+
+| Component | Where it runs | What it holds | Source |
+|---|---|---|---|
+| Static pages (HTML, CSS, JavaScript) | GitHub Pages: `/` is the owner's submitted Nov 21 version, `/latest/` is the current work | No user data. Sample and recorded-run content only. `config.js` holds the engine address | `public/signal/`, `docs/BRANCH_FLOW.md` |
+| Engine (FastAPI, Python) | Render service, deployed from branch `latest/main-2026-11-29` | Nothing on disk that matters; settings and the log are in the database. The model key is a server environment variable | `backend/app/`, `docs/DEV_SETUP_CHECKLIST.md` |
+| Database | Neon Postgres (SQLite file when run locally) | Run log, stored Grants.gov copy, access-code hashes, settings, audit trail | `backend/app/migrations.py` |
+| AI model | Anthropic API (Claude), called by the engine with the owner's key | Receives the notice text and the researcher's typed research areas for each judgment (see section 6) | `backend/app/adapters/claude.py` |
+| OpenAlex (researcher lookup, optional) | Public API called by the engine | Receives a researcher's name only after the user types it into the lookup | `backend/app/sources/openalex.py` |
+
+**Data classes (SMU Policy 8.6).** The pages tell users not to enter Restricted data. The stored opportunity text is Public. The research areas a user types are Private at most. The notice shown to users says: "Runs, inputs and calendars are logged for the pilot report, kept for 90 days, then archived. Only the administrator can see them. Do not enter restricted data." (`NOTICE` in `backend/app/db.py`).
+
+**What leaves SMU systems.** SMU does not host this system. The engine, database and pages are on third-party services (Render, Neon, GitHub). For each search, the notice text and the user's typed research areas go to Anthropic's API. A name typed into the researcher lookup goes to OpenAlex. Nothing else is sent to third parties. The pages load no third-party scripts, fonts or images; their only external references are links to grants.gov and the configured engine address (checked by searching `public/signal/` on 5 Dec).
+
+## 3. How a search works, step by step
+
+| Step | What happens | Code or AI | Why | Source |
+|---|---|---|---|---|
+| 0 Ingestion | The engine lists every posted and forecasted opportunity from the public Grants.gov API (`search2`, 500 rows per page) and reads the full notice text for records that have none yet or close within 12 months (`fetchOpportunity`). Every request is written to `api_calls`. The stored copy is refreshed by running `scripts/ingest.py` or the admin button `POST /api/admin/ingest`. Last measured: 2026-11-24, 1,372 records with full text in 72 seconds, 0 failures. **Unknown:** whether a scheduled (nightly) refresh is set up on the hosted service; the code supports one but this review did not find one configured | Code | Grants.gov keyword search was measured as too weak for narrow research terms, so the whole list is fetched and filtered in code | `backend/app/store.py`, `sources/grants_gov.py`, `backend/README.md` |
+| 1 Window filter | Keeps records whose closing date falls inside the horizon (default 3 months); undated records are excluded by default. Dates and "days to deadline" are computed here, never by the AI | Code | Dates must be exact | `grants_gov.shortlist`, setting `horizon_months` |
+| 2 Retrieval | BM25 ranking (K1 1.5, B 0.75). It indexes each notice's title (counted 3 times) and its description plus eligibility text. The query is only the researcher's research areas. Words are lower-cased and lightly stemmed; common words and funding boilerplate are dropped; two-letter field names such as AI and ML count only when typed in capitals. Records that share no word with the research areas are never sent to the model and are counted in the result (`no_term_overlap`). The top 15 go forward (`max_judgments`). Ties go to the nearer deadline | Code | A cost control: the model is paid per call, so calls go to the most plausible records. It is not a judgment of fit. Known limit: synonym-only matches are missed by design | `backend/app/retrieval.py`, `pipeline.rank_candidates` |
+| 3 Judging | For each shortlisted notice the engine sends the prompt in section 4. Calls run in parallel (default 8 workers, at most 16; at most 16 model calls at once in the whole server). A judging deadline of 90 seconds applies; calls not finished are recorded as failed and not waited for. A bad answer is retried once. If every call fails the run is reported as failed and the user's allowance is refunded when nothing was spent | AI | Reading free text and finding the supporting sentence is what the model is for | `pipeline.run_match`, `adapters/base.py` |
+| 4 Quote validator | Every quote must appear in its source text (case, spacing and curly quotes ignored) and be at least 12 characters. A quote that fails is discarded and counted. A factor whose evidence is required but has no valid quote falls back to a conservative value (for example `centrality` becomes `none`), so an unsupported claim can never raise a rating. Eligibility with no valid quote becomes "Needs verification" | Code | Hard rule: no claim without evidence. Limit: it proves the quote exists in the source, not that the quote supports the claim; that is the reviewer's job | `backend/app/validator.py` |
+| 5 Rubric tier | The checked factor values go through the rubric's rules (section 5). The first matching rule sets the tier; cap rules can lower it. "Excluded" results are kept in the log and not shown | Code | The method is the customer's and must be repeatable | `backend/app/rubric.py` |
+| 6 Calendar and exports | Deadlines, internal deadlines, groupings and the action list are computed in code; exports are `.ics` and `.xlsx`, with leading `=`, `+`, `-`, `@` escaped | Code | Dates and spreadsheets must not depend on the AI | `calendar.py`, `exports.py` |
+| 7 Logging | The run (input, model, rubric version, tokens, cost estimate, timing, status), each source (hash only), each match, each citation (valid or not), each failure | Code | Audit and cost control | `backend/app/store.py`, `db.py` |
+
+## 4. The prompt (pending permission)
+
+The engine builds the system prompt from the rubric, so the prompt always lists the rubric's current factors. This is the exact system prompt the engine sends for the default rubric (rendered from `build_factor_system` in `backend/app/adapters/base.py` and `backend/rubrics/default.json` on 5 Dec 2026):
+
+```text
+You assess whether a researcher fits a funding opportunity, for a university research-development office.
+Use ONLY the provided sources. Never use outside knowledge. Never invent text.
+You do NOT decide the overall rating. You report factual factor values, each backed by an exact quote.
+
+Report these factors:
+- centrality: Is the investigator's established science in the opportunity's scope? One of: central = Core of the program scope; partial = Overlaps part of the scope; adjacent = Scientifically next to the scope; none = Not in scope
+- repositioning: What must change for the investigator to compete? One of: none = Nothing; framing = Sponsor-specific framing; partner = A partner, topic or application bridge; stretch = The science would be stretched
+- pi_can_lead: Can the investigator lead or be central? One of: yes = Yes; no = No
+- career_stage_excluded: Does the sponsor restrict to a career stage the investigator is not in? One of: yes = Yes; no = No
+- positioning_violation: Does it break a profile positioning rule (e.g., cancer with no mechanism bridge)? One of: yes = Yes; no = No
+
+Also report eligibility as one of: Eligible, Not eligible, Needs verification.
+If the sources do not state eligibility, you MUST answer 'Needs verification'. Never guess it.
+Every quote must be copied EXACTLY, character for character, from one source. If you cannot find
+supporting text for a factor, return an empty citations list for it rather than inventing a quote.
+Never use percentages or numeric scores. Never call a named person non-competitive.
+
+Return one JSON object only:
+{"factors": {"<name>": {"value": "<one allowed value>", "citations": [{"quote": "...", "source_id": "..."}]}},
+ "eligibility": "...", "eligibility_citations": [{"quote": "...", "source_id": "..."}], "rationale": "one or two plain sentences"}
+```
+
+**The message for each opportunity** (`build_prompt`): the question, then the sources, each labelled with its source id. The default question is "Does this researcher fit this opportunity, and is the researcher's institution eligible?" (a user cannot make it longer than 1,000 characters).
+
+```text
+<question>
+
+SOURCES:
+[source_id: https://www.grants.gov/search-results-detail/<record id>]
+<notice description>
+
+<notice eligibility text>
+
+[source_id: researcher-profile]
+Career stage: <stage>.
+Established research areas: <area 1>; <area 2>.
+Positioning rule: <rule>
+```
+
+**In plain words.** (1) The model is told to use only what is provided and to invent nothing. (2) It is told it does not decide the rating, only reports facts. (3) Each factor has a fixed list of allowed values, built from the rubric. (4) Every claim needs an exact quote, and an empty list is allowed when there is none. (5) If eligibility is not stated, the only allowed answer is "Needs verification". (6) No percentages or scores, and no judging of a named person. (7) The answer must be one JSON object; anything else is rejected, retried once, then recorded as a failure. The engine never sends the rubric's rules (which factor combination gives which tier) to the model, so the model cannot aim for a tier.
+
+**A second, older prompt exists** for the "pasted sources" path (`adapters/base.py`, `SYSTEM`). It asks the model for High/Medium/Low, eligibility and citations directly. It is not used by live searches against Grants.gov. **Unknown:** whether the pasted-sources path is reachable from the published pages; the API accepts it.
+
+**Model and settings.** Default model name `claude-opus-5-5` (`FORGE_MODEL`); maximum output 3,000 tokens; up to 6 automatic retries on rate limits; 120-second timeout; effort level unset unless the server sets `FORGE_EFFORT` (`adapters/claude.py`). The model's weights are not changed or trained by this project.
+
+## 5. The rubric and how it is versioned (pending permission)
+
+The rubric is a JSON file (`backend/rubrics/default.json`), not code. It has five factors, five tiers and ordered rules. The first "decide" rule that matches sets the tier; "cap" rules can only lower it.
+
+| Rule | When | Tier | Display word |
+|---|---|---|---|
+| R1 | `career_stage_excluded` = yes | Excluded | not shown |
+| R2 | `centrality` = none | Excluded | not shown |
+| R3 | `repositioning` = stretch | Excluded | not shown |
+| R4 | `centrality` = adjacent | Conditional | Low |
+| R5 | central, no repositioning, `pi_can_lead` yes | Direct | High |
+| R6 | central, no repositioning, `pi_can_lead` no | Very strong | High |
+| R7 | central, repositioning = framing | Very strong | High |
+| R8 | central, repositioning = partner, `pi_can_lead` yes | Very strong | High |
+| R8b | central, repositioning = partner, `pi_can_lead` no | Strong | Medium |
+| R9 | `centrality` = partial | Strong | Medium |
+| C1 (cap) | `positioning_violation` = yes | at most Conditional | Low |
+
+**Versioning.** A rubric's version is a 12-character hash of its content, recorded on every run, so any result can be traced to the exact rules that produced it. Before a changed rubric can be published it must pass checks in code: every combination of factor values must get a tier (no gaps), no rule may be unreachable, and its worked examples (six today) must give their expected tiers (`rubric.validate`, `run_examples`, `publishable`). Published versions are stored in `rubric_versions`; the previous one is archived, not deleted.
+
+**Eligibility is never part of the tier.** It is shown separately and defaults to "Needs verification".
+
+## 6. Controls
+
+| Control | What it does | Source |
+|---|---|---|
+| No login for visitors | The pages are public. There are no user accounts | `docs/PRD_v0.2.md` |
+| Admin | Admin endpoints need the `X-Admin-Token` header. If no token is set the admin is disabled. On a hosted database the token must be at least 32 characters or the admin is disabled. The comparison is constant-time | `main.py` |
+| Access codes (optional) | A code is a random token shown once. Only a keyed hash (HMAC-SHA-256 under a server secret) is stored. A code has an allowance, an expiry and can be revoked. Wrong guesses are throttled (20 failures per hour per address). One search at a time per code. The owner can turn the requirement off for the demo window; a code that is sent is still honoured | `backend/app/access.py`, `docs/ARCHITECTURE.md` DR-9 |
+| Limits (defaults) | 3 runs per hour per visitor; 12 runs per day in total; 4 per day without a code; 15 model judgments per run; researcher lookups 20 per hour and 200 per day | `db.py` `DEFAULT_SETTINGS` |
+| Budget stop | The engine estimates each run's cost from reported token usage and refuses new runs when recorded spend plus reserved runs reaches the pilot budget (default USD 9.00 in the application). It counts only runs in this database | `docs/ARCHITECTURE.md` DR-8 |
+| Provider spending limit | A hard limit in the AI provider's console. **Not confirmed as set** at the time of writing. The owner must set it; the application budget is only a second guard | `docs/ARCHITECTURE.md` |
+| Model key | Read only from the server environment. Never sent to the page, never returned by the API, never written to the log | `adapters/claude.py` |
+| Request size | Public POST bodies are capped at 400,000 bytes (413 above; 411 if no length) | `main.py` `MAX_BODY_BYTES` |
+| CORS | Cross-origin calls are allowed only for addresses listed in `FORGE_CORS_ORIGINS`; none if empty | `main.py` |
+| No third-party requests from the pages | See section 2 | `public/signal/` |
+| Output safety on pages | Result text is inserted as text, not HTML; result links only open `https://www.grants.gov/` addresses; spreadsheet exports escape formula characters | `public/signal/app.js`, `exports.py` |
+| Visitor address | The address (read from the connection, or from a trusted proxy header only when `FORGE_TRUSTED_PROXY_HOPS` is set) is turned into the first 16 characters of SHA-256(address + server secret) and only that is stored, to count limits and to show a visitor their own run. The raw address is not stored by the application | `main.py` `visitor`. **Unknown:** the hosting provider's own request logs, which this project does not control |
+| Retention | Runs are marked archived after 90 days when the administrator runs the retention action (`POST /api/admin/retention/run`). **Archiving hides a run from the normal list; it does not delete it.** No automatic deletion and no scheduled retention job were found in the code | `db.archive_older_than`. **Not decided:** deletion at teardown (section 10) |
+| What a run stores | The research areas typed (up to 4,000 characters), the model name, rubric version, timing, token counts, matches, citations and failures. Researcher profiles are not stored in the opportunity tables | `db.py`, `migrations.py` |
+
+## 7. AI-specific risks and mitigations
+
+| Risk | Mitigation | Residual |
+|---|---|---|
+| The model invents a fact or a quote | Quote validator discards quotes not in the source; unsupported factors fall back to conservative values; the model never sets the tier | A real quote can still be misread. The reviewer sees the quote and the source link |
+| Prompt injection from notice text (a notice containing instructions) | The model only returns structured values; the engine never executes anything from model output; the rubric rules and the tier are not visible to or set by the model; output is validated against a fixed schema; results are rendered as text | The model could still be nudged into a wrong factor value. The reviewer checks the quote. Not tested with an adversarial notice: **Unknown** |
+| Prompt injection from the user's own typed text | The typed text is treated as the researcher's evidence and quoted back from; it cannot change the rubric or limits | Same as above |
+| Over-reliance on the rating | The rating is a screening result, labelled; a person confirms every High and Medium; eligibility is never assumed ("Needs verification"); fit is never a percentage; nothing is sent by the system | Depends on users following the process |
+| Missed opportunities (retrieval) | Records with no shared word are skipped by design and counted; synonyms are not matched | Not measured beyond one small check (section 8) |
+| Spend | Caps, budget stop, provider limit | Provider limit unconfirmed |
+| Restricted data entered by a user | Warning on pages and in the notice | Nothing in code detects it |
+
+The human boundaries are written in `docs/SIGNAL_BOUNDARIES.md`: SIGNAL never sends, submits or commits anyone to anything; never invents a deadline, eligibility rule or award amount; a person owns every outward-facing message and every rating used for outreach.
+
+## 8. Testing and evidence
+
+Numbers below are exact, with the date and the source. Anything not listed was not measured.
+
+| Evidence | Result | Date and source |
+|---|---|---|
+| Automated tests (no network, no live model) | 297 passed, 5 skipped on SQLite (the 5 are Postgres-only); 301 passed, 1 skipped on Postgres 16 including tests that drop the database connection | 4 Dec 2026 at the reconnect fix; re-run on `282ebce`: 297 passed, 5 skipped, 5 Dec 2026 |
+| Retrieval check (no model) | On a frozen snapshot of 787 posted records and 6 labelled research-area queries (labels by one rater): mean recall@10 0.26 (old word overlap) to 0.75 (BM25); MRR 0.51 to 1.00. This shows BM25 ranks the rater's relevant records higher on those 6 queries. It does not show the model's ratings are right | 25 Nov 2026, `scripts/retrieval_check.py`, `backend/README.md` |
+| Repeatability (live, small) | One profile, 4 runs x 8 items at default effort: 7 of 8 items got the same tier every run; tiers that moved were adjacent, except one record at low effort that swung between Excluded, Conditional and Strong. The visible list changes between runs | 25 Nov 2026, `scripts/repeatability.py`. One profile and 4 runs is too small to be significant |
+| Recorded run | One real run, 15 judgments, 21,479 input and 19,799 output tokens, estimated cost USD 0.4819 | `docs/recorded-run/` |
+| Parallel judging speed | 5 judgments sequential 46.2 s versus 11.7 s on 5 workers (one measurement) | 25 Nov 2026, `backend/README.md` |
+
+**Honest limits.** There is **no accuracy figure**. The gold set's expected labels (`backend/evals/gold_set.json`) are blank, so the model's agreement with a human has never been scored. Ratings vary between runs of the same input. The retrieval check used one rater and 6 queries. The quote validator checks that a quote exists, not that it is relevant. No test used an adversarial notice. The quote pass rate is recorded per run in the log but no aggregate was computed for this document. Planned improvement (not built): `docs/LEARNING_MODE.md`.
+
+## 9. Accessibility status
+
+The redesigned pages were scanned with axe-core 4.10.2 and Playwright by the architect session on the 25 Nov versions of the UX branches (0 violations on the pages checked); text is inserted as text, the system font stack is used, and focus states and skip links exist (`docs/UX_IMPROVEMENT_PLAN.md`). **Not done:** a screen-reader pass and a zoom/reflow pass by a person, and a re-scan of the currently deployed pages. The target is WCAG 2.1 AA; compliance is not claimed.
+
+## 10. Operations
+
+| Item | Status |
+|---|---|
+| Hosting | Pages on GitHub Pages; engine on Render and database on Neon, deployed by the owner from branch `latest/main-2026-11-29`; `main` holds the owner's Nov 21 version (`docs/BRANCH_FLOW.md`) |
+| Cold start | **Unknown:** a free or idle Render service may take extra seconds on the first request, and Neon suspends idle connections; the engine reconnects (fix `2d6b311`). Not measured on the hosted service |
+| Backups | **Unknown:** this project configures none. Whatever Neon provides on the owner's plan applies. Do not rely on it |
+| Spend ceiling | USD 20 for the whole pilot (owner decision); the model is fixed for the pilot |
+| Teardown after grading | **Not decided.** Proposed: revoke access codes, remove the model key, export then delete the run log, suspend the Render service and the Neon project |
+| Owner and contact | The project owner (customer, administrator, system owner). Name and contact to be added by the owner |
+| Refresh of Grants.gov data | Manual or scripted (section 3, step 0) |
+
+## 11. Links
+
+- Product requirements: `docs/PRD_v0.2.md` (amendments in section 14, including Learning Mode as planned, not built)
+- Architecture and decision records: `docs/ARCHITECTURE.md`
+- Boundaries between AI and people: `docs/SIGNAL_BOUNDARIES.md`
+- Engine source: `backend/app/`; rubric: `backend/rubrics/default.json`; tests: `backend/tests/`
+- Branch and release rules: `docs/BRANCH_FLOW.md`; deployment checklist: `docs/DEV_SETUP_CHECKLIST.md`
+- Learning Mode design (planned, not built): `docs/LEARNING_MODE.md`
+
+The repository address is to be added by the owner (the repository is public).
+
+## Review notes for the project manager and the owner
+
+1. **Prompt and rubric permission.** Sections 4 and 5 are complete but marked pending permission. The repository already exposes both files.
+2. **Facts that need confirming before the page goes live:** whether a scheduled Grants.gov refresh exists on the hosted service; whether the provider-side spending limit is set; the exact hosted settings (`FORGE_TRUSTED_PROXY_HOPS`, `FORGE_SALT`, `ADMIN_TOKEN` length) and the hosted default model; who is named as owner and contact; the teardown plan.
+3. **Retention wording.** "Kept for 90 days, then archived" is accurate, but archived is not deleted and the archiving step is manual. The page must not say "deleted after 90 days".
+4. **Two prompts.** The pasted-sources path uses an older prompt; confirm whether the pages expose it before the page shows both.
+5. **Engineer's facts sheet** (file and line references) should be checked against this text; where they differ, the code wins.

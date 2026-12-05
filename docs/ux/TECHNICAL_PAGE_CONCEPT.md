@@ -1,4 +1,4 @@
-# Technical documentation page: concept (design only, not built)
+# Technical documentation for reviewers: page concept (design only, not built)
 
 Status: proposal for the project manager, the architect and the owner. Build only after the content (docs/TECHNICAL_DOCUMENTATION.md, written by the architect with the engineer's facts and a plain-language pass by the Web Content Editor) is approved. Nothing here is built or merged.
 
@@ -10,7 +10,7 @@ The typical reader is OIT or another evaluator who will check what the system do
  [recorded label bar when shown]                      (unchanged, every page)
  FORGE SIGNAL   Home  Find funding  About  (gear)
  -----------------------------------------------------------------------
-  TECHNICAL DOCUMENTATION
+  TECHNICAL DOCUMENTATION FOR REVIEWERS
   How FORGE SIGNAL works, what it does with data, and how it was checked
   Version [x] · last updated [date] · for reviewers      [ Print this page ]
 
@@ -64,7 +64,7 @@ Controls and limits (daily caps, per-visitor limits, access codes, budget stop, 
 
 ## 5. Links
 - PRD and ARCHITECTURE: links to the public repository on the `latest/main-2026-11-29` branch, for example `https://github.com/syaqubSMU/Forge/blob/latest/main-2026-11-29/docs/ARCHITECTURE.md`, with a visible note "opens in a new tab" in the link's accessible name. These are outbound links only; the page loads nothing from GitHub.
-- Where the page is linked from: the footer of every page ("Technical documentation", added after the copyright-footer branch is merged, on top of it) and one sentence in About (the Web Content Editor's area). Not in the header menu, so the public path stays as simple as the owner wants.
+- Where the page is linked from: the footer of every page and from About, both with the link label "For reviewers" (owner decision, 5 Dec; the page heading is "Technical documentation for reviewers" and the file is technical.html), added after the copyright-footer branch is merged, on top of it) and one sentence in About (the Web Content Editor's area). Not in the header menu, so the public path stays as simple as the owner wants.
 
 ## 6. Print and PDF
 Print stylesheet: hide the header, step bar, contents sidebar and buttons; keep the label bar, the title, the version line and the footer; black text on white; 1.5 cm margins; headings stay with the text after them; tables and code blocks do not split across pages when short, wrap when long; external links print their address in brackets after the text so a paper copy is usable; no section is collapsed in print (so I will not hide core content behind `details`). A "Print this page" button calls the browser's print (works on the real site). Test: render the print view to a PDF and check page count, clipping and that every link address is visible.

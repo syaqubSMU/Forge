@@ -351,16 +351,24 @@
 
     var t0 = Date.now(), ac = window.AbortController ? new AbortController() : null, over = false;
     prog.hidden = false; btn.disabled = true; stop.hidden = !ac; reveal(prog);
-    var rw0 = $("runwake"); if (rw0) rw0.hidden = true;
+    var rw0 = $("runwake"), st0 = $("runstill"), rb0 = $("runrecbtn"); if (rw0) rw0.hidden = true; if (st0) { st0.hidden = true; st0.textContent = ""; } if (rb0) rb0.hidden = true;
     say("Search started. This can take some time.");
     function tick() {
       var sec = Math.round((Date.now() - t0) / 1000);
       $("runtimer").textContent = "Search in progress · " + fmtTime(sec);
       if (sec > 0 && sec % 30 === 0) say("Still searching. " + fmtTime(sec) + " so far.");
       var rw = $("runwake"); if (rw && sec >= 10 && (ENGINE.slow || !ENGINE.up)) rw.hidden = false;   // only when the engine was not already answering
+      var st = $("runstill"), rb = $("runrecbtn");     // honest wording, no speed figure: what is happening and a way out
+      if (st && sec >= 20) {
+        st.hidden = false;
+        st.textContent = sec >= 60 ? "Still working. You can keep waiting, or look at the recorded example."
+                                   : "Still working. A search can take a minute or more, and longer when several people search at once.";
+      }
+      if (rb && sec >= 60 && rb.hidden) { rb.hidden = false; say("Still working. You can keep waiting, or look at the recorded example."); }
     }
     tick(); var iv = setInterval(tick, 1000);
     stop.onclick = function () { over = true; if (ac) ac.abort(); };
+    var recbtn = $("runrecbtn"); if (recbtn) recbtn.onclick = function () { over = true; if (ac) ac.abort(); chooseRecorded(); };
 
     api("/api/runs", { method: "POST", body: body, headers: codeHeaders(), signal: ac ? ac.signal : undefined }).then(function (resp) {
       saveRun({ input: input, response: resp, savedAt: new Date().toISOString() });

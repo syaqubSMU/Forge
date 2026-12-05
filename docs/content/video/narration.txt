@@ -1,14 +1,11 @@
-[Scene 1, 0-8 s]
-Funding announcements are long. The AI proposes with the exact quote, code checks and computes, and a person decides.
+[Scene 1, 0-7.5 s]
+Funding announcements are long, and one sentence can decide whether you may apply. Reading them all takes time.
 
-[Scene 2, 8-15.5 s]
-Each result shows a rating word and its quote. If eligibility is not stated, it reads Needs verification.
+[Scene 2, 7.5-19 s]
+SIGNAL reads public announcements against a researcher's areas and shows the exact sentence behind each rating. Code checks and computes, a person decides, and nothing is sent.
 
-[Scene 3, 15.5-20 s]
-On Review, a person ticks the confirmation. SIGNAL sends nothing.
+[Scene 3, 19-22.5 s]
+Made for research development offices and grant consultants.
 
-[Scene 4, 20-29.5 s]
-A class capstone, not an approved or endorsed university service. It reads public announcements, no accuracy has been measured, and results vary.
-
-[Scene 5, 29.5-32.5 s]
-Try it at the link on screen.
+[Scene 4, 22.5-32 s]
+A class capstone, not an approved or endorsed university service. No accuracy has been measured, and results vary. Link on screen.

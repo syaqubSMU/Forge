@@ -298,7 +298,8 @@
     var done = $("done");
     $("donecount").textContent = String(count);
     $("donenote").textContent = note || "";
-    done.hidden = false; reveal(done); done.focus();
+    done.hidden = false; reveal(done);
+    var next = done.querySelector("a.btn"); (next || done).focus();     // one Enter from here opens the results
     say("Search finished. " + count + " opportunities rated.");
   }
 

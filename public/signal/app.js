@@ -357,14 +357,14 @@
       var sec = Math.round((Date.now() - t0) / 1000);
       $("runtimer").textContent = "Search in progress · " + fmtTime(sec);
       if (sec > 0 && sec % 30 === 0) say("Still searching. " + fmtTime(sec) + " so far.");
-      var rw = $("runwake"); if (rw && sec >= 10 && (ENGINE.slow || !ENGINE.up)) rw.hidden = false;   // only when the engine was not already answering
+      var rw = $("runwake"); if (rw && ENGINE.pending && Date.now() - ENGINE.t0 >= 8000) rw.hidden = false;   // keyed to the health check only, never to how long the search takes
       var st = $("runstill"), rb = $("runrecbtn");     // honest wording, no speed figure: what is happening and a way out
       if (st && sec >= 20) {
         st.hidden = false;
-        st.textContent = sec >= 60 ? "Still working. You can keep waiting, or look at the recorded example."
+        st.textContent = sec >= 60 ? "Still working. You can keep waiting, or look at the recorded example. Leaving does not cancel the search; it may still finish and count against today's limit."
                                    : "Still working. A search can take a minute or more, and longer when several people search at once.";
       }
-      if (rb && sec >= 60 && rb.hidden) { rb.hidden = false; say("Still working. You can keep waiting, or look at the recorded example."); }
+      if (rb && sec >= 60 && rb.hidden) { rb.hidden = false; say("Still working. You can keep waiting, or look at the recorded example. Leaving does not cancel the search; it may still finish and count against today's limit."); }
     }
     tick(); var iv = setInterval(tick, 1000);
     stop.onclick = function () { over = true; if (ac) ac.abort(); };
@@ -723,11 +723,12 @@
 
   /* Wake the engine while the form is filled: one silent, read-only GET to our own origin (no code, no spend). The free host can
      sleep; if it is still not answering after 8 seconds the page says so plainly instead of looking stuck. */
-  var ENGINE = { up: false, slow: false };
+  var ENGINE = { up: false, slow: false, pending: false, t0: 0 };
   function wakeEngine() {
     var note = $("wakenote"), done = false;
+    ENGINE.pending = true; ENGINE.t0 = Date.now();
     var timer = setTimeout(function () { if (!done) { ENGINE.slow = true; if (note) note.hidden = false; } }, 8000);
-    function finish(ok) { done = true; clearTimeout(timer); if (ok) ENGINE.up = true; if (note) note.hidden = true; }
+    function finish(ok) { done = true; ENGINE.pending = false; clearTimeout(timer); if (ok) ENGINE.up = true; if (note) note.hidden = true; }
     api("/api/health").then(function () { finish(true); }, function () { finish(false); });
   }
 

@@ -851,6 +851,7 @@ header.nav{padding:8px 0}
 
 /* Find funding: a tighter first screen, so the example button, the research areas box and the Find button share one screen at 1366x768 */
 .example-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:4px 0 0}
+#lanes::placeholder,#abstract::placeholder,#kw::placeholder{color:#4F5C6E;opacity:1}
 .example-row .hint{margin:0;flex:1 1 240px}
 body[data-page="match"] .pagehead{padding-block:14px 10px}
 body[data-page="match"] .pagehead h1{font-size:clamp(24px,3vw,30px)}

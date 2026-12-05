@@ -6,13 +6,13 @@ I'm Shazia Yaqub. Funding announcements are long, and one sentence can decide wh
 I'm Shazia Yaqub, an MS student in AI in Business. Funding announcements are long, and one sentence can decide if you may apply.
 [23 words, 2.30 words per second]
 
-[2 Core value and vision (10 to 22 s)]
+[2 Core value and vision (10 to 22.5 s)]
 SIGNAL reads public announcements against a researcher's areas, and shows the exact sentence behind each rating. Code checks, a person decides, nothing is sent. For research development offices and grant consultants.
-[31 words, 2.58 words per second]
+[31 words, 2.48 words per second]
 
-[3 Closing hook (22 to 30 s)]
+[3 Closing hook (22.5 to 30 s)]
 Would this help your office? Try it at the link on screen. It is a class capstone project.
-[18 words, 2.25 words per second]
+[18 words, 2.40 words per second]
 
 TOTAL: version A 70 words, version B 72 words, over 30 seconds (limit 75).
 

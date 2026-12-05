@@ -350,11 +350,13 @@
 
     var t0 = Date.now(), ac = window.AbortController ? new AbortController() : null, over = false;
     prog.hidden = false; btn.disabled = true; stop.hidden = !ac; reveal(prog);
+    var rw0 = $("runwake"); if (rw0) rw0.hidden = true;
     say("Search started. This can take some time.");
     function tick() {
       var sec = Math.round((Date.now() - t0) / 1000);
       $("runtimer").textContent = "Search in progress · " + fmtTime(sec);
       if (sec > 0 && sec % 30 === 0) say("Still searching. " + fmtTime(sec) + " so far.");
+      var rw = $("runwake"); if (rw && sec >= 10 && (ENGINE.slow || !ENGINE.up)) rw.hidden = false;   // only when the engine was not already answering
     }
     tick(); var iv = setInterval(tick, 1000);
     stop.onclick = function () { over = true; if (ac) ac.abort(); };
@@ -710,6 +712,16 @@
     rest.insertBefore(panel, form); rest.removeChild(form);   // the live form is removed, not just hidden
   }
 
+  /* Wake the engine while the form is filled: one silent, read-only GET to our own origin (no code, no spend). The free host can
+     sleep; if it is still not answering after 8 seconds the page says so plainly instead of looking stuck. */
+  var ENGINE = { up: false, slow: false };
+  function wakeEngine() {
+    var note = $("wakenote"), done = false;
+    var timer = setTimeout(function () { if (!done) { ENGINE.slow = true; if (note) note.hidden = false; } }, 8000);
+    function finish(ok) { done = true; clearTimeout(timer); if (ok) ENGINE.up = true; if (note) note.hidden = true; }
+    api("/api/health").then(function () { finish(true); }, function () { finish(false); });
+  }
+
   /* A fictional researcher (the one in the recorded example) so a first-time visitor can try a search without writing anything. */
   var EXAMPLE = {
     name: "Dr. Sample Researcher (fictional)",
@@ -992,7 +1004,7 @@
     match: function () {
       var form = $("runform");
       if (RMODE) { recordedInputPanel(form); return; }
-      if (isLive()) { setupAccess(); setupExample(); }
+      if (isLive()) { wakeEngine(); setupAccess(); setupExample(); }
       if (LIVE) {
         /* real runs start from an empty form: the pre-filled researcher is fictional sample content */
         ["pi-name", "lanes", "rules"].forEach(function (id) { var f = $(id); if (f) f.value = ""; });

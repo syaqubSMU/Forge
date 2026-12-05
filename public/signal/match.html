@@ -22,6 +22,7 @@
  <p class="lead">SIGNAL checks only against the research areas you confirm below. It will not infer a new research identity from an announcement's keywords.</p>
 </div></section>
 <div class="wrap pt-main">
+<p class="status wait mb2" id="wakenote" role="status" hidden>The service may be waking up after a quiet period. This can take up to a minute the first time.</p>
 <form id="runform">
 <div class="sidebar-layout">
  <div>
@@ -87,6 +88,7 @@ Defense only where sensing or biophysics is central</textarea>
      <h3>Search in progress</h3>
      <p id="runtimer" aria-hidden="true"></p>
      <p>It can take longer when several people search at once. Keep this tab open. SIGNAL cannot show step-by-step progress yet.</p>
+     <p id="runwake" hidden>The service may be waking up after a quiet period. This can take up to a minute the first time.</p>
      <div class="btn-row"><button class="btn ghost s" type="button" id="stopwait">Stop waiting</button></div>
     </div>
     <p class="sr" id="runsay" role="status"></p>

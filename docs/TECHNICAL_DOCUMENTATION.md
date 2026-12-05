@@ -1,6 +1,6 @@
 # Technical documentation for reviewers
 
-Source text for the public page `technical.html` (heading "Technical documentation for reviewers"; link label in the footer and on About: "For reviewers"; names decided by the owner, 5 Dec 2026). Written for an IT reviewer (for example OIT) who is not a developer. Draft by the architect session, 5 Dec 2026, checked against the code on branch `latest/main-2026-11-29` at commit `451be7f` (5 Dec 2026). Every statement below points to a file or a document in the repository. Anything that could not be confirmed is marked **Unknown** or **Not decided**. Nothing here is an accuracy claim.
+Source text for the public page `technical.html` (heading "Technical documentation for reviewers"; link label in the footer and on About: "For reviewers"; names decided by the owner, 5 Dec 2026). Written for an IT reviewer (for example OIT) who is not a developer. Prepared 5 Dec 2026 for reviewers; checked against the release branch `latest/main-2026-11-29` at commit `451be7f`. Every statement below points to a file or a document in the repository, or is dated and attributed to the owner or the project team. Anything that could not be confirmed is marked **Unknown** or **Not decided**. Nothing here is an accuracy claim.
 
 > **Prompt and rubric are public.** The exact prompt (section 4) and the fit rubric (section 5) are published here with the written permission of the customer whose method they are (given by the owner in chat, 5 Dec 2026). The repository is public, so both files, `backend/app/adapters/base.py` and `backend/rubrics/default.json`, were already readable there.
 
@@ -31,7 +31,7 @@ Grants.gov (public)                                  Researcher (browser)
 | Component | Where it runs | What it holds | Source |
 |---|---|---|---|
 | Static pages (HTML, CSS, JavaScript) | GitHub Pages: `/` is the owner's submitted Nov 21 version, `/latest/` is the current work | No user data. Sample and recorded-run content only. `config.js` holds the engine address | `public/signal/`, `docs/BRANCH_FLOW.md` |
-| Engine (FastAPI, Python) | Render service (free plan, Python 3.14), deployed from branch `latest/main-2026-11-29` (as of 5 Dec 2026) | Nothing on disk that matters; settings and the log are in the database. The model key is a server environment variable | `backend/app/`, `docs/DEV_SETUP_CHECKLIST.md` |
+| Engine (FastAPI, Python) | Render service (free plan, Python 3.14), deployed by the owner from branch `latest/main-2026-11-29`; it runs the version last deployed, which can be older than the release branch described here until the owner redeploys (as of 5 Dec 2026) | Nothing on disk that matters; settings and the log are in the database. The model key is a server environment variable | `backend/app/`, `docs/DEV_SETUP_CHECKLIST.md` |
 | Database | Neon Postgres, free plan, schema version 3 (as of 5 Dec 2026); SQLite file when run locally | Run log, stored Grants.gov copy, access-code hashes, settings, audit trail | `backend/app/migrations.py` |
 | AI model | Anthropic API (Claude), called by the engine with the owner's key | Receives the notice text and the researcher's typed research areas for each judgment (see section 6) | `backend/app/adapters/claude.py` |
 | OpenAlex (researcher lookup, optional) | Public API called by the engine | Receives a researcher's name only after the user types it into the lookup | `backend/app/sources/openalex.py` |
@@ -136,7 +136,7 @@ The rubric is a JSON file (`backend/rubrics/default.json`), not code. It has fiv
 | Access codes (optional) | A code is a random token shown once. Only a keyed hash (HMAC-SHA-256 under a server secret) is stored. A code has an allowance, an expiry and can be revoked. Wrong guesses are throttled (20 failures per hour per address). One search at a time per code. The owner can turn the requirement off for the demo window; a code that is sent is still honoured | `backend/app/access.py`, `docs/ARCHITECTURE.md` DR-9 |
 | Limits | Built-in defaults: 3 runs per hour per visitor, 12 per day in total, 4 per day without a code, 15 model judgments per run, researcher lookups 20 per hour and 200 per day. **Hosted values (owner's settings, reported by the project manager, 5 Dec 2026):** open mode (no access code needed), 10 runs per day without a code, 12 per day in total, 100 runs per hour per visitor, 15 judgments per run, 16 judging workers, and one grader access code with 3 runs. When a limit is reached the page says which one and offers the recorded example; the public-cap message states the daily number from the setting and that the count restarts at 18:00 Central, and the messages say that additional searches can be requested through the ITOM 6216 course | `db.py` `DEFAULT_SETTINGS`, `main.py` |
 | Budget stop | The engine estimates each run's cost from reported token usage and refuses new runs when recorded spend plus reserved runs reaches the pilot budget (USD 12.00 as of 5 Dec 2026). It counts only runs in this database | `docs/ARCHITECTURE.md` DR-8 |
-| Provider spending limit | A hard monthly spending limit is set by the owner in the AI provider's console (set 4 Dec 2026; owner's statement, not seen by the architect), and the account is prepaid. The amounts are not published. The application budget is a second guard. The key belongs to the owner's personal provider account |
+| Provider spending limit | A hard monthly spending limit is set by the owner in the AI provider's console (set 4 Dec 2026; owner's statement, not verified by the project team), and the account is prepaid. The amounts are not published. The application budget is a second guard. The key belongs to the owner's personal provider account | Owner's statement, 4 Dec 2026; not verified by the project team |
 | Model key | Read only from the server environment. Never sent to the page, never returned by the API, never written to the log | `adapters/claude.py` |
 | Request size | Public POST bodies are capped at 400,000 bytes (413 above; 411 if no length) | `main.py` `MAX_BODY_BYTES` |
 | Per-address limits (status) | The application reads the visitor's address from a fixed position in the hosting provider's proxy chain (`FORGE_TRUSTED_PROXY_HOPS`) and uses it only to compute a salted, shortened code for the hourly limit and for checking that a run belongs to the visitor who made it; the address itself is not stored. The release branch contains this logic and its instructions. **The hosting setting that makes per-address limits reliable on Render has not yet been applied and verified on the hosted site (as of 5 Dec 2026); it applies after the owner's redeploy.** Until it is verified, treat the per-address hourly limit as not reliable. The limits that bound the spend do not depend on addresses: the public daily cap, the overall daily cap, the budget stop and the provider's spending limit | `main.py` `client_ip`, `docs/ARCHITECTURE.md` (client address row) |
@@ -218,7 +218,7 @@ Numbers below are exact, with the date and the source. Anything not listed was n
 
 | Evidence | Result | Date and source |
 |---|---|---|
-| Automated tests (no network, no live model) | On the release branch (`451be7f`): 303 passed and 5 skipped on SQLite (the 5 are Postgres-only; run by the architect, 5 Dec 2026); 307 passed on Postgres 16 (reported by the engineer and project manager, 5 Dec 2026). About 300 tests in 19 files, fakes only. They do not cover the live model's accuracy, the pages in a browser, accessibility, load, or the hosted services | 5 Dec 2026 |
+| Automated tests (no network, no live model) | On the release branch (`451be7f`): 303 passed and 5 skipped on SQLite (the 5 are Postgres-only; run by the project team, 5 Dec 2026); 307 passed on Postgres 16 (reported by the engineer and project manager, 5 Dec 2026). About 300 tests in 19 files, fakes only. They do not cover the live model's accuracy, the pages in a browser, accessibility, load, or the hosted services | 5 Dec 2026 |
 | Retrieval check (no model) | On a frozen snapshot of 787 posted records and 6 labelled research-area queries (labels by one rater): mean recall@10 0.26 (old word overlap) to 0.75 (BM25); MRR 0.51 to 1.00. This shows BM25 ranks the rater's relevant records higher on those 6 queries. It does not show the model's ratings are right | 25 Nov 2026, `scripts/retrieval_check.py`, `backend/README.md` |
 | Repeatability (live, small) | One profile, 4 runs x 8 items at default effort: 7 of 8 items got the same tier every run; tiers that moved were adjacent, except one record at low effort that swung between Excluded, Conditional and Strong. The visible list changes between runs | 25 Nov 2026, `scripts/repeatability.py`. One profile and 4 runs is too small to be significant |
 | Recorded run | One real run, 15 judgments, 21,479 input and 19,799 output tokens, estimated cost USD 0.4819 | `docs/recorded-run/` |
@@ -228,17 +228,17 @@ Numbers below are exact, with the date and the source. Anything not listed was n
 
 ## 10. Accessibility status
 
-The redesigned pages were scanned with axe-core 4.10.2 and Playwright by the architect session on the 25 Nov versions of the UX branches (0 violations on the pages checked); text is inserted as text, the system font stack is used, and focus states and skip links exist (`docs/UX_IMPROVEMENT_PLAN.md`). **Not done:** a screen-reader pass and a zoom/reflow pass by a person, and a re-scan of the currently deployed pages. The target is WCAG 2.1 AA; compliance is not claimed.
+The redesigned pages were scanned with axe-core 4.10.2 and Playwright by the project team on the 25 Nov versions of the UX branches (0 violations on the pages checked); text is inserted as text, the system font stack is used, and focus states and skip links exist (`docs/UX_IMPROVEMENT_PLAN.md`). **Not done:** a screen-reader pass and a zoom/reflow pass by a person, and a re-scan of the currently deployed pages. The target is WCAG 2.1 AA; compliance is not claimed.
 
 ## 11. Operations
 
 | Item | Status |
 |---|---|
-| Hosting | Pages on GitHub Pages; engine on Render and database on Neon, deployed by the owner from branch `latest/main-2026-11-29`; `main` holds the owner's Nov 21 version (`docs/BRANCH_FLOW.md`) |
+| Hosting | Pages on GitHub Pages; engine on Render and database on Neon, deployed by the owner from branch `latest/main-2026-11-29` (the hosted engine can lag the release branch until the owner redeploys); `main` holds the owner's Nov 21 version (`docs/BRANCH_FLOW.md`) |
 | Cold start | The engine runs on Render's free plan, which spins down after idle; Render's own notice says the first request can be delayed by 50 seconds or more (as of 5 Dec 2026). Neon's free plan suspends idle connections; the engine reconnects (fix `2d6b311`) |
 | Backups | None are configured by this project. Whatever Neon's free plan provides applies; **Unknown** what that is. Do not rely on it |
 | Spend ceiling | USD 20 for the whole pilot (owner decision); the model is fixed for the pilot |
-| Teardown after grading | Planned for after grades are posted; the owner decides the plan and the steps are not yet written (5 Dec 2026). Architect's proposal: revoke access codes, remove the model key, export then delete the run log, suspend the Render service and the Neon project |
+| Teardown after grading | Planned for after grades are posted; the owner decides the plan and the steps are not yet written (5 Dec 2026). Proposed: revoke access codes, remove the model key, export then delete the run log, suspend the Render service and the Neon project |
 | Owner and contact | The project owner (customer, administrator, system owner). Reviewers reach the owner through the ITOM 6216 course; no email address or link is published. The footer of each page shows only the copyright line ("© 2026–2030 Shazia Yaqub."). The Render, Neon and GitHub accounts are under the owner's SMU login; the AI provider key is under the owner's personal account (as of 5 Dec 2026) |
 | Refresh of Grants.gov data | Manual only: one ingest on 4 Dec 2026 through the admin endpoint; no schedule exists (section 3, step 0) |
 
@@ -251,7 +251,7 @@ The redesigned pages were scanned with axe-core 4.10.2 and Playwright by the arc
 - Branch and release rules: `docs/BRANCH_FLOW.md`; deployment checklist: `docs/DEV_SETUP_CHECKLIST.md`
 - Learning Mode is a planned roadmap item and is not built. Design: `docs/LEARNING_MODE.md`
 
-The repository address is to be added by the owner (the repository is public).
+The documents and code named on this page are in the project's public repository; its address is given in the course submission.
 
 ## Internal notes (NOT part of the page; the page builder leaves this section out)
 

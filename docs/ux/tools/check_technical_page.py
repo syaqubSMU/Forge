@@ -11,12 +11,18 @@ Checks, and exits 1 if any fails:
        data-source="rubric"         -> backend/rubrics/default.json (parsed JSON, compared as JSON)
      an unknown data-source value fails, so a new block cannot be added without a source check;
   3. no secret-like string appears anywhere in the page (keys, tokens, connection strings, access codes, other email addresses);
-  4. every h2 in docs/TECHNICAL_DOCUMENTATION.md (when that file exists) appears as a heading in the page.
+  4. every h2 in docs/TECHNICAL_DOCUMENTATION.md (when that file exists) appears as a heading in the page;
+  5. Content-Security-Policy readiness: the page has no inline <script>, no on*= event handler, no style= attribute, no <style>
+     block and no javascript: address, and its own scripts do not set style attributes (setAttribute("style"), style: "..." in el()).
+     The same scan is run over every other page and script in public/signal and printed as a REPORT; those findings do not
+     change the exit code unless --strict is given (existing pages are reported, not fixed).
 """
 import html, json, pathlib, re, sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[3]
-page_path = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "public/signal/technical.html"
+args = [a for a in sys.argv[1:] if not a.startswith('--')]
+STRICT = '--strict' in sys.argv
+page_path = pathlib.Path(args[0]) if args else ROOT / "public/signal/technical.html"
 src = page_path.read_text(encoding="utf-8")
 problems = []
 
@@ -94,6 +100,53 @@ if doc.exists():
             h = line[3:].strip().lower()
             if h not in page_heads:
                 problems.append("heading from TECHNICAL_DOCUMENTATION.md missing in the page: " + line[3:].strip())
+
+# 5. Content-Security-Policy readiness
+def csp_findings(text, is_js=False):
+    out = []
+    if not is_js:
+        for m in re.finditer(r"<script\b([^>]*)>", text, flags=re.I):
+            if not re.search(r"\bsrc\s*=", m.group(1)):
+                out.append("inline <script> block")
+        n = len(re.findall(r"<style\b", text, flags=re.I))
+        if n: out.append("%d <style> block(s)" % n)
+        n = len(re.findall(r"<[a-zA-Z][^>]*\s(?:style)\s*=", text))
+        if n: out.append("%d style= attribute(s)" % n)
+        n = len(re.findall(r"<[a-zA-Z][^>]*\son[a-z]+\s*=", text))
+        if n: out.append("%d inline event handler(s)" % n)
+        n = len(re.findall(r"(?:href|src|action)\s*=\s*[\"']\s*javascript:", text, flags=re.I))
+        if n: out.append("%d javascript: address(es)" % n)
+    else:
+        n = len(re.findall(r"setAttribute\(\s*[\"']style[\"']", text))
+        if n: out.append("%d setAttribute(\"style\") call(s)" % n)
+        n = len(re.findall(r"[\{,]\s*style\s*:\s*[\"']", text))
+        if n: out.append("%d style: \"...\" attribute(s) built in JS" % n)
+        n = len(re.findall(r"\.innerHTML\s*=|insertAdjacentHTML|document\.write\(|\beval\(|new Function\(", text))
+        if n: out.append("%d innerHTML/eval-style call(s)" % n)
+        n = len(re.findall(r"\bon[a-z]+\s*=\s*[\"']", text))
+        if n: out.append("%d on*= attribute string(s) in JS" % n)
+    return out
+
+for f in csp_findings(src):
+    problems.append("CSP: " + f)
+own_js = page_path.parent / "technical.js"
+if own_js.exists():
+    for f in csp_findings(own_js.read_text(encoding="utf-8"), is_js=True):
+        problems.append("CSP (technical.js): " + f)
+
+report = []
+site = ROOT / "public/signal"
+for f in sorted(site.glob("*.html")) + sorted(site.glob("*.js")):
+    if f.name in (page_path.name, "technical.js", "mock-data.js", "recorded-run.js"):
+        continue
+    for item in csp_findings(f.read_text(encoding="utf-8"), is_js=f.suffix == ".js"):
+        report.append("%s: %s" % (f.name, item))
+if report:
+    print("CSP REPORT (existing pages and scripts; not failures%s):" % (" unless --strict" if not STRICT else ""))
+    for r in report:
+        print("   * " + r)
+    if STRICT:
+        problems += ["CSP (existing): " + r for r in report]
 
 if problems:
     print("technical page check: FAILED")

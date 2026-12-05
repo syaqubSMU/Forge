@@ -2,7 +2,7 @@
 
 Source text for the public page `technical.html` (heading "Technical documentation for reviewers"; link label in the footer and on About: "For reviewers"; names decided by the owner, 5 Dec 2026). Written for an IT reviewer (for example OIT) who is not a developer. Draft by the architect session, 5 Dec 2026, checked against the code on branch `latest/main-2026-11-29` at commit `282ebce` (4 Dec 2026). Every statement below points to a file or a document in the repository. Anything that could not be confirmed is marked **Unknown** or **Not decided**. Nothing here is an accuracy claim.
 
-> **Pending permission (sections 4 and 5).** The exact prompt and the fit rubric are the customer's method. Publishing them on the page needs the customer's written permission. Both sections stay marked "pending permission" until the project manager says otherwise. Note for the owner: the repository is public, so `backend/app/adapters/base.py` and `backend/rubrics/default.json` can already be read there. The permission question is about showing them on the page.
+> **Prompt and rubric are public.** The exact prompt (section 4) and the fit rubric (section 5) are published here with the written permission of the customer whose method they are (given by the owner in chat, 5 Dec 2026). The repository is public, so both files, `backend/app/adapters/base.py` and `backend/rubrics/default.json`, were already readable there.
 
 ## 1. Summary and data flow
 
@@ -53,7 +53,7 @@ Grants.gov (public)                                  Researcher (browser)
 | 6 Calendar and exports | Deadlines, internal deadlines, groupings and the action list are computed in code; exports are `.ics` and `.xlsx`, with leading `=`, `+`, `-`, `@` escaped | Code | Dates and spreadsheets must not depend on the AI | `calendar.py`, `exports.py` |
 | 7 Logging | The run (input, model, rubric version, tokens, cost estimate, timing, status), each source (hash only), each match, each citation (valid or not), each failure | Code | Audit and cost control | `backend/app/store.py`, `db.py` |
 
-## 4. The prompt (pending permission)
+## 4. The prompt
 
 The engine builds the system prompt from the rubric, so the prompt always lists the rubric's current factors. This is the exact system prompt the engine sends for the default rubric (rendered from `build_factor_system` in `backend/app/adapters/base.py` and `backend/rubrics/default.json` on 5 Dec 2026):
 
@@ -103,7 +103,7 @@ Positioning rule: <rule>
 
 **Model and settings.** The hosted engine uses the Claude adapter on the owner's own provider key (as of 5 Dec 2026). The model name is `FORGE_MODEL`, default `claude-opus-5-5`; the value set on the hosted service was not confirmed; maximum output 3,000 tokens; up to 6 automatic retries on rate limits; 120-second timeout; effort level unset unless the server sets `FORGE_EFFORT` (`adapters/claude.py`). The model's weights are not changed or trained by this project.
 
-## 5. The rubric and how it is versioned (pending permission)
+## 5. The rubric and how it is versioned
 
 The rubric is a JSON file (`backend/rubrics/default.json`), not code. It has five factors, five tiers and ordered rules. The first "decide" rule that matches sets the tier; "cap" rules can only lower it.
 
@@ -134,17 +134,63 @@ The rubric is a JSON file (`backend/rubrics/default.json`), not code. It has fiv
 | Access codes (optional) | A code is a random token shown once. Only a keyed hash (HMAC-SHA-256 under a server secret) is stored. A code has an allowance, an expiry and can be revoked. Wrong guesses are throttled (20 failures per hour per address). One search at a time per code. The owner can turn the requirement off for the demo window; a code that is sent is still honoured | `backend/app/access.py`, `docs/ARCHITECTURE.md` DR-9 |
 | Limits | Built-in defaults: 3 runs per hour per visitor, 12 per day in total, 4 per day without a code, 15 model judgments per run, researcher lookups 20 per hour and 200 per day. **Hosted values, read from the admin API on 5 Dec 2026:** open mode (no access code needed), 8 runs per day without a code, 12 per day in total, 100 runs per hour per visitor, 15 judgments per run, 16 judging workers | `db.py` `DEFAULT_SETTINGS`; hosted values confirmed by the project manager, 5 Dec 2026 |
 | Budget stop | The engine estimates each run's cost from reported token usage and refuses new runs when recorded spend plus reserved runs reaches the pilot budget (USD 9.00 as of 5 Dec 2026). It counts only runs in this database | `docs/ARCHITECTURE.md` DR-8 |
-| Provider spending limit | A monthly spending limit of USD 15 was set by the owner in the AI provider's console on 4 Dec 2026 (owner's statement, confirmed by the project manager; not seen by the architect). Automatic credit reload is on, so the limit, not the balance, is the cap. The application budget is a second guard. The key belongs to the owner's personal provider account | `docs/ARCHITECTURE.md` |
+| Provider spending limit | A hard monthly spending limit is set by the owner in the AI provider's console (set 4 Dec 2026; owner's statement, not seen by the architect), and the account is prepaid. The amounts are not published. The application budget is a second guard. The key belongs to the owner's personal provider account |
 | Model key | Read only from the server environment. Never sent to the page, never returned by the API, never written to the log | `adapters/claude.py` |
 | Request size | Public POST bodies are capped at 400,000 bytes (413 above; 411 if no length) | `main.py` `MAX_BODY_BYTES` |
 | CORS | Cross-origin calls are allowed only for addresses listed in `FORGE_CORS_ORIGINS`; none if empty | `main.py` |
 | No third-party requests from the pages | See section 2 | `public/signal/` |
 | Output safety on pages | Result text is inserted as text, not HTML; result links only open `https://www.grants.gov/` addresses; spreadsheet exports escape formula characters | `public/signal/app.js`, `exports.py` |
 | Visitor address | The address (read from the connection, or from a trusted proxy header only when `FORGE_TRUSTED_PROXY_HOPS` is set) is turned into the first 16 characters of SHA-256(address + server secret) and only that is stored, to count limits and to show a visitor their own run. The raw address is not stored by the application | `main.py` `visitor`. **Known gap as of 5 Dec 2026:** the trusted-proxy setting (`FORGE_TRUSTED_PROXY_HOPS`) is 0 on the hosted engine and has not been verified. Behind Render's proxy the engine then sees the proxy's address for every visitor, so all visitors share one stored hash: the per-visitor hourly limit acts as one limit for everyone, and a run's calendar or export can be fetched by anyone who holds its run id (ids are random 32-character values and no page lists them). To be rehearsed and fixed by setting the hop count. The hosting provider's own request logs are outside this project's control |
-| Retention | Runs are marked archived after 90 days when the administrator runs the retention action (`POST /api/admin/retention/run`). **Archiving hides a run from the normal list; it does not delete it.** No automatic deletion and no scheduled retention job were found in the code | `db.archive_older_than`. **Not decided:** deletion at teardown (section 10) |
+| Retention | Runs are marked archived after 90 days when the administrator runs the retention action (`POST /api/admin/retention/run`). **Archiving hides a run from the normal list; it does not delete it.** No automatic deletion and no scheduled retention job were found in the code | `db.archive_older_than`. **Not decided:** deletion at teardown (section 11) |
 | What a run stores | The research areas typed (up to 4,000 characters), the model name, rubric version, timing, token counts, matches, citations and failures. Researcher profiles are not stored in the opportunity tables | `db.py`, `migrations.py` |
 
-## 7. AI-specific risks and mitigations
+## 7. Claude spend and spend per search
+
+All figures are **estimates by the engine's own run log**, from the token usage the AI provider reports for each call, on the hosted engine, dated **5 Dec 2026**, covering **7 billed runs**. The provider's console bill is the authoritative figure and the owner has not yet confirmed December spend there.
+
+**Measured cost per search.**
+
+| Measure | Value (5 Dec 2026) |
+|---|---|
+| Full searches (15 judgments each) | 6 runs, USD 0.446 to 0.506 each, mean about USD 0.47 |
+| Tokens per full search | about 19,000 to 27,000 in, 17,500 to 21,000 out |
+| Share of cost that is output | about 80 to 85 percent |
+| One small run | USD 0.044 (3,870 in, 1,431 out), because fewer candidates were judged |
+| Highest cost per judgment observed | about USD 0.034 |
+| Engine time per search | 19 to 29 seconds; about 42 seconds round trip including the data fetch |
+| Price list used | USD 4 per million input tokens and USD 20 per million output tokens for `claude-opus-5-5` (list prices cached 3 Nov 2026; the owner confirms them in the console) |
+| Variation between runs | one run varies by about 10 percent |
+
+**What scaling looks like (linear estimates at about USD 0.50 per full search; the measured mean is about 0.47, rounded up):**
+
+| Searches | Estimated cost |
+|---|---|
+| 1 | about USD 0.50 |
+| 10 | about USD 5 |
+| 100 | about USD 50 |
+
+**What drives cost:** the number of judgments per search (up to 15, setting `max_judgments`) and the length of each answer (output is the larger part of the price). **What does not:** finding and ranking opportunities (steps 0 to 2 in section 3) is plain code with no model call and no per-search charge.
+
+**How the engine measures spend.** Each run's cost is the reported input and output tokens times the two configured prices. It excludes calls that were abandoned or failed, so it can slightly understate. It counts only runs in this database. For planning, the engine reserves an estimate of USD 0.035 per judgment (setting `estimated_cost_per_judgment_usd`, raised from the code default of 0.03 on 5 Dec 2026, so reservations cannot undercount; highest observed is about 0.034).
+
+**The layers that limit spend.**
+
+| Layer | Built-in default | Hosted value, 5 Dec 2026 |
+|---|---|---|
+| Runs per hour per visitor address | 3 | 100 (but see the proxy gap in section 6) |
+| Public runs per day (no access code) | 4 | 8 |
+| All runs per day | 12 | 12 |
+| Model judgments per run | 15 | 15 |
+| Per-code allowance | set when the owner creates a code | not published |
+| Application budget stop (estimated spend plus reserved runs) | USD 9.00 | USD 9.00 |
+| Provider-side hard monthly limit | not part of the engine | set by the owner (amount not published) |
+| Prepaid credit | not part of the engine | in place (balance not published) |
+
+**Pilot spend to date.** About USD 10 of a USD 20 pilot ceiling as of 5 Dec 2026 (estimate). **Update before grading.**
+
+**Unknown:** real December spend in the provider console (not yet confirmed by the owner). Nothing in this section is an accuracy claim about the ratings.
+
+## 8. AI-specific risks and mitigations
 
 | Risk | Mitigation | Residual |
 |---|---|---|
@@ -152,13 +198,13 @@ The rubric is a JSON file (`backend/rubrics/default.json`), not code. It has fiv
 | Prompt injection from notice text (a notice containing instructions) | The model only returns structured values; the engine never executes anything from model output; the rubric rules and the tier are not visible to or set by the model; output is validated against a fixed schema; results are rendered as text | The model could still be nudged into a wrong factor value. The reviewer checks the quote. Not tested with an adversarial notice: **Unknown** |
 | Prompt injection from the user's own typed text | The typed text is treated as the researcher's evidence and quoted back from; it cannot change the rubric or limits | Same as above |
 | Over-reliance on the rating | The rating is a screening result, labelled; a person confirms every High and Medium; eligibility is never assumed ("Needs verification"); fit is never a percentage; nothing is sent by the system | Depends on users following the process |
-| Missed opportunities (retrieval) | Records with no shared word are skipped by design and counted; synonyms are not matched | Not measured beyond one small check (section 8) |
+| Missed opportunities (retrieval) | Records with no shared word are skipped by design and counted; synonyms are not matched | Not measured beyond one small check (section 9) |
 | Spend | Caps, budget stop, provider limit | Provider limit unconfirmed |
 | Restricted data entered by a user | Warning on pages and in the notice | Nothing in code detects it |
 
 The human boundaries are written in `docs/SIGNAL_BOUNDARIES.md`: SIGNAL never sends, submits or commits anyone to anything; never invents a deadline, eligibility rule or award amount; a person owns every outward-facing message and every rating used for outreach.
 
-## 8. Testing and evidence
+## 9. Testing and evidence
 
 Numbers below are exact, with the date and the source. Anything not listed was not measured.
 
@@ -172,11 +218,11 @@ Numbers below are exact, with the date and the source. Anything not listed was n
 
 **Honest limits.** There is **no accuracy figure**. The gold set's expected labels (`backend/evals/gold_set.json`) are blank, so the model's agreement with a human has never been scored. Ratings vary between runs of the same input. The retrieval check used one rater and 6 queries. The quote validator checks that a quote exists, not that it is relevant. No test used an adversarial notice. The quote pass rate is recorded per run in the log but no aggregate was computed for this document. Planned improvement (not built): `docs/LEARNING_MODE.md`.
 
-## 9. Accessibility status
+## 10. Accessibility status
 
 The redesigned pages were scanned with axe-core 4.10.2 and Playwright by the architect session on the 25 Nov versions of the UX branches (0 violations on the pages checked); text is inserted as text, the system font stack is used, and focus states and skip links exist (`docs/UX_IMPROVEMENT_PLAN.md`). **Not done:** a screen-reader pass and a zoom/reflow pass by a person, and a re-scan of the currently deployed pages. The target is WCAG 2.1 AA; compliance is not claimed.
 
-## 10. Operations
+## 11. Operations
 
 | Item | Status |
 |---|---|
@@ -188,7 +234,7 @@ The redesigned pages were scanned with axe-core 4.10.2 and Playwright by the arc
 | Owner and contact | The project owner (customer, administrator, system owner); the footer of each page shows the contact address. The Render, Neon and GitHub accounts are under the owner's SMU login; the AI provider key is under the owner's personal account (as of 5 Dec 2026) |
 | Refresh of Grants.gov data | Manual only: one ingest on 4 Dec 2026 through the admin endpoint; no schedule exists (section 3, step 0) |
 
-## 11. Links
+## 12. Links
 
 - Product requirements: `docs/PRD_v0.2.md` (amendments in section 14, including Learning Mode as planned, not built)
 - Architecture and decision records: `docs/ARCHITECTURE.md`
@@ -201,8 +247,8 @@ The repository address is to be added by the owner (the repository is public).
 
 ## Review notes for the project manager and the owner
 
-1. **Prompt and rubric permission.** Sections 4 and 5 are complete but marked pending permission. The repository already exposes both files.
-2. **Confirmed on 5 Dec 2026 and now in the text:** Render free plan and Python 3.14; Neon free, schema version 3, 1,356 stored opportunities, one ingest on 4 Dec, no schedule; admin token and salt set; open mode with the hosted limits listed in section 6; provider monthly limit USD 15 set 4 Dec with auto-reload on; accounts under the owner's SMU login and the key under her personal account.
+1. **Prompt and rubric permission.** Granted by the owner in chat on 5 Dec 2026; the banner is replaced by a statement that the repository is public.
+2. **Confirmed on 5 Dec 2026 and now in the text:** Render free plan and Python 3.14; Neon free, schema version 3, 1,356 stored opportunities, one ingest on 4 Dec, no schedule; admin token and salt set; open mode with the hosted limits listed in section 6; a provider-side monthly limit set on 4 Dec (amount and balance deliberately not published, and the text does not mention automatic reload); accounts under the owner's SMU login and the key under her personal account.
 3. **Still unknown or open:** the exact hosted model name; what Neon's free plan backs up; whether the pasted-sources path is reachable from the pages; the teardown steps; the hop-count fix (below).
 4. **Security gap to act on (not a documentation issue):** `FORGE_TRUSTED_PROXY_HOPS` is 0 on Render. All visitors share one hash, so the 100-per-hour per-visitor limit is really shared by everyone, and any holder of a run id can fetch that run's calendar or export. The page text states it plainly. Rehearsal: set the hop count (Render is expected to be 1), call `/api/admin/whoami` from two networks, then update this section.
 5. **Retention wording.** "Kept for 90 days, then archived": archived is not deleted and the archiving step is manual. The page must not say "deleted after 90 days".

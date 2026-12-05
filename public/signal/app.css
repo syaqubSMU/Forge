@@ -868,3 +868,18 @@ body[data-page="match"] .pt-main{padding-top:16px}
   body[data-page="match"] #p-pi .field .hint{margin:2px 0 0;font-size:13px}
   body[data-page="match"] #lanes{height:104px;min-height:96px}
 }
+
+/* Find funding: one action row, quiet Options row */
+body[data-page="match"] details.opts{border:0;border-top:1px solid var(--border);border-radius:0;margin-top:var(--s4);background:transparent}
+body[data-page="match"] details.opts>summary{padding:var(--s3) 0;font-weight:600;font-size:14px;color:var(--ink)}
+body[data-page="match"] details.opts>summary::before{color:var(--blue)}
+body[data-page="match"] details.opts .body{padding:0 0 var(--s3)}
+.actions{display:flex;gap:12px;flex-wrap:wrap;align-items:stretch;margin-top:var(--s3)}
+.actions .btn{flex:1 1 180px;justify-content:center;text-align:center;min-height:48px}
+@media(max-width:480px){.actions .btn{flex-basis:100%}}
+.actions{flex-direction:column;align-items:stretch;gap:6px}
+.actions .btn{flex:0 0 auto}
+.actions .btn.ghost{border:0;background:transparent;text-transform:none;letter-spacing:0;font-size:14px;font-weight:600;min-height:40px;text-decoration:underline;text-underline-offset:3px}
+.actions .btn.ghost:hover{background:var(--soft)}
+body[data-page="match"] details.opts>summary{align-items:flex-start;line-height:1.4}
+body[data-page="match"] details.opts>summary::before{margin-top:4px}

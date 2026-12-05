@@ -757,11 +757,11 @@
 
   function chooseRecorded() { setMode("recorded"); window.location.href = "results.html"; }
   function offerRecorded() {
-    var after = $("runhint"); if (!after || $("rec-offer")) return;
-    var b = el("button", { class: "btn ghost s", type: "button" }, ["See the recorded example"]);
+    var row = $("actions"), after = $("runhint"); if (!row || !after || $("rec-offer")) return;
+    var b = el("button", { class: "btn ghost", type: "button", id: "rec-offer" }, ["See the recorded example"]);
     b.addEventListener("click", chooseRecorded);
-    after.parentNode.insertBefore(el("div", { class: "mt1", id: "rec-offer" }, [
-      el("p", { class: "hint" }, ["Live searches are limited in this pilot. If one is not available, you can look at a recorded example instead."]), b]), after.nextSibling);
+    row.appendChild(b);
+    after.textContent = after.textContent + " Live searches are limited in this pilot. If one is not available, the recorded example shows what a result looks like.";
   }
   function offerInError() {
     var dup = $("rec-offer"); if (dup) dup.hidden = true;      // the message below already offers the recorded example

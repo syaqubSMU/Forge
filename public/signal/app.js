@@ -617,6 +617,7 @@
   function recordedChrome(page) {
     recordedBar();
     document.querySelectorAll(".live-only").forEach(function (n) { n.parentNode.removeChild(n); });
+    document.querySelectorAll(".rec-only").forEach(function (n) { n.hidden = false; });
     document.querySelectorAll("[data-rec]").forEach(function (n) { n.textContent = n.getAttribute("data-rec"); });
     document.querySelectorAll("a.btn").forEach(function (n) { if (n.textContent.trim() === "Change the run") n.textContent = "See the input used"; });
     document.querySelectorAll(".sample-only").forEach(function (n) { n.hidden = false; n.textContent = "See the recorded example"; });

@@ -42,8 +42,8 @@
   <p>Every run follows the same five steps, and the last two always belong to a person.</p>
  </div>
  <ol class="flow">
-  <li><strong>Confirm the researcher</strong>Research areas are quoted from public sources and confirmed by a person before anything is checked.</li>
-  <li><strong>Read announcements live</strong>Current opportunities are pulled at run time, then filtered to the deadline window in code.</li>
+  <li><strong>Describe the researcher</strong>A person writes the research areas in the researcher&rsquo;s own words. SIGNAL checks only against those areas.</li>
+  <li><strong>Read the announcements</strong>Public Grants.gov records are read from a stored copy, then filtered to the deadline window in code.</li>
   <li><strong>Check with evidence</strong>Each judgment quotes the sentence it rests on. A quote that cannot be found in its source is discarded.</li>
   <li class="human"><strong>Review the evidence</strong>You confirm eligibility, check who was surfaced, and who was missed.</li>
   <li class="human"><strong>Edit and send</strong>A person edits the alert and sends it under their own name. SIGNAL never sends anything.</li>
@@ -93,7 +93,6 @@
   <li><strong>Dates are computed, not written</strong>Deadlines and the calendar are ordinary code. A missing deadline stays &ldquo;Not stated&rdquo;.</li>
   <li><strong>No scores</strong>No percentages and no chance of winning, just a rating and the reason.</li>
  </ul>
- <div class="mt3 live-only"><div class="notice"><strong>Runs are logged.</strong> Runs, inputs and calendars are logged for the preview report, kept for 90 days, then archived. Only the administrator can see them.</div></div>
 </section>
 
 <section id="limits">
@@ -103,9 +102,11 @@
     <li>Decide eligibility. If the sources are silent it says &ldquo;Needs verification&rdquo;</li>
     <li>Send anything. Every message is sent by a person, under their name</li>
     <li>Predict whether an award is likely, or score anyone as a percentage</li>
-    <li>Keep a standing index of faculty. Researcher evidence is used for one run only</li>
+    <li class="live-only">Keep a standing profile of anyone. What you describe is used for that search and kept only in the run log</li>
+    <li class="rec-only" hidden>Keep a standing profile of anyone. What you describe is used for that search only</li>
     <li>Replace the sponsor announcement, which is always the authority</li>
-    <li>Cover every funder. It reads selected official sources and says so</li>
+    <li>Cover every funder. This version reads federal announcements from Grants.gov only, and says so</li>
+    <li>Run without limits. Live searches are limited in this pilot and some need an access code. When a search cannot start, the recorded example shows a real result</li>
    </ul></div>
 </section>
 
@@ -129,16 +130,19 @@
 <section id="data">
  <div class="sec-head"><p class="eyebrow">Data &amp; privacy</p><h2>What is kept, and for how long</h2></div>
  <ul class="rules">
-  <li><strong>No account needed</strong>No personal data is collected from visitors.</li>
-  <li class="live-only"><strong>Runs are logged</strong>Runs, inputs and calendars are kept for 90 days, then archived. Only the administrator can see them.</li>
+  <li><strong>No account needed</strong>SIGNAL does not ask visitors for a name, email address or password.</li>
+  <li class="live-only"><strong>What a search keeps</strong>What you type into a search (for example a researcher&rsquo;s name and research areas), the results and the calendar are kept in a run log for 90 days, then archived. Only the administrator can see it. Your network address is not stored: only a scrambled version that cannot be turned back is kept, to apply limits.</li>
+  <li class="live-only"><strong>Access codes</strong>If you use an access code, it stays in this browser tab and is sent only with a search. It is never shown back or put in an address.</li>
+  <li class="rec-only" hidden><strong>This recorded example</strong>It makes no request to a server and keeps nothing about you.</li>
   <li><strong>Public and private data only</strong>No student records, health information or financial account details.</li>
-  <li><strong>No standing index</strong>Announcements are read live from official sources and are not kept in a database.</li>
+  <li><strong>Where the announcements come from</strong>Public Grants.gov records, held as a stored copy so a search is repeatable. Every result shows when it was retrieved. Confirm every date on the sponsor page.</li>
+  <li><strong>No standing profile of people</strong>SIGNAL does not keep a profile of any researcher between searches.</li>
  </ul>
  <p class="hint mt2">Questions about research data handling go to your institution's research compliance office and your approved protocol.</p>
  <h3 class="mt3">Who built this</h3>
  <p class="hint">SIGNAL is a capstone project for the SMU Cox MS in AI in Business, built with a research development office as the intended user. It is a class project, not a university product.</p>
  <div class="btn-row"><a class="btn" href="match.html">Find funding for a researcher</a></div>
- <div class="notice warn mt3"><strong>Preview status.</strong> SIGNAL is a class capstone project under test. It is not an approved or endorsed university service, and it does not replace your institution's grants, pre-award or compliance systems. It is not a system of record.</div>
+ <div class="notice warn mt3"><strong>Preview status.</strong> SIGNAL is a class capstone project under test. It is not an approved or endorsed university service, and it does not replace your institution's grants, pre-award or compliance systems. It is not a system of record. These pages were checked with automated accessibility tests and at phone width; a person using a screen reader has not reviewed them yet.</div>
 </section>
 
 <section id="explainer">

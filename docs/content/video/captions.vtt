@@ -1,73 +1,37 @@
 WEBVTT
 
 1
-00:00.300 --> 00:03.128
-Public funding announcements are long free text.
+00:00.300 --> 00:01.808
+Funding announcements are long.
 
 2
-00:03.178 --> 00:07.650
-Whether your institution may apply can depend on a single sentence.
+00:01.858 --> 00:07.650
+The AI proposes with the exact quote, code checks and computes, and a person decides.
 
 3
-00:08.300 --> 00:11.241
-The AI proposes, quoting the exact sentence.
+00:08.300 --> 00:11.700
+Each result shows a rating word and its quote.
 
 4
-00:11.291 --> 00:16.368
-Code checks each quote, and works out the rating and the dates.
+00:11.750 --> 00:15.150
+If eligibility is not stated, it reads Needs verification.
 
 5
-00:16.418 --> 00:17.650
-A person decides.
+00:15.800 --> 00:18.480
+On Review, a person ticks the confirmation.
 
 6
-00:18.300 --> 00:20.179
-Here is a fictional researcher.
-
-7
-00:20.229 --> 00:23.650
-SIGNAL checks fifteen shortlisted announcements against their research areas.
-
-8
-00:24.300 --> 00:29.242
-Each result shows a rating word and the sentence it rests on.
-
-9
-00:29.292 --> 00:34.650
-When the announcement is silent on who may apply, eligibility reads Needs verification.
-
-10
-00:35.300 --> 00:38.210
-The calendar lists sponsor deadlines and internal dates.
-
-11
-00:38.260 --> 00:42.650
-Code computes them, never the AI, and a missing date stays blank.
-
-12
-00:43.300 --> 00:45.650
-Review is where a person decides.
-
-13
-00:45.700 --> 00:46.850
+00:18.530 --> 00:19.650
 SIGNAL sends nothing.
 
-14
-00:46.900 --> 00:51.650
-The person edits the draft, ticks the confirmation and sends it themselves.
+7
+00:20.300 --> 00:24.295
+A class capstone, not an approved or endorsed university service.
 
-15
-00:52.300 --> 00:57.360
-This is a class capstone project, not an approved or endorsed university service.
+8
+00:24.345 --> 00:29.150
+It reads public announcements, no accuracy has been measured, and results vary.
 
-16
-00:57.410 --> 00:59.326
-It reads public announcements only.
-
-17
-00:59.376 --> 01:03.650
-No accuracy has been measured, and results can vary between runs.
-
-18
-01:04.300 --> 01:09.650
-Open the link on screen to try the recorded example or the live app.
+9
+00:29.800 --> 00:32.150
+Try it at the link on screen.

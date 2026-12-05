@@ -1,10 +1,10 @@
 <!-- NEW ABOUT VIDEO SECTION. Replace the whole explainer section of about.html (from its opening section tag to its closing one) with the block below this comment.
      Files needed beside the page (names are placeholders until the video exists): assets/forge-signal-overview.mp4, assets/forge-signal-overview-poster.jpg, assets/forge-signal-overview.vtt
      Do NOT give the video id="hv" together with a button id="vb": app.js would then autoplay it. This block has neither, so it never autoplays; the native controls give play, pause, volume, seek and captions.
-     Variants to choose after the owner answers: [VOICE], [LINK]. -->
+     Variant to choose after the owner answers: [VOICE]. -->
 <section id="explainer" aria-labelledby="explainer-h">
  <div class="sec-head"><p class="eyebrow">Video overview</p><h2 id="explainer-h">A short video overview</h2>
- <p>A narrated walkthrough of a real recorded run on a fictional researcher. It has sound and captions. Nothing in it is live. To try it yourself, use the links below.</p></div>
+ <p>A narrated overview of about 30 seconds, using a real recorded run on a fictional researcher. It has sound and captions. Nothing in it is live. To try it yourself, use the links below.</p></div>
  <figure class="hero-video">
   <video id="ov" controls preload="metadata" playsinline poster="assets/forge-signal-overview-poster.jpg" aria-describedby="vtext">
    <source src="assets/forge-signal-overview.mp4" type="video/mp4">
@@ -16,14 +16,11 @@
   <h3>Text version of the video</h3>
   <p class="hint">[VOICE: A] Narrated by the author. [VOICE: B] Narrated with a synthetic voice. The video does not start by itself. Everything it says is written here, with what is on screen in brackets.</p>
   <ol class="rule-list mt1">
-   <li>Public funding announcements are long free text. Whether your institution may apply can depend on a single sentence. [The Home page, with a highlighted sentence from a real announcement in the recorded example.]</li>
-   <li>The AI proposes, quoting the exact sentence. Code checks each quote, and works out the rating and the dates. A person decides. [The five steps of &ldquo;How it works&rdquo; on this page.]</li>
-   <li>Here is a fictional researcher. SIGNAL checks fifteen shortlisted announcements against their research areas. [The recorded input: Dr. Sample Researcher (fictional) and three research areas.]</li>
-   <li>Each result shows a rating word and the sentence it rests on. When the announcement is silent on who may apply, eligibility reads Needs verification. [A result rated High, Direct fit, with its quote and the Needs verification note.]</li>
-   <li>The calendar lists sponsor deadlines and internal dates. Code computes them, never the AI, and a missing date stays blank. [The calendar with sponsor and internal deadlines.]</li>
-   <li>Review is where a person decides. SIGNAL sends nothing. The person edits the draft, ticks the confirmation and sends it themselves. [The Review page with the confirmation ticked.]</li>
-   <li>This is a class capstone project, not an approved or endorsed university service. It reads public announcements only. No accuracy has been measured, and results can vary between runs. [The Preview status notice and the list of what SIGNAL does not do.]</li>
-   <li>Open the link on screen to try the recorded example or the live app. [LINK: A: The links and the FORGE SIGNAL logo.] [LINK: B: The FORGE SIGNAL logo only.]</li>
+   <li>Funding announcements are long. The AI proposes with the exact quote, code checks and computes, and a person decides. [A sentence highlighted in a real announcement from the recorded example, then the five steps of &ldquo;How it works&rdquo;.]</li>
+   <li>Each result shows a rating word and its quote. If eligibility is not stated, it reads Needs verification. [A result rated High, Direct fit, with its quote and the Needs verification note.]</li>
+   <li>On Review, a person ticks the confirmation. SIGNAL sends nothing. [The Review page with the confirmation ticked.]</li>
+   <li>A class capstone, not an approved or endorsed university service. It reads public announcements, no accuracy has been measured, and results vary. [The Preview status notice and the list of what SIGNAL does not do.]</li>
+   <li>Try it at the link on screen. [The FORGE SIGNAL logo and the address forge-signal.onrender.com.]</li>
   </ol>
   <p class="hint mt1">The video shows a recorded example. It is not live and it is not your input. SIGNAL shows a rating word, never a percentage, and a person makes the decision.</p>
  </div>

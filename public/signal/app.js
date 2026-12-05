@@ -725,7 +725,7 @@
       clearInvalid(); $("runerror").hidden = true;
       $("pi-name").value = EXAMPLE.name; $("lanes").value = EXAMPLE.lanes.join("\n"); $("rules").value = EXAMPLE.rules.join("\n");
       var st = $("stage"); if (st) st.value = EXAMPLE.stage;
-      $("example-note").textContent = "Example filled in. This researcher is fictional. Change anything you like, then choose Find opportunities.";
+      $("example-note").textContent = "Example filled in, including a career stage and two extra rules under Options. This researcher is fictional. Change anything you like, then choose Find opportunities.";
     });
   }
 

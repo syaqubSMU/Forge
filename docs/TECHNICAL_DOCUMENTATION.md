@@ -165,7 +165,7 @@ All figures are **estimates by the engine's own run log**, from the token usage 
 | Price list used | USD 4 per million input tokens and USD 20 per million output tokens for `claude-opus-5-5` (list prices cached 3 Nov 2026; the owner confirms them in the console) |
 | Variation between runs | one run varies by about 10 percent |
 
-**What scaling looks like (linear estimates at about USD 0.50 per full search; the measured mean is about 0.47, rounded up):**
+**What scaling looks like. Illustration only, not a price quote.** The figures multiply one measured average (about USD 0.47 per full search, rounded up to 0.50) and assume the provider's prices and the answer length stay the same. Prices and token use can change, so treat them as a rough scale:
 
 | Searches | Estimated cost |
 |---|---|
@@ -220,7 +220,7 @@ Numbers below are exact, with the date and the source. Anything not listed was n
 | Recorded run | One real run, 15 judgments, 21,479 input and 19,799 output tokens, estimated cost USD 0.4819 | `docs/recorded-run/` |
 | Parallel judging speed | 5 judgments sequential 46.2 s versus 11.7 s on 5 workers (one measurement) | 25 Nov 2026, `backend/README.md` |
 
-**Honest limits.** There is **no accuracy figure**. The gold set's expected labels (`backend/evals/gold_set.json`) are blank, so the model's agreement with a human has never been scored. Ratings vary between runs of the same input. The retrieval check used one rater and 6 queries. The quote validator checks that a quote exists, not that it is relevant. No test used an adversarial notice. The quote pass rate is recorded per run in the log but no aggregate was computed for this document. Planned improvement (not built): `docs/LEARNING_MODE.md`.
+**Honest limits.** There is **no accuracy figure**. The gold set's expected labels (`backend/evals/gold_set.json`) are blank, so the model's agreement with a human has never been scored. Ratings vary between runs of the same input. The retrieval check used one rater and 6 queries. The quote validator checks that a quote exists, not that it is relevant. No test used an adversarial notice. The quote pass rate is recorded per run in the log but no aggregate was computed for this document. Learning Mode is a planned roadmap item and is not built. (Design: `docs/LEARNING_MODE.md`.)
 
 ## 10. Accessibility status
 
@@ -240,12 +240,12 @@ The redesigned pages were scanned with axe-core 4.10.2 and Playwright by the arc
 
 ## 12. Links
 
-- Product requirements: `docs/PRD_v0.2.md` (amendments in section 14, including Learning Mode as planned, not built)
+- Product requirements: `docs/PRD_v0.2.md` (amendments in section 14; Learning Mode is a planned roadmap item and is not built)
 - Architecture and decision records: `docs/ARCHITECTURE.md`
 - Boundaries between AI and people: `docs/SIGNAL_BOUNDARIES.md`
 - Engine source: `backend/app/`; rubric: `backend/rubrics/default.json`; tests: `backend/tests/`
 - Branch and release rules: `docs/BRANCH_FLOW.md`; deployment checklist: `docs/DEV_SETUP_CHECKLIST.md`
-- Learning Mode design (planned, not built): `docs/LEARNING_MODE.md`
+- Learning Mode is a planned roadmap item and is not built. Design: `docs/LEARNING_MODE.md`
 
 The repository address is to be added by the owner (the repository is public).
 
@@ -258,3 +258,4 @@ The repository address is to be added by the owner (the repository is public).
 5. **Retention wording.** "Kept for 90 days, then archived": archived is not deleted and the archiving step is manual. The page must not say "deleted after 90 days".
 6. **Two prompts.** The pasted-sources path uses an older prompt.
 7. **Engineer's facts sheet** (`docs/FACTS_FOR_TECHNICAL_PAGE.md`, branch `claude/facts-for-technical-page`, `aeea8e6`) was checked against this text on 5 Dec 2026 and the differences were corrected here: only posted records are searched; lead time is not a filter; measured ingest numbers; each query term counts once; typed text and email recipients are stored; the not-done security list. Two code details are not on the page because users never meet them: the `min_fit` setting does not filter results, and a code comment in `sources/grants_gov.py` is out of date.
+8. **Publication gates (architect, 5 Dec 2026).** (a) The address-spoofing row in section 6 must not be published while the fix is unverified: it describes a working bypass of the per-address limit on an open site. Publish it only as "found 5 Dec, fixed, verified on <date>". (b) Exact hosted limits (section 6, section 7 table) and account arrangements (section 11) are the owner's decision: public page, or a reviewer copy for OIT on request. (c) The branch is in a public repository, so unmerged drafts are readable there; merge the page text only after (a).

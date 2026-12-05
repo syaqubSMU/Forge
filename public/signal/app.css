@@ -757,6 +757,9 @@ tbody tr:hover td:first-child{background:var(--tint)}
 .band{background:var(--soft)}
 footer{background:var(--ink);color:#C4CCDD;border:0}
 footer a{color:#fff}
+/* footer copyright and contact line */
+footer .copyright{margin:10px 0 0;overflow-wrap:anywhere}
+footer .copyright a{text-decoration:underline;text-underline-offset:2px}
 .status{border-left-color:var(--blue)}
 .status.wait{background:var(--tint)}
 .chip{background:var(--tint);border-color:#B9CBE8}
@@ -845,7 +848,3 @@ header.nav{padding:8px 0}
 .linkbtn{background:none;border:0;padding:0;margin:0;font:inherit;color:var(--blue);text-decoration:underline;cursor:pointer;border-radius:4px}
 .linkbtn:hover{color:var(--blue-deep,var(--blue))}
 .access-collapsed p{margin:0;color:var(--muted);font-size:15px}
-
-/* footer copyright and contact line */
-footer .copyright{margin:10px 0 0;overflow-wrap:anywhere}
-footer .copyright a{text-decoration:underline;text-underline-offset:2px}

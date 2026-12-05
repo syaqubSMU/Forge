@@ -1,6 +1,6 @@
-# FORGE SIGNAL: Technical documentation for reviewers
+# Technical documentation for reviewers
 
-Source text for the public technical documentation page. Written for an IT reviewer (for example OIT) who is not a developer. Draft by the architect session, 5 Dec 2026, checked against the code on branch `latest/main-2026-11-29` at commit `282ebce` (4 Dec 2026). Every statement below points to a file or a document in the repository. Anything that could not be confirmed is marked **Unknown** or **Not decided**. Nothing here is an accuracy claim.
+Source text for the public page `technical.html` (heading "Technical documentation for reviewers"; link label in the footer and on About: "For reviewers"; names decided by the owner, 5 Dec 2026). Written for an IT reviewer (for example OIT) who is not a developer. Draft by the architect session, 5 Dec 2026, checked against the code on branch `latest/main-2026-11-29` at commit `282ebce` (4 Dec 2026). Every statement below points to a file or a document in the repository. Anything that could not be confirmed is marked **Unknown** or **Not decided**. Nothing here is an accuracy claim.
 
 > **Pending permission (sections 4 and 5).** The exact prompt and the fit rubric are the customer's method. Publishing them on the page needs the customer's written permission. Both sections stay marked "pending permission" until the project manager says otherwise. Note for the owner: the repository is public, so `backend/app/adapters/base.py` and `backend/rubrics/default.json` can already be read there. The permission question is about showing them on the page.
 

@@ -239,7 +239,7 @@ The redesigned pages were scanned with axe-core 4.10.2 and Playwright by the arc
 | Backups | None are configured by this project. Whatever Neon's free plan provides applies; **Unknown** what that is. Do not rely on it |
 | Spend ceiling | USD 20 for the whole pilot (owner decision); the model is fixed for the pilot |
 | Teardown after grading | Planned for after grades are posted; the owner decides the plan and the steps are not yet written (5 Dec 2026). Architect's proposal: revoke access codes, remove the model key, export then delete the run log, suspend the Render service and the Neon project |
-| Owner and contact | The project owner (customer, administrator, system owner); the footer of each page shows the contact address. The Render, Neon and GitHub accounts are under the owner's SMU login; the AI provider key is under the owner's personal account (as of 5 Dec 2026) |
+| Owner and contact | The project owner (customer, administrator, system owner); the footer of each page shows only the copyright line ("© 2026–2030 Shazia Yaqub."); by the owner's decision of 5 Dec 2026 no email address or contact link is published on the pages. **Not decided:** how an OIT reviewer reaches the owner (for example through the course submission). The Render, Neon and GitHub accounts are under the owner's SMU login; the AI provider key is under the owner's personal account (as of 5 Dec 2026) |
 | Refresh of Grants.gov data | Manual only: one ingest on 4 Dec 2026 through the admin endpoint; no schedule exists (section 3, step 0) |
 
 ## 12. Links

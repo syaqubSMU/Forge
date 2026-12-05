@@ -300,7 +300,7 @@ def create_app(db_path: str = None, lister=None, detailer=None, openalex_client=
         if code_row is None and bs["state"] == "active":
             # a public run must not eat the budget reserved to code holders: recorded spend + runs still reserved + this run must fit
             if reservation(s)["total_usd"] + estimated_run_cost(s) > s["pilot_budget_usd"] + 1e-9:
-                raise HTTPException(503, {"code": "budget_reached", "recorded_example": True, "message": "The rest of the pilot's AI budget is reserved for approved testers, so live searches without an access code are paused. You can look at the recorded example run instead; access codes still work."})
+                raise HTTPException(503, {"code": "budget_reached", "recorded_example": True, "message": "The rest of the pilot's AI budget is reserved for approved testers, so live searches without an access code are paused. You can look at the recorded example instead; access codes still work. For additional searches, please contact Shazia Yaqub through the ITOM 6216 course."})
         for k, v in body.options.items():            # per-run only; rate limits and caps can never be overridden here
             num = isinstance(v, (int, float)) and not isinstance(v, bool)
             if k == "horizon_months" and num and 0 < v <= 36: s[k] = v

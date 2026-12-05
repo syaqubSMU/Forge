@@ -85,7 +85,8 @@ def test_a_public_run_is_refused_when_it_would_eat_reserved_allowances(window):
     for i in range(6): make(window, f"tester {i + 1}", 3)
     make(window, "owner", 2)                                  # 20 runs reserved = $9.00, the whole budget
     r = run(window); d = err(r)
-    assert r.status_code == 503 and d["code"] == "budget_reached" and "reserved for approved testers" in d["message"] and "codes still work" in d["message"]
+    assert r.status_code == 503 and d["code"] == "budget_reached" and d["message"] == ("The rest of the pilot's AI budget is reserved for approved testers, so live searches without an access code are paused. "
+        "You can look at the recorded example instead; access codes still work. For additional searches, please contact Shazia Yaqub through the ITOM 6216 course.")
 
 
 def test_a_code_holder_is_refused_only_once_spend_has_reached_the_limit(window):

@@ -7,6 +7,7 @@ Checks, and exits 1 if any fails:
   1. no placeholder is left (any element with a data-todo attribute, or the words 'Placeholder:' / '[version]' / '[date]');
   2. every <pre data-source="..."> block equals its source in the repository, after collapsing white space:
        data-source="factor_system"  -> backend/app/adapters/base.py build_factor_system(rubric) with backend/rubrics/default.json
+       data-source="user_prompt_template" -> build_prompt() filled with the placeholder sources used in the content file
        data-source="rubric"         -> backend/rubrics/default.json (parsed JSON, compared as JSON)
      an unknown data-source value fails, so a new block cannot be added without a source check;
   3. no secret-like string appears anywhere in the page (keys, tokens, connection strings, access codes, other email addresses);
@@ -44,6 +45,14 @@ for key, body in blocks:
         expected = build_factor_system(rubric)
         if norm(text) != norm(expected):
             problems.append("code block 'factor_system' differs from build_factor_system(rubric)")
+    elif key == "user_prompt_template":
+        from app.adapters.base import build_prompt
+        expected = build_prompt(
+            {"https://www.grants.gov/search-results-detail/<record id>": "<notice description>\n\n<notice eligibility text>",
+             "researcher-profile": "Career stage: <stage>.\nEstablished research areas: <area 1>; <area 2>.\nPositioning rule: <rule>"},
+            "<question>")
+        if norm(text) != norm(expected):
+            problems.append("code block 'user_prompt_template' differs from build_prompt() with the placeholder sources")
     elif key == "rubric":
         try:
             same = json.loads(text) == rubric

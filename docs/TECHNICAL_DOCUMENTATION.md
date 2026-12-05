@@ -150,6 +150,10 @@ The rubric is a JSON file (`backend/rubrics/default.json`), not code. It has fiv
 
 ## 7. Claude spend and spend per search
 
+These are measurements from 7 searches, not a price or a promise.
+
+**Terms used here.** A *judgment* is one AI assessment of one announcement; a full search makes up to 15. *Tokens* are the small pieces of text the AI reads (input) and writes (output); the provider charges per million of each. A *reserved run* is a search the engine has set money aside for in advance (for an access code that has not been used up yet), so that spend cannot exceed the budget. *Prepaid credit* is money the owner has paid into the provider account in advance; the account cannot spend more than that credit and the monthly limit allow.
+
 All figures are **estimates by the engine's own run log**, from the token usage the AI provider reports for each call, on the hosted engine, dated **5 Dec 2026**, covering **7 billed runs**. The provider's console bill is the authoritative figure and the owner has not yet confirmed December spend there.
 
 **Measured cost per search.**

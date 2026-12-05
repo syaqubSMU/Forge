@@ -37,22 +37,17 @@
 
   <div class="card input-panel" id="p-pi">
    <h2>Researcher</h2>
+   <div class="example-row" id="example-row" hidden><button type="button" class="btn ghost s" id="example">Use the example researcher</button>
+    <p class="hint" id="example-note" role="status"></p></div>
    <div class="field mt1"><label for="pi-name">Name <span class="req" aria-hidden="true">*</span> <span class="hint inl">(required)</span></label>
     <input type="text" id="pi-name" value="Dr. R. Alvarez (fictional)" autocomplete="off" aria-describedby="pi-name-hint">
     <p class="hint" id="pi-name-hint">Used to label the run and the draft alert. Research areas come from the box below, in the researcher's own words.</p></div>
-   <div class="field"><label for="stage">Career stage</label>
-    <select id="stage"><option selected>Established investigator</option><option>Early career (within 7 years of the doctorate)</option><option>Not stated</option></select>
-    <p class="hint">Programs restricted to a stage the researcher is not in are excluded, and the exclusion is shown with its quote.</p></div>
    <div class="field"><label for="lanes">Established research areas <span class="req" aria-hidden="true">*</span> <span class="hint inl">(required, one per line, in their words)</span></label>
     <textarea id="lanes" rows="5" aria-describedby="lanes-hint">Photochemistry and flavin chemistry
 Structural biology and protein dynamics
 Biological sensing and signal transduction
 Protein engineering and molecular tools</textarea>
     <p class="hint" id="lanes-hint">SIGNAL checks only against these areas. Use the words the researcher uses for their own work.</p></div>
-   <div class="field"><label for="rules">Extra rules <span class="hint inl">(optional, one per line)</span></label>
-    <textarea id="rules" rows="3">Cancer only where a real mechanism or collaborator bridge exists
-Defense only where sensing or biophysics is central</textarea>
-    <p class="hint">For example: cancer only where a real mechanism or collaborator bridge exists. A rule that is not met caps the rating, and the cap is shown in the result.</p></div>
 </div>
 
 
@@ -65,8 +60,16 @@ Defense only where sensing or biophysics is central</textarea>
  <aside>
   <div class="card">
    <h2>Search</h2>
-   <details class="evidence opts"><summary>Options (the defaults suit most searches)</summary><div class="body">
-   <div class="field mt1"><label for="horizon">Deadline window</label>
+   <details class="evidence opts"><summary>Options: career stage, extra rules, deadlines and more (the defaults suit most searches)</summary><div class="body">
+   <p class="hint mt1">About the researcher (optional)</p>
+   <div class="field"><label for="stage">Career stage</label>
+    <select id="stage"><option selected>Established investigator</option><option>Early career (within 7 years of the doctorate)</option><option>Not stated</option></select>
+    <p class="hint">Programs restricted to a stage the researcher is not in are excluded, and the exclusion is shown with its quote.</p></div>
+   <div class="field"><label for="rules">Extra rules <span class="hint inl">(optional, one per line)</span></label>
+    <textarea id="rules" rows="3">Cancer only where a real mechanism or collaborator bridge exists
+Defense only where sensing or biophysics is central</textarea>
+    <p class="hint">For example: cancer only where a real mechanism or collaborator bridge exists. A rule that is not met caps the rating, and the cap is shown in the result.</p></div>
+   <div class="field"><label for="horizon">Deadline window</label>
     <select id="horizon"><option selected>Next 3 months</option><option>Next 6 months</option><option>Next 12 months</option></select></div>
    <div class="field"><label for="lead">Internal deadline</label>
     <select id="lead"><option selected>14 days before deadline</option><option>30 days</option><option>45 days</option></select></div>

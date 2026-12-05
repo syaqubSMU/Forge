@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Technical documentation for reviewers | FORGE SIGNAL</title>
+<meta name="description" content="How FORGE SIGNAL works, what it does with data, how it was checked, and what is not known, for technical reviewers.">
+<link rel="icon" href="assets/forge-signal-icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="technical.css">
+</head>
+<body data-page="technical">
+<a class="skip" href="#main">Skip to main content</a>
+<p class="mock-banner" role="region" aria-label="Preview notice"><strong>Preview.</strong> Every figure on these pages is fictional sample data.</p>
+<header class="nav"><div class="wrap">
+ <a class="brand" href="index.html" aria-label="FORGE SIGNAL home"><img src="assets/forge-signal-logo.svg" alt="" width="189" height="46"></a>
+ <nav aria-label="Main"><ul><li><a href="index.html">Home</a></li><li><a href="match.html">Find funding</a></li><li><a href="about.html">About</a></li><li><a class="iconlink" href="settings.html" aria-label="Settings (admin preview)" title="Settings (admin preview)"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></a></li></ul></nav>
+</div></header>
+<main id="main">
+<section class="pagehead tech-head"><div class="wrap">
+ <p class="eyebrow">For reviewers</p>
+ <h1>Technical documentation for reviewers</h1>
+ <p class="lead">Written for an IT reviewer (for example OIT) who is not a developer. Draft by the architect session, 5 Dec 2026, checked against the code on branch <code>latest/main-2026-11-29</code> at commit <code>451be7f</code> (5 Dec 2026). Every statement below points to a file or a document in the repository. Anything that could not be confirmed is marked <strong>Unknown</strong> or <strong>Not decided</strong>. Nothing here is an accuracy claim.</p>
+ <p class="tech-meta"><span>Last updated 5 Dec 2026</span> <span>Checked against release <code>451be7f</code></span> <button type="button" class="btn ghost s" id="print">Print this page</button></p>
+</div></section>
+
+<div class="wrap tech-wrap">
+ <nav class="tech-toc" aria-label="On this page">
+  <details class="toc-details" open>
+   <summary>On this page</summary>
+   <ol>
+    <li><a href="#summary-and-data-flow">1. Summary and data flow</a></li>
+    <li><a href="#components-where-they-run-what-data-they-hold">2. Components, where they run, what data they hold</a></li>
+    <li><a href="#how-a-search-works-step-by-step">3. How a search works, step by step</a></li>
+    <li><a href="#the-prompt">4. The prompt</a></li>
+    <li><a href="#the-rubric-and-how-it-is-versioned">5. The rubric and how it is versioned</a></li>
+    <li><a href="#controls">6. Controls</a></li>
+    <li><a href="#claude-spend-and-spend-per-search">7. Claude spend and spend per search</a></li>
+    <li><a href="#ai-specific-risks-and-mitigations">8. AI-specific risks and mitigations</a></li>
+    <li><a href="#testing-and-evidence">9. Testing and evidence</a></li>
+    <li><a href="#accessibility-status">10. Accessibility status</a></li>
+    <li><a href="#operations">11. Operations</a></li>
+    <li><a href="#links">12. Links</a></li>
+   </ol>
+  </details>
+ </nav>
+
+ <div class="tech-body">
+  <p class="notice"><strong>Prompt and rubric are public.</strong> The exact prompt (section 4) and the fit rubric (section 5) are published here with the written permission of the customer whose method they are (given by the owner in chat, 5 Dec 2026). The repository is public, so both files, <code>backend/app/adapters/base.py</code> and <code>backend/rubrics/default.json</code>, were already readable there.</p>
+  <section id="summary-and-data-flow" aria-labelledby="summary-and-data-flow-h"><h2 id="summary-and-data-flow-h">1. Summary and data flow</h2>
+<p>FORGE SIGNAL helps a university research office screen public funding opportunities against a researcher's stated research areas. It reads the public Grants.gov listings, shortlists them with plain word matching, asks an AI model (Claude) to report a few factual factors from the notice text with exact quotes, checks every quote against the source text in code, and then a fixed rubric in code turns the checked factors into a rating and a calendar. The AI proposes. Code computes the rating and the dates. A person reviews and decides. Nothing is sent to anyone and nothing is submitted anywhere.</p>
+<div class="codebox">
+<pre tabindex="0" role="region" aria-label="Data flow diagram, as a text drawing. The table in section 2 holds the same facts."><code id="code-1">Grants.gov (public)                                  Researcher (browser)
+      |  list + notice text, refreshed on demand            |  types research areas
+      v                                                      v
+ Stored copy in the database  ---&gt;  Engine (Render)  &lt;--- Static pages (GitHub Pages)
+ (Neon Postgres)                      |
+                                      | 1. keep notices that close inside the window      [code]
+                                      | 2. rank by word matching (BM25), keep top 15      [code]
+                                      | 3. for each: ask Claude for factor values + quotes [AI]
+                                      | 4. check each quote exists in the source text      [code]
+                                      | 5. rubric turns checked factors into a tier         [code]
+                                      | 6. dates, calendar, exports; write the run log      [code]
+                                      v
+                          Rated list with quotes, &quot;Needs verification&quot; where unknown
+                                      v
+                          A person (the research development officer) reviews</code></pre>
+</div>
+  </section>
+
+  <section id="components-where-they-run-what-data-they-hold" aria-labelledby="components-where-they-run-what-data-they-hold-h"><h2 id="components-where-they-run-what-data-they-hold-h">2. Components, where they run, what data they hold</h2>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Components, where they run, what data they hold, table 1 (Component) (table, scrolls sideways)">
+<table class="stack"><caption>Components, where they run, what data they hold, table 1 (Component)</caption><thead><tr>
+<th scope="col">Component</th>
+<th scope="col">Where it runs</th>
+<th scope="col">What it holds</th>
+<th scope="col">Source</th>
+</tr></thead><tbody>
+<tr><td data-label="Component">Static pages (HTML, CSS, JavaScript)</td><td data-label="Where it runs">GitHub Pages: <code>/</code> is the owner's submitted Nov 21 version, <code>/latest/</code> is the current work</td><td data-label="What it holds">No user data. Sample and recorded-run content only. <code>config.js</code> holds the engine address</td><td data-label="Source"><code>public/signal/</code>, <code>docs/BRANCH_FLOW.md</code></td></tr>
+<tr><td data-label="Component">Engine (FastAPI, Python)</td><td data-label="Where it runs">Render service (free plan, Python 3.14), deployed from branch <code>latest/main-2026-11-29</code> (as of 5 Dec 2026)</td><td data-label="What it holds">Nothing on disk that matters; settings and the log are in the database. The model key is a server environment variable</td><td data-label="Source"><code>backend/app/</code>, <code>docs/DEV_SETUP_CHECKLIST.md</code></td></tr>
+<tr><td data-label="Component">Database</td><td data-label="Where it runs">Neon Postgres, free plan, schema version 3 (as of 5 Dec 2026); SQLite file when run locally</td><td data-label="What it holds">Run log, stored Grants.gov copy, access-code hashes, settings, audit trail</td><td data-label="Source"><code>backend/app/migrations.py</code></td></tr>
+<tr><td data-label="Component">AI model</td><td data-label="Where it runs">Anthropic API (Claude), called by the engine with the owner's key</td><td data-label="What it holds">Receives the notice text and the researcher's typed research areas for each judgment (see section 6)</td><td data-label="Source"><code>backend/app/adapters/claude.py</code></td></tr>
+<tr><td data-label="Component">OpenAlex (researcher lookup, optional)</td><td data-label="Where it runs">Public API called by the engine</td><td data-label="What it holds">Receives a researcher's name only after the user types it into the lookup</td><td data-label="Source"><code>backend/app/sources/openalex.py</code></td></tr>
+</tbody></table></div>
+<p><strong>Software the engine uses</strong> (<code>backend/requirements.txt</code>, minimum versions only, nothing pinned): FastAPI (web framework), Uvicorn (server), openpyxl (Excel files), httpx (calls to Grants.gov and OpenAlex), the Anthropic Python SDK (model calls), psycopg (Postgres), pytest (tests). Versions resolved where the tests ran on 5 Dec 2026: FastAPI 0.165.0, Uvicorn 0.54.0, openpyxl 3.1.5, httpx 0.28.1, Anthropic SDK 2.14.0, psycopg 3.3.9, on Python 3.13.18. The hosted engine builds the newest versions at deploy time (Python 3.14 reported), so its exact versions are <strong>Unknown</strong> until read from the host.</p>
+<p><strong>Data classes (SMU Policy 8.6).</strong> The pages tell users not to enter Restricted data. The stored opportunity text is Public. The research areas a user types are Private at most. The notice shown to users says: "Runs, inputs and calendars are logged for the pilot report, kept for 90 days, then archived. Only the administrator can see them. Do not enter restricted data." (<code>NOTICE</code> in <code>backend/app/db.py</code>).</p>
+<p><strong>What leaves SMU systems.</strong> SMU does not host this system. The engine, database and pages are on third-party services (Render, Neon, GitHub). For each search, the notice text and the user's typed research areas go to Anthropic's API. A name typed into the researcher lookup goes to OpenAlex. Nothing else is sent to third parties. The pages load no third-party scripts, fonts or images; their only external references are links to grants.gov and the configured engine address (checked by searching <code>public/signal/</code> on 5 Dec).</p>
+  </section>
+
+  <section id="how-a-search-works-step-by-step" aria-labelledby="how-a-search-works-step-by-step-h"><h2 id="how-a-search-works-step-by-step-h">3. How a search works, step by step</h2>
+<div class="table-scroll" tabindex="0" role="region" aria-label="How a search works, step by step, table 1 (Step) (table, scrolls sideways)">
+<table class="stack"><caption>How a search works, step by step, table 1 (Step)</caption><thead><tr>
+<th scope="col">Step</th>
+<th scope="col">What happens</th>
+<th scope="col">Code or AI</th>
+<th scope="col">Why</th>
+<th scope="col">Source</th>
+</tr></thead><tbody>
+<tr><td data-label="Step">0 Ingestion</td><td data-label="What happens">The engine lists every posted and forecasted opportunity from the public Grants.gov API (<code>search2</code>, 500 rows per page) and reads the full notice text for records that have none yet or close within 12 months (<code>fetchOpportunity</code>). Every request is written to <code>api_calls</code>. The stored copy is refreshed by running <code>scripts/ingest.py</code> or the admin button <code>POST /api/admin/ingest</code>. Measured on a local database on 24 and 25 Nov 2026: 1,376 records listed, 1,376 details stored, 0 failures, 68 to 72 seconds. Records that disappear from Grants.gov are not deleted from the copy. Ingest stores both posted and forecasted records, but a search reads only the posted ones <strong>Confirmed 5 Dec 2026:</strong> there is no scheduled refresh. The hosted copy was ingested once on 4 Dec through the admin endpoint and holds 1,356 opportunities with full text</td><td data-label="Code or AI">Code</td><td data-label="Why">Grants.gov keyword search was measured as too weak for narrow research terms, so the whole list is fetched and filtered in code</td><td data-label="Source"><code>backend/app/store.py</code>, <code>sources/grants_gov.py</code>, <code>backend/README.md</code></td></tr>
+<tr><td data-label="Step">1 Window filter</td><td data-label="What happens">Keeps records whose closing date falls inside the horizon (default 3 months, which the code turns into 91 days); undated records are excluded by default. Dates and "days to deadline" are computed here, never by the AI</td><td data-label="Code or AI">Code</td><td data-label="Why">Dates must be exact. The 14-day lead time is not a filter: it only sets internal deadlines and the "decide now" list in the calendar</td><td data-label="Source"><code>grants_gov.shortlist</code>, setting <code>horizon_months</code></td></tr>
+<tr><td data-label="Step">2 Retrieval</td><td data-label="What happens">BM25 ranking (K1 1.5, B 0.75). It indexes each notice's title (counted 3 times) and its description plus eligibility text. The query is only the researcher's research areas. Words are lower-cased and lightly stemmed (a fixed suffix list, not a standard stemmer); common words and funding boilerplate are dropped; two-letter field names such as AI and ML count only when typed in capitals. Records that share no word with the research areas are never sent to the model and are counted in the result (<code>no_term_overlap</code>). Each distinct query term counts once. The top 15 go forward (<code>max_judgments</code>). Ties go to the nearer deadline</td><td data-label="Code or AI">Code</td><td data-label="Why">A cost control: the model is paid per call, so calls go to the most plausible records. It is not a judgment of fit. Known limit: synonym-only matches are missed by design</td><td data-label="Source"><code>backend/app/retrieval.py</code>, <code>pipeline.rank_candidates</code></td></tr>
+<tr><td data-label="Step">3 Judging</td><td data-label="What happens">For each shortlisted notice the engine sends the prompt in section 4. Calls run in parallel (default 8 workers, at most 16; at most 16 model calls at once in the whole server). A judging deadline of 90 seconds applies; calls not finished are recorded as failed and not waited for. A bad answer is retried once. If every call fails the run is reported as failed and the user's allowance is refunded when nothing was spent</td><td data-label="Code or AI">AI</td><td data-label="Why">Reading free text and finding the supporting sentence is what the model is for</td><td data-label="Source"><code>pipeline.run_match</code>, <code>adapters/base.py</code></td></tr>
+<tr><td data-label="Step">4 Quote validator</td><td data-label="What happens">Every quote must appear in its source text (case, spacing and curly quotes ignored) and be at least 12 characters. A quote that fails is discarded and counted. A factor whose evidence is required but has no valid quote falls back to a conservative value (for example <code>centrality</code> becomes <code>none</code>), so an unsupported claim can never raise a rating. Eligibility with no valid quote becomes "Needs verification"</td><td data-label="Code or AI">Code</td><td data-label="Why">Hard rule: no claim without evidence. Limit: it proves the quote exists in the source, not that the quote supports the claim; that is the reviewer's job</td><td data-label="Source"><code>backend/app/validator.py</code></td></tr>
+<tr><td data-label="Step">5 Rubric tier</td><td data-label="What happens">The checked factor values go through the rubric's rules (section 5). The first matching rule sets the tier; cap rules can lower it. "Excluded" results are kept in the log and not shown</td><td data-label="Code or AI">Code</td><td data-label="Why">The method is the customer's and must be repeatable</td><td data-label="Source"><code>backend/app/rubric.py</code></td></tr>
+<tr><td data-label="Step">6 Calendar and exports</td><td data-label="What happens">Deadlines, internal deadlines, groupings and the action list are computed in code; exports are <code>.ics</code> and <code>.xlsx</code>, with leading <code>=</code>, <code>+</code>, <code>-</code>, <code>@</code> escaped</td><td data-label="Code or AI">Code</td><td data-label="Why">Dates and spreadsheets must not depend on the AI</td><td data-label="Source"><code>calendar.py</code>, <code>exports.py</code></td></tr>
+<tr><td data-label="Step">7 Logging</td><td data-label="What happens">The run (input, model, rubric version, tokens, cost estimate, timing, status), each source (hash only), each match, each citation (valid or not), each failure</td><td data-label="Code or AI">Code</td><td data-label="Why">Audit and cost control</td><td data-label="Source"><code>backend/app/store.py</code>, <code>db.py</code></td></tr>
+</tbody></table></div>
+  </section>
+
+  <section id="the-prompt" aria-labelledby="the-prompt-h"><h2 id="the-prompt-h">4. The prompt</h2>
+<p>The engine builds the system prompt from the rubric, so the prompt always lists the rubric's current factors. This is the exact system prompt the engine sends for the default rubric (rendered from <code>build_factor_system</code> in <code>backend/app/adapters/base.py</code> and <code>backend/rubrics/default.json</code> on 5 Dec 2026):</p>
+<div class="codebox">
+<h3 id="code-2-h">System prompt (exact text)</h3>
+<pre tabindex="0" role="region" aria-labelledby="code-2-h" data-source="factor_system"><code id="code-2">You assess whether a researcher fits a funding opportunity, for a university research-development office.
+Use ONLY the provided sources. Never use outside knowledge. Never invent text.
+You do NOT decide the overall rating. You report factual factor values, each backed by an exact quote.
+
+Report these factors:
+- centrality: Is the investigator&#x27;s established science in the opportunity&#x27;s scope? One of: central = Core of the program scope; partial = Overlaps part of the scope; adjacent = Scientifically next to the scope; none = Not in scope
+- repositioning: What must change for the investigator to compete? One of: none = Nothing; framing = Sponsor-specific framing; partner = A partner, topic or application bridge; stretch = The science would be stretched
+- pi_can_lead: Can the investigator lead or be central? One of: yes = Yes; no = No
+- career_stage_excluded: Does the sponsor restrict to a career stage the investigator is not in? One of: yes = Yes; no = No
+- positioning_violation: Does it break a profile positioning rule (e.g., cancer with no mechanism bridge)? One of: yes = Yes; no = No
+
+Also report eligibility as one of: Eligible, Not eligible, Needs verification.
+If the sources do not state eligibility, you MUST answer &#x27;Needs verification&#x27;. Never guess it.
+Every quote must be copied EXACTLY, character for character, from one source. If you cannot find
+supporting text for a factor, return an empty citations list for it rather than inventing a quote.
+Never use percentages or numeric scores. Never call a named person non-competitive.
+
+Return one JSON object only:
+{&quot;factors&quot;: {&quot;&lt;name&gt;&quot;: {&quot;value&quot;: &quot;&lt;one allowed value&gt;&quot;, &quot;citations&quot;: [{&quot;quote&quot;: &quot;...&quot;, &quot;source_id&quot;: &quot;...&quot;}]}},
+ &quot;eligibility&quot;: &quot;...&quot;, &quot;eligibility_citations&quot;: [{&quot;quote&quot;: &quot;...&quot;, &quot;source_id&quot;: &quot;...&quot;}], &quot;rationale&quot;: &quot;one or two plain sentences&quot;}</code></pre>
+<div class="copyrow"><button type="button" class="btn ghost s copybtn" data-target="code-2" aria-describedby="code-2-h">Copy</button><span class="copystatus" role="status" aria-live="polite"></span></div>
+</div>
+<p><strong>The message for each opportunity</strong> (<code>build_prompt</code>): the question, then the sources, each labelled with its source id. The default question is "Does this researcher fit this opportunity, and is the researcher's institution eligible?" (a user cannot make it longer than 1,000 characters).</p>
+<div class="codebox">
+<h3 id="code-3-h">Message sent for each opportunity (exact shape)</h3>
+<pre tabindex="0" role="region" aria-labelledby="code-3-h" data-source="user_prompt_template"><code id="code-3">&lt;question&gt;
+
+SOURCES:
+[source_id: https://www.grants.gov/search-results-detail/&lt;record id&gt;]
+&lt;notice description&gt;
+
+&lt;notice eligibility text&gt;
+
+[source_id: researcher-profile]
+Career stage: &lt;stage&gt;.
+Established research areas: &lt;area 1&gt;; &lt;area 2&gt;.
+Positioning rule: &lt;rule&gt;</code></pre>
+<div class="copyrow"><button type="button" class="btn ghost s copybtn" data-target="code-3" aria-describedby="code-3-h">Copy</button><span class="copystatus" role="status" aria-live="polite"></span></div>
+</div>
+<p><strong>In plain words.</strong> (1) The model is told to use only what is provided and to invent nothing. (2) It is told it does not decide the rating, only reports facts. (3) Each factor has a fixed list of allowed values, built from the rubric. (4) Every claim needs an exact quote, and an empty list is allowed when there is none. (5) If eligibility is not stated, the only allowed answer is "Needs verification". (6) No percentages or scores, and no judging of a named person. (7) The answer must be one JSON object; anything else is rejected, retried once, then recorded as a failure. The engine never sends the rubric's rules (which factor combination gives which tier) to the model, so the model cannot aim for a tier.</p>
+<p><strong>A second, older prompt exists</strong> for the "pasted sources" path (<code>adapters/base.py</code>, <code>SYSTEM</code>). It asks the model for High/Medium/Low, eligibility and citations directly. It is not used by live searches against Grants.gov. <strong>Unknown:</strong> whether the pasted-sources path is reachable from the published pages; the API accepts it.</p>
+<p><strong>Model and settings.</strong> The hosted engine uses the Claude adapter on the owner's own provider key (as of 5 Dec 2026). The model name is <code>FORGE_MODEL</code>, default <code>claude-opus-5-5</code>; the value set on the hosted service was not confirmed; maximum output 3,000 tokens; up to 6 automatic retries on rate limits; 120-second timeout; effort level unset unless the server sets <code>FORGE_EFFORT</code> (<code>adapters/claude.py</code>). The model's weights are not changed or trained by this project.</p>
+  </section>
+
+  <section id="the-rubric-and-how-it-is-versioned" aria-labelledby="the-rubric-and-how-it-is-versioned-h"><h2 id="the-rubric-and-how-it-is-versioned-h">5. The rubric and how it is versioned</h2>
+<p>The rubric is a JSON file (<code>backend/rubrics/default.json</code>), not code. It has five factors, five tiers and ordered rules. The first "decide" rule that matches sets the tier; "cap" rules can only lower it.</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="The rubric and how it is versioned, table 1 (Rule) (table, scrolls sideways)">
+<table class="stack"><caption>The rubric and how it is versioned, table 1 (Rule)</caption><thead><tr>
+<th scope="col">Rule</th>
+<th scope="col">When</th>
+<th scope="col">Tier</th>
+<th scope="col">Display word</th>
+</tr></thead><tbody>
+<tr><td data-label="Rule">R1</td><td data-label="When"><code>career_stage_excluded</code> = yes</td><td data-label="Tier">Excluded</td><td data-label="Display word">not shown</td></tr>
+<tr><td data-label="Rule">R2</td><td data-label="When"><code>centrality</code> = none</td><td data-label="Tier">Excluded</td><td data-label="Display word">not shown</td></tr>
+<tr><td data-label="Rule">R3</td><td data-label="When"><code>repositioning</code> = stretch</td><td data-label="Tier">Excluded</td><td data-label="Display word">not shown</td></tr>
+<tr><td data-label="Rule">R4</td><td data-label="When"><code>centrality</code> = adjacent</td><td data-label="Tier">Conditional</td><td data-label="Display word">Low</td></tr>
+<tr><td data-label="Rule">R5</td><td data-label="When">central, no repositioning, <code>pi_can_lead</code> yes</td><td data-label="Tier">Direct</td><td data-label="Display word">High</td></tr>
+<tr><td data-label="Rule">R6</td><td data-label="When">central, no repositioning, <code>pi_can_lead</code> no</td><td data-label="Tier">Very strong</td><td data-label="Display word">High</td></tr>
+<tr><td data-label="Rule">R7</td><td data-label="When">central, repositioning = framing</td><td data-label="Tier">Very strong</td><td data-label="Display word">High</td></tr>
+<tr><td data-label="Rule">R8</td><td data-label="When">central, repositioning = partner, <code>pi_can_lead</code> yes</td><td data-label="Tier">Very strong</td><td data-label="Display word">High</td></tr>
+<tr><td data-label="Rule">R8b</td><td data-label="When">central, repositioning = partner, <code>pi_can_lead</code> no</td><td data-label="Tier">Strong</td><td data-label="Display word">Medium</td></tr>
+<tr><td data-label="Rule">R9</td><td data-label="When"><code>centrality</code> = partial</td><td data-label="Tier">Strong</td><td data-label="Display word">Medium</td></tr>
+<tr><td data-label="Rule">C1 (cap)</td><td data-label="When"><code>positioning_violation</code> = yes</td><td data-label="Tier">at most Conditional</td><td data-label="Display word">Low</td></tr>
+</tbody></table></div>
+<p><strong>Versioning.</strong> A rubric's version is a 12-character hash of its content, recorded on every run, so any result can be traced to the exact rules that produced it. Before a changed rubric can be published it must pass checks in code: every combination of factor values must get a tier (no gaps), no rule may be unreachable, and its worked examples (six today) must give their expected tiers (<code>rubric.validate</code>, <code>run_examples</code>, <code>publishable</code>). Published versions are stored in <code>rubric_versions</code>; the previous one is archived, not deleted.</p>
+<p><strong>Eligibility is never part of the tier.</strong> It is shown separately and defaults to "Needs verification".</p>
+  </section>
+
+  <section id="controls" aria-labelledby="controls-h"><h2 id="controls-h">6. Controls</h2>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Controls, table 1 (Control) (table, scrolls sideways)">
+<table class="stack"><caption>Controls, table 1 (Control)</caption><thead><tr>
+<th scope="col">Control</th>
+<th scope="col">What it does</th>
+<th scope="col">Source</th>
+</tr></thead><tbody>
+<tr><td data-label="Control">No login for visitors</td><td data-label="What it does">The pages are public. There are no user accounts</td><td data-label="Source"><code>docs/PRD_v0.2.md</code></td></tr>
+<tr><td data-label="Control">Admin</td><td data-label="What it does">Admin endpoints need the <code>X-Admin-Token</code> header. If no token is set the admin is disabled. On a hosted database the token must be at least 32 characters or the admin is disabled. The comparison is constant-time</td><td data-label="Source"><code>main.py</code></td></tr>
+<tr><td data-label="Control">Access codes (optional)</td><td data-label="What it does">A code is a random token shown once. Only a keyed hash (HMAC-SHA-256 under a server secret) is stored. A code has an allowance, an expiry and can be revoked. Wrong guesses are throttled (20 failures per hour per address). One search at a time per code. The owner can turn the requirement off for the demo window; a code that is sent is still honoured</td><td data-label="Source"><code>backend/app/access.py</code>, <code>docs/ARCHITECTURE.md</code> DR-9</td></tr>
+<tr><td data-label="Control">Limits</td><td data-label="What it does">Built-in defaults: 3 runs per hour per visitor, 12 per day in total, 4 per day without a code, 15 model judgments per run, researcher lookups 20 per hour and 200 per day. <strong>Hosted values (owner's settings, reported by the project manager, 5 Dec 2026):</strong> open mode (no access code needed), 10 runs per day without a code, 12 per day in total, 100 runs per hour per visitor, 15 judgments per run, 16 judging workers, and one grader access code with 3 runs. When a limit is reached the page says which one and offers the recorded example; the public-cap message states the daily number from the setting and that the count restarts at 18:00 Central, and the messages say that additional searches can be requested through the ITOM 6216 course</td><td data-label="Source"><code>db.py</code> <code>DEFAULT_SETTINGS</code>, <code>main.py</code></td></tr>
+<tr><td data-label="Control">Budget stop</td><td data-label="What it does">The engine estimates each run's cost from reported token usage and refuses new runs when recorded spend plus reserved runs reaches the pilot budget (USD 12.00 as of 5 Dec 2026). It counts only runs in this database</td><td data-label="Source"><code>docs/ARCHITECTURE.md</code> DR-8</td></tr>
+<tr><td data-label="Control">Provider spending limit</td><td data-label="What it does">A hard monthly spending limit is set by the owner in the AI provider's console (set 4 Dec 2026; owner's statement, not seen by the architect), and the account is prepaid. The amounts are not published. The application budget is a second guard. The key belongs to the owner's personal provider account</td><td data-label="Source"></td></tr>
+<tr><td data-label="Control">Model key</td><td data-label="What it does">Read only from the server environment. Never sent to the page, never returned by the API, never written to the log</td><td data-label="Source"><code>adapters/claude.py</code></td></tr>
+<tr><td data-label="Control">Request size</td><td data-label="What it does">Public POST bodies are capped at 400,000 bytes (413 above; 411 if no length)</td><td data-label="Source"><code>main.py</code> <code>MAX_BODY_BYTES</code></td></tr>
+<tr><td data-label="Control">Per-address limits (status)</td><td data-label="What it does">The application reads the visitor's address from a fixed position in the hosting provider's proxy chain (<code>FORGE_TRUSTED_PROXY_HOPS</code>) and uses it only to compute a salted, shortened code for the hourly limit and for checking that a run belongs to the visitor who made it; the address itself is not stored. The release branch contains this logic and its instructions. <strong>The hosting setting that makes per-address limits reliable on Render has not yet been applied and verified on the hosted site (as of 5 Dec 2026); it applies after the owner's redeploy.</strong> Until it is verified, treat the per-address hourly limit as not reliable. The limits that bound the spend do not depend on addresses: the public daily cap, the overall daily cap, the budget stop and the provider's spending limit</td><td data-label="Source"><code>main.py</code> <code>client_ip</code>, <code>docs/ARCHITECTURE.md</code> (client address row)</td></tr>
+<tr><td data-label="Control">Not done in the code</td><td data-label="What it does">Security headers: the release branch adds nosniff, no-referrer, X-Frame-Options DENY and a Permissions-Policy on every response of the engine, no-store caching on private endpoints, and a <strong>report-only</strong> Content-Security-Policy (it blocks nothing and has no report endpoint). There is no HSTS from the application. These apply to the hosted engine after the owner's redeploy (as of 5 Dec 2026 the hosted engine did not yet send them), and not to the GitHub Pages copies, which GitHub serves. There is no lockout or delay for wrong admin tokens (the long random token is the protection). The rate limiters live in the server's memory: they reset on restart and are not shared between server processes (the demo runs one). The text typed by the public is not scanned for Restricted data. There is no encryption at rest beyond what the database host provides. Dependencies are not pinned (minimum versions only, no lock file), so the host builds the newest versions at deploy time</td><td data-label="Source"><code>docs/FACTS_FOR_TECHNICAL_PAGE.md</code> (engineer), <code>backend/requirements.txt</code></td></tr>
+<tr><td data-label="Control">CORS</td><td data-label="What it does">Cross-origin calls are allowed only for addresses listed in <code>FORGE_CORS_ORIGINS</code>; none if empty</td><td data-label="Source"><code>main.py</code></td></tr>
+<tr><td data-label="Control">No third-party requests from the pages</td><td data-label="What it does">See section 2</td><td data-label="Source"><code>public/signal/</code></td></tr>
+<tr><td data-label="Control">Output safety on pages</td><td data-label="What it does">Result text is inserted as text, not HTML; result links only open <code>https://www.grants.gov/</code> addresses; spreadsheet exports escape formula characters</td><td data-label="Source"><code>public/signal/app.js</code>, <code>exports.py</code></td></tr>
+<tr><td data-label="Control">Visitor address</td><td data-label="What it does">The address (read from the connection, or from a trusted proxy header only when <code>FORGE_TRUSTED_PROXY_HOPS</code> is set) is turned into the first 16 hexadecimal characters (64 bits) of SHA-256(address + server secret) and only that is stored, to count limits and to check that a run belongs to the visitor who made it. The raw address is not stored by the application. If no secret is set the code falls back to a fixed public string; the secret is set on the hosted engine (as of 5 Dec 2026)</td><td data-label="Source"><code>main.py</code> <code>visitor</code>, <code>client_ip</code>. The hosting provider's own request logs are outside this project's control</td></tr>
+<tr><td data-label="Control">Retention</td><td data-label="What it does">Runs are marked archived after 90 days when the administrator runs the retention action (<code>POST /api/admin/retention/run</code>). <strong>Archiving hides a run from the normal list; it does not delete it.</strong> No automatic deletion and no scheduled retention job were found in the code</td><td data-label="Source"><code>db.archive_older_than</code>. <strong>Not decided:</strong> deletion at teardown (section 11)</td></tr>
+<tr><td data-label="Control">What a run stores</td><td data-label="What it does">The research areas typed (up to 4,000 characters), the model name, rubric version, timing, token counts, matches, citations and failures. There is no researcher-profile table, but the typed text is stored as sent, and quoted fragments of it are stored in the match and citation records, for the retention period (so "the profile is never stored" would be wrong). An email recipient address typed by a user is stored in the log even though the system never sends email</td><td data-label="Source"><code>db.py</code>, <code>migrations.py</code></td></tr>
+</tbody></table></div>
+  </section>
+
+  <section id="claude-spend-and-spend-per-search" aria-labelledby="claude-spend-and-spend-per-search-h"><h2 id="claude-spend-and-spend-per-search-h">7. Claude spend and spend per search</h2>
+<p>These are measurements from 7 searches, not a price or a promise.</p>
+<p><strong>Terms used here.</strong> A *judgment* is one AI assessment of one announcement; a full search makes up to 15. *Tokens* are the small pieces of text the AI reads (input) and writes (output); the provider charges per million of each. A *reserved run* is a search the engine has set money aside for in advance (for an access code that has not been used up yet), so that spend cannot exceed the budget. *Prepaid credit* is money the owner has paid into the provider account in advance; the account cannot spend more than that credit and the monthly limit allow.</p>
+<p>All figures are <strong>estimates by the engine's own run log</strong>, from the token usage the AI provider reports for each call, on the hosted engine, dated <strong>5 Dec 2026</strong>, covering <strong>7 billed runs</strong>. The provider's console bill is the authoritative figure and the owner has not yet confirmed December spend there.</p>
+<p><strong>Measured cost per search.</strong></p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Claude spend and spend per search, table 1 (Measure) (table, scrolls sideways)">
+<table class="stack"><caption>Claude spend and spend per search, table 1 (Measure)</caption><thead><tr>
+<th scope="col">Measure</th>
+<th scope="col">Value (5 Dec 2026)</th>
+</tr></thead><tbody>
+<tr><td data-label="Measure">Full searches (15 judgments each)</td><td data-label="Value (5 Dec 2026)">6 runs, USD 0.446 to 0.506 each, mean about USD 0.47</td></tr>
+<tr><td data-label="Measure">Tokens per full search</td><td data-label="Value (5 Dec 2026)">about 19,000 to 27,000 in, 17,500 to 21,000 out</td></tr>
+<tr><td data-label="Measure">Share of cost that is output</td><td data-label="Value (5 Dec 2026)">about 80 to 85 percent</td></tr>
+<tr><td data-label="Measure">One small run</td><td data-label="Value (5 Dec 2026)">USD 0.044 (3,870 in, 1,431 out), because fewer candidates were judged</td></tr>
+<tr><td data-label="Measure">Highest cost per judgment observed</td><td data-label="Value (5 Dec 2026)">about USD 0.034</td></tr>
+<tr><td data-label="Measure">Engine time per search</td><td data-label="Value (5 Dec 2026)">19 to 29 seconds; about 42 seconds round trip including the data fetch</td></tr>
+<tr><td data-label="Measure">Price list used</td><td data-label="Value (5 Dec 2026)">USD 4 per million input tokens and USD 20 per million output tokens for <code>claude-opus-5-5</code> (list prices cached 3 Nov 2026; the owner confirms them in the console)</td></tr>
+<tr><td data-label="Measure">Variation between runs</td><td data-label="Value (5 Dec 2026)">one run varies by about 10 percent</td></tr>
+</tbody></table></div>
+<p><strong>What scaling looks like. Illustration only, not a price quote.</strong> The figures multiply one measured average (about USD 0.47 per full search, rounded up to 0.50) and assume the provider's prices and the answer length stay the same. Prices and token use can change, so treat them as a rough scale:</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Claude spend and spend per search, table 2 (Searches) (table, scrolls sideways)">
+<table class="stack"><caption>Claude spend and spend per search, table 2 (Searches)</caption><thead><tr>
+<th scope="col">Searches</th>
+<th scope="col">Estimated cost</th>
+</tr></thead><tbody>
+<tr><td data-label="Searches">1</td><td data-label="Estimated cost">about USD 0.50</td></tr>
+<tr><td data-label="Searches">10</td><td data-label="Estimated cost">about USD 5</td></tr>
+<tr><td data-label="Searches">100</td><td data-label="Estimated cost">about USD 50</td></tr>
+</tbody></table></div>
+<p><strong>What drives cost:</strong> the number of judgments per search (up to 15, setting <code>max_judgments</code>) and the length of each answer (output is the larger part of the price). <strong>What does not:</strong> finding and ranking opportunities (steps 0 to 2 in section 3) is plain code with no model call and no per-search charge.</p>
+<p><strong>How the engine measures spend.</strong> Each run's cost is the reported input and output tokens times the two configured prices. It excludes calls that were abandoned or failed, so it can slightly understate. It counts only runs in this database. For planning, the engine reserves an estimate of USD 0.035 per judgment (setting <code>estimated_cost_per_judgment_usd</code>, raised from the code default of 0.03 on 5 Dec 2026, so reservations cannot undercount; highest observed is about 0.034).</p>
+<p><strong>The layers that limit spend.</strong></p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Claude spend and spend per search, table 3 (Layer) (table, scrolls sideways)">
+<table class="stack"><caption>Claude spend and spend per search, table 3 (Layer)</caption><thead><tr>
+<th scope="col">Layer</th>
+<th scope="col">Built-in default</th>
+<th scope="col">Hosted value, 5 Dec 2026</th>
+</tr></thead><tbody>
+<tr><td data-label="Layer">Runs per hour per visitor address</td><td data-label="Built-in default">3</td><td data-label="Hosted value, 5 Dec 2026">100 (per-address limits are not yet reliable on the hosted site: see section 6)</td></tr>
+<tr><td data-label="Layer">Public runs per day (no access code)</td><td data-label="Built-in default">4</td><td data-label="Hosted value, 5 Dec 2026">10</td></tr>
+<tr><td data-label="Layer">All runs per day</td><td data-label="Built-in default">12</td><td data-label="Hosted value, 5 Dec 2026">12</td></tr>
+<tr><td data-label="Layer">Model judgments per run</td><td data-label="Built-in default">15</td><td data-label="Hosted value, 5 Dec 2026">15</td></tr>
+<tr><td data-label="Layer">Per-code allowance</td><td data-label="Built-in default">set when the owner creates a code</td><td data-label="Hosted value, 5 Dec 2026">not published</td></tr>
+<tr><td data-label="Layer">Application budget stop (estimated spend plus reserved runs)</td><td data-label="Built-in default">USD 9.00</td><td data-label="Hosted value, 5 Dec 2026">USD 12.00</td></tr>
+<tr><td data-label="Layer">Provider-side hard monthly limit</td><td data-label="Built-in default">not part of the engine</td><td data-label="Hosted value, 5 Dec 2026">set by the owner (amount not published)</td></tr>
+<tr><td data-label="Layer">Prepaid credit</td><td data-label="Built-in default">not part of the engine</td><td data-label="Hosted value, 5 Dec 2026">in place (balance not published)</td></tr>
+</tbody></table></div>
+<p><strong>Pilot spend to date.</strong> About USD 10 of a USD 20 pilot ceiling, estimated, not yet checked against the provider's usage page (5 Dec 2026). <strong>Update before grading.</strong></p>
+<p><strong>Unknown:</strong> real December spend in the provider console (not yet confirmed by the owner). Nothing in this section is an accuracy claim about the ratings.</p>
+  </section>
+
+  <section id="ai-specific-risks-and-mitigations" aria-labelledby="ai-specific-risks-and-mitigations-h"><h2 id="ai-specific-risks-and-mitigations-h">8. AI-specific risks and mitigations</h2>
+<div class="table-scroll" tabindex="0" role="region" aria-label="AI-specific risks and mitigations, table 1 (Risk) (table, scrolls sideways)">
+<table class="stack"><caption>AI-specific risks and mitigations, table 1 (Risk)</caption><thead><tr>
+<th scope="col">Risk</th>
+<th scope="col">Mitigation</th>
+<th scope="col">Residual</th>
+</tr></thead><tbody>
+<tr><td data-label="Risk">The model invents a fact or a quote</td><td data-label="Mitigation">Quote validator discards quotes not in the source; unsupported factors fall back to conservative values; the model never sets the tier</td><td data-label="Residual">A real quote can still be misread. The reviewer sees the quote and the source link</td></tr>
+<tr><td data-label="Risk">Prompt injection from notice text (a notice containing instructions)</td><td data-label="Mitigation">The model only returns structured values; the engine never executes anything from model output; the rubric rules and the tier are not visible to or set by the model; output is validated against a fixed schema; results are rendered as text</td><td data-label="Residual">The model could still be nudged into a wrong factor value. The reviewer checks the quote. Not tested with an adversarial notice: <strong>Unknown</strong></td></tr>
+<tr><td data-label="Risk">Prompt injection from the user's own typed text</td><td data-label="Mitigation">The typed text is treated as the researcher's evidence and quoted back from; it cannot change the rubric or limits</td><td data-label="Residual">Same as above</td></tr>
+<tr><td data-label="Risk">Over-reliance on the rating</td><td data-label="Mitigation">The rating is a screening result, labelled; a person confirms every High and Medium; eligibility is never assumed ("Needs verification"); fit is never a percentage; nothing is sent by the system</td><td data-label="Residual">Depends on users following the process</td></tr>
+<tr><td data-label="Risk">Missed opportunities (retrieval)</td><td data-label="Mitigation">Records with no shared word are skipped by design and counted; synonyms are not matched</td><td data-label="Residual">Not measured beyond one small check (section 9)</td></tr>
+<tr><td data-label="Risk">Spend</td><td data-label="Mitigation">Caps, budget stop, provider limit</td><td data-label="Residual">Provider limit unconfirmed</td></tr>
+<tr><td data-label="Risk">Restricted data entered by a user</td><td data-label="Mitigation">Warning on pages and in the notice</td><td data-label="Residual">Nothing in code detects it</td></tr>
+</tbody></table></div>
+<p>The human boundaries are written in <code>docs/SIGNAL_BOUNDARIES.md</code>: SIGNAL never sends, submits or commits anyone to anything; never invents a deadline, eligibility rule or award amount; a person owns every outward-facing message and every rating used for outreach.</p>
+  </section>
+
+  <section id="testing-and-evidence" aria-labelledby="testing-and-evidence-h"><h2 id="testing-and-evidence-h">9. Testing and evidence</h2>
+<p>Numbers below are exact, with the date and the source. Anything not listed was not measured.</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Testing and evidence, table 1 (Evidence) (table, scrolls sideways)">
+<table class="stack"><caption>Testing and evidence, table 1 (Evidence)</caption><thead><tr>
+<th scope="col">Evidence</th>
+<th scope="col">Result</th>
+<th scope="col">Date and source</th>
+</tr></thead><tbody>
+<tr><td data-label="Evidence">Automated tests (no network, no live model)</td><td data-label="Result">On the release branch (<code>451be7f</code>): 303 passed and 5 skipped on SQLite (the 5 are Postgres-only; run by the architect, 5 Dec 2026); 307 passed on Postgres 16 (reported by the engineer and project manager, 5 Dec 2026). About 300 tests in 19 files, fakes only. They do not cover the live model's accuracy, the pages in a browser, accessibility, load, or the hosted services</td><td data-label="Date and source">5 Dec 2026</td></tr>
+<tr><td data-label="Evidence">Retrieval check (no model)</td><td data-label="Result">On a frozen snapshot of 787 posted records and 6 labelled research-area queries (labels by one rater): mean recall@10 0.26 (old word overlap) to 0.75 (BM25); MRR 0.51 to 1.00. This shows BM25 ranks the rater's relevant records higher on those 6 queries. It does not show the model's ratings are right</td><td data-label="Date and source">25 Nov 2026, <code>scripts/retrieval_check.py</code>, <code>backend/README.md</code></td></tr>
+<tr><td data-label="Evidence">Repeatability (live, small)</td><td data-label="Result">One profile, 4 runs x 8 items at default effort: 7 of 8 items got the same tier every run; tiers that moved were adjacent, except one record at low effort that swung between Excluded, Conditional and Strong. The visible list changes between runs</td><td data-label="Date and source">25 Nov 2026, <code>scripts/repeatability.py</code>. One profile and 4 runs is too small to be significant</td></tr>
+<tr><td data-label="Evidence">Recorded run</td><td data-label="Result">One real run, 15 judgments, 21,479 input and 19,799 output tokens, estimated cost USD 0.4819</td><td data-label="Date and source"><code>docs/recorded-run/</code></td></tr>
+<tr><td data-label="Evidence">Parallel judging speed</td><td data-label="Result">5 judgments sequential 46.2 s versus 11.7 s on 5 workers (one measurement)</td><td data-label="Date and source">25 Nov 2026, <code>backend/README.md</code></td></tr>
+</tbody></table></div>
+<p><strong>Honest limits.</strong> There is <strong>no accuracy figure</strong>. The gold set's expected labels (<code>backend/evals/gold_set.json</code>) are blank, so the model's agreement with a human has never been scored. Ratings vary between runs of the same input. The retrieval check used one rater and 6 queries. The quote validator checks that a quote exists, not that it is relevant. No test used an adversarial notice. The quote pass rate is recorded per run in the log but no aggregate was computed for this document. Learning Mode is a planned roadmap item and is not built. (Design: <code>docs/LEARNING_MODE.md</code>.)</p>
+  </section>
+
+  <section id="accessibility-status" aria-labelledby="accessibility-status-h"><h2 id="accessibility-status-h">10. Accessibility status</h2>
+<p>The redesigned pages were scanned with axe-core 4.10.2 and Playwright by the architect session on the 25 Nov versions of the UX branches (0 violations on the pages checked); text is inserted as text, the system font stack is used, and focus states and skip links exist (<code>docs/UX_IMPROVEMENT_PLAN.md</code>). <strong>Not done:</strong> a screen-reader pass and a zoom/reflow pass by a person, and a re-scan of the currently deployed pages. The target is WCAG 2.1 AA; compliance is not claimed.</p>
+  </section>
+
+  <section id="operations" aria-labelledby="operations-h"><h2 id="operations-h">11. Operations</h2>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Operations, table 1 (Item) (table, scrolls sideways)">
+<table class="stack"><caption>Operations, table 1 (Item)</caption><thead><tr>
+<th scope="col">Item</th>
+<th scope="col">Status</th>
+</tr></thead><tbody>
+<tr><td data-label="Item">Hosting</td><td data-label="Status">Pages on GitHub Pages; engine on Render and database on Neon, deployed by the owner from branch <code>latest/main-2026-11-29</code>; <code>main</code> holds the owner's Nov 21 version (<code>docs/BRANCH_FLOW.md</code>)</td></tr>
+<tr><td data-label="Item">Cold start</td><td data-label="Status">The engine runs on Render's free plan, which spins down after idle; Render's own notice says the first request can be delayed by 50 seconds or more (as of 5 Dec 2026). Neon's free plan suspends idle connections; the engine reconnects (fix <code>2d6b311</code>)</td></tr>
+<tr><td data-label="Item">Backups</td><td data-label="Status">None are configured by this project. Whatever Neon's free plan provides applies; <strong>Unknown</strong> what that is. Do not rely on it</td></tr>
+<tr><td data-label="Item">Spend ceiling</td><td data-label="Status">USD 20 for the whole pilot (owner decision); the model is fixed for the pilot</td></tr>
+<tr><td data-label="Item">Teardown after grading</td><td data-label="Status">Planned for after grades are posted; the owner decides the plan and the steps are not yet written (5 Dec 2026). Architect's proposal: revoke access codes, remove the model key, export then delete the run log, suspend the Render service and the Neon project</td></tr>
+<tr><td data-label="Item">Owner and contact</td><td data-label="Status">The project owner (customer, administrator, system owner). Reviewers reach the owner through the ITOM 6216 course; no email address or link is published. The footer of each page shows only the copyright line ("© 2026–2030 Shazia Yaqub."). The Render, Neon and GitHub accounts are under the owner's SMU login; the AI provider key is under the owner's personal account (as of 5 Dec 2026)</td></tr>
+<tr><td data-label="Item">Refresh of Grants.gov data</td><td data-label="Status">Manual only: one ingest on 4 Dec 2026 through the admin endpoint; no schedule exists (section 3, step 0)</td></tr>
+</tbody></table></div>
+  </section>
+
+  <section id="links" aria-labelledby="links-h"><h2 id="links-h">12. Links</h2>
+<ul><li>Product requirements: <code>docs/PRD_v0.2.md</code> (amendments in section 14; Learning Mode is a planned roadmap item and is not built)</li><li>Architecture and decision records: <code>docs/ARCHITECTURE.md</code></li><li>Boundaries between AI and people: <code>docs/SIGNAL_BOUNDARIES.md</code></li><li>Engine source: <code>backend/app/</code>; rubric: <code>backend/rubrics/default.json</code>; tests: <code>backend/tests/</code></li><li>Branch and release rules: <code>docs/BRANCH_FLOW.md</code>; deployment checklist: <code>docs/DEV_SETUP_CHECKLIST.md</code></li><li>Learning Mode is a planned roadmap item and is not built. Design: <code>docs/LEARNING_MODE.md</code></li></ul>
+<p>The repository address is to be added by the owner (the repository is public).</p>
+  </section>
+ </div>
+</div>
+</main>
+<footer><div class="wrap"><p>FORGE SIGNAL &middot; capstone project, SMU Cox MS in AI in Business. Not an approved or endorsed university service, and not a replacement for university systems. <a href="about.html">About</a> &middot; <a href="technical.html">For reviewers</a></p><p class="copyright">&copy; 2026&ndash;2030 Shazia Yaqub.</p></div></footer>
+<script src="config.js"></script>
+<script src="app.js"></script>
+<script src="technical.js"></script>
+</body>
+</html>

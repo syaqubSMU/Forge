@@ -103,6 +103,10 @@ def plain_setting(v):
     return v if PLAIN_SETTING.fullmatch(v) else "(set, unusual value)"
 
 
+CSP_REPORT_ONLY = ("default-src 'self'; img-src 'self' data:; media-src 'self'; connect-src 'self'; "
+                   "frame-ancestors 'none'; base-uri 'none'; form-action 'self'; object-src 'none'")
+
+
 def create_app(db_path: str = None, lister=None, detailer=None, openalex_client=None) -> FastAPI:
     """lister/detailer override the live source functions; tests inject fakes so no test hits the network."""
     app = FastAPI(title="FORGE SIGNAL API", version="0.2-skeleton", docs_url=None, redoc_url=None)
@@ -129,6 +133,22 @@ def create_app(db_path: str = None, lister=None, detailer=None, openalex_client=
             if n is None or not n.isdigit() or int(n) > MAX_BODY_BYTES:
                 return Response("request too large or missing its length", status_code=413 if n else 411)
         return await call_next(request)
+
+    # Browser protections, set here so they hold on any host. CSP is REPORT-ONLY (nothing blocked, no reporting
+    # endpoint, so no public write surface); enforcing it is a separate later decision after a clean browser pass.
+    @app.middleware("http")
+    async def security_headers(request: Request, call_next):
+        response = await call_next(request)
+        h = response.headers
+        h["X-Content-Type-Options"] = "nosniff"
+        h["Referrer-Policy"] = "no-referrer"
+        h["X-Frame-Options"] = "DENY"
+        h["Permissions-Policy"] = "camera=(), microphone=(), geolocation=(), payment=()"
+        h["Content-Security-Policy-Report-Only"] = CSP_REPORT_ONLY
+        path = request.url.path
+        if path.startswith(("/api/admin", "/api/runs", "/api/access", "/api/pi")):
+            h["Cache-Control"] = "no-store"
+        return response
 
     def client_ip(request: Request) -> str:
         """The socket peer, unless the server sits behind N trusted proxies (FORGE_TRUSTED_PROXY_HOPS=N). Then the
@@ -526,6 +546,7 @@ def create_app(db_path: str = None, lister=None, detailer=None, openalex_client=
         return {"database": "postgres" if db.pg else ("memory" if db.target == ":memory:" else "sqlite file"),
                 "schema_version": db.schema_version(),
                 "admin_token_set": bool(os.environ.get("ADMIN_TOKEN")), "salt_set": bool(os.environ.get("FORGE_SALT")),
+                "salt_missing": bool(db.pg and not os.environ.get("FORGE_SALT")),   # hosted Postgres on the public default salt
                 "model_key_variable": key_var,                      # the variable's NAME, never its value
                 "active_model": db.settings()["active_model"],
                 "model": plain_setting(os.environ.get("FORGE_MODEL", "claude-opus-5-5")),

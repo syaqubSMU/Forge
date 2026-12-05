@@ -194,7 +194,7 @@ All figures are **estimates by the engine's own run log**, from the token usage 
 | Provider-side hard monthly limit | not part of the engine | set by the owner (amount not published) |
 | Prepaid credit | not part of the engine | in place (balance not published) |
 
-**Pilot spend to date.** About USD 10 of a USD 20 pilot ceiling as of 5 Dec 2026 (estimate). **Update before grading.**
+**Pilot spend to date.** About USD 10 of a USD 20 pilot ceiling, estimated, not yet checked against the provider's usage page (5 Dec 2026). **Update before grading.**
 
 **Unknown:** real December spend in the provider console (not yet confirmed by the owner). Nothing in this section is an accuracy claim about the ratings.
 

@@ -11,4 +11,4 @@ Prepared by the web content editor, 5 Dec 2026. Nothing here is merged; the vide
 
 Tested with the old MP4 and poster as stand-ins and the draft `.vtt`: on all 7 pages, no `/api` calls, axe 0 at 320 and 1280 px, no console errors; the video is paused on load, has controls, and one captions track showing. The only forbidden-word hits are "percentage" in "never a percentage" and "accuracy" in "No accuracy has been measured" (denials).
 
-Re-cut 5 Dec: about 30 seconds, 5 scenes, 76 spoken words; the text version has five lines. No email address or contact line appears anywhere in the block.
+Vision-video cut 5 Dec: about 30 seconds, 4 scenes, 74 spoken words; the text version has four lines. No email address or contact line appears anywhere in the block.

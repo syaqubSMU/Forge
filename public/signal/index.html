@@ -3,76 +3,86 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>FORGE SIGNAL — Federal Grant Discovery for University Research Teams</title>
-<meta name="description" content="FORGE SIGNAL helps university researchers and research administrators discover, filter and save federal funding opportunities in one place.">
-<link rel="icon" href="assets/logo-dark.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=5">
+<title>FORGE SIGNAL | Find funding that fits your research</title>
+<meta name="description" content="FORGE SIGNAL finds funding opportunities that fit a researcher or project, and shows the sentence in each announcement that every rating rests on.">
+<link rel="icon" href="assets/forge-signal-icon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/sora-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="app.css">
 </head>
-<body>
+<body data-page="home" class="home">
 <a class="skip" href="#main">Skip to main content</a>
-<header class="nav"><div class="wrap">
- <a class="brand" href="index.html" aria-label="FORGE SIGNAL home"><svg width="30" height="26" viewBox="0 0 30 26" aria-hidden="true" fill="none" stroke="#F28C28" stroke-width="2.4" stroke-linecap="round"><path d="M7 11a11 11 0 0 1 16 0"/><path d="M10.5 15a6 6 0 0 1 9 0"/><circle cx="15" cy="20" r="2" fill="#F28C28" stroke="none"/></svg><span>FORGE<small>SIGNAL</small></span></a>
- <nav aria-label="Main"><ul><li><a href="index.html" aria-current="page">Home</a></li><li><a href="#explorer">Try it</a></li><li><a href="about.html">About SIGNAL</a></li></ul></nav>
+<header class="site-header"><div class="wrap">
+ <a class="brand" href="index.html"><img src="assets/forge-signal-logo.svg" alt="FORGE SIGNAL home" width="140" height="34"></a>
+ <nav class="mainnav" aria-label="Main"><ul>
+  <li><a href="match.html">Find funding</a></li>
+  <li data-run-link hidden><a href="results.html">Results</a></li>
+  <li><a href="about.html">About</a></li>
+ </ul></nav>
+ <span class="status-chip" id="sys-status">Federal pilot</span>
 </div></header>
-
 <main id="main">
-<section class="hero">
- <div class="wrap hero-grid">
-  <div class="hero-text">
-   <p class="eyebrow">Grant discovery, simplified</p>
-   <h1>Find the right funding signal.</h1>
-   <p class="lead">FORGE SIGNAL gives university researchers and research administrators one searchable view of selected official U.S. federal funding opportunities, with clear sources and no login required.</p>
-   <div class="btns"><a class="btn" href="about.html">Learn More About SIGNAL →</a><a class="btn ghost" href="#explorer">Try the Explorer</a></div>
-  </div>
-  <figure class="hero-video">
-   <video id="hv" autoplay muted loop playsinline preload="auto" poster="assets/poster.jpg?v=5" aria-label="FORGE SIGNAL explainer video: too many opportunities, discover and match, FORGE SIGNAL"><source src="assets/forge-signal-explainer.mp4?v=5" type="video/mp4"></video>
-   <button class="vctl" id="vb" type="button" aria-pressed="false">Pause video</button>
-  </figure>
- </div>
-</section>
 
-<section class="band"><div class="wrap">
- <h2>The problem: too many opportunities, too little time</h2>
- <div class="cards">
-  <div class="card"><h3>Scattered announcements</h3><p>Solicitations, deadlines and guidelines live across sponsor portals, PDFs and spreadsheets.</p></div>
-  <div class="card"><h3>Hard to scan</h3><p>Teams need to filter by sponsor, status and deadline without opening dozens of tabs.</p></div>
-  <div class="card"><h3>Easy to lose</h3><p>Promising opportunities get forgotten. SIGNAL lets you save a shortlist right in your browser.</p></div>
+<section class="home-hero" aria-labelledby="home-h"><div class="wrap">
+ <h1 class="display" id="home-h">Find funding that fits your research.</h1>
+ <div class="hero-foot">
+  <p class="lead">Describe a researcher, a project or a topic. SIGNAL reads current funding announcements, rates how well each one fits, and shows the exact sentence every rating rests on, so you can check it before you act.</p>
+  <div class="hero-act">
+   <a class="btn lg" href="match.html">Find funding</a>
+   <a class="textlink" href="results.html" data-recorded>Explore an example</a>
+  </div>
  </div>
+ <p class="scope">Current pilot: federal opportunities from Grants.gov. State and foundation sources are not yet searchable.</p>
 </div></section>
 
-<section id="explorer"><div class="wrap">
- <h2>Signal Explorer</h2>
- <p class="note"><strong>Illustrative demo.</strong> The records below are fictional SAMPLE data created for this class project. They are not real funding opportunities. Always verify requirements in the sponsor announcement.</p>
- <div class="xf" style="margin-top:16px">
-  <div class="tabs" role="group" aria-label="View">
-   <button class="tab" type="button" data-view="discover" aria-pressed="true">Discover</button>
-   <button class="tab" type="button" data-view="saved" aria-pressed="false">Saved (<span id="savedN">0</span>)</button>
-  </div>
-  <div id="filters" class="tools">
-   <div class="q"><label for="q">Search</label><input id="q" type="search" placeholder="Search research topics, sponsors, or opportunity numbers"></div>
-   <div><label for="sp">Sponsor</label><select id="sp"><option value="">All sponsors</option></select></div>
-   <div><label for="st">Status</label><select id="st"><option value="">All statuses</option><option value="open">Open / verify</option><option value="forecasted">Forecasted</option></select></div>
-   <div><label for="lt">Minimum lead time</label><select id="lt"><option value="30">30 days (default)</option><option value="0">None</option><option value="60">60 days</option><option value="90">90 days</option></select></div>
-  </div>
-  <div id="chips" class="chips" aria-label="Active filters"></div>
-  <p id="count" class="meta" aria-live="polite"></p>
-  <div id="results"></div>
- </div>
+<section class="home-funnel" aria-labelledby="how-h"><div class="wrap">
+ <header class="funnel-head">
+  <h2 id="how-h">From a research description to a short list you can defend</h2>
+  <p class="hint" id="funnel-src" hidden>Figures from the recorded example search.</p>
+ </header>
+ <ol class="funnel">
+  <li><span class="fig" data-k="opportunities_listed"></span><h3>Announcements read</h3><p>Current federal funding announcements, taken from the public Grants.gov API.</p></li>
+  <li><span class="fig" data-k="in_horizon"></span><h3>In your deadline window</h3><p>Only announcements that close within the months you choose stay in the search.</p></li>
+  <li><span class="fig" data-k="judged"></span><h3>Read in full</h3><p>The closest ones are read in full. Each gets a fit rating from a published rubric, a separate eligibility call, and the quoted sentences behind both.</p></li>
+  <li><span class="fig" data-k="rated"></span><h3>Rated for you</h3><p>Your short list, with sponsor and internal deadlines on one agenda and an alert draft that a person reviews.</p></li>
+ </ol>
 </div></section>
+
+<section class="home-section" aria-labelledby="spec-h"><div class="wrap">
+ <h2 id="spec-h">Every rating shows the sentence it rests on</h2>
+ <figure class="specimen loading" id="homecard" aria-live="polite">Loading a recorded result&hellip;</figure>
+</div></section>
+
+<section class="home-section" aria-labelledby="trust-h"><div class="wrap split">
+ <header>
+  <h2 id="trust-h">What you can rely on</h2>
+  <p>SIGNAL is a screening aid for research development staff. The sponsor&rsquo;s announcement stays the authority, and a person makes every decision.</p>
+  <p><a href="about.html">Read the methodology</a></p>
+ </header>
+ <dl class="principles">
+  <div><dt>Official sources</dt><dd>Opportunities come from the public Grants.gov API, with the date they were retrieved shown on every result. <a href="about.html#how">How a search works</a></dd></div>
+  <div><dt>Evidence for every rating</dt><dd>Each rating quotes the sentence it rests on and links to the sponsor page, or says plainly that no support was found. <a href="about.html#trust">How evidence is checked</a></dd></div>
+  <div><dt>Eligibility is never guessed</dt><dd>When an announcement does not say who may apply, the result reads &ldquo;Needs verification&rdquo;, even when the fit is high. <a href="results.html" data-recorded>See it in the recorded example</a></dd></div>
+  <div><dt>People decide</dt><dd>Ratings are calculated in code from a fixed rubric, not chosen by the model. Nothing is sent or submitted by the system. <a href="about.html#rating">How fit is rated</a></dd></div>
+ </dl>
+</div></section>
+
 </main>
-
-<footer><div class="wrap">
- <div class="xdesc"><strong>X-Factor: Signal Explorer.</strong> Search sample funding opportunities, filter by sponsor, status and minimum lead time, and save a shortlist that persists in your browser. It previews SIGNAL's discover, filter and save workflow.</div>
- <p>© 2026 FORGE SIGNAL · Class project (SMU Cox MS in AI in Business). Not a real product; sample data only. <a href="about.html">About SIGNAL</a></p>
+<footer class="site-footer" data-variant="full"><div class="wrap">
+  <div class="sf-top">
+   <div class="sf-brand"><img class="logo" src="assets/forge-signal-logo-on-dark.svg" alt="FORGE SIGNAL" width="140" height="34"><p>FORGE SIGNAL &middot; capstone project, SMU Cox MS in AI in Business. Not an approved or endorsed university service, and not a replacement for university systems.</p></div>
+   <nav class="sf-nav" aria-label="Footer">
+    <div><h2>Explore</h2><ul><li><a href="match.html">Find funding</a></li><li><a href="results.html" data-recorded>Recorded example</a></li></ul></div>
+    <div><h2>Resources</h2><ul><li><a href="about.html#how">How it works</a></li><li><a href="about.html#rating">Methodology</a></li><li><a href="about.html#what">Funding sources</a></li><li><a href="technical.html">Technical documentation</a></li></ul></div>
+    <div><h2>Information</h2><ul><li><a href="about.html#built">About SIGNAL</a></li><li><a href="about.html#data">Privacy and data</a></li><li><a href="about.html#limits">Pilot limitations</a></li></ul></div>
+   </nav>
+  </div>
+  <div class="sf-sign"><img src="assets/forge-signal-logo-stacked-on-dark.svg" alt="" width="1100" height="640"><p class="sf-tag"><span>Research intelligence.</span> <span>Connecting opportunities.</span> <span>Grounded in evidence.</span></p></div>
+  <div class="sf-util">
+   <p>FORGE SIGNAL &middot; Federal funding &middot; Pilot release</p>
+   <p>&copy; 2026&ndash;2030 Shazia Yaqub.</p>
+  </div>
 </div></footer>
-<script>
-var v=document.getElementById("hv"),b=document.getElementById("vb");
-v.muted=true;var p=v.play();if(p&&p.catch)p.catch(function(){});
-b.onclick=function(){if(v.paused){v.play();b.textContent="Pause video";b.setAttribute("aria-pressed","false");}else{v.pause();b.textContent="Play video";b.setAttribute("aria-pressed","true");}};
-</script>
-<script src="explorer.js?v=5"></script>
-<script src="chat.js?v=5"></script>
+<script src="config.js"></script>
+<script src="app.js"></script>
 </body>
 </html>

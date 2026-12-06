@@ -1,0 +1,182 @@
+[
+ {
+  "id": "home",
+  "viewport": "1920",
+  "status": 200,
+  "file": "1920/home.png"
+ },
+ {
+  "id": "results-recorded",
+  "viewport": "1920",
+  "status": 200,
+  "file": "1920/results-recorded.png"
+ },
+ {
+  "id": "about",
+  "viewport": "1920",
+  "status": 200,
+  "file": "1920/about.png"
+ },
+ {
+  "id": "admin",
+  "viewport": "1920",
+  "status": 200,
+  "file": "1920/admin.png"
+ },
+ {
+  "id": "technical",
+  "viewport": "1920",
+  "status": 200,
+  "file": "1920/technical.png"
+ },
+ {
+  "id": "home",
+  "viewport": "1440",
+  "status": 200,
+  "file": "1440/home.png"
+ },
+ {
+  "id": "results-recorded",
+  "viewport": "1440",
+  "status": 200,
+  "file": "1440/results-recorded.png"
+ },
+ {
+  "id": "about",
+  "viewport": "1440",
+  "status": 200,
+  "file": "1440/about.png"
+ },
+ {
+  "id": "admin",
+  "viewport": "1440",
+  "status": 200,
+  "file": "1440/admin.png"
+ },
+ {
+  "id": "technical",
+  "viewport": "1440",
+  "status": 200,
+  "file": "1440/technical.png"
+ },
+ {
+  "id": "home",
+  "viewport": "1280",
+  "status": 200,
+  "file": "1280/home.png"
+ },
+ {
+  "id": "results-recorded",
+  "viewport": "1280",
+  "status": 200,
+  "file": "1280/results-recorded.png"
+ },
+ {
+  "id": "about",
+  "viewport": "1280",
+  "status": 200,
+  "file": "1280/about.png"
+ },
+ {
+  "id": "admin",
+  "viewport": "1280",
+  "status": 200,
+  "file": "1280/admin.png"
+ },
+ {
+  "id": "technical",
+  "viewport": "1280",
+  "status": 200,
+  "file": "1280/technical.png"
+ },
+ {
+  "id": "home",
+  "viewport": "768",
+  "status": 200,
+  "file": "768/home.png"
+ },
+ {
+  "id": "results-recorded",
+  "viewport": "768",
+  "status": 200,
+  "file": "768/results-recorded.png"
+ },
+ {
+  "id": "about",
+  "viewport": "768",
+  "status": 200,
+  "file": "768/about.png"
+ },
+ {
+  "id": "admin",
+  "viewport": "768",
+  "status": 200,
+  "file": "768/admin.png"
+ },
+ {
+  "id": "technical",
+  "viewport": "768",
+  "status": 200,
+  "file": "768/technical.png"
+ },
+ {
+  "id": "home",
+  "viewport": "390",
+  "status": 200,
+  "file": "390/home.png"
+ },
+ {
+  "id": "results-recorded",
+  "viewport": "390",
+  "status": 200,
+  "file": "390/results-recorded.png"
+ },
+ {
+  "id": "about",
+  "viewport": "390",
+  "status": 200,
+  "file": "390/about.png"
+ },
+ {
+  "id": "admin",
+  "viewport": "390",
+  "status": 200,
+  "file": "390/admin.png"
+ },
+ {
+  "id": "technical",
+  "viewport": "390",
+  "status": 200,
+  "file": "390/technical.png"
+ },
+ {
+  "id": "home",
+  "viewport": "320",
+  "status": 200,
+  "file": "320/home.png"
+ },
+ {
+  "id": "results-recorded",
+  "viewport": "320",
+  "status": 200,
+  "file": "320/results-recorded.png"
+ },
+ {
+  "id": "about",
+  "viewport": "320",
+  "status": 200,
+  "file": "320/about.png"
+ },
+ {
+  "id": "admin",
+  "viewport": "320",
+  "status": 200,
+  "file": "320/admin.png"
+ },
+ {
+  "id": "technical",
+  "viewport": "320",
+  "status": 200,
+  "file": "320/technical.png"
+ }
+]

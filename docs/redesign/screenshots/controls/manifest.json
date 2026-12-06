@@ -1,0 +1,38 @@
+[
+ {
+  "id": "match-researcher",
+  "viewport": "1440",
+  "status": 200,
+  "file": "1440/match-researcher.png"
+ },
+ {
+  "id": "match-advanced",
+  "viewport": "1440",
+  "status": 200,
+  "file": "1440/match-advanced.png"
+ },
+ {
+  "id": "match-validation",
+  "viewport": "1440",
+  "status": 200,
+  "file": "1440/match-validation.png"
+ },
+ {
+  "id": "match-researcher",
+  "viewport": "390",
+  "status": 200,
+  "file": "390/match-researcher.png"
+ },
+ {
+  "id": "match-advanced",
+  "viewport": "390",
+  "status": 200,
+  "file": "390/match-advanced.png"
+ },
+ {
+  "id": "match-validation",
+  "viewport": "390",
+  "status": 200,
+  "file": "390/match-validation.png"
+ }
+]

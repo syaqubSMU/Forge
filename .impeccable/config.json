@@ -1,0 +1,59 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "inter",
+        "createdAt": "2026-12-06T08:53:58.462Z",
+        "reason": "user confirmed: chose 'Self-host Inter + Sora' when asked; the brief also names Inter + Sora"
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "public/signal/admin/index.html"
+        ],
+        "createdAt": "2026-12-06T08:53:58.509Z",
+        "reason": "false positive: detector could not resolve app.css through <base href='../'>; real sizes are h1 32px, h2 20px, body 15px"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "public/signal/about.html"
+        ],
+        "createdAt": "2026-12-06T08:54:03.631Z",
+        "reason": "false positive: only hits are .table-wrap wrappers whose th/td carry 12-16px padding"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "public/signal/technical.html"
+        ],
+        "createdAt": "2026-12-06T08:54:03.649Z",
+        "reason": "false positive: only hits are .table-scroll wrappers whose cells are padded"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "docs/brand/brand-kit.html"
+        ],
+        "createdAt": "2026-12-06T09:18:56.544Z",
+        "reason": "intentional: the .crop strip bleeds an oversized, aria-hidden logo past its top rule as a presentation device (requested from the cosmos.so references); its only text is inset 16-32px"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "public/signal/index.html"
+        ],
+        "createdAt": "2026-12-06T15:58:33.989Z",
+        "reason": "Funnel columns: the first column has no border or fill and aligns to the page text edge; later columns are inset 20px from their divider rule."
+      }
+    ]
+  }
+}

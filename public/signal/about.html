@@ -3,84 +3,187 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>About SIGNAL — Scope, Sources and Roadmap | FORGE SIGNAL</title>
-<meta name="description" content="What FORGE SIGNAL v0.1 does, the data it uses, what it deliberately leaves out, and how it will be validated.">
-<link rel="icon" href="assets/logo-dark.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=5">
+<title>About | FORGE SIGNAL</title>
+<meta name="description" content="What FORGE SIGNAL does and how: how it retrieves funding opportunities, rates fit, validates evidence and keeps people in charge of every decision.">
+<link rel="icon" href="assets/forge-signal-icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="app.css">
 </head>
-<body>
+<body data-page="about">
 <a class="skip" href="#main">Skip to main content</a>
-<header class="nav"><div class="wrap">
- <a class="brand" href="index.html" aria-label="FORGE SIGNAL home"><svg width="30" height="26" viewBox="0 0 30 26" aria-hidden="true" fill="none" stroke="#F28C28" stroke-width="2.4" stroke-linecap="round"><path d="M7 11a11 11 0 0 1 16 0"/><path d="M10.5 15a6 6 0 0 1 9 0"/><circle cx="15" cy="20" r="2" fill="#F28C28" stroke="none"/></svg><span>FORGE<small>SIGNAL</small></span></a>
- <nav aria-label="Main"><ul><li><a href="index.html">Home</a></li><li><a href="index.html#explorer">Try it</a></li><li><a href="about.html" aria-current="page">About SIGNAL</a></li></ul></nav>
+<header class="site-header"><div class="wrap">
+ <a class="brand" href="index.html"><img src="assets/forge-signal-logo.svg" alt="FORGE SIGNAL home" width="140" height="34"></a>
+ <nav class="mainnav" aria-label="Main"><ul>
+  <li><a href="match.html">Find funding</a></li>
+  <li data-run-link hidden><a href="results.html">Results</a></li>
+  <li><a href="about.html" aria-current="page">About</a></li>
+ </ul></nav>
+ <span class="status-chip" id="sys-status">Federal pilot</span>
 </div></header>
 <main id="main">
-<section class="hero">
- <div class="wrap">
-  <div class="hero-text">
-   <p class="eyebrow">About the project</p>
-   <h1 style="max-width:20ch">What FORGE SIGNAL is, and what it is not</h1>
-   <p class="lead">A lightweight, public grant discovery application for university research teams, built on clear sources, honest coverage and no invented data.</p>
-   <div class="btns"><a class="btn" href="index.html#explorer">Try the Explorer</a><a class="btn ghost" href="index.html">← Back to home</a></div>
-  </div>
+<div class="wrap">
+<div class="page-head doc-head">
+ <div class="doc-intro">
+  <h1>About SIGNAL</h1>
+  <p class="prov">Last reviewed 6 December 2026</p>
+  <p class="lead">What SIGNAL does, how a search works, and the method behind every rating. Written for research development staff and reviewers.</p>
  </div>
+ <img class="head-art" src="assets/illustrations/file-search.svg" alt="" width="360" height="220">
+</div>
+
+<div class="doc">
+<nav aria-label="On this page"><ol>
+ <li><a href="#what">What it does</a></li>
+ <li><a href="#how">How a search works</a></li>
+ <li><span class="grp" id="grp-m">Methodology</span><ol aria-labelledby="grp-m">
+  <li><a href="#rating">How fit is rated</a></li>
+  <li><a href="#trust">Evidence and eligibility</a></li>
+  <li><a href="#people">What people decide</a></li>
+  <li><a href="#limits">Limits</a></li>
+ </ol></li>
+ <li><a href="#data">Data and privacy</a></li>
+ <li><a href="#built">Pilot status</a></li>
+ <li><a href="#docs">Documentation</a></li>
+</ol></nav>
+
+<article>
+<section id="what" aria-labelledby="what-h">
+ <h2 id="what-h">What it does</h2>
+ <p>SIGNAL helps a research development office find funding opportunities that fit a researcher, a project or a topic. It reads current federal funding announcements, rates how well each fits what you described, and shows the sentence each rating rests on, so a person can check it in seconds and decide what to pursue.</p>
+ <p>It is built for research development professionals, research administrators and researchers. It is a screening aid: the sponsor&rsquo;s announcement stays the authority.</p>
+ <dl class="kv mt2">
+  <dt>Searched today</dt><dd>Federal opportunities from the public Grants.gov API</dd>
+  <dt>Not yet searchable</dt><dd>State and foundation sources. They are planned and will use the same evidence checks.</dd>
+ </dl>
 </section>
 
-<section><div class="wrap">
- <p style="font-size:1.15rem;max-width:68ch">FORGE SIGNAL v0.1 is a lightweight, public grant discovery application for university research teams. It indexes a limited, clearly disclosed set of U.S. federal funding opportunity records, makes them searchable and filterable, shows normalized details with links to the official announcement, and lets users save a shortlist in their browser. Its value is a fast, reliable discovery experience backed by clear provenance and freshness information.</p>
-</div></section>
+<section id="how" aria-labelledby="how-h">
+ <div class="sec-head"><div>
+  <h2 id="how-h">How a search works</h2>
+  <p>Retrieval, ranking, validation, rating and dates are ordinary code. The AI model does one job: it reads a shortlisted announcement and reports observations with quotes. People make the decisions.</p>
+ </div><img class="sec-art" src="assets/illustrations/user-flow.svg" alt="" width="200" height="130" loading="lazy"></div>
+ <ol class="pipeline" aria-label="Search pipeline">
+  <li class="code"><span class="who">Code</span><strong>Retrieve</strong>Public Grants.gov records, from a stored copy refreshed by the administrator.</li>
+  <li class="code"><span class="who">Code</span><strong>Shortlist</strong>Narrowed to your deadline window and ranked by terms shared with your entries. This limits cost; it is not a fit judgment.</li>
+  <li class="ai"><span class="who">AI model</span><strong>Assess</strong>Reads each shortlisted announcement and reports factor values, an eligibility call and exact quotes.</li>
+  <li class="code"><span class="who">Code</span><strong>Validate</strong>Every quote is matched against its source. Quotes that are not found are discarded.</li>
+  <li class="code"><span class="who">Code</span><strong>Rate</strong>The fit word is calculated from the published rubric. Deadlines are computed, never estimated.</li>
+  <li class="person"><span class="who">Person</span><strong>Review</strong>Checks eligibility on the sponsor page, decides what to pursue, and owns every message.</li>
+ </ol>
+</section>
 
-<section class="band"><div class="wrap">
- <h2>Who it serves</h2>
- <div class="cards">
-  <div class="card"><h3>Research administrators</h3><p>Find opportunities to share with faculty using broad search, sponsor filters, deadlines and official links.</p></div>
-  <div class="card"><h3>Faculty researchers</h3><p>Discover opportunities by topic with readable details and a saved list.</p></div>
-  <div class="card"><h3>Department administrators</h3><p>Track upcoming deadlines and revisit a chosen shortlist.</p></div>
-  <div class="card"><h3>Research development staff</h3><p>Scan across sponsors and disciplines with multiple filters and visible provenance.</p></div>
- </div>
-</div></section>
+<section id="rating" aria-labelledby="rating-h">
+ <h2 id="rating-h">How fit is rated</h2>
+ <p>The model never picks the rating. It reports observations, each with a quote, and a fixed rubric turns them into a fit word. Every result shows the rule that fired. Fit is never shown as a percentage or a chance of winning.</p>
+ <div class="table-wrap mt2" tabindex="0" role="region" aria-label="Rubric tiers"><table>
+  <caption class="sr">Rubric tiers</caption>
+  <thead><tr><th scope="col">What the sources show</th><th scope="col">Rubric tier</th><th scope="col">Shown as</th></tr></thead>
+  <tbody>
+   <tr><td>The established science is central and nothing needs to change</td><td>Direct</td><td><span class="fit high"><span class="meter" aria-hidden="true"><i></i><i></i><i></i></span>High</span></td></tr>
+   <tr><td>Central, but needs sponsor-specific framing, or the researcher cannot lead</td><td>Very strong</td><td><span class="fit high"><span class="meter" aria-hidden="true"><i></i><i></i><i></i></span>High</span></td></tr>
+   <tr><td>Partial overlap, or depends on a partner or an application bridge</td><td>Strong</td><td><span class="fit medium"><span class="meter" aria-hidden="true"><i></i><i></i><i></i></span>Medium</span></td></tr>
+   <tr><td>Scientifically adjacent, or a positioning rule is not met</td><td>Conditional</td><td><span class="fit low"><span class="meter" aria-hidden="true"><i></i><i></i><i></i></span>Low</span></td></tr>
+   <tr><td>No real overlap, a stretch, or a stated restriction rules it out</td><td>Excluded</td><td><span class="fit excluded">Excluded</span></td></tr>
+  </tbody>
+ </table></div>
+ <p>An administrator can review and publish a new rubric version. Each search records the version it used.</p>
+</section>
 
-<section><div class="wrap">
- <h2>Core capabilities in v0.1</h2>
- <ul class="lists">
-  <li><strong>Discover and search:</strong> by title, synopsis, sponsor, opportunity number and program metadata.</li>
-  <li><strong>Filter:</strong> sponsor, research area, status, funding instrument and deadline, with a default 30-day minimum lead time users can change or remove.</li>
-  <li><strong>Inspect:</strong> structured details with unknown fields shown as "Not specified", plus a prominent link to the official announcement.</li>
-  <li><strong>Save:</strong> save and remove opportunities with no account. Saves live in the browser's local storage, so they are specific to that browser and device.</li>
+<section id="trust" aria-labelledby="trust-h">
+ <div class="sec-head"><div>
+  <h2 id="trust-h">Evidence and eligibility</h2>
+  <p>Every rating has to point at the sponsor&rsquo;s own words.</p>
+ </div><img class="sec-art" src="assets/illustrations/detailed-answer.svg" alt="" width="200" height="130" loading="lazy"></div>
+ <ul class="plain">
+  <li><strong>Every claim has a citation.</strong> Each rating carries the quote, the official source link and the date the record was retrieved. With no support, the result says &ldquo;No explicit support found in the provided sources.&rdquo;</li>
+  <li><strong>Unsupported quotes cannot raise a rating.</strong> A quote that is not in its source is discarded and the observation falls back to its cautious value.</li>
+  <li><strong>Eligibility is separate from fit.</strong> It is Eligible, Not eligible or Needs verification. If the announcement is silent, it is Needs verification, never a guess. A High fit can still need verification.</li>
+  <li><strong>Dates are code.</strong> Sponsor deadlines come from the record; internal deadlines are counted back by a fixed number of days. A missing date stays &ldquo;Not stated&rdquo;.</li>
  </ul>
- <h2 style="margin-top:36px">Trust and data integrity</h2>
- <ul class="lists">
-  <li>Primary source is the public Grants.gov opportunity API, called from the server, never from the browser.</li>
-  <li>Every record carries its source system, source ID, source link and last-verified time, or an explicit missing state.</li>
-  <li>SIGNAL never invents a deadline, award amount, eligibility or status. Missing values stay visibly missing.</li>
-  <li>A failed sync never overwrites valid cached data, and the last successful refresh time is always shown.</li>
+ <p>In the interface, a coral rule beside a quote means the sentence was found word for word in the announcement. A grey rule marks text from your own entries, which is never counted as support from the sponsor.</p>
+</section>
+
+<section id="people" aria-labelledby="people-h">
+ <div class="sec-head"><div>
+  <h2 id="people-h">What people decide</h2>
+  <p>The model reads and quotes. People judge, decide and send.</p>
+ </div><img class="sec-art" src="assets/illustrations/reviewing-design.svg" alt="" width="200" height="130" loading="lazy"></div>
+ <div class="table-wrap" tabindex="0" role="region" aria-label="Division of work"><table>
+  <caption class="sr">Division of work</caption>
+  <thead><tr><th scope="col">The AI model</th><th scope="col">People</th></tr></thead>
+  <tbody>
+   <tr><td>First-pass reading of many announcements</td><td>Decide what to pursue</td></tr>
+   <tr><td>Quotes the sentences that support an observation</td><td>Check eligibility on the sponsor page</td></tr>
+   <tr><td>Drafts the wording of an alert</td><td>Edit, confirm and own every outward message</td></tr>
+  </tbody>
+ </table></div>
+</section>
+
+<section id="limits" aria-labelledby="limits-h">
+ <h2 id="limits-h">Limits</h2>
+ <ul class="plain">
+  <li>Covers federal opportunities from Grants.gov only. State and foundation sources are not searched yet.</li>
+  <li>Checks a capped number of the closest candidates per search; the results say how many were not checked.</li>
+  <li>Does not predict whether an award is likely and gives no scores or percentages.</li>
+  <li>Does not decide eligibility, send email or submit anything.</li>
+  <li>No accuracy figure has been measured yet; do not quote one. A learning or feedback mode is planned, not built.</li>
+  <li>Sponsor text goes into the model&rsquo;s prompt. The fixed rubric, code-computed ratings and human review limit the effect of misleading text, but there is no technical block.</li>
+  <li>Live searches are limited in this pilot and some need an access code. A recorded example shows a real earlier run for a fictional researcher.</li>
  </ul>
-</div></section>
+ <p>The sponsor&rsquo;s announcement is the authority, so check it before acting on any result; reviewers can reach the project owner through the ITOM 6216 course.</p>
+</section>
 
-<section class="band"><div class="wrap">
- <h2>Coverage and limitations</h2>
- <p class="note">SIGNAL currently indexes selected official federal sources. Always verify requirements in the sponsor announcement. It does not claim to list all federal funding opportunities.</p>
- <p>NSF opportunities will be validated against NSF's official Funding Search using a test set of at least 20 active records. Where Grants.gov coverage has material gaps, SIGNAL will link out to NSF rather than imply complete automated coverage.</p>
- <table>
-  <caption style="text-align:left;font-weight:600;padding:8px 0">Scope boundaries for release 0.1</caption>
-  <thead><tr><th scope="col">In scope</th><th scope="col">Deliberately out of scope</th></tr></thead>
-  <tbody><tr>
-   <td>Public discovery, search and filters<br>Opportunity detail with source links<br>Saved list in the browser<br>Freshness and coverage disclosure<br>Responsive, accessible layout</td>
-   <td>PI matching or recommendations<br>Eligibility determinations<br>Alerts and reminders<br>Proposal or award management<br>Institutional system integrations</td>
-  </tr></tbody>
- </table>
-</div></section>
+<section id="data" aria-labelledby="data-h">
+ <h2 id="data-h">Data and privacy</h2>
+ <ul class="plain">
+  <li class="live-only"><strong>No account needed.</strong> What you enter for a search, its results and its calendar are kept in a run log for 90 days for the pilot report, then archived (archiving is a manual step, and archived is not deleted). Only the administrator can see the log.</li>
+  <li class="rec-only" hidden><strong>No account needed.</strong> The recorded example asks for nothing and keeps nothing.</li>
+  <li><strong>No standing profiles.</strong> What you describe is used for that search only and is not reused to answer later searches.</li>
+  <li class="live-only"><strong>Network address.</strong> Not stored. A shortened, salted code made from it is kept to apply limits.</li>
+  <li class="live-only"><strong>Access codes.</strong> Kept in this browser tab only and sent only to the SIGNAL engine. Never shown back or put in an address.</li>
+  <li><strong>Public information only.</strong> Do not enter student records, health information or financial account details.</li>
+  <li><strong>Results stay in your tab.</strong> A search&rsquo;s results live in this browser tab; closing it closes them. Download the spreadsheet to keep a copy.</li>
+ </ul>
+</section>
 
-<section><div class="wrap">
- <h2>Planned architecture</h2>
- <p>A Next.js and React front end, a Python FastAPI backend, a PostgreSQL database with full-text search, and a scheduled Python worker that syncs and normalizes Grants.gov records while retaining the raw payloads. Browse the live demo on the <a href="index.html#explorer">home page</a>; it uses fictional sample data only.</p>
- <h2 style="margin-top:36px">Questions?</h2>
- <p>Use the chat assistant at the bottom right of this page. Please do not enter confidential or restricted information.</p>
-</div></section>
+<section id="built" aria-labelledby="built-h">
+ <h2 id="built-h">Pilot status</h2>
+ <p>SIGNAL is a capstone project by Shazia Yaqub for the SMU Cox MS in AI in Business (Generative AI for Business), built with a research development office as the intended user. It is a class project under test: not an approved or endorsed university service, not a system of record, and not a replacement for your institution&rsquo;s grants, pre-award or compliance systems.</p>
+ <p>These pages were checked with automated accessibility tests and keyboard use. A person using a screen reader has not reviewed them yet.</p>
+ <p>Reviewing the project? Start with the <a href="technical.html">technical documentation</a>.</p>
+</section>
+
+<section id="docs" aria-labelledby="docs-h">
+ <h2 id="docs-h">Documentation</h2>
+ <p>The documents behind SIGNAL. All but the first open on GitHub, in the project&rsquo;s public repository.</p>
+ <ul class="doclist">
+  <li><a href="technical.html">Technical documentation</a><span>Data flow, components, the prompt, the rubric, controls, spend, risks and testing.</span></li>
+  <li><a href="https://github.com/syaqubSMU/Forge/blob/latest/main-2026-11-29/docs/PRD_v0.2.md">Product requirements (PRD v0.2)</a><span>What is being built, the decisions that govern it, and what is planned.</span></li>
+  <li><a href="https://github.com/syaqubSMU/Forge/blob/latest/main-2026-11-29/docs/ARCHITECTURE.md">Architecture and decision records</a><span>How the engine and pages fit together, and why.</span></li>
+  <li><a href="https://github.com/syaqubSMU/Forge/blob/latest/main-2026-11-29/docs/SIGNAL_BOUNDARIES.md">Boundaries between AI and people</a><span>What the model may do, and what stays with people.</span></li>
+  <li><a href="https://github.com/syaqubSMU/Forge/tree/latest/main-2026-11-29">Source code</a><span>The engine, the rubric, the tests and these pages.</span></li>
+ </ul>
+ <p class="credits">Illustrations from unDraw by Katerina Limpitsouni, recoloured. Icons from Lucide (ISC licence).</p>
+</section>
+</article>
+</div>
+</div>
 </main>
-<footer><div class="wrap"><p>© 2026 FORGE SIGNAL · Class project (SMU Cox MS in AI in Business). Not a real product; sample data only. <a href="index.html">Home</a></p></div></footer>
-<script src="chat.js?v=5"></script>
+<footer class="site-footer" data-variant="full"><div class="wrap">
+  <div class="sf-top">
+   <div class="sf-brand"><img class="logo" src="assets/forge-signal-logo-on-dark.svg" alt="FORGE SIGNAL" width="140" height="34"><p>FORGE SIGNAL &middot; capstone project, SMU Cox MS in AI in Business. Not an approved or endorsed university service, and not a replacement for university systems.</p></div>
+   <nav class="sf-nav" aria-label="Footer">
+    <div><h2>Explore</h2><ul><li><a href="match.html">Find funding</a></li><li><a href="results.html" data-recorded>Recorded example</a></li></ul></div>
+    <div><h2>Resources</h2><ul><li><a href="about.html#how">How it works</a></li><li><a href="about.html#rating">Methodology</a></li><li><a href="about.html#what">Funding sources</a></li><li><a href="technical.html">Technical documentation</a></li></ul></div>
+    <div><h2>Information</h2><ul><li><a href="about.html#built">About SIGNAL</a></li><li><a href="about.html#data">Privacy and data</a></li><li><a href="about.html#limits">Pilot limitations</a></li></ul></div>
+   </nav>
+  </div>
+  <div class="sf-sign"><img src="assets/forge-signal-logo-stacked-on-dark.svg" alt="" width="1100" height="640"><p class="sf-tag"><span>Research intelligence.</span> <span>Connecting opportunities.</span> <span>Grounded in evidence.</span></p></div>
+  <div class="sf-util">
+   <p>FORGE SIGNAL &middot; Federal funding &middot; Pilot release</p>
+   <p>&copy; 2026&ndash;2030 Shazia Yaqub.</p>
+  </div>
+</div></footer>
+<script src="config.js"></script>
+<script src="app.js"></script>
 </body>
 </html>

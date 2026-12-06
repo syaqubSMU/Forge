@@ -22,6 +22,13 @@ def _generous_limits_for_tests(request, monkeypatch):
 
 
 @pytest.fixture(autouse=True)
+def _no_funder_pages(monkeypatch):
+    """The suite never reads the internet: ingests see an empty funder list unless a test passes its own."""
+    import app.sources.funder_list as fl
+    monkeypatch.setattr(fl, "load", lambda path=None: [])
+
+
+@pytest.fixture(autouse=True)
 def _postgres_for_memory_tests(monkeypatch):
     url = os.environ.get("FORGE_TEST_PG_URL")
     if not url:

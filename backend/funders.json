@@ -1,0 +1,15 @@
+{
+  "_about": "Foundation and state funders SIGNAL searches next to Grants.gov. The research office owns this list: add or remove entries, then run scripts/ingest.py. Each url must be the funder's own program page; SIGNAL reads its text so every quote can be checked. type is foundation or state. deadline is optional: enter it only as written on the page (YYYY-MM-DD) and set checked to the day you read it; leave it out and the deadline shows as Not stated. Pages that refuse automated readers (CPRIT, American Heart Association on 2026-12-06) cannot be listed.",
+  "funders": [
+    {"type": "foundation", "funder": "The Welch Foundation", "program": "Research Grants (chemistry, Texas institutions)", "url": "https://welch1.org/grants-programs", "deadline": "2027-01-31", "checked": "2026-12-06"},
+    {"type": "foundation", "funder": "W. M. Keck Foundation", "program": "Science and Engineering Research", "url": "https://www.wmkeck.org/research-overview/"},
+    {"type": "foundation", "funder": "Simons Foundation", "program": "Funding opportunities", "url": "https://www.simonsfoundation.org/funding-opportunities/"},
+    {"type": "foundation", "funder": "Alfred P. Sloan Foundation", "program": "Sloan Research Fellowships", "url": "https://sloan.org/fellowships"},
+    {"type": "foundation", "funder": "Alfred P. Sloan Foundation", "program": "Grant applications", "url": "https://sloan.org/grants/apply"},
+    {"type": "foundation", "funder": "Research Corporation for Science Advancement", "program": "Cottrell Scholar Award", "url": "https://rescorp.org/cottrell-scholars/"},
+    {"type": "foundation", "funder": "John Templeton Foundation", "program": "Apply for a grant", "url": "https://www.templeton.org/grants/apply-for-grant"},
+    {"type": "foundation", "funder": "Robert Wood Johnson Foundation", "program": "Active funding opportunities", "url": "https://www.rwjf.org/en/grants/active-funding-opportunities.html"},
+    {"type": "foundation", "funder": "Burroughs Wellcome Fund", "program": "Funding opportunities", "url": "https://www.bwfund.org/funding-opportunities/"},
+    {"type": "foundation", "funder": "American Cancer Society", "program": "Research grants", "url": "https://www.cancer.org/research/we-fund-cancer-research/apply-research-grant.html"}
+  ]
+}

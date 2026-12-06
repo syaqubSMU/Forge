@@ -14,6 +14,7 @@ import uuid
 from datetime import date, datetime, timezone
 
 from .db import now
+from .sources import funder_list as fl
 from .sources import grants_gov as gg
 
 DATE_FIELDS = ("close_date", "posting_date", "archive_date", "last_updated")
@@ -84,6 +85,41 @@ def ingest(db, statuses=("posted", "forecasted"), detail_window_months=12, liste
             "details_failed": len(failures), "seconds": round((datetime.now(timezone.utc) - t0).total_seconds(), 1)}
 
 
+def ingest_funders(db, entries=None, fetcher=None, timeout=30.0) -> dict:
+    """Read every page on the office's funder list into the same table as Grants.gov. A page that cannot be read
+    keeps its previous text, and the failure is logged; a funder taken off the list is removed from the store."""
+    entries = fl.load() if entries is None else entries
+    fetcher = fetcher or fl.fetch_page
+    iid, stored, failed = uuid.uuid4().hex[:10], 0, []
+    for e in entries:
+        t0 = datetime.now(timezone.utc)
+        try:
+            d = fl.detail(e, fetcher(e["url"], timeout=timeout))
+            ok, err = True, None
+        except gg.SourceError as x:
+            ok, err = False, str(x)[:200]
+        db.q("INSERT INTO api_calls(at,source,endpoint,params,ok,http_status,latency_ms,error,ingest_id) VALUES(?,?,?,?,?,?,?,?,?)",
+             (now(), fl.SYSTEM, "page", json.dumps({"url": e["url"]}), int(ok), 200 if ok else None,
+              int((datetime.now(timezone.utc) - t0).total_seconds() * 1000), err, iid), write=True)
+        if not ok:
+            failed.append({"url": e["url"], "error": err}); continue
+        stamp = now()
+        blob = {k: (_iso(v) if k in DATE_FIELDS else v) for k, v in d.items()}
+        db.q("INSERT INTO opportunities(source_record_id,source_system,number,title,sponsor,agency_code,status,open_date,close_date,url,detail,text_hash,listed_at,detail_at)"
+             " VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?) ON CONFLICT(source_record_id) DO UPDATE SET title=excluded.title, sponsor=excluded.sponsor,"
+             " agency_code=excluded.agency_code, close_date=excluded.close_date, detail=excluded.detail, text_hash=excluded.text_hash,"
+             " listed_at=excluded.listed_at, detail_at=excluded.detail_at",
+             (d["source_record_id"], fl.SYSTEM, "", d["title"], d["sponsor"], e["type"], "posted", None, _iso(d["close_date"]), e["url"],
+              json.dumps(blob), hashlib.sha256(d["description"].encode()).hexdigest()[:16], stamp, stamp), write=True)
+        stored += 1
+    keep = {fl.record_id(e["url"]) for e in entries}
+    gone = [r["source_record_id"] for r in db.q("SELECT source_record_id FROM opportunities WHERE source_system=?", (fl.SYSTEM,))
+            if r["source_record_id"] not in keep]
+    for rid in gone:
+        db.q("DELETE FROM opportunities WHERE source_record_id=?", (rid,), write=True)
+    return {"ingest_id": iid, "funders_listed": len(entries), "pages_stored": stored, "pages_failed": failed, "removed": len(gone)}
+
+
 # ------------------------------------------------------------------ read side
 def status(db) -> dict:
     n = db.q("SELECT COUNT(*) c FROM opportunities", one=True)["c"]
@@ -102,7 +138,9 @@ def provenance(db) -> dict:
     return {"system": "Grants.gov", "api": "https://api.grants.gov/v1/api (public)",
             "mode": "stored copy" if stored else "live pull",
             "retrieved_at": st["listed_at"] if stored else None,
-            "records": st["opportunities"] if stored else None}
+            "records": st["opportunities"] if stored else None,
+            "funder_list_pages": db.q("SELECT COUNT(*) c FROM opportunities WHERE source_system=? AND detail IS NOT NULL",
+                                      (fl.SYSTEM,), one=True)["c"]}
 
 
 def as_of(db):
@@ -152,8 +190,8 @@ def sources(db, live_lister=None, live_detailer=None):
     live_detailer = live_detailer or gg.fetch_details
     sl, sd = stored_lister(db), stored_detailer(db)
 
-    def has_store():
-        return db.q("SELECT COUNT(*) c FROM opportunities WHERE detail IS NOT NULL", one=True)["c"] > 0
+    def has_store():                         # Grants.gov rows decide it: a store holding only the funder list would hide every federal record
+        return db.q("SELECT COUNT(*) c FROM opportunities WHERE detail IS NOT NULL AND source_system='Grants.gov'", one=True)["c"] > 0
 
     def lister(*a, **k):
         return sl(*a, **k) if has_store() else live_lister(*a, **k)

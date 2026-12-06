@@ -625,10 +625,13 @@ def create_app(db_path: str = None, lister=None, detailer=None, openalex_client=
 
     @app.post("/api/admin/ingest")
     def run_ingest(actor=Depends(admin)):
+        funders = store.ingest_funders(db)                   # first: a Grants.gov outage must not also stop the funder list
         try:
             out = store.ingest(db)
         except SourceError as e:
+            db.audit(actor, "ingest", {"funders": funders, "grants_gov_error": str(e)[:200]})
             raise HTTPException(503, f"Grants.gov could not be read: {e}")
+        out["funders"] = funders
         db.audit(actor, "ingest", out)
         return out
 

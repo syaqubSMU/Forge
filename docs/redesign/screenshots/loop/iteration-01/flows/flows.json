@@ -1,0 +1,278 @@
+[
+ {
+  "id": "live-done",
+  "viewport": "1440",
+  "message": null,
+  "overflow": false,
+  "axe": [],
+  "console": []
+ },
+ {
+  "id": "live-results",
+  "viewport": "1440",
+  "message": null,
+  "overflow": false,
+  "axe": [],
+  "console": []
+ },
+ {
+  "id": "live-detail",
+  "viewport": "1440",
+  "message": null,
+  "overflow": false,
+  "axe": [],
+  "console": []
+ },
+ {
+  "id": "live-calendar",
+  "viewport": "1440",
+  "#dl-xlsx": "200 application/vnd.openxmlformats-officedocument.spreadsheetml.sheet 11135B",
+  "#dl-ics": "200 text/calendar; charset=utf-8 10312B",
+  "message": null,
+  "overflow": false,
+  "axe": [],
+  "console": []
+ },
+ {
+  "id": "live-review-empty",
+  "viewport": "1440",
+  "message": "Add a recipient and tick the confirmation to continue.",
+  "overflow": false,
+  "axe": [],
+  "console": []
+ },
+ {
+  "id": "live-review-bad-recipient",
+  "viewport": "1440",
+  "message": "Enter a complete email address, such as name@university.edu.",
+  "overflow": false,
+  "axe": [],
+  "console": []
+ },
+ {
+  "id": "live-review-no-confirm",
+  "viewport": "1440",
+  "message": "Tick the confirmation to continue.",
+  "overflow": false,
+  "axe": [],
+  "console": []
+ },
+ {
+  "id": "live-review-sent",
+  "viewport": "1440",
+  "message": "Alert recorded. No email was sent. reviewer@example.org is recorded in the run log as the recipient. (Dummy mode: the alert was logged and no email was sent.)",
+  "overflow": false,
+  "axe": [],
+  "console": []
+ },
+ {
+  "id": "live-review-send-fail",
+  "viewport": "1440",
+  "message": "Alert not recorded: The SIGNAL server could not be reached. Your entries are still here. Check your connection, then choose Find opportunities again. Your draft is still here.",
+  "overflow": false,
+  "axe": [],
+  "console": [
+   "Failed to load resource: net::ERR_FAILED"
+  ]
+ },
+ {
+  "id": "err-403-access",
+  "viewport": "1440",
+  "message": null,
+  "overflow": false,
+  "axe": [],
+  "console": [
+   "Failed to load resource: the server responded with a status of 403 (Forbidden)"
+  ]
+ },
+ {
+  "id": "err-429-rate",
+  "viewport": "1440",
+  "message": "Search limit reached Too many searches from this visitor in the last hour. Please try again later, or look at the recorded example. Your entries are still here. See the recorded example",
+  "overflow": false,
+  "axe": [],
+  "console": [
+   "Failed to load resource: the server responded with a status of 429 (Too Many Requests)"
+  ]
+ },
+ {
+  "id": "err-503-daily",
+  "viewport": "1440",
+  "message": "Service not available The pilot's daily search limit has been reached. Please try again tomorrow, or look at the recorded example. For additional searches, please contact Shazia Yaqub through the ITOM 6216 course. The count restarts at 18:00 Central. Your entries are still here. See the recorded example",
+  "overflow": false,
+  "axe": [],
+  "console": [
+   "Failed to load resource: the server responded with a status of 503 (Service Unavailable)"
+  ]
+ },
+ {
+  "id": "err-503-public",
+  "viewport": "1440",
+  "message": "Search not started The pilot allows 0 live searches each day without an access code, and today's have all been used. You can look at the recorded example instead, or use an access code if you have one. For additional searches, please contact Shazia Yaqub through the ITOM 6216 course. The count restarts at 18:00 Central. See the recorded example I have an access code",
+  "overflow": false,
+  "axe": [],
+  "console": [
+   "Failed to load resource: the server responded with a status of 503 (Service Unavailable)"
+  ]
+ },
+ {
+  "id": "err-503-budget",
+  "viewport": "1440",
+  "message": "Live searches are paused The pilot's AI budget has been used up, so live searches are paused. You can look at the recorded example instead. For additional searches, please contact Shazia Yaqub through the ITOM 6216 course. See the recorded example",
+  "overflow": false,
+  "axe": [],
+  "console": [
+   "Failed to load resource: the server responded with a status of 503 (Service Unavailable)"
+  ]
+ },
+ {
+  "id": "err-503-source",
+  "viewport": "1440",
+  "message": "Service not available The funding source could not be read right now. The attempt was logged. Your entries are still here. See the recorded example",
+  "overflow": false,
+  "axe": [],
+  "console": [
+   "Failed to load resource: the server responded with a status of 503 (Service Unavailable)"
+  ]
+ },
+ {
+  "id": "err-network",
+  "viewport": "1440",
+  "message": "The search did not finish The SIGNAL server could not be reached. Your entries are still here. Check your connection, then choose Find opportunities again.",
+  "overflow": false,
+  "axe": [],
+  "console": [
+   "Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+  ]
+ },
+ {
+  "id": "live-done",
+  "viewport": "390",
+  "message": null,
+  "overflow": false,
+  "console": []
+ },
+ {
+  "id": "live-results",
+  "viewport": "390",
+  "message": null,
+  "overflow": false,
+  "console": []
+ },
+ {
+  "id": "live-detail",
+  "viewport": "390",
+  "message": null,
+  "overflow": false,
+  "console": []
+ },
+ {
+  "id": "live-calendar",
+  "viewport": "390",
+  "#dl-xlsx": "200 application/vnd.openxmlformats-officedocument.spreadsheetml.sheet 11133B",
+  "#dl-ics": "200 text/calendar; charset=utf-8 10312B",
+  "message": null,
+  "overflow": false,
+  "console": []
+ },
+ {
+  "id": "live-review-empty",
+  "viewport": "390",
+  "message": "Add a recipient and tick the confirmation to continue.",
+  "overflow": false,
+  "console": []
+ },
+ {
+  "id": "live-review-bad-recipient",
+  "viewport": "390",
+  "message": "Enter a complete email address, such as name@university.edu.",
+  "overflow": false,
+  "console": []
+ },
+ {
+  "id": "live-review-no-confirm",
+  "viewport": "390",
+  "message": "Tick the confirmation to continue.",
+  "overflow": false,
+  "console": []
+ },
+ {
+  "id": "live-review-sent",
+  "viewport": "390",
+  "message": "Alert recorded. No email was sent. reviewer@example.org is recorded in the run log as the recipient. (Dummy mode: the alert was logged and no email was sent.)",
+  "overflow": false,
+  "console": []
+ },
+ {
+  "id": "live-review-send-fail",
+  "viewport": "390",
+  "message": "Alert not recorded: The SIGNAL server could not be reached. Your entries are still here. Check your connection, then choose Find opportunities again. Your draft is still here.",
+  "overflow": false,
+  "console": [
+   "Failed to load resource: net::ERR_FAILED"
+  ]
+ },
+ {
+  "id": "err-403-access",
+  "viewport": "390",
+  "message": null,
+  "overflow": false,
+  "console": [
+   "Failed to load resource: the server responded with a status of 403 (Forbidden)"
+  ]
+ },
+ {
+  "id": "err-429-rate",
+  "viewport": "390",
+  "message": "Search limit reached Too many searches from this visitor in the last hour. Please try again later, or look at the recorded example. Your entries are still here. See the recorded example",
+  "overflow": false,
+  "console": [
+   "Failed to load resource: the server responded with a status of 429 (Too Many Requests)"
+  ]
+ },
+ {
+  "id": "err-503-daily",
+  "viewport": "390",
+  "message": "Service not available The pilot's daily search limit has been reached. Please try again tomorrow, or look at the recorded example. For additional searches, please contact Shazia Yaqub through the ITOM 6216 course. The count restarts at 18:00 Central. Your entries are still here. See the recorded example",
+  "overflow": false,
+  "console": [
+   "Failed to load resource: the server responded with a status of 503 (Service Unavailable)"
+  ]
+ },
+ {
+  "id": "err-503-public",
+  "viewport": "390",
+  "message": "Search not started The pilot allows 0 live searches each day without an access code, and today's have all been used. You can look at the recorded example instead, or use an access code if you have one. For additional searches, please contact Shazia Yaqub through the ITOM 6216 course. The count restarts at 18:00 Central. See the recorded example I have an access code",
+  "overflow": false,
+  "console": [
+   "Failed to load resource: the server responded with a status of 503 (Service Unavailable)"
+  ]
+ },
+ {
+  "id": "err-503-budget",
+  "viewport": "390",
+  "message": "Live searches are paused The pilot's AI budget has been used up, so live searches are paused. You can look at the recorded example instead. For additional searches, please contact Shazia Yaqub through the ITOM 6216 course. See the recorded example",
+  "overflow": false,
+  "console": [
+   "Failed to load resource: the server responded with a status of 503 (Service Unavailable)"
+  ]
+ },
+ {
+  "id": "err-503-source",
+  "viewport": "390",
+  "message": "Service not available The funding source could not be read right now. The attempt was logged. Your entries are still here. See the recorded example",
+  "overflow": false,
+  "console": [
+   "Failed to load resource: the server responded with a status of 503 (Service Unavailable)"
+  ]
+ },
+ {
+  "id": "err-network",
+  "viewport": "390",
+  "message": "The search did not finish The SIGNAL server could not be reached. Your entries are still here. Check your connection, then choose Find opportunities again.",
+  "overflow": false,
+  "console": [
+   "Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+  ]
+ }
+]

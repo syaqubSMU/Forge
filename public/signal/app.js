@@ -163,7 +163,7 @@
   }
 
   /* ---------------------------------------------------------------- shell */
-  var WIDE = function () { return window.matchMedia("(min-width: 1100px)").matches; };
+  var WIDE = function () { return window.matchMedia("(min-width: 1280px)").matches; };
   function shellState() {
     var chip = $("sys-status");
     if (chip) {

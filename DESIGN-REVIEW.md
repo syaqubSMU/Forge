@@ -397,7 +397,7 @@ Iteration 1 (foundation):
 
 ## Guided search G4: Responsive and accessibility (2026-12-06)
 
-**Starting score:** 82.7 → G3 83.3. **Ending score:** 83.7. **Screenshots:** `guided-g4/` (12 states × 1440/1024/768/390/320, 1440 and 390 committed; flows 1440/390).
+**Starting score:** 83.3. **Ending score:** 83.7. **Screenshots:** `guided-g4/` (12 states × 1440/1024/768/390/320, 1440 and 390 committed; flows 1440/390).
 
 **Implemented:**
 - **Header on one row on phones.** The guided header (logo, Methodology, Leave search) no longer wraps under 760 px; under 520 px Methodology hides (it stays in the footer, and after a search the done panel links to the results). Header 65 px at every width, from 87 at 390.

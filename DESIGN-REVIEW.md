@@ -583,6 +583,47 @@ Iteration 1 (foundation):
 
 **Verified:** `screenshots/loop/about-page/` (About, technical, Home, Results, detail, validation at 1440 / 1024 / 768 / 390): axe 0; 32 flows, 0 errors, axe 0; no overflow; pytest 304/5, sha unchanged, guard diff empty; CSP: 0 inline styles or scripts, 0 external resources, links only to grants.gov and the project repository; wording counts unchanged.
 
+## Iteration 8: Trust pass (owner decisions D-19 to D-22, 2026-12-06)
+
+**Inputs:** `docs/research/TRUST-STUDY.md` (10 finance and funding platforms; audit findings T-1 to T-10) and the standardised spec, adopted as `DESIGN.md` ("Standard v2"; the loop-era spec stays in git history). The guided-form section moved into it as §8a. The draft already reflected the About page, illustrations and Lucide decisions (b17985a); four rows were corrected to match the code (Lucide eligibility and notice icons, inline Lucide copies, §8a reference).
+**Screenshots:** before `iteration-08-before/` (1440, 390, at b17985a); after `iteration-08/` at all nine widths (1440/768/390 committed) and flows.
+
+| ID | Rank | Change | Status |
+|---|---|---|---|
+| T-1 / D-20 | P0 | Header chip in live mode reads "Source: Grants.gov (federal)"; no dot in either mode ("Recorded example" text unchanged) | Verified (`home`, `about`) |
+| T-2 | P0 | `#provenance` moved under the h1 on Results (after the context line) and Deadlines, metadata size. Same text and date from the run data. The "share no words with your entries" count moved into the About-these-results body so the line stays one sentence | Verified (`results-recorded`, `calendar-recorded`) |
+| T-3 / D-19 | P1 | Home display `clamp(40px, 4.4vw, 64px)`; figures `clamp(40px, 3.8vw, 56px)` (44 under 620), still one size; About h1 back to the 40 px page title; About h2 to the 24 px sub-head; Home section heads 28 (22 under 620); footer sign-off logo ≤ 200 px, tagline Sora 400 26 px (22 under 620) | Verified (`home`, `about`, footers) |
+| T-4 | P1 | Review: one "Before you search" list (heading plus four items in one style: the verbatim privacy notice, public information only, the recorded-example offer, the run note). The access panel stays a control above it | Verified (`match-review`) |
+| T-5 | P1 | Each "What you can rely on" item ends with a link: How a search works, How evidence is checked, See it in the recorded example, How fit is rated | Verified (`home`) |
+| T-6 | P2 | "Last reviewed 6 December 2026" under the About h1. No rubric version added: none is in page data | Verified (`about`) |
+| T-7 | P2 | 502: engine message verbatim, then "No results were saved. Your entries are still here. The recorded example shows what a completed search looks like." ("Your entries are still here." added after the independent review, for §9.6 point 4) | Verified (`match-error-502`) |
+| T-8 / D-22 | P2 | Utility strip left line "FORGE SIGNAL · Federal funding · Pilot release" on all 8 pages; "© 2026–2030 Shazia Yaqub." unchanged | Verified (wording counts) |
+| T-9 | P3 | Detail panel: height = viewport minus header; when a person opens a row on a wide screen the page scrolls so the panel sits at its sticky position (812 px visible at 1440×900, was about 350) and the row stays in view | **Partly fixed.** When "Why it matches" is long (rows 1 and 2 of the recorded run), the first quote still runs past the bottom and needs the panel's scroll |
+| T-10 / D-21 | P3 | About › Limits ends: "The sponsor's announcement is the authority, so check it before acting on any result; reviewers can reach the project owner through the ITOM 6216 course." No email | Verified (`about`) |
+
+**Found in checks (fixed):** the shorter "About" link in the compact footer was 37 px wide on phones, and the Documentation links 26 px tall; both now 44 px under 760 px.
+
+**Independent review** (fresh agent, screenshots only, DESIGN.md §0 as an extra lens; it did not see my scores): **79.9**. Visual 8, brand 7.5, type 8, colour 8, layout 8, IA 8.5, task 8, components 7.5, responsive 8, accessibility 8, edge states 8.5, trust 8. Gates fail (total; brand and components 7.5).
+
+| # | Reviewer finding | Decision | Status |
+|---|---|---|---|
+| R8-1 | P1 Admin "Responding" with a green dot (D-20) | Lucide circle-check / circle-alert beside the word; no dot | Fixed |
+| R8-2 | P1 Live provenance "Read live from Grants.gov for this search" has no time | Adds "on {date, time}" from the run data (`source.retrieved_at`, else the run's own time); nothing when the data has none | Fixed |
+| R8-3 | P1 Scope line hidden under 1024 px on Find funding (§8a hides it; §0.2 wants it where a search starts) | The spec contradicts itself: **owner decision** | Open |
+| R8-4 | P1 After a 503 budget error, "Find funding" stays the primary | Behaviour change to the error state; next pass | Open |
+| R8-5 | P2 502 does not say entries are kept | Added "Your entries are still here." | Fixed |
+| R8-6 | P2 Home quote about 32 px, above the 28 px section head | `clamp(20px, 1.8vw, 24px)` | Fixed |
+| R8-7 | P2 Eligibility icon in rows drawn as a tinted dot | Old glyph rules outranked the Lucide mask; removed, one 16 px icon everywhere | Fixed |
+| R8-8 | P2 Detail panel clipped | See T-9 | Partly fixed |
+| R8-9 | P2 Header logo shifts 120 px between 1200 and 1440 containers | Next pass | Open |
+| R8-10 | P3 "Rated Excluded" casing, raw calculation values, mixed date formats, "up to"/"Up to", no h1 on `results-no-run`, dummy-mode suffix after the required sent wording | Engine text left alone (owner decision if changed); the rest next pass | Open |
+
+**Tests:** pytest 304 passed, 5 skipped; recorded-run sha unchanged; guard diff empty; CSP: 0 inline styles or scripts, 0 external resources, links only to grants.gov and the project repository; wording counts unchanged (disclaimer 8). axe 0 on every captured state and 32 flows, flows 0 errors; no overflow; `clip.js` lists only hinted tables; `focus.js` 0 issues; touch: nothing under 44 px under 760 px except the 24 px checkbox inside its label.
+
+| | Independent review (iteration 8 as captured) | After R8 fixes (estimate) |
+|---|---|---|
+| **Weighted** | **79.9** | **80.5** (components 8, trust 8.5; not re-reviewed). Gates fail: brand 7.5 |
+
 ---
 
 ## Score history
@@ -603,6 +644,8 @@ Iteration 1 (foundation):
 | Iteration 5 | 74.2 (independent scale, estimated); 85.7 (own scale) | Visual, brand, layout, IA 7 | fail |
 | Iteration 6 | 74.7 (independent scale, estimated) | Visual, brand, IA 7 | fail |
 | Iteration 7 | 77.2 (independent scale, estimated) | Brand 7 | fail |
+| Iteration 8, independent review | 79.9 | Brand, components 7.5 | fail |
+| Iteration 8, after fixes | 80.5 (independent scale, estimated) | Brand 7.5 | fail |
 
 ## Recommendations requiring owner approval
 - **Career stage default: decided by the owner (2026-12-06): "Keep Not stated."** The guided form defaults career stage to "Not stated" (sent to the engine literally); the old form defaulted to "Established investigator". No code change.

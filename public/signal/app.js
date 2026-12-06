@@ -168,7 +168,7 @@
     var chip = $("sys-status");
     if (chip) {
       if (RMODE) { chip.textContent = "Recorded example"; chip.setAttribute("data-state", "recorded"); }
-      else if (isLive()) { chip.textContent = "Live: federal, Grants.gov"; chip.setAttribute("data-state", "live"); }
+      else if (isLive()) { chip.textContent = "Source: Grants.gov (federal)"; chip.setAttribute("data-state", "live"); }
     }
     var hasRun = RMODE || !!(readRun() && readRun().response);
     document.querySelectorAll("[data-run-link]").forEach(function (n) { n.hidden = !hasRun; });
@@ -531,7 +531,7 @@
         showError("Search limit reached", e.message + " Your entries are still here."); offerInError();
       } else if (e.status === 502) {
         // every model call failed or every answer was unreadable: not the same as "no results"
-        showError("Nothing could be rated", e.message + " Announcements were retrieved but none could be assessed, so no results were saved. Trying again right away is unlikely to help; the recorded example shows what a completed search looks like.");
+        showError("Nothing could be rated", e.message + " No results were saved. Your entries are still here. The recorded example shows what a completed search looks like.");
         offerInError();
       } else if (e.status === 503) {
         if (e.code === "budget_reached") { showError("Live searches are paused", e.message); offerInError(); }
@@ -837,7 +837,7 @@
     var anchor = $("runhint") || $("runstatus"); if (!anchor || $("rec-offer")) return;
     var b = el("button", { class: "linkbtn", type: "button" }, ["see the recorded example"]);
     b.addEventListener("click", chooseRecorded);
-    anchor.parentNode.insertBefore(el("p", { class: "hint", id: "rec-offer" }, [
+    anchor.parentNode.insertBefore(el(anchor.tagName === "LI" ? "li" : "p", { class: "hint", id: "rec-offer" }, [
       document.createTextNode("Live searches are limited in this pilot. If one is not available, you can "), b, document.createTextNode(" instead.")]), anchor);
   }
   function offerInError() {
@@ -996,7 +996,7 @@
       var when = M.screened_at || M.retrieved_at;
       if (when) $("screened").textContent = (RMODE ? "Recorded " + recStamp(when) : "Searched " + new Date(when).toLocaleString("en-US", { dateStyle: "medium", timeStyle: "short" })) + ".";
       if (M.run_id || (M.recorded_run || {}).run_id) $("runid").textContent = "Run ID " + (M.run_id || M.recorded_run.run_id) + " (quote it when asking the administrator about this search).";
-      if (c.no_term_overlap) $("provenance").appendChild(document.createTextNode(" " + c.no_term_overlap + " announcements in the window share no words with your entries and were not checked."));
+      if (c.no_term_overlap) $("sidecounts").appendChild(document.createTextNode(" " + c.no_term_overlap + " announcements in the window share no words with your entries and were not checked."));
       var fails = M.source_failures || [];
       if (fails.length) { $("failwrap").hidden = false; fails.forEach(function (x) { $("failures").appendChild(el("li", {}, [x.source_id + ": " + x.error])); }); $("failcount").textContent = fails.length; }
 
@@ -1054,7 +1054,7 @@
         list.querySelectorAll("tr.is-selected").forEach(function (t) { t.classList.remove("is-selected"); t.querySelector(".row-open").removeAttribute("aria-current"); });
         if (lastBtn && document.contains(lastBtn)) lastBtn.focus();
       }
-      function open(r, focus) {
+      function open(r, focus, byUser) {
         selected = r;
         list.querySelectorAll("tbody tr").forEach(function (t) {
           var on = t._r === r; t.classList.toggle("is-selected", on);
@@ -1062,7 +1062,10 @@
         });
         var i = shownRows.indexOf(r);
         renderDetail(r, { index: i, total: shownRows.length, focus: focus, close: closeDetail,
-          step: function (d) { var n = shownRows[i + d]; if (n) open(n, true); } });
+          step: function (d) { var n = shownRows[i + d]; if (n) open(n, true, true); } });
+        // T-9: on wide screens, bring the panel up to its sticky position so it uses the full viewport height
+        var dp = $("detail");
+        if (dp && byUser && WIDE()) { var stick = parseFloat(getComputedStyle(dp).top) || 0, gap = dp.getBoundingClientRect().top - stick; if (gap > 1) window.scrollBy(0, gap); }
       }
 
       var filt = $("filt"), bar = document.querySelector(".toolbar");
@@ -1111,7 +1114,7 @@
         var tb = el("tbody");
         shown.forEach(function (r) {
           var b = el("button", { class: "row-open", type: "button" }, [r.title]);
-          b.addEventListener("click", function (e) { e.stopPropagation(); open(r, !WIDE()); if (WIDE()) $("detail-title").focus(); });
+          b.addEventListener("click", function (e) { e.stopPropagation(); open(r, !WIDE(), true); if (WIDE()) $("detail-title").focus(); });
           var cells = [el("td", { class: "col-title" }, [b, el("span", { class: "row-sub" }, [(r.sponsor ? r.sponsor + ", " : "") + (r.number || "")])]),
             el("td", { "data-label": "Fit" }, [fitLabel(r)])];
           if (!needAll) cells.push(el("td", { class: "col-elig", "data-label": "Eligibility" }, [eligLabel(r.eligibility)]));
@@ -1120,7 +1123,7 @@
           var dt = daysText(r); if (dt) dd.appendChild(el("span", { class: "days" + (dt === "Passed" ? " passed" : "") }, [dt]));
           cells.push(dd, el("td", { class: "col-status", "data-label": "Status" }, [orNot(statusText(r), "Not stated")]));
           var tr = el("tr", {}, cells); tr._r = r;
-          tr.addEventListener("click", function () { open(r, !WIDE()); lastBtn = b; });
+          tr.addEventListener("click", function () { open(r, !WIDE(), true); lastBtn = b; });
           tb.appendChild(tr);
         });
         t.appendChild(tb);
@@ -1316,7 +1319,7 @@
     n.textContent = "Source: " + s.system + " public API. " +
       (s.mode === "stored copy"
         ? "Read from a stored copy retrieved " + when + (s.records ? " (" + s.records.toLocaleString("en-US") + " records)" : "") + ". Confirm every date on the sponsor page."
-        : "Read live from Grants.gov for this search.") +
+        : "Read live from Grants.gov for this search" + (function () { var t = s.retrieved_at || M.screened_at || M.retrieved_at; return t ? " on " + new Date(t).toLocaleString("en-US", { dateStyle: "medium", timeStyle: "short" }) : ""; })() + ".") +
       (RMODE ? " " + asOfLine() : "");
   }
 

@@ -2,7 +2,7 @@
 
 Find funding (`public/signal/match.html`) is now a guided form: one decision per step, a split screen at desktop widths, a sticky Back / Continue bar and a review step before anything is searched. It stays wired to the real engine: the request body is unchanged for every mode, and it was checked against the offline replay harness (127.0.0.1:8773, mock model). No live or paid search was run.
 
-Branch `design/loop`, local only. Patterns are in `DESIGN.md` §7a; the passes are logged in `DESIGN-REVIEW.md`.
+Branch `design/loop`, local only. Patterns are in `DESIGN.md` §8a; the passes are logged in `DESIGN-REVIEW.md`.
 
 ## 1. User flow
 
@@ -105,7 +105,7 @@ Then one real harness run per mode reached "Your search is finished" with exactl
 | `public/signal/app.css` | Guided-shell block (tokens only) |
 | `public/signal/results.html`, `calendar.html`, `review.html` | "Edit search" links to `match.html#review` |
 | `docs/redesign/tools/ui-capture.js`, `ui-flows.js` | Walk the steps before Find funding; full-page shots lay the sticky bar out in flow |
-| `DESIGN.md` | §7a Guided form |
+| `DESIGN.md` | §8a Guided form |
 | `DESIGN-REVIEW.md` | Guided implementation and passes G1–G4 |
 | `docs/redesign/GUIDED-SEARCH.md` | This document |
 
@@ -120,7 +120,7 @@ Not touched: `backend/**`, `config.js`, `recorded-run.js`, deployment config, `.
 - **"Show results rated" is a display filter**, not a search criterion.
 - **Partial-success and zero-result states** could not be produced on the mock harness (marked Unverified).
 - **Reference screenshot** (GoFundMe) never arrived; proportions follow the written brief and GoFundMe's public CSS (about 34 / 66).
-- **The "What happens when you search" rail is gone from Find funding.** One decision per step left no place for a six-step explainer; Methodology carries it, and the review step says nothing is searched until Find funding. Bring a one-line link back if testers miss it.
+- **The "What happens when you search" rail is gone from Find funding.** One decision per step left no place for a six-step explainer; About carries it, and the review step says nothing is searched until Find funding. Bring a one-line link back if testers miss it.
 - **Career stage default changed** from "Established investigator" to "Not stated", so nothing is assumed about a person. **Owner decision (2026-12-06): "Keep Not stated."**
 - **No real screen-reader test.** Semantics were checked in the markup and with axe; a VoiceOver/NVDA pass is still to do.
 - **Full-page screenshots** lay the sticky bar out in flow so nothing is hidden behind it; on screen it sticks to the bottom of the window.

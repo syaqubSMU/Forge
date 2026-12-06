@@ -495,6 +495,25 @@ Iteration 1 (foundation):
 
 ---
 
+## Iteration 6: First viewport of the guided form (2026-12-06)
+
+**Scope:** the open findings from iteration 5 that a refinement pass can settle.
+**Screenshots:** `iteration-06/` (guided steps at 1440 and 1024); the full set is the final capture.
+
+- **C-10, fixed.** The form panel no longer drops its first field to the question's line (about 230 px of empty space at 1440). It now starts level with the step list (`--gq-top: var(--g-pad)`). At 1440 the researcher step shows the name, research areas and career stage in the first screen, where before it showed the name and research areas. This reverses my G1 alignment choice: the reviewer was right that the alignment cost the first screen more than it gave.
+- **Deadline title underlines (C-12), kept.** They are links to sponsor pages, in ink like the text around them; the faint underline is the only thing marking them as links. Results titles differ because they are buttons that open the detail panel, marked by the row.
+- **C-06, still deferred.** Merging the top nav and the Results sub-tabs is an information-architecture change, and reordering Alert review on phones would separate visual order from reading order. Logged for a future redesign, not this loop.
+
+**Tests:** keyboard pass through the guided form clean at 1440/390/320; no overflow; axe 0 on the captured steps.
+
+| # | Dimension | Before (independent scale) | After | Evidence |
+|---|---|---|---|---|
+| 5 | Layout | 7 | 7.5 | First field in the first screen at 1440 |
+| 1 | Visual | 7 | 7 | Unchanged judgment |
+| | **Weighted** | **74.2** | **74.7** | Estimate; gates fail |
+
+---
+
 ## Score history
 
 | Iteration | Score | Lowest dimension | Gates |
@@ -511,6 +530,7 @@ Iteration 1 (foundation):
 | Iteration 4 | 84.7 | Brand, type, layout, components 8 | fail (total) |
 | Iteration 4, independent review | 70.5 | Task, components, responsive 6.5 | fail |
 | Iteration 5 | 74.2 (independent scale, estimated); 85.7 (own scale) | Visual, brand, layout, IA 7 | fail |
+| Iteration 6 | 74.7 (independent scale, estimated) | Visual, brand, IA 7 | fail |
 
 ## Recommendations requiring owner approval
 - **Career stage default: decided by the owner (2026-12-06): "Keep Not stated."** The guided form defaults career stage to "Not stated" (sent to the engine literally); the old form defaulted to "Established investigator". No code change.

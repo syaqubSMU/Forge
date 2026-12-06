@@ -582,7 +582,7 @@ pre code{background:none;padding:0;border-radius:0;font-size:inherit}
 .leave-search:hover{color:var(--brand);text-decoration-color:currentColor}
 .guided main.gshell{padding:0;position:relative;display:grid;grid-template-columns:minmax(0,34fr) minmax(0,66fr);background:var(--surface)}
 .gshell::before{content:"";position:absolute;top:0;bottom:0;left:0;right:66%;background:var(--canvas);border-right:1px solid var(--line)}
-.gshell{--g-pad:var(--s9);--gq-top:calc(var(--g-pad) + 140px + 2 * var(--s5))}   /* 140 = four 32 px steps + three 4 px gaps: the question's top line */
+.gshell{--g-pad:var(--s9);--gq-top:var(--g-pad)}   /* the form starts level with the step list (C-10: no empty band above the first field) */
 .guide{position:sticky;top:var(--hdr);align-self:start;z-index:1;min-height:calc(100dvh - var(--hdr));padding:var(--g-pad) var(--s9) var(--s7) var(--s10);display:flex;flex-direction:column;gap:var(--s5)}
 .gcount{display:none;font-size:13px;color:var(--text-2)}
 .gsteps{list-style:none;padding:0;margin:0 0 var(--s5);display:grid;gap:var(--s1);font-size:14px}

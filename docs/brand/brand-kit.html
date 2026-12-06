@@ -126,7 +126,7 @@ body{background:var(--surface)}
 <!-- 02 logo -->
 <section class="plate" aria-labelledby="logo-h">
  <header><h2 id="logo-h">Logo</h2>
-  <p>FORGE is the parent name; SIGNAL is its first tool. Use the files exactly as supplied. The app ships byte-identical copies of these files under shorter names (see BRAND_KIT.md).</p></header>
+  <p>FORGE is the parent name; SIGNAL is its first tool. Use the files exactly as supplied. The app ships byte-identical copies of these files under shorter names. The file names stay as they are; the mapping table in BRAND_KIT.md is the canonical reference.</p></header>
  <div class="versions">
   <figure><img src="logo-final/forge-signal-logo-main.svg" alt="Main logo in full colour" width="880" height="214">
    <figcaption><span class="ann">Main, full colour</span><span class="ann">forge-signal-logo-main.svg</span></figcaption></figure>
@@ -205,7 +205,7 @@ body{background:var(--surface)}
   <div class="sw"><div class="chip-c" style="background:#213159"><span style="color:#fff">Aa</span></div><div class="meta"><strong>Navy</strong><span class="ann">#213159  12.74:1</span><span class="hint">FORGE, dark fields</span></div></div>
   <div class="sw"><div class="chip-c" style="background:#3D6098"><span style="color:#fff">Aa</span></div><div class="meta"><strong>Signal blue</strong><span class="ann">#3D6098  6.32:1</span><span class="hint">SIGNAL</span></div></div>
   <div class="sw"><div class="chip-c" style="background:#8FB4E8"><span style="color:#213159">Aa</span></div><div class="meta"><strong>Light blue</strong><span class="ann">#8FB4E8  on navy 5.90:1</span><span class="hint">SIGNAL on dark</span></div></div>
-  <div class="sw"><div class="chip-c" style="background:#F04B4C"></div><div class="meta"><strong>Dot red</strong><span class="ann">#F04B4C</span><span class="hint">The logo dot only</span></div></div>
+  <div class="sw"><div class="chip-c" style="background:#F04B4C"></div><div class="meta"><strong>Dot red</strong><span class="ann">#F04B4C</span><span class="hint">The logo dot only; the error state is the one other red</span></div></div>
  </div>
  <h3 class="group-label">Interface</h3>
  <div class="swatches">
@@ -215,12 +215,13 @@ body{background:var(--surface)}
   <div class="sw"><div class="chip-c" style="background:var(--coral)"></div><div class="meta"><strong>Coral</strong><span class="ann">--coral #E98262  2.68:1</span><span class="hint">Evidence rule only, never text</span></div></div>
   <div class="sw"><div class="chip-c" style="background:var(--canvas);border-bottom:1px solid var(--line)"><span style="color:var(--ink)">Aa</span></div><div class="meta"><strong>Canvas</strong><span class="ann">--canvas #F8F9FA</span><span class="hint">Page</span></div></div>
   <div class="sw"><div class="chip-c" style="background:var(--brand-tint)"><span style="color:var(--ink)">Aa</span></div><div class="meta"><strong>Brand tint</strong><span class="ann">--brand-tint #EAF0F6</span><span class="hint">Selected row, AI step</span></div></div>
+  <div class="sw"><div class="chip-c" style="background:var(--surface);box-shadow:inset 0 0 0 1px var(--border-control)"><span style="color:var(--text-3)">Input</span></div><div class="meta"><strong>Control border</strong><span class="ann">--border-control #85919E  3.21:1, canvas 3.05:1</span><span class="hint">Inputs, selects, textareas, segmented control</span></div></div>
  </div>
  <h3 class="group-label">Status (always with a word and a shape)</h3>
  <div class="swatches">
   <div class="sw"><div class="chip-c" style="background:var(--success-bg)"><span style="color:var(--success)">Eligible</span></div><div class="meta"><span class="ann">--success #1F6B4A  6.44:1</span></div></div>
   <div class="sw"><div class="chip-c" style="background:var(--warning-bg)"><span style="color:var(--warning)">Needs verification</span></div><div class="meta"><span class="ann">--warning #7A5200  6.92:1</span></div></div>
-  <div class="sw"><div class="chip-c" style="background:var(--error-bg)"><span style="color:var(--error)">Not eligible</span></div><div class="meta"><span class="ann">--error #A3261F  7.36:1</span><span class="hint">Open question: red outside the logo</span></div></div>
+  <div class="sw"><div class="chip-c" style="background:var(--error-bg)"><span style="color:var(--error)">Not eligible</span></div><div class="meta"><span class="ann">--error #A3261F  7.36:1</span><span class="hint">The only red outside the logo dot: errors, Not eligible, Passed. Always with a word and an icon</span></div></div>
  </div>
 </section>
 

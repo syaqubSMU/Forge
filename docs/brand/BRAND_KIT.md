@@ -15,7 +15,7 @@ FORGE is the parent name. SIGNAL is its first tool. The artwork must not be redr
 
 ### Canonical files
 
-The app ships byte-identical copies of the `logo-final` artwork under shorter names. Checked by SHA-256.
+The app ships byte-identical copies of the `logo-final` artwork under shorter names. Checked by SHA-256. This table is the canonical reference between the two sets; the files keep their current names in both places (owner decision, open question 4).
 
 | Canonical file (`docs/brand/logo-final/`) | Shipped as (`public/signal/assets/`) | Use |
 |---|---|---|
@@ -36,7 +36,7 @@ These are fixed and belong to the logo only:
 | SIGNAL | `#3D6098` blue (`#8FB4E8` on dark) |
 | Dot | `#F04B4C` red |
 
-The dot is the only red in the brand.
+No red anywhere except the logo dot and the error state (`--error #A3261F`, always paired with a word and an icon).
 
 ### Clear space and size
 
@@ -49,7 +49,7 @@ The dot is the only red in the brand.
 ### Misuse
 
 - Redrawing letters or arcs, or changing their spacing.
-- Recolouring the dot or adding any other red.
+- Recolouring the dot or adding any other red. The only other red is `--error`, as set out in section 2.
 - Placing the main logo where navy or white loses contrast.
 - Using the logo next to SMU marks. FORGE SIGNAL is not an approved or endorsed university service.
 
@@ -73,10 +73,11 @@ Contrast ratios below were measured with the WCAG 2 formula. The surfaces are wh
 | `--coral` | `#E98262` | 2.68 | 2.54 | accent only: the rule beside a verified quote and `mark` underlines. **Never text** |
 | `--coral-ink` / `--coral-tint` | `#9A4A22` / `#FCEFEA` | 6.22 | | reserved for coral-tinted labels |
 | `--canvas` / `--surface` / `--sunk` | `#F8F9FA` / `#FFFFFF` / `#F1F4F6` | | | page, panels, wells |
-| `--line` / `--line-2` / `--line-3` | `#DDE2E7` / `#C5CDD5` / `#9DA9B5` | 1.30 / 1.61 / 2.39 | | dividers / input borders / input hover |
+| `--line` / `--line-2` / `--line-3` | `#DDE2E7` / `#C5CDD5` / `#9DA9B5` | 1.30 / 1.61 / 2.39 | | panel and table dividers / secondary buttons, tags, dashed empty states / sketch outlines in the brand sheet |
+| `--border-control` | `#85919E` | 3.21 | 3.05 | resting border of inputs, selects, textareas and the segmented control (on sunk `#F1F4F6`: 2.91). Hover darkens to `--text-3` (4.84); focus keeps the Trust Blue border and ring |
 | `--success` (+ bg `#E8F3EE`, line `#B5D7C6`) | `#1F6B4A` | 6.44 | | Eligible; on its bg 5.67 |
 | `--warning` (+ bg `#FBF2DE`, line `#E8CF98`) | `#7A5200` | 6.92 | | Needs verification, cautions; on its bg 6.21 |
-| `--error` (+ bg `#FBEAE8`, line `#EDB9B4`) | `#A3261F` | 7.36 | | errors, Not eligible, Passed; on its bg 6.32 |
+| `--error` (+ bg `#FBEAE8`, line `#EDB9B4`) | `#A3261F` | 7.36 | | errors, Not eligible, Passed; on its bg 6.32. The only red outside the logo (decided) |
 | `--info` | = `--brand` | | | information alerts |
 | footer navy | `#20354B` | white on it 12.56 | | footer background (decided; see section 7) |
 
@@ -84,6 +85,8 @@ Rules:
 
 - **Blue means action.** One action colour only. A blue element can be clicked; a blue fill means selected or primary.
 - **Coral marks evidence.** It appears beside a quote that was found word for word in the sponsor's announcement. Text the user entered gets a grey rule instead.
+- **Red means error, nothing else.** No red anywhere except the logo dot and the error state (`--error #A3261F`, always paired with a word and an icon). Coral stays an accent and is never used as a substitute red.
+- **Controls have a 3:1 boundary.** Inputs, selects, textareas and the segmented control use `--border-control`. Checkboxes and radios are native with `accent-color: var(--brand)`; their browser-drawn border already clears 3:1. Dividers keep `--line`.
 - **Status colour never works alone.** Every state also has a word and a shape (see section 6).
 
 ---
@@ -256,12 +259,12 @@ The logo is the on-dark version (`forge-signal-logo-on-dark.svg`, a copy of `log
 
 ## Open questions for the owner
 
-These are not decided in this kit, because each needs a new colour, new wording or a change to the logo files.
+Each of these needed a new colour, new wording or a change to the logo files, so none was decided in the kit itself. Questions 1 to 4 have since been answered by the owner; 5 and 6 are still open.
 
 1. **Footer navy.** *Decided:* navy footer, built as described in section 7.
-2. **Red outside the logo.** The rule is "no red except the logo dot", but `--error #A3261F` (a dark red) marks errors, Not eligible and passed deadlines, which is the convention users expect. Keep it, or replace it with a non-red error colour?
-3. **Input border contrast.** Input borders (`#C5CDD5`) are 1.61:1 against white. WCAG 2.2 asks for 3:1 for control boundaries. The fix needs a darker border: either an existing token such as `--text-3` (4.84:1, heavier look) or a new grey near `#8A96A3` (about 3:1).
-4. **Logo file names.** The shipped files are exact copies of `logo-final` under shorter names. Rename them in the app to the canonical names, or keep the mapping table above?
+2. **Red outside the logo.** *Decided:* keep `--error #A3261F` for errors, Not eligible and passed deadlines. Rule: "No red anywhere except the logo dot and the error state (`--error #A3261F`, always paired with a word and an icon)." No other red; coral stays an accent only.
+3. **Input border contrast.** *Decided:* a darker grey for control borders. New token `--border-control #85919E`: 3.21:1 on white, 3.05:1 on the canvas `#F8F9FA` (the suggested `#8A96A3` measured 3.01 and 2.86, so it was darkened until both passed). Used for inputs, selects, textareas and the segmented control; `--line #DDE2E7` stays for panel and table dividers. Hover goes to `--text-3`, focus keeps the Trust Blue ring.
+4. **Logo file names.** *Decided:* keep the current file names in the app and in `logo-final`; the mapping table in section 1 is the canonical reference. No files renamed or moved.
 5. **Tagline placement.** Where should "Research intelligence. Connecting opportunities. Grounded in evidence." appear? For example, under the footer logo, or in the page title meta. It is not used in the interface yet.
 6. **Logo direction.** `brand-kit.html` ends with two sketches marked "Not adopted":
    - A, modular funnel: the current arcs made strictly modular.

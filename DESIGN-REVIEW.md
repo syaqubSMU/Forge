@@ -352,6 +352,30 @@ Iteration 1 (foundation):
 
 ---
 
+## Guided search G2: Form usability (2026-12-06)
+
+**Starting score:** 82.3. **Ending score:** 82.7. **Screenshots:** `guided-g2/` (Review with an access code required, 1440 and 390).
+
+**Decisions (no change):**
+- **Topics mode keeps four steps.** Merging criteria into review for one mode would change the step count by mode; the deadline window applies to topics as much as to the others.
+- **Required count:** researcher 2 (name, areas), project 1, topics 1. Optional fields say "(optional)"; required ones are unmarked because most fields are required.
+- **Defaults:** deadline window 3 months, internal deadline 14 days (the engine's), career stage "Not stated" (never inferred), show all ratings.
+- **Order:** the example button comes first on Research details, so a first-time visitor sees what a good entry looks like before typing.
+
+**Implemented:**
+- **The reason Find funding is disabled sits beside it.** "Enter an access code first." was written below the run notes, about 200 px from the button. It is now in the action bar next to Find funding and describes the button (`aria-describedby="runneed"`); hidden on other steps.
+- Below 520 px a bar message takes its own row above the buttons instead of wrapping to three lines between them.
+- Continue and Find funding keep the right edge when no message shows.
+
+**Tests:** bar geometry with and without an access code at 1440 and 390 (`g2.js`): Back left, primary right, the reason between them (1440) or above them (390).
+
+| Dimension | Before | After | Evidence |
+|---|---|---|---|
+| Accessibility | 8 | 8.5 | The disabled state is explained where it is and announced with the button |
+| | **82.3** | **82.7** | Gates: fail (responsive 7.5) |
+
+---
+
 ## Score history
 
 | Iteration | Score | Lowest dimension | Gates |
@@ -362,6 +386,7 @@ Iteration 1 (foundation):
 | Iteration 3 | 79.9 | Layout 7.5, Responsive 7.5 | fail |
 | Guided search | 81.7 | Responsive 7.5 | fail |
 | Guided G1 | 82.3 | Responsive 7.5 | fail |
+| Guided G2 | 82.7 | Responsive 7.5 | fail |
 
 ## Recommendations requiring owner approval
 - **B-19: decided by the owner (2026-12-06): "Tier only in calculation."** The fit word and bars appear everywhere; the rubric tier appears only inside "How this fit was calculated". Presentation only: rubric, fit values, API fields and element IDs unchanged. `DESIGN.md` §6 and `BRAND_KIT.md` §6 updated.

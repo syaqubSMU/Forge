@@ -673,3 +673,7 @@ html:has(body.guided){scroll-padding-bottom:120px}   /* focus and errors stay cl
 .gstep .advanced > .body{display:grid;gap:var(--s6);padding-top:var(--s3)}
 .gstep .advanced > summary #adv-state{margin-left:auto}
 #step-review > .privacy ~ *{margin-top:calc(-1 * var(--s4))}   /* the run notes read as one block with the privacy notice (gap 16, not 32) */
+.gshell:not([data-step=review]) #runneed{display:none}
+#g-msg:empty{flex:0 0 0}   /* the bar message and the run reason share the space between the buttons */
+#g-next,#runbtn{margin-left:auto}
+@media(max-width:520px){.gbar-in{flex-wrap:wrap;row-gap:var(--s2)}.gbar-msg:not(:empty){order:-1;flex:1 0 100%}}   /* a message gets its own row above the buttons */

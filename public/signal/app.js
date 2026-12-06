@@ -676,8 +676,9 @@
     var host = el("div", { class: "card", id: "access", role: "region", "aria-labelledby": "access-head", hidden: "" });
     if (slot) slot.appendChild(host); else form.parentNode.insertBefore(host, form);
     host.parentNode.insertBefore(el("p", { class: "sr", id: "accessay", role: "status", "aria-live": "polite" }), host);
-    var hint = $("runhint");
-    if (hint) hint.parentNode.insertBefore(el("p", { class: "hint", id: "runneed", hidden: "" }, [""]), hint);
+    var hint = $("runhint"), gmsg = $("g-msg"), need = el("p", { class: "hint", id: "runneed", hidden: "" }, [""]);
+    if (gmsg) { need.className = "gbar-msg"; gmsg.parentNode.insertBefore(need, gmsg.nextSibling); $("runbtn").setAttribute("aria-describedby", "runneed"); }   // the reason sits beside the button it disables
+    else if (hint) hint.parentNode.insertBefore(need, hint);
     if ($("runbtn")) $("runbtn").disabled = true;      // until the server says whether a code is needed
     checkAccess(null, true);
   }

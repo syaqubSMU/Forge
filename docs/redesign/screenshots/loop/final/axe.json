@@ -1,0 +1,110 @@
+[
+ {
+  "id": "home",
+  "violations": []
+ },
+ {
+  "id": "match-type",
+  "violations": []
+ },
+ {
+  "id": "match-type-error",
+  "violations": []
+ },
+ {
+  "id": "match-researcher",
+  "violations": []
+ },
+ {
+  "id": "match-project",
+  "violations": []
+ },
+ {
+  "id": "match-keywords",
+  "violations": []
+ },
+ {
+  "id": "match-validation",
+  "violations": []
+ },
+ {
+  "id": "match-criteria",
+  "violations": []
+ },
+ {
+  "id": "match-advanced",
+  "violations": []
+ },
+ {
+  "id": "match-review",
+  "violations": []
+ },
+ {
+  "id": "match-processing",
+  "violations": []
+ },
+ {
+  "id": "match-error-502",
+  "violations": []
+ },
+ {
+  "id": "match-recorded-input",
+  "violations": []
+ },
+ {
+  "id": "results-recorded",
+  "violations": []
+ },
+ {
+  "id": "results-detail",
+  "violations": []
+ },
+ {
+  "id": "results-evidence",
+  "violations": []
+ },
+ {
+  "id": "results-filter-empty",
+  "violations": []
+ },
+ {
+  "id": "results-fixture-live",
+  "violations": []
+ },
+ {
+  "id": "results-no-run",
+  "violations": []
+ },
+ {
+  "id": "calendar-recorded",
+  "violations": []
+ },
+ {
+  "id": "calendar-fixture-live",
+  "violations": []
+ },
+ {
+  "id": "review-recorded",
+  "violations": []
+ },
+ {
+  "id": "review-fixture-live",
+  "violations": []
+ },
+ {
+  "id": "about",
+  "violations": []
+ },
+ {
+  "id": "admin",
+  "violations": []
+ },
+ {
+  "id": "settings",
+  "violations": []
+ },
+ {
+  "id": "technical",
+  "violations": []
+ }
+]

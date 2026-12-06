@@ -29,8 +29,6 @@
   <li data-for="criteria"><span class="gs-n" aria-hidden="true">3</span><span class="gs-l">Search criteria</span></li>
   <li data-for="review"><span class="gs-n" aria-hidden="true">4</span><span class="gs-l">Review</span></li>
  </ol>
- <h2 class="gq" id="g-q" tabindex="-1">What are you seeking funding for?</h2>
- <p class="glead" id="g-lead">Choose a starting point for your funding search.</p>
  <div class="gfoot">
   <p data-scope>Live searches read three sources when you search: federal opportunities on Grants.gov, the foundations on the research office&rsquo;s funder list, and Texas state agency pages found by a web search.</p>
   <p>Your entries are kept in this browser tab until you close it.</p>
@@ -38,6 +36,11 @@
 </aside>
 
 <div class="gpanel">
+<header class="ghead">
+ <h2 class="gq" id="g-q" tabindex="-1">What are you seeking funding for?</h2>
+ <p class="glead" id="g-lead">Choose a starting point for your funding search.</p>
+ <p class="gwhy" id="g-why"></p>
+</header>
 <p class="status wait" id="wakenote" role="status" hidden>The service is waking up after a quiet period. The first response can take up to a minute; your entries are safe.</p>
 <form id="runform" novalidate>
  <div id="runstatus">
@@ -90,12 +93,12 @@ Protein engineering and molecular tools</textarea>
     <p class="hint" id="lanes-hint">One area per line, in the researcher&rsquo;s own words. These are the only areas the search checks against.</p></div>
    <fieldset class="field" aria-describedby="stage-hint">
     <legend class="label">Career stage</legend>
-    <div class="options compact">
-     <label class="option"><input type="radio" name="stage" value="Not stated" checked><span class="o-text"><span class="o-t">Not stated</span></span></label>
-     <label class="option"><input type="radio" name="stage" value="Established investigator"><span class="o-text"><span class="o-t">Established investigator</span></span></label>
-     <label class="option"><input type="radio" name="stage" value="Early career (within 7 years of the doctorate)"><span class="o-text"><span class="o-t">Early career</span><span class="o-d">Within 7 years of the doctorate</span></span></label>
+    <div class="segmented">
+     <label><input type="radio" name="stage" value="Not stated" checked><span>Not stated</span></label>
+     <label><input type="radio" name="stage" value="Established investigator"><span>Established</span></label>
+     <label><input type="radio" name="stage" value="Early career (within 7 years of the doctorate)"><span>Early career</span></label>
     </div>
-    <p class="hint" id="stage-hint">Programs limited to another stage are excluded, with the quote that says so. SIGNAL never guesses a stage.</p>
+    <p class="hint" id="stage-hint">Early career means within 7 years of the doctorate. Programs limited to another stage are excluded, with the quote that says so. SIGNAL never guesses a stage.</p>
    </fieldset>
    <div class="field"><label for="rules">Positioning rules <span class="opt">(optional)</span></label>
     <textarea id="rules" rows="3" aria-describedby="rules-hint">Cancer only where a real mechanism or collaborator bridge exists
@@ -120,10 +123,10 @@ Defense only where sensing or biophysics is central</textarea>
  <section class="gstep" id="step-criteria" data-step="criteria" hidden>
   <fieldset class="field" aria-describedby="horizon-hint">
    <legend class="label">Deadline window</legend>
-   <div class="options compact">
-    <label class="option"><input type="radio" name="horizon" value="Next 3 months" checked><span class="o-text"><span class="o-t">Next 3 months</span></span></label>
-    <label class="option"><input type="radio" name="horizon" value="Next 6 months"><span class="o-text"><span class="o-t">Next 6 months</span></span></label>
-    <label class="option"><input type="radio" name="horizon" value="Next 12 months"><span class="o-text"><span class="o-t">Next 12 months</span></span></label>
+   <div class="segmented">
+    <label><input type="radio" name="horizon" value="Next 3 months" checked><span>Next 3 months</span></label>
+    <label><input type="radio" name="horizon" value="Next 6 months"><span>Next 6 months</span></label>
+    <label><input type="radio" name="horizon" value="Next 12 months"><span>Next 12 months</span></label>
    </div>
    <p class="hint" id="horizon-hint">Only opportunities closing in this window are checked.</p>
   </fieldset>
@@ -157,6 +160,7 @@ Defense only where sensing or biophysics is central</textarea>
   </div>
  </section>
 
+ <p class="gafter" id="g-after"></p>
  <div class="gbar" id="g-bar">
   <div class="gbar-in">
    <button type="button" class="btn secondary" id="g-back" hidden>Back</button>

@@ -297,15 +297,17 @@
   var DRAFT_KEY = "signal.draft";        // the form as typed, kept in this browser tab only (owner decision)
   var DRAFT_FIELDS = ["pi-name", "lanes", "rules", "abstract", "kw", "lead", "minfit"];
   var STEPS = ["type", "details", "criteria", "review"];
+  /* each step answers: what to provide (lead), why SIGNAL needs it (why), what happens next and that answers stay editable (after) */
+  var AGAIN = " You can go back to any step; your entries stay in this tab.";
   var GUIDE = {
-    type: ["What are you seeking funding for?", "Choose a starting point for your funding search."],
+    type: ["What are you seeking funding for?", "Choose a starting point for your funding search.", "It decides what announcements are compared against.", "Next: the details of the researcher, project or topics." + AGAIN],
     details: {
-      "p-pi": ["Tell us about the researcher.", "SIGNAL compares announcements with the research areas you enter here, and nothing else."],
-      "p-project": ["What is the research project about?", "SIGNAL reads the description as written. It does not pick out key terms or add research characteristics."],
-      "p-keywords": ["What research topics are you exploring?", "An exploratory search: results show what mentions these topics, not what fits a particular person."]
+      "p-pi": ["Tell us about the researcher.", "The researcher\u2019s name and established research areas, in their own words.", "SIGNAL checks announcements only against the areas you enter. It never infers new ones.", "Next: the deadline window and other criteria." + AGAIN],
+      "p-project": ["What is the research project about?", "An abstract or a short summary of aims and methods.", "SIGNAL reads the description as written. It does not pick out key terms or add research characteristics.", "Next: the deadline window and other criteria." + AGAIN],
+      "p-keywords": ["What research topics are you exploring?", "Topics or keywords, separated by commas.", "An exploratory search: results show what mentions these topics, not what fits a particular person.", "Next: the deadline window and other criteria." + AGAIN]
     },
-    criteria: ["Refine your funding search.", "Set the boundaries of your search, or continue with the default criteria."],
-    review: ["Ready to find funding?", "Check your entries. Nothing is searched until you choose Find funding."]
+    criteria: ["Refine your funding search.", "Set the deadline window, or continue with the defaults.", "Only announcements closing in this window are read, which keeps a search to one or two minutes.", "Next: check everything before you search." + AGAIN],
+    review: ["Ready to find funding?", "Check your entries. Nothing is searched until you choose Find funding.", "Edit any group to change it; you return here afterwards.", "A search takes one to two minutes. Results open with the quoted evidence behind each rating."]
   };
   /* the engine's own limits (backend RunIn): characters per field, or [lines, characters per line] */
   var LIMITS = { "pi-name": [4000], abstract: [4000], kw: [4000], lanes: [40, 300], rules: [20, 600] };
@@ -388,7 +390,7 @@
       var p = modePanel() || "p-pi", i = STEPS.indexOf(step);
       document.querySelectorAll(".input-panel").forEach(function (pn) { pn.hidden = pn.id !== p; });
       var g = step === "details" ? GUIDE.details[p] : GUIDE[step];
-      q.textContent = g[0]; lead.textContent = g[1];
+      q.textContent = g[0]; lead.textContent = g[1]; $("g-why").textContent = g[2] || ""; $("g-after").textContent = g[3] || "";
       steps(i);
       $("g-back").hidden = i === 0; $("g-next").hidden = step === "review"; $("runbtn").hidden = step !== "review";
       if (step === "review") editing = false;

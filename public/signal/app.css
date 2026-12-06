@@ -626,25 +626,30 @@ pre code{background:none;padding:0;border-radius:0;font-size:inherit}
    Tokens only; coral is not used here (it means evidence). */
 .leave-search{margin-left:auto;flex:none;font-size:15px;font-weight:500;color:var(--ink);text-decoration:underline;text-decoration-color:var(--line-3);text-underline-offset:4px}
 .leave-search:hover{color:var(--brand);text-decoration-color:currentColor}
-.guided main.gshell{padding:0;position:relative;display:grid;grid-template-columns:minmax(0,34fr) minmax(0,66fr);background:var(--surface)}
-.gshell::before{content:"";position:absolute;top:0;bottom:0;left:0;right:66%;background:var(--canvas);border-right:1px solid var(--line)}
+.guided main.gshell{--rail:300px;padding:0;position:relative;display:grid;grid-template-columns:var(--rail) minmax(0,1fr);background:var(--bg)}
+.gshell::before{content:"";position:absolute;top:0;bottom:0;left:0;width:var(--rail);background:var(--sunk);border-right:1px solid var(--border)}
 .gshell{--g-pad:var(--s9);--gq-top:var(--g-pad)}   /* the form starts level with the step list (C-10: no empty band above the first field) */
-.guide{position:sticky;top:var(--hdr);align-self:start;z-index:1;min-height:calc(100dvh - var(--hdr));padding:var(--g-pad) var(--s9) var(--s7) var(--s10);display:flex;flex-direction:column;gap:var(--s5)}
+.guide{position:sticky;top:var(--hdr);align-self:start;z-index:1;min-height:calc(100dvh - var(--hdr));max-height:calc(100dvh - var(--hdr));overflow-y:auto;padding:var(--g-pad) var(--s6) var(--s6) var(--s7);display:flex;flex-direction:column;gap:var(--s5)}   /* F25: the rail scrolls itself, never clipped */
 .gcount{display:none;font-size:13px;color:var(--text-2)}
 .gsteps{list-style:none;padding:0;margin:0 0 var(--s5);display:grid;gap:var(--s1);font-size:14px}
 .gsteps li{display:flex;align-items:center;gap:var(--s3);min-height:32px;color:var(--text-2)}
 .gs-n{flex:none;display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;border:1px solid var(--line-2);font-size:13px;line-height:1;font-variant-numeric:tabular-nums;color:var(--text-2);background:var(--surface)}
-.gsteps .current .gs-n{background:var(--ink);border-color:var(--ink);color:#fff}
+.gsteps .current .gs-n{background:var(--action);border-color:var(--action);color:#fff}
 .gsteps .current .gs-l{color:var(--ink);font-weight:600}
-.gsteps .done .gs-n{border-color:var(--brand);background:var(--brand-tint)}
-.gsteps .done .gs-n::after{content:"";width:8px;height:4px;border-left:1.5px solid var(--brand);border-bottom:1.5px solid var(--brand);transform:translateY(-1px) rotate(-45deg)}
+.gsteps .done .gs-n{border-color:var(--action);background:var(--action-tint)}
+.gsteps .done .gs-n::after{content:"";width:8px;height:4px;border-left:1.5px solid var(--action);border-bottom:1.5px solid var(--action);transform:translateY(-1px) rotate(-45deg)}
 .gsteps button.gs-l{background:none;border:0;padding:0;min-height:32px;font:inherit;color:var(--brand);text-decoration:underline;text-decoration-color:var(--line-3);text-underline-offset:3px;cursor:pointer}
 .gsteps button.gs-l:hover{text-decoration-color:currentColor}
-.gq{font:400 clamp(32px,2.8vw,42px)/1.12 var(--f-head);letter-spacing:-.025em;color:var(--ink);max-width:15ch}
+.gq{font:580 clamp(26px,2.2vw,32px)/1.15 var(--f-head);letter-spacing:-.025em;color:var(--fg);max-width:24ch}
 .gq:focus{outline:none}
 .gq:focus-visible{outline:2px solid var(--focus);outline-offset:4px}
-.glead{font-size:16px;line-height:1.55;color:var(--text-2);max-width:40ch}
-.gfoot{margin-top:auto;padding-top:var(--s5);border-top:1px solid var(--line);font-size:13px;color:var(--text-2);display:grid;gap:var(--s2);max-width:40ch}
+.glead{margin-top:var(--s2);font-size:16px;line-height:1.55;color:var(--fg-2);max-width:56ch}
+.gwhy{margin-top:var(--s2);font-size:14px;color:var(--fg-3);max-width:56ch}
+.gwhy:empty,.gafter:empty{display:none}
+.gafter{width:100%;max-width:calc(600px + 2 * var(--s9));margin:0 auto;padding:0 var(--s9) var(--s5);font-size:13px;color:var(--fg-3)}
+.ghead{padding-top:var(--s9)}
+.gshell[data-run] .gafter,.gshell[data-run] .gwhy{display:none}
+.gfoot{margin-top:auto;padding-top:var(--s5);border-top:1px solid var(--border-2);font-size:13px;color:var(--fg-3);display:grid;gap:var(--s2)}
 .gpanel{display:flex;flex-direction:column;min-height:calc(100dvh - var(--hdr));min-width:0}
 .gpanel > *:not(form),#runform > #runstatus,.gstep,.gbar-in{width:100%;max-width:calc(600px + 2 * var(--s9));margin-left:auto;margin-right:auto;padding-left:var(--s9);padding-right:var(--s9)}
 .gpanel > .status{margin-top:var(--s7);max-width:600px;padding:var(--s3) var(--s4)}
@@ -652,7 +657,7 @@ pre code{background:none;padding:0;border-radius:0;font-size:inherit}
 #runform{flex:1 0 auto;display:flex;flex-direction:column}
 #runform > #runstatus{padding-top:var(--s8)}
 #runform > #runstatus:not(:has(> :not([hidden]):not(.sr))){display:none}
-.gstep{flex:1 0 auto;display:flex;flex-direction:column;gap:var(--s7);padding-top:var(--gq-top);padding-bottom:var(--s9)}   /* the first control starts on the question's line */
+.gstep{flex:1 0 auto;display:flex;flex-direction:column;gap:var(--s7);padding-top:var(--s7);padding-bottom:var(--s7)}   /* the first control starts on the question's line */
 #runstatus:has(> :not([hidden]):not(.sr)) ~ .gstep{padding-top:var(--s6)}   /* a message is showing: the step follows it */
 .gstep .field,.gstep .input-panel{margin:0}
 .gstep .input-panel{display:grid;gap:var(--s7)}
@@ -667,14 +672,14 @@ html:has(body.guided){scroll-padding-bottom:120px}   /* focus and errors stay cl
 #adv-state.changed{color:var(--ink);font-weight:500}
 #abstract-count.over{color:var(--error);font-weight:500}
 .options{display:grid;gap:var(--s3)}
-.option{display:grid;grid-template-columns:24px minmax(0,1fr) 20px;align-items:center;gap:var(--s4);padding:var(--s5) var(--s5) var(--s5) var(--s6);border:1px solid var(--border-control);border-radius:var(--r-2);background:var(--surface);cursor:pointer;transition:background var(--t-fast),border-color var(--t-fast)}   /* control boundary 3:1 (DESIGN.md §2) */
-.option:hover{background:var(--canvas);border-color:var(--text-2)}
-.option:has(input:checked){background:var(--brand-tint);border-color:var(--brand)}
+.option{display:grid;grid-template-columns:24px minmax(0,1fr) 20px;align-items:center;gap:var(--s4);padding:var(--s5) var(--s5) var(--s5) var(--s6);border:1px solid var(--border-2);box-shadow:var(--e1);border-radius:var(--r-2);background:var(--surface);cursor:pointer;transition:background var(--t-fast),border-color var(--t-fast)}   /* control boundary 3:1 (DESIGN.md §2) */
+.option:hover{border-color:var(--border-3)}
+.option:has(input:checked){background:var(--action-tint);border-color:var(--action);box-shadow:0 0 0 1px var(--action)}
 .option:has(input:focus-visible){outline:2px solid var(--focus);outline-offset:2px}
 .option input{grid-column:3;grid-row:1;width:20px;height:20px;margin:0;accent-color:var(--brand);cursor:pointer}
 .option input:focus-visible{outline:none;box-shadow:none}   /* the row carries the ring */
 .option .o-icon{grid-column:1;grid-row:1;width:24px;height:24px;color:var(--text-2)}
-.option:has(input:checked) .o-icon{color:var(--brand)}
+.option:has(input:checked) .o-icon{color:var(--action)}
 .option .o-text{grid-column:2;grid-row:1;display:grid;gap:2px}
 .o-t{font:500 17px/1.35 var(--f-body);color:var(--ink)}
 .o-d{font-size:14px;line-height:1.5;color:var(--text-2)}
@@ -695,13 +700,14 @@ html:has(body.guided){scroll-padding-bottom:120px}   /* focus and errors stay cl
 .rv:first-child{border-top-color:var(--ink)}
 .rv-h{display:flex;justify-content:space-between;align-items:center;gap:var(--s3);margin-bottom:var(--s2)}
 .rv-h h3,.rv-h h2{font:600 16px/1.35 var(--f-body)}
-#step-review > #access-slot:has(> #access[data-kind]:not([data-kind=accepted]):not([data-kind=entry]):not([data-kind=collapsed]):not([hidden])){order:-1}
+#step-review > .privacy{order:-1}   /* F21: logging and limits are read before the summary */
+#step-review > #access-slot:has(> #access[data-kind]:not([data-kind=accepted]):not([data-kind=entry]):not([data-kind=collapsed]):not([hidden])){order:-2}
 #type-err{margin-bottom:var(--s2)}   /* a code is needed: say so before the summary */
 .rv-dl{display:grid;grid-template-columns:minmax(120px,34%) minmax(0,1fr);gap:var(--s2) var(--s4);font-size:15px}
 .rv-dl dt{color:var(--text-2)}
 .rv-dl dd{margin:0;color:var(--ink);overflow-wrap:anywhere}
 .rv-list{margin:0;padding-left:18px}
-#step-review .privacy{max-width:none;padding-top:var(--s5);border-top:1px solid var(--line)}
+#step-review .privacy{max-width:none;padding:var(--s4) var(--s5);background:var(--sunk);border-radius:var(--r-2)}
 .gshell[data-run=recorded] .gfoot p:last-child,.gshell[data-step=criteria] .gfoot p:first-child{display:none}   /* step 3 states the coverage itself */
 #step-review #access.card{padding:0}
 @media(max-width:1279px){.gshell{--g-pad:var(--s8)}.guide{padding:var(--g-pad) var(--s7) var(--s7) var(--s8)}.gpanel > *:not(form),#runform > #runstatus,.gstep,.gbar-in{padding-left:var(--s8);padding-right:var(--s8)}}
@@ -729,7 +735,6 @@ html:has(body.guided){scroll-padding-bottom:120px}   /* focus and errors stay cl
 }
 .gstep .advanced > .body{display:grid;gap:var(--s6);padding-top:var(--s3)}
 .gstep .advanced > summary #adv-state{margin-left:auto}
-#step-review > .privacy ~ *{margin-top:calc(-1 * var(--s4))}   /* the run notes read as one block with the privacy notice (gap 16, not 32) */
 .gshell:not([data-step=review]) #runneed{display:none}
 #g-msg:empty{flex:0 0 0}   /* the bar message and the run reason share the space between the buttons */
 #g-next,#runbtn{margin-left:auto}
@@ -793,3 +798,11 @@ html:has(body.guided){scroll-padding-bottom:120px}   /* focus and errors stay cl
 .kind-inferred .hint{margin-top:var(--s2)}
 .facts .nostate,.detail .nostate{display:inline-block;padding:0 6px;border:1px dashed var(--border-2);border-radius:var(--r-1);color:var(--fg-3);font-size:13px}
 
+/* work surfaces: titles at work scale (F24); month groups in the agenda read as rules, dates as tabular figures */
+.work .page-head h1,.work .pagehead h1{font-size:24px;line-height:1.25;letter-spacing:-.015em}
+.work .page-head .lead,.work .pagehead .lead{font-size:15px;max-width:72ch}
+table.agenda tr.group th{padding-top:var(--s5);border-bottom:1px solid var(--fg);font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--fg-3)}
+table.agenda td.num,.dl{font-variant-numeric:tabular-nums}
+textarea.draft{background:var(--surface);box-shadow:var(--e1);border-color:var(--border-2)}
+@media(max-width:1023px){.guide{max-height:none;overflow:visible}.ghead{padding-top:var(--s5)}.gafter{padding:0 var(--s6) var(--s4);max-width:calc(600px + 2 * var(--s6))}}
+@media(max-width:520px){.gafter{padding:0 var(--s5) var(--s4)}}

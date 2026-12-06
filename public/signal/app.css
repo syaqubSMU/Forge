@@ -50,7 +50,7 @@
 html{-webkit-text-size-adjust:100%;scroll-padding-top:calc(var(--hdr) + 16px);scrollbar-color:var(--border-3) transparent;accent-color:var(--action);caret-color:var(--fg)}
 body{margin:0;display:flex;flex-direction:column;min-height:100vh;min-height:100dvh;background:var(--bg);color:var(--fg-2);font:400 16px/1.55 var(--f-body);-webkit-font-smoothing:antialiased;font-feature-settings:"ss01"}
 h1,h2,h3,h4{color:var(--fg);margin:0;line-height:1.2;text-wrap:balance}
-p{text-wrap:pretty}
+p,li,dd,figcaption,blockquote,.hint{text-wrap:pretty}
 h1{font:560 40px/1.08 var(--f-head);letter-spacing:-.03em}
 h2{font:560 26px/1.2 var(--f-head);letter-spacing:-.02em}
 @media(max-width:620px){h1{font-size:32px}h2{font-size:22px}}
@@ -370,11 +370,11 @@ td .days{display:block;font-size:13px;color:var(--text-2);font-weight:400}
 @media(max-width:620px){.table-wrap th,.table-wrap td{padding-right:12px}}
 @media(min-width:1280px){.workspace.has-detail :is(.col-sponsor,.col-status,.col-elig,.col-award){display:none}}   /* panel open: Opportunity, Fit and deadline only */
 @media(max-width:1023px){
-  .table-wrap.stack{border:0;background:none;overflow:visible}
+  .table-wrap.stack{border:0;background:none;box-shadow:none;border-radius:0;overflow:visible}
   table.results thead{display:none} /* each cell carries its own data-label instead */
   table.results,table.results tbody{display:block}
-  table.results tbody tr{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:var(--s3) var(--s4);padding:var(--s4) 0;border-bottom:1px solid var(--line)}
-  table.results tbody tr.is-selected{box-shadow:none;background:none}
+  table.results tbody tr{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:var(--s3) var(--s4);padding:var(--s4);margin-bottom:var(--s3);background:var(--surface);border-radius:var(--r-3);box-shadow:var(--e1)}
+  table.results tbody tr.is-selected{box-shadow:var(--e1),inset 0 0 0 2px var(--action);background:var(--surface)}
   table.results td:first-child{padding-left:0}
   table.results td{display:block;padding:0;border:0;min-width:0}
   table.results td,table.results td .elig{white-space:normal}
@@ -806,3 +806,4 @@ table.agenda td.num,.dl{font-variant-numeric:tabular-nums}
 textarea.draft{background:var(--surface);box-shadow:var(--e1);border-color:var(--border-2)}
 @media(max-width:1023px){.guide{max-height:none;overflow:visible}.ghead{padding-top:var(--s5)}.gafter{padding:0 var(--s6) var(--s4);max-width:calc(600px + 2 * var(--s6))}}
 @media(max-width:520px){.gafter{padding:0 var(--s5) var(--s4)}}
+@media(max-width:620px){.toolbar > .shown{order:5;flex-basis:100%}}   /* phones: Filter and CSV share a row, the count sits under them */

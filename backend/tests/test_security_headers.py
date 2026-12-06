@@ -41,6 +41,13 @@ def test_no_store_on_private_endpoints_only(client):
     assert "no-store" not in (client.get("/about.html").headers.get("cache-control") or "")
 
 
+def test_pages_styles_and_scripts_are_checked_for_a_newer_copy_on_every_visit(client):
+    """Without this a browser can keep an old app.css or app.js under new HTML after a redesign deploy."""
+    for path in ("/", "/about.html", "/app.css", "/app.js"):
+        assert client.get(path).headers.get("cache-control") == "no-cache", path
+    assert client.get("/config.js").headers.get("cache-control") == "no-store"   # its route keeps the stricter rule
+
+
 def test_salt_missing_flag(monkeypatch, client):
     assert client.get("/api/admin/environment", headers=ADMIN).json()["salt_missing"] is False
     monkeypatch.delenv("FORGE_SALT")

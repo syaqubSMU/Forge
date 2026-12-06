@@ -148,6 +148,10 @@ def create_app(db_path: str = None, lister=None, detailer=None, openalex_client=
         path = request.url.path
         if path.startswith(("/api/admin", "/api/runs", "/api/access", "/api/pi")):
             h["Cache-Control"] = "no-store"
+        elif not path.startswith("/api") and "cache-control" not in h:
+            # pages, styles and scripts: the browser may keep a copy but must check it is current (a cheap 304 via
+            # the ETag). Without this, a deploy can leave old app.css and app.js under new HTML.
+            h["Cache-Control"] = "no-cache"
         return response
 
     def client_ip(request: Request) -> str:

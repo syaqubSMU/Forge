@@ -335,13 +335,13 @@
   function reached(step) { for (var i = 0; i < STEPS.indexOf(step); i++) if (!complete(STEPS[i])) return false; return true; }
 
   function guided(form) {
-    var cur = "type", main = document.querySelector(".gshell"), q = $("g-q"), lead = $("g-lead"), msg = $("g-msg");
+    var cur = "type", editing = false, main = document.querySelector(".gshell"), q = $("g-q"), lead = $("g-lead"), msg = $("g-msg");
     function listNode(items) { return el("ul", { class: "rv-list" }, items.map(function (t) { return el("li", {}, [t]); })); }
     function renderReview() {
       var host = $("review-list"), p = modePanel(); clear(host);
       function group(title, step, rows) {
         var b = el("button", { type: "button", class: "btn quiet s" }, ["Edit", el("span", { class: "sr" }, [" " + title.toLowerCase()])]);
-        b.addEventListener("click", function () { show(step, true); });
+        b.addEventListener("click", function () { editing = true; show(step, true); });   // from Review: Continue returns there
         var dl = el("dl", { class: "rv-dl" });
         rows.forEach(function (r) { if (r[1] == null || r[1] === "") return; dl.appendChild(el("dt", {}, [r[0]])); dl.appendChild(el("dd", {}, [r[1]])); });
         host.appendChild(el("section", { class: "rv" }, [el("div", { class: "rv-h" }, [el("h3", {}, [title]), b]), dl]));
@@ -367,7 +367,7 @@
         li.appendChild(el("span", { class: "gs-n", "aria-hidden": "true" }, [k < i ? "" : String(k + 1)]));
         if (k < i) {
           var b = el("button", { type: "button", class: "gs-l" }, [lab, el("span", { class: "sr" }, [", completed"])]);
-          b.addEventListener("click", function () { show(s, true); });
+          b.addEventListener("click", function () { if (cur === "review") editing = true; show(s, true); });
           li.appendChild(b);
         } else li.appendChild(el("span", k === i ? { class: "gs-l", "aria-current": "step" } : { class: "gs-l" }, [lab]));
       });
@@ -381,6 +381,8 @@
       q.textContent = g[0]; lead.textContent = g[1];
       steps(i);
       $("g-back").hidden = i === 0; $("g-next").hidden = step === "review"; $("runbtn").hidden = step !== "review";
+      if (step === "review") editing = false;
+      $("g-next").textContent = editing ? "Return to review" : "Continue";
       msg.textContent = "";
       if (step === "review") renderReview();
       if (!fromHistory && location.hash !== "#" + step) history[focus ? "pushState" : "replaceState"](null, "", "#" + step);
@@ -396,7 +398,7 @@
         var bad = detailFields().map(function (id) { var m = fieldProblem(id); return m ? markInvalid(id, m) : null; }).filter(Boolean);
         if (bad.length) { msg.textContent = bad.length === 1 ? "One field needs attention." : bad.length + " fields need attention."; bad[0].focus(); return; }
       }
-      show(STEPS[STEPS.indexOf(cur) + 1], true);
+      show(editing && reached("review") ? "review" : STEPS[STEPS.indexOf(cur) + 1], true);
     }
     function advState() {
       var n = ($("lead").selectedIndex !== 0 ? 1 : 0) + ($("minfit").value !== "All" ? 1 : 0), s = $("adv-state");

@@ -376,6 +376,25 @@ Iteration 1 (foundation):
 
 ---
 
+## Guided search G3: Interaction (2026-12-06)
+
+**Starting score:** 82.7. **Ending score:** 83.3. **Screenshots:** `guided-g3/option-states-1440.png` (selected + keyboard focus, hover).
+
+**Implemented:**
+- **Return to review.** After Edit on Review (or a completed step in the step list while on Review), the primary reads "Return to review" and goes straight back once the changed step is valid, instead of walking through the steps in between. If the change needs more input first (a new search type with an empty description), the flow stops at that step.
+- The radio inside a focused option row no longer draws a second focus box; the row's ring is the one indicator.
+
+**Checked, unchanged:** hover (canvas surface, darker border), selected (tint, brand border, brand icon, filled radio), error (word + icon under the field, count in the bar), advanced indicator ("1 changed from the defaults", ink 500), Back (values intact), processing (heading "Searching for funding", elapsed time, Stop waiting, no stages), recovery (engine message above Review, entries intact, focus on the message).
+
+**Tests:** `g3.js` (edit details → Return to review → review shows the new name; edit type → switch to project → details first, then review; step-list edit → criteria → review); keyboard pass 1440/390/320 clean.
+
+| Dimension | Before | After | Evidence |
+|---|---|---|---|
+| Task efficiency | 8.5 | 9 | One click back to Review after an edit |
+| | **82.7** | **83.3** | Gates: fail (responsive 7.5) |
+
+---
+
 ## Score history
 
 | Iteration | Score | Lowest dimension | Gates |
@@ -387,6 +406,7 @@ Iteration 1 (foundation):
 | Guided search | 81.7 | Responsive 7.5 | fail |
 | Guided G1 | 82.3 | Responsive 7.5 | fail |
 | Guided G2 | 82.7 | Responsive 7.5 | fail |
+| Guided G3 | 83.3 | Responsive 7.5 | fail |
 
 ## Recommendations requiring owner approval
 - **B-19: decided by the owner (2026-12-06): "Tier only in calculation."** The fit word and bars appear everywhere; the rubric tier appears only inside "How this fit was calculated". Presentation only: rubric, fit values, API fields and element IDs unchanged. `DESIGN.md` §6 and `BRAND_KIT.md` §6 updated.

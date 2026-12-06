@@ -469,7 +469,7 @@ Iteration 1 (foundation):
 | Iteration 4 | 84.7 | Brand, type, layout, components 8 | fail (total) |
 
 ## Recommendations requiring owner approval
-- **Career stage default (pending, raised 2026-12-06).** The guided form defaults career stage to "Not stated" (sent to the engine literally); the old form defaulted to "Established investigator". The change avoids assuming anything about a person, but it changes what a quick search sends. Left exactly as implemented until the owner decides.
+- **Career stage default: decided by the owner (2026-12-06): "Keep Not stated."** The guided form defaults career stage to "Not stated" (sent to the engine literally); the old form defaulted to "Established investigator". No code change.
 - **Element IDs on Find funding (for the record).** `DESIGN.md` §9 asks for approval before ID changes that `app.js` or the backend depend on. `#stage` and `#horizon` became radio groups named `stage` and `horizon`; `app.js` was changed with them and the backend is unaffected (request bodies verified per mode). `runactions`, `src-label` and `sys-status` were removed from this page only.
 - **B-19: decided by the owner (2026-12-06): "Tier only in calculation."** The fit word and bars appear everywhere; the rubric tier appears only inside "How this fit was calculated". Presentation only: rubric, fit values, API fields and element IDs unchanged. `DESIGN.md` §6 and `BRAND_KIT.md` §6 updated.
 - **Logo direction (brand kit Q6)** is still open and is not touched by the loop.

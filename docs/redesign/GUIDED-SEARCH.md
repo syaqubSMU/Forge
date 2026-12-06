@@ -121,7 +121,7 @@ Not touched: `backend/**`, `config.js`, `recorded-run.js`, deployment config, `.
 - **Partial-success and zero-result states** could not be produced on the mock harness (marked Unverified).
 - **Reference screenshot** (GoFundMe) never arrived; proportions follow the written brief and GoFundMe's public CSS (about 34 / 66).
 - **The "What happens when you search" rail is gone from Find funding.** One decision per step left no place for a six-step explainer; Methodology carries it, and the review step says nothing is searched until Find funding. Bring a one-line link back if testers miss it.
-- **Career stage default changed** from "Established investigator" to "Not stated", so nothing is assumed about a person. **Awaiting the owner's decision**; left as implemented.
+- **Career stage default changed** from "Established investigator" to "Not stated", so nothing is assumed about a person. **Owner decision (2026-12-06): "Keep Not stated."**
 - **No real screen-reader test.** Semantics were checked in the markup and with axe; a VoiceOver/NVDA pass is still to do.
 - **Full-page screenshots** lay the sticky bar out in flow so nothing is hidden behind it; on screen it sticks to the bottom of the window.
 

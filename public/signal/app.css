@@ -470,7 +470,8 @@ td .days{display:block;font-size:13px;color:var(--text-2);font-weight:400}
 .hero-cap{margin:var(--s3) 0 0 var(--s1);font-size:13px;color:var(--text-2)}
 @media(max-width:1023px){.hero-grid{grid-template-columns:1fr}}
 @media(max-width:520px){.hero-frame{padding:var(--s1) var(--s4) var(--s3)}.hero-frame .spec-row{grid-template-columns:1fr 1fr}}
-.home-hero h1.display{font:400 clamp(40px,4vw,58px)/1.02 var(--f-head);letter-spacing:-.03em;max-width:13ch;color:var(--ink)}
+.home-hero h1.display{font:400 clamp(40px,4vw,60px)/1.02 var(--f-head);letter-spacing:-.03em;max-width:13ch;color:var(--ink)}
+@media(min-width:1024px){.home-hero h1.display{font-size:56px}}   /* D-19 floor beside the hero frame */
 .hero-foot{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--s7) var(--s10);align-items:end;margin-top:var(--s9);padding-top:var(--s6);border-top:1px solid var(--line)}
 .home-hero .lead{margin:0;max-width:54ch;color:var(--text)}
 .hero-act{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s3) var(--s6)}

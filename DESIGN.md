@@ -93,7 +93,7 @@ Fonts are Sora (titles) and Inter (everything else), as self-hosted variable wof
 
 | Role | Desktop | Mobile (<620 px) | Weight | Line height | Tracking | Use |
 |---|---|---|---|---|---|---|
-| Display | `clamp(40px, 4.4vw, 64px)` | 40 | Sora 400 | 1.02 | −0.03em | Home h1 only (D-19) |
+| Display | 56 px at ≥ 1024 px (inside D-19, beside the hero frame); `clamp(40px, 4vw, 60px)` from 620 to 1023 px | 40 | Sora 400 | 1.02 | −0.03em | Home h1 only (D-19, D-24) |
 | Figure | `clamp(40px, 3.8vw, 56px)` | 40 | Sora 400, tabular | 0.95 | −0.02em | The four funnel figures. All four are one size and share one baseline (D-18, D-19). |
 | Page title | 40 | 32 | Sora 400 | 1.1 | −0.025em | Every other h1, About included |
 | Question | `clamp(32px, 2.8vw, 42px)` | 30 | Sora 400 | 1.12 | −0.02em | Guided-form step question |
@@ -127,9 +127,9 @@ Fonts are Sora (titles) and Inter (everything else), as self-hosted variable wof
 
 ## 6. Surfaces, borders, radii, elevation
 
-- **Hairlines over boxes.** Tables, the detail panel, facts, steps and empty states are set with rules: a 1px ink top rule and `--line` between rows. Never wrap something in a box when alignment already groups it.
+- **Hairlines over boxes.** One exception (D-24): the Home hero frame around the recorded result, set off by `--shadow-frame` with no border. Tables, the detail panel, facts, steps and empty states are set with rules: a 1px ink top rule and `--line` between rows. Never wrap something in a box when alignment already groups it.
 - **Radii:** 4 px for tags, 6 px for inputs and buttons, 10 px for alerts and floating surfaces. Pills only where the shape carries meaning.
-- **Elevation:** two shadow tokens. `--shadow-pop` is only for things that float: menus and the mobile detail view. `--shadow-frame` (an ink-derived 1 px ring plus a soft long shadow, D-24) is only for the product frame in the Home hero. No card shadows, gradients, glass or blur.
+- **Elevation:** `--shadow-frame` (an ink-derived 1 px ring plus a soft long shadow, D-24) is the only shadow on a resting surface, used only for the Home hero frame. `--shadow-pop` stays for things that float over the page: menus and the mobile detail view. No card shadows, gradients, glass or blur.
 - **Z-order:**
   - content: 0
   - sticky header and bars: 10
@@ -338,5 +338,5 @@ Commit IDs in this file are the local `design/loop` hashes; their copies on GitH
 | About page | Nav "Methodology" becomes "About"; documentation links to the public repository; unDraw illustrations; Lucide-only icons (owner request, b17985a) |
 | 1,376 vs 787 | The Results provenance line explains the stored copy (posted and forecasted) against what a search reads (posted only) (owner decision, eae6663) |
 | Two shells | Marketing site (Home, How it works, About, For reviewers) and product (Find funding, Results, Deadlines, Alert review) on the same URLs; How it works split out of About (§1a; overview request, 6 Dec 2026) |
-| D-24 | Polish from the reference study (`docs/research/REFERENCE-STUDY.md`): product-first Home hero (the real recorded result framed beside the headline), lighter dividers (`--line` #E5E9ED), three text levels (`--text-3` aliased to `--text-2`), `--shadow-frame`. Cool neutrals kept (owner: "Yes, apply all", 6 Dec 2026) |
+| D-24 | Polish from the reference study (`docs/research/REFERENCE-STUDY.md`): product-first Home hero (the real recorded result framed beside the headline), lighter dividers (`--line` #E5E9ED), three text levels (`--text-3` aliased to `--text-2`), `--shadow-frame` (the only shadow on a resting surface); hero h1 floor 56 px at ≥ 1024. Cool neutrals kept (owner: "Yes, apply all", 6 Dec 2026) |
 | D-23 | The redesign is merged into `main` (PR #14, merge 861bb40, 6 Dec 2026) and is live at `/` and `/latest/`. Overrides §14's "never `main`" rule and `DESIGN-LOOP.md` §22 |

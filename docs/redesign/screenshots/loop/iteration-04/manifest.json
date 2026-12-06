@@ -1,0 +1,50 @@
+[
+ {
+  "id": "home",
+  "viewport": "390",
+  "status": 200,
+  "file": "390/home.png"
+ },
+ {
+  "id": "results-recorded",
+  "viewport": "390",
+  "status": 200,
+  "file": "390/results-recorded.png"
+ },
+ {
+  "id": "results-no-run",
+  "viewport": "390",
+  "status": 200,
+  "file": "390/results-no-run.png"
+ },
+ {
+  "id": "about",
+  "viewport": "390",
+  "status": 200,
+  "file": "390/about.png"
+ },
+ {
+  "id": "home",
+  "viewport": "320",
+  "status": 200,
+  "file": "320/home.png"
+ },
+ {
+  "id": "results-recorded",
+  "viewport": "320",
+  "status": 200,
+  "file": "320/results-recorded.png"
+ },
+ {
+  "id": "results-no-run",
+  "viewport": "320",
+  "status": 200,
+  "file": "320/results-no-run.png"
+ },
+ {
+  "id": "about",
+  "viewport": "320",
+  "status": 200,
+  "file": "320/about.png"
+ }
+]

@@ -93,7 +93,7 @@ Severity: P0 = functional, accessibility or trust blocker; P1 = significant usab
 | B-15 | Header | Status chip text 12 px at ≤400 | P2 | `app.css:98` | 13 px | Verified | Rule removed; chip stays 13 px |
 | B-16 | Results | Counters line breaks with an arrow at a line start and a dangling divider at 768–900 | P2 | `768/results-recorded` | Grid form up to 1023 | Verified | `iteration-01/768/results-recorded`: counters in an even grid, no orphan arrow |
 | B-17 | Results (no run) | No h1; the empty state starts with an h2 | P2 | `1440/results-no-run` | Empty-state title becomes the page h1 | No change needed | Verified: The page already has a visually hidden h1 (`app.js` noRun); the visible title is its h2. axe 0 |
-| B-18 | Methodology, Admin | Wide data tables scroll horizontally at 320/390 with no cue | P3 | `clip.js` (about 341>288 @320, admin 522>358 @390) | Edge shadow cue on scrollable tables (CSS only) | Identified | |
+| B-18 | Methodology, Admin | Wide data tables scroll horizontally at 320/390 with no cue | P3 | `clip.js` (about 341>288 @320, admin 522>358 @390) | Edge shadow cue on scrollable tables (CSS only) | Verified | Done as a text cue, not a shadow (DESIGN.md §4 forbids gradients): "Scroll sideways to see the whole table." above a table only while it overflows, linked by `aria-describedby`. `b18.js`: hints exactly where `clip.js` reports overflow (About @320, Admin @320 and @390), none elsewhere at 320/390/768/1440. `iteration-04/390/admin` |
 | B-19 | Results detail | "Medium Strong": fit word next to rubric tier can read as contradictory | P2 | `1440/results-detail` | Owner decided "Tier only in calculation": the fit word and bars everywhere; the rubric tier only inside "How this fit was calculated" | Verified | Owner decision applied: `fitLabel` shows the word only; "Rubric tier: Strong, shown as Medium" is the first row of the calculation (`iteration-03/1440/results-detail`, home specimen at 1440/390) |
 | B-20 | Results 390 | "Edit search" sits above the subnav tabs | P3 | `flows/390/live-results` | Place it after the tabs | Verified | "Edit search" on its own row below the tabs (`iteration-02/flows/390/live-results`) |
 | B-21 | Recorded banner 768–900 | "Recording details" and "Leave the example" wrap onto odd lines | P3 | `768/results-recorded` | Let the banner wrap as two clean rows | Verified | At ≤1279 the sentence takes the first row; "Recording details" and "Leave the example" share the second (`iteration-03/900/results-recorded`, `390/results-recorded`) |
@@ -418,6 +418,41 @@ Iteration 1 (foundation):
 
 ---
 
+## Iteration 4: Responsive and accessibility (2026-12-06)
+
+**Scope:** B-18, touch targets at phone widths, contrast, edge states.
+**Starting score:** 83.7. **Ending score:** 84.7.
+**Screenshots:** `iteration-04/` at all nine widths (243 shots; 1440/768/390 committed) and flows at 1440/390.
+
+**Implemented:**
+- **B-18 scroll cue.** `scrollHints()` in `app.js` puts "Scroll sideways to see the whole table." above any data table that actually overflows, and ties it to the table region with `aria-describedby`. A ResizeObserver on the page re-checks when the layout changes, so tables drawn later are covered too. **Deviation:** the planned cue was a CSS edge shadow; it is words instead, because `DESIGN.md` §4 rules out gradients, and words are clearer.
+- **Touch targets at ≤760 px** (desktop unchanged):
+  - 44 px for footer links (full and compact), the recorded-strip controls, Leave search, Edit search, the header logo link, the Methodology index, the contents links on For reviewers, the home text links, the results toolbar, small buttons (Print, Copy) and inputs, selects and buttons generally;
+  - result titles 44 px;
+  - the review checkbox 24 px, inside its full-width label.
+- **Contrast** (computed):
+  - Disabled button text moves from `--text-3` on `--sunk` (4.38:1) to `--text-2` (5.72:1). WCAG exempts disabled controls, but Find funding's disabled label sits beside the reason it is disabled.
+  - Guided option rows now use `--border-control` (3.21:1) instead of `--line-2` (1.61:1), per `DESIGN.md` §2 for control boundaries.
+  - Checked and passing: `--text-2` 6.31 / 5.99, `--text-3` 4.84 / 4.59 (surface / canvas), brand on tint 7.90, footer text 8.78, footer links 5.90, error 7.36.
+
+**Regression found and fixed in the iteration:** the first footer-spacing rule (`.site-footer ul{gap:0}`) also removed the compact footer's column gap at 390 ("MethodologyPrivacy and data…"). It is now scoped to `.sf-nav`, and the compact row gap alone is zeroed. Seen in the recapture of `390/results-no-run`.
+
+**Edge states inspected (390 and 1440):** no run, filter-empty, the alert review, results with the counters stacked, the guided error state and all engine error flows. No issues; the "Rated Excluded" counter label is existing product wording and is left alone.
+
+**Tests:**
+- Touch audit (`touch.js`, 390 and 320, 9 page states): nothing under 24 px; nothing under 44 px except the 24 px checkbox inside its label.
+- pytest 304 passed, 5 skipped; recorded-run sha unchanged; guard diff empty; CSP clean; wording counts unchanged.
+- axe 0 on 27 states; flows 32 with no errors or overflow; 243 shots, no overflow.
+- `clip.js`: only the three hinted tables. `focus.js` 0 issues on 9 pages; keyboard pass through the guided form clean at 1440/390/320.
+
+| # | Dimension | Before | After | Evidence |
+|---|---|---|---|---|
+| 4 | Colour | 8 | 8.5 | Control boundaries 3:1 everywhere; readable disabled text |
+| 9 | Responsive | 7.5 | 8.5 | B-18 closed; 44 px targets on phones; footers fit |
+| | **Weighted** | **83.7** | **84.7** | Gates: fail (below 90). Every dimension now ≥ 8 |
+
+---
+
 ## Score history
 
 | Iteration | Score | Lowest dimension | Gates |
@@ -431,6 +466,7 @@ Iteration 1 (foundation):
 | Guided G2 | 82.7 | Responsive 7.5 | fail |
 | Guided G3 | 83.3 | Responsive 7.5 | fail |
 | Guided G4 | 83.7 | Responsive 7.5 | fail |
+| Iteration 4 | 84.7 | Brand, type, layout, components 8 | fail (total) |
 
 ## Recommendations requiring owner approval
 - **Career stage default (pending, raised 2026-12-06).** The guided form defaults career stage to "Not stated" (sent to the engine literally); the old form defaulted to "Established investigator". The change avoids assuming anything about a person, but it changes what a quick search sends. Left exactly as implemented until the owner decides.

@@ -1308,7 +1308,22 @@
     var q = $("q"), t = e.target && e.target.tagName;
     if (e.key === "/" && q && !e.metaKey && !e.ctrlKey && t !== "INPUT" && t !== "TEXTAREA" && t !== "SELECT") { e.preventDefault(); q.focus(); }
   });
+  /* B-18: a table wider than its box says so in words, only while it actually scrolls (no gradients: DESIGN.md §4) */
+  function scrollHints() {
+    document.querySelectorAll(".table-wrap:not(.stack), .table-scroll").forEach(function (w, i) {
+      var over = w.scrollWidth > w.clientWidth + 1, h = w.previousElementSibling;
+      if (!(h && h.classList.contains("scroll-hint"))) {
+        if (!over) return;
+        h = el("p", { class: "hint scroll-hint", id: "scroll-hint-" + i }, ["Scroll sideways to see the whole table."]);
+        w.parentNode.insertBefore(h, w); w.setAttribute("aria-describedby", h.id);
+      }
+      h.hidden = !over;
+    });
+  }
+  var hintQueued = false;
+  function queueHints() { if (hintQueued) return; hintQueued = true; requestAnimationFrame(function () { hintQueued = false; scrollHints(); }); }
   document.addEventListener("DOMContentLoaded", function () {
+    if (window.ResizeObserver) new ResizeObserver(queueHints).observe(document.body);   // also catches tables drawn later
     var p = document.body.getAttribute("data-page");
     wireRecordedLinks();
     function runPage() {

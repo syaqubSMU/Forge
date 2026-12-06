@@ -164,7 +164,7 @@ main{display:block;flex:1 0 auto;padding:var(--s7) 0 var(--s10)}
 .btn.lg{min-height:48px;padding:0 var(--s6);font-size:16px}
 .btn.full{width:100%}
 .btn.quiet.s,.btn.quiet{padding-left:0;padding-right:0}   /* text buttons sit on the text grid */
-.btn:disabled,.btn[aria-disabled=true]{background:var(--sunk);border-color:var(--line);color:var(--text-3);cursor:not-allowed}
+.btn:disabled,.btn[aria-disabled=true]{background:var(--sunk);border-color:var(--line);color:var(--text-2);cursor:not-allowed}   /* 5.6:1: the label stays readable beside its reason */
 .btn svg,.icon{width:16px;height:16px;flex:none}
 .btn-row{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2)}
 .linkbtn{background:none;border:0;padding:0;color:var(--brand);font:inherit;text-decoration:underline;text-underline-offset:2px;cursor:pointer}
@@ -612,8 +612,8 @@ html:has(body.guided){scroll-padding-bottom:120px}   /* focus and errors stay cl
 #adv-state.changed{color:var(--ink);font-weight:500}
 #abstract-count.over{color:var(--error);font-weight:500}
 .options{display:grid;gap:var(--s3)}
-.option{display:grid;grid-template-columns:24px minmax(0,1fr) 20px;align-items:center;gap:var(--s4);padding:var(--s5) var(--s5) var(--s5) var(--s6);border:1px solid var(--line-2);border-radius:var(--r-2);background:var(--surface);cursor:pointer;transition:background var(--t-fast),border-color var(--t-fast)}
-.option:hover{background:var(--canvas);border-color:var(--border-control)}
+.option{display:grid;grid-template-columns:24px minmax(0,1fr) 20px;align-items:center;gap:var(--s4);padding:var(--s5) var(--s5) var(--s5) var(--s6);border:1px solid var(--border-control);border-radius:var(--r-2);background:var(--surface);cursor:pointer;transition:background var(--t-fast),border-color var(--t-fast)}   /* control boundary 3:1 (DESIGN.md §2) */
+.option:hover{background:var(--canvas);border-color:var(--text-2)}
 .option:has(input:checked){background:var(--brand-tint);border-color:var(--brand)}
 .option:has(input:focus-visible){outline:2px solid var(--focus);outline-offset:2px}
 .option input{grid-column:3;grid-row:1;width:20px;height:20px;margin:0;accent-color:var(--brand);cursor:pointer}
@@ -679,3 +679,15 @@ html:has(body.guided){scroll-padding-bottom:120px}   /* focus and errors stay cl
 @media(max-width:520px){.gbar-in{flex-wrap:wrap;row-gap:var(--s2)}.gbar-msg:not(:empty){order:-1;flex:1 0 100%}}   /* a message gets its own row above the buttons */
 @media(max-width:760px){.guided .mainnav{order:0;flex-basis:auto;margin:0}.guided .site-header .wrap{padding-top:0;flex-wrap:nowrap}}   /* one row: the guided header is minimal */
 @media(max-width:520px){.guided .mainnav{display:none}}   /* Methodology stays in the footer; after a search the done panel links to the results */
+.scroll-hint{margin:0 0 var(--s2);font-size:13px}
+.scroll-hint + .table-wrap,.scroll-hint + .table-scroll{margin-top:0}
+/* iteration 4: touch targets at phone widths. 44 px is the aim (DESIGN-LOOP), WCAG 2.5.8's 24 px the floor. Desktop unchanged. */
+@media(max-width:760px){
+  .site-footer a,.rec-strip summary,.rec-strip .leave,.textlink,.leave-search,.runnav .edit,.site-header .brand,.doc > nav a,main header p > a:only-child{display:inline-flex;align-items:center;min-height:44px}
+  .doc > nav a{display:flex}
+  .sf-nav ul{gap:0}   /* the 44 px link boxes space the list */
+  input[type=checkbox]{width:24px;height:24px}
+  input[type=text],input[type=search],input[type=email],select,.btn{min-height:44px}
+}
+@media(max-width:760px){.toolbar input,.toolbar select,.btn.s{min-height:44px}.row-open{padding-block:1px}}   /* the toolbar, Print/Copy and row titles reach 44 px on phones */
+@media(max-width:760px){.sf-mini ul{row-gap:0}}   /* the 44 px link boxes already space the rows */

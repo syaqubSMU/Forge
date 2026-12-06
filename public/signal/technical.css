@@ -64,3 +64,4 @@
   .todo,.todo-inline{border:1px dashed #000;color:#000}
 }
 .tech-body > .notice{margin:0 0 var(--s8)}
+@media(max-width:760px){.tech-toc a,.tech-toc summary{display:flex;align-items:center;min-height:44px;padding-top:0;padding-bottom:0}}   /* touch targets, iteration 4 */

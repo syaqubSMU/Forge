@@ -66,15 +66,15 @@ Contrast ratios below were measured with the WCAG 2 formula. The surfaces are wh
 | `--ink` | `#18232D` | 15.94 | 15.13 | headings, strong text |
 | `--text` | `#2E3A45` | 11.62 | 11.02 | body |
 | `--text-2` | `#56616D` | 6.31 | 5.99 | secondary text, hints |
-| `--text-3` | `#68737D` | 4.84 | 4.59 | metadata (smallest text allowed in this colour: 13 px) |
+| `--text-3` | alias of `--text-2` `#56616D` | 6.31 | 5.99 | name kept for older rules; since D-24 there are three text levels (ink, body, secondary) |
 | `--brand` Trust Blue | `#244B70` | 9.07 | 8.60 | buttons, links, focus, selection; white on it 9.07 |
 | `--brand-hover` / `--brand-press` | `#1B3A58` / `#152E46` | 11.71 / – | | hover and pressed |
 | `--brand-tint` / `--brand-tint-2` | `#EAF0F6` / `#D6E2EE` | | | selected row, AI step, chips; ink on tint 13.89 |
 | `--coral` | `#E98262` | 2.68 | 2.54 | accent only: the rule beside a verified quote and `mark` underlines. **Never text** |
 | `--coral-ink` / `--coral-tint` | `#9A4A22` / `#FCEFEA` | 6.22 | | reserved for coral-tinted labels |
 | `--canvas` / `--surface` / `--sunk` | `#F8F9FA` / `#FFFFFF` / `#F1F4F6` | | | page, panels, wells |
-| `--line` / `--line-2` / `--line-3` | `#DDE2E7` / `#C5CDD5` / `#9DA9B5` | 1.30 / 1.61 / 2.39 | | panel and table dividers / secondary buttons, tags, dashed empty states / sketch outlines in the brand sheet |
-| `--border-control` | `#85919E` | 3.21 | 3.05 | resting border of inputs, selects, textareas and the segmented control (on sunk `#F1F4F6`: 2.91). Hover darkens to `--text-3` (4.84); focus keeps the Trust Blue border and ring |
+| `--line` / `--line-2` / `--line-3` | `#E5E9ED` (D-24; was `#DDE2E7`) / `#C5CDD5` / `#9DA9B5` | 1.22 / 1.61 / 2.39 | | panel and table dividers / secondary buttons, tags, dashed empty states / sketch outlines in the brand sheet |
+| `--border-control` | `#85919E` | 3.21 | 3.05 | resting border of inputs, selects, textareas and the segmented control (on sunk `#F1F4F6`: 2.91). Hover darkens to `--text-3`, now the same as `--text-2` (6.31); focus keeps the Trust Blue border and ring |
 | `--success` (+ bg `#E8F3EE`, line `#B5D7C6`) | `#1F6B4A` | 6.44 | | Eligible; on its bg 5.67 |
 | `--warning` (+ bg `#FBF2DE`, line `#E8CF98`) | `#7A5200` | 6.92 | | Needs verification, cautions; on its bg 6.21 |
 | `--error` (+ bg `#FBEAE8`, line `#EDB9B4`) | `#A3261F` | 7.36 | | errors, Not eligible, Passed; on its bg 6.32. The only red outside the logo (decided) |

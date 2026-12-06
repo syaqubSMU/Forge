@@ -1380,7 +1380,7 @@
       return;
     }
     shellState();
-    if (p === "home") { loadRecorded().then(homeSpecimen, function () { var f = $("homecard"); if (f) f.hidden = true; }); return; }
+    if (p === "home") { loadRecorded().then(homeSpecimen, function () { var f = $("homecard"); if (f) (f.closest(".hero-show") || f).hidden = true; }); return; }
     if (p === "results" || p === "calendar" || p === "review") {
       loadLive().then(function (m) {
         if (!m) { noRun(); return; }

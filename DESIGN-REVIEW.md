@@ -333,6 +333,25 @@ Iteration 1 (foundation):
 
 ---
 
+## Guided search G1: Visual balance (2026-12-06)
+
+**Starting score:** 81.7. **Ending score:** 82.3. **Screenshots:** `guided-g1/` (5 states, 1440 and 1024).
+
+**Implemented:**
+- **One top line.** On desktop every step's first control starts on the question's top line (`--gq-top`: the guide's top padding + the step list + its spacing). Measured: question 228 / first control 228 at 1280–1920, 220 / 220 at 1024. Step 1 is no longer vertically centred, so content no longer jumps between steps; the review list's ink rule sits on the same line.
+- The "a message is showing" spacing rule had matched always (the status container is never `hidden`, only its children); now scoped with `:has`.
+- Step 3 states the coverage itself, so the guidance column's copy of it is hidden on that step.
+- Review: the privacy notice and the run notes read as one block (16 px apart, not 32).
+
+**Checked, unchanged:** question line breaks (3 lines at 1440, 2 at 1024), option row dimensions (≥88 px, icon/text/radio columns aligned across rows), bar buttons at the content edges.
+
+| Dimension | Before | After | Evidence |
+|---|---|---|---|
+| Visual craftsmanship | 8 | 8.5 | Shared top line; no jump between steps; review notes grouped |
+| | **81.7** | **82.3** | Gates: fail (responsive 7.5) |
+
+---
+
 ## Score history
 
 | Iteration | Score | Lowest dimension | Gates |
@@ -342,6 +361,7 @@ Iteration 1 (foundation):
 | Iteration 2 | 77.8 | Visual, type, layout, components, responsive, a11y 7.5 | fail |
 | Iteration 3 | 79.9 | Layout 7.5, Responsive 7.5 | fail |
 | Guided search | 81.7 | Responsive 7.5 | fail |
+| Guided G1 | 82.3 | Responsive 7.5 | fail |
 
 ## Recommendations requiring owner approval
 - **B-19: decided by the owner (2026-12-06): "Tier only in calculation."** The fit word and bars appear everywhere; the rubric tier appears only inside "How this fit was calculated". Presentation only: rubric, fit values, API fields and element IDs unchanged. `DESIGN.md` §6 and `BRAND_KIT.md` §6 updated.

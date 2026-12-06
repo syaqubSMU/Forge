@@ -573,7 +573,8 @@ pre code{background:none;padding:0;border-radius:0;font-size:inherit}
 .leave-search:hover{color:var(--brand);text-decoration-color:currentColor}
 .guided main.gshell{padding:0;position:relative;display:grid;grid-template-columns:minmax(0,34fr) minmax(0,66fr);background:var(--surface)}
 .gshell::before{content:"";position:absolute;top:0;bottom:0;left:0;right:66%;background:var(--canvas);border-right:1px solid var(--line)}
-.guide{position:sticky;top:var(--hdr);align-self:start;z-index:1;min-height:calc(100dvh - var(--hdr));padding:var(--s9) var(--s9) var(--s7) var(--s10);display:flex;flex-direction:column;gap:var(--s5)}
+.gshell{--g-pad:var(--s9);--gq-top:calc(var(--g-pad) + 140px + 2 * var(--s5))}   /* 140 = four 32 px steps + three 4 px gaps: the question's top line */
+.guide{position:sticky;top:var(--hdr);align-self:start;z-index:1;min-height:calc(100dvh - var(--hdr));padding:var(--g-pad) var(--s9) var(--s7) var(--s10);display:flex;flex-direction:column;gap:var(--s5)}
 .gcount{display:none;font-size:13px;color:var(--text-2)}
 .gsteps{list-style:none;padding:0;margin:0 0 var(--s5);display:grid;gap:var(--s1);font-size:14px}
 .gsteps li{display:flex;align-items:center;gap:var(--s3);min-height:32px;color:var(--text-2)}
@@ -596,9 +597,8 @@ pre code{background:none;padding:0;border-radius:0;font-size:inherit}
 #runform{flex:1 0 auto;display:flex;flex-direction:column}
 #runform > #runstatus{padding-top:var(--s8)}
 #runform > #runstatus:not(:has(> :not([hidden]):not(.sr))){display:none}
-.gstep{flex:1 0 auto;display:flex;flex-direction:column;gap:var(--s7);padding-top:var(--s9);padding-bottom:var(--s9)}
-#runstatus:not([hidden]) ~ .gstep{padding-top:var(--s6)}
-.gshell[data-step=type] #step-type{justify-content:center}
+.gstep{flex:1 0 auto;display:flex;flex-direction:column;gap:var(--s7);padding-top:var(--gq-top);padding-bottom:var(--s9)}   /* the first control starts on the question's line */
+#runstatus:has(> :not([hidden]):not(.sr)) ~ .gstep{padding-top:var(--s6)}   /* a message is showing: the step follows it */
 .gstep .field,.gstep .input-panel{margin:0}
 .gstep .input-panel{display:grid;gap:var(--s7)}
 .gstep .field{gap:var(--s2)}
@@ -645,9 +645,9 @@ html:has(body.guided){scroll-padding-bottom:120px}   /* focus and errors stay cl
 .rv-dl dd{margin:0;color:var(--ink);overflow-wrap:anywhere}
 .rv-list{margin:0;padding-left:18px}
 #step-review .privacy{max-width:none;padding-top:var(--s5);border-top:1px solid var(--line)}
-.gshell[data-run=recorded] .gfoot p:last-child{display:none}
+.gshell[data-run=recorded] .gfoot p:last-child,.gshell[data-step=criteria] .gfoot p:first-child{display:none}   /* step 3 states the coverage itself */
 #step-review #access.card{padding:0}
-@media(max-width:1279px){.guide{padding:var(--s8) var(--s7) var(--s7) var(--s8)}.gpanel > *:not(form),#runform > #runstatus,.gstep,.gbar-in{padding-left:var(--s8);padding-right:var(--s8)}}
+@media(max-width:1279px){.gshell{--g-pad:var(--s8)}.guide{padding:var(--g-pad) var(--s7) var(--s7) var(--s8)}.gpanel > *:not(form),#runform > #runstatus,.gstep,.gbar-in{padding-left:var(--s8);padding-right:var(--s8)}}
 @media(max-width:1023px){
   .guided main.gshell{grid-template-columns:1fr}
   .gshell::before{display:none}
@@ -659,7 +659,6 @@ html:has(body.guided){scroll-padding-bottom:120px}   /* focus and errors stay cl
   .gpanel > *:not(form),#runform > #runstatus,.gstep,.gbar-in{padding-left:var(--s6);padding-right:var(--s6);max-width:calc(600px + 2 * var(--s6))}
   .gstep{padding-top:var(--s6);padding-bottom:var(--s8)}
   #runform > #runstatus{padding-top:var(--s6)}
-  .gshell[data-step=type] #step-type{justify-content:flex-start}
 }
 @media(max-width:520px){
   .guide{padding:var(--s6) var(--s5) 0}
@@ -673,3 +672,4 @@ html:has(body.guided){scroll-padding-bottom:120px}   /* focus and errors stay cl
 }
 .gstep .advanced > .body{display:grid;gap:var(--s6);padding-top:var(--s3)}
 .gstep .advanced > summary #adv-state{margin-left:auto}
+#step-review > .privacy ~ *{margin-top:calc(-1 * var(--s4))}   /* the run notes read as one block with the privacy notice (gap 16, not 32) */

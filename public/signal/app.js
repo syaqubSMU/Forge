@@ -863,7 +863,7 @@
     var kv = el("dl", { class: "rv-dl" });
     [["Researcher", (M.profile || {}).investigator], ["Institution", (M.profile || {}).institution], ["Career stage", pr.career_stage],
      ["Question put to the model", inp.question], ["Deadline window", st.horizon_months ? "Next " + st.horizon_months + " months" : null],
-     ["Funding sources", "Federal (Grants.gov) and the funder list"], ["Opportunities checked at most", inp.max_judgments]].forEach(function (p) {
+     ["Funding sources", "Federal (Grants.gov)"], ["Opportunities checked at most", inp.max_judgments]].forEach(function (p) {
       if (p[1] == null || p[1] === "") return;
       kv.appendChild(el("dt", {}, [p[0]])); kv.appendChild(el("dd", {}, [String(p[1])]));
     });
@@ -978,7 +978,7 @@
       ctxItem(type, p.type === "project" || p.type === "keywords" ? (lanes[0] || "").slice(0, 80) + ((lanes[0] || "").length > 80 ? "…" : "") : p.investigator);
       if (type === "Researcher" && lanes.length) ctxItem("Research areas", lanes.slice(0, 3).join("; ") + (lanes.length > 3 ? " and " + (lanes.length - 3) + " more" : ""));
       var hz = (M.settings || {}).horizon_months; ctxItem("Deadline window", hz ? "next " + hz + " months" : null);
-      ctxItem("Sources", "federal (Grants.gov) and the funder list");
+      ctxItem("Sources", RMODE ? "federal (Grants.gov)" : "federal (Grants.gov) and the funder list");   /* the recorded search (Nov 25) read Grants.gov only */
 
       var c = M.counters || {};
       /* the counters below already say how many were checked and rated; the lead only adds what they do not */
@@ -1228,7 +1228,7 @@
         "DRAFT. Review and edit before sending.\n\n" +
         "Subject: [DRAFT] Funding opportunities for your consideration (" + surfaced.length + " to review)\n\n" +
         greeting() + "\n\n" +
-        "I checked current federal funding opportunities and the funders on the office\u2019s list against your research areas. " +
+        (RMODE ? "I checked current federal funding opportunities against your research areas. " : "I checked current federal funding opportunities and the funders on the office\u2019s list against your research areas. ") +
         surfaced.length + " may be worth a look:\n\n" +
         surfaced.map(function (r) {
           return "• " + r.title + " (" + r.sponsor + ", " + r.number + ")\n" +

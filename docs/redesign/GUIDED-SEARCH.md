@@ -100,7 +100,7 @@ Then one real harness run per mode reached "Your search is finished" with exactl
 
 | File | Change |
 |---|---|
-| `public/signal/match.html` | Rewritten as the guided shell; every field ID kept |
+| `public/signal/match.html` | Rewritten as the guided shell. Field IDs kept except two: the career stage `<select id="stage">` and the deadline window `<select id="horizon">` became radio groups named `stage` and `horizon`, read by name in `app.js` (`pick()`). Three non-field IDs went with the old layout: `runactions`, `src-label` and `sys-status` (the status chip; its code checks the element exists). No other page or the backend referred to any of them. |
 | `public/signal/app.js` | Step controller (show, validate, focus, hash, draft); run hook for the processing state; lanes message; "Find funding" copy |
 | `public/signal/app.css` | Guided-shell block (tokens only) |
 | `public/signal/results.html`, `calendar.html`, `review.html` | "Edit search" links to `match.html#review` |
@@ -121,7 +121,7 @@ Not touched: `backend/**`, `config.js`, `recorded-run.js`, deployment config, `.
 - **Partial-success and zero-result states** could not be produced on the mock harness (marked Unverified).
 - **Reference screenshot** (GoFundMe) never arrived; proportions follow the written brief and GoFundMe's public CSS (about 34 / 66).
 - **The "What happens when you search" rail is gone from Find funding.** One decision per step left no place for a six-step explainer; Methodology carries it, and the review step says nothing is searched until Find funding. Bring a one-line link back if testers miss it.
-- **Career stage default changed** from "Established investigator" to "Not stated", so nothing is assumed about a person.
+- **Career stage default changed** from "Established investigator" to "Not stated", so nothing is assumed about a person. **Awaiting the owner's decision**; left as implemented.
 - **No real screen-reader test.** Semantics were checked in the markup and with axe; a VoiceOver/NVDA pass is still to do.
 - **Full-page screenshots** lay the sticky bar out in flow so nothing is hidden behind it; on screen it sticks to the bottom of the window.
 

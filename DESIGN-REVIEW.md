@@ -293,7 +293,7 @@ Iteration 1 (foundation):
 **Documentation:** `docs/redesign/GUIDED-SEARCH.md` (flow, field-to-API map, edge matrix, accessibility, files, limitations); `DESIGN.md` §7a.
 
 **Implemented:**
-- `match.html` rewritten as the guided shell; every field ID kept, so the request body, access-code flow, errors and duplicate-submit guard are the existing code.
+- `match.html` rewritten as the guided shell. Field IDs kept except two: the career stage `<select id="stage">` and the deadline window `<select id="horizon">` became radio groups named `stage` and `horizon`, read by name in `app.js` (`pick()`). Three non-field IDs went with the old layout: `runactions`, `src-label` and `sys-status` (the status chip; its code checks the element exists). No other page or the backend referred to any of them. The request body, access-code flow, errors and duplicate-submit guard are the existing code.
 - Step controller in `app.js`: validation on Continue with the engine's own limits, focus to the question after each step, URL hash per step with browser Back, a deep link honoured only when earlier steps are complete, the draft in `sessionStorage["signal.draft"]`, review groups with Edit, a run hook that hides the steps while searching.
 - Career stage defaults to "Not stated" (sent literally, never inferred). Unsupported brief fields (institution, methods, minimum award, sources picker) are not shown.
 - Guided-shell CSS: tokens only, no coral, no new colours.
@@ -433,5 +433,7 @@ Iteration 1 (foundation):
 | Guided G4 | 83.7 | Responsive 7.5 | fail |
 
 ## Recommendations requiring owner approval
+- **Career stage default (pending, raised 2026-12-06).** The guided form defaults career stage to "Not stated" (sent to the engine literally); the old form defaulted to "Established investigator". The change avoids assuming anything about a person, but it changes what a quick search sends. Left exactly as implemented until the owner decides.
+- **Element IDs on Find funding (for the record).** `DESIGN.md` §9 asks for approval before ID changes that `app.js` or the backend depend on. `#stage` and `#horizon` became radio groups named `stage` and `horizon`; `app.js` was changed with them and the backend is unaffected (request bodies verified per mode). `runactions`, `src-label` and `sys-status` were removed from this page only.
 - **B-19: decided by the owner (2026-12-06): "Tier only in calculation."** The fit word and bars appear everywhere; the rubric tier appears only inside "How this fit was calculated". Presentation only: rubric, fit values, API fields and element IDs unchanged. `DESIGN.md` §6 and `BRAND_KIT.md` §6 updated.
 - **Logo direction (brand kit Q6)** is still open and is not touched by the loop.

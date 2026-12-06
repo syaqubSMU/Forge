@@ -806,10 +806,11 @@
         : (c.judged === 0 ? "Nothing was checked in this search." : "Nothing was rated at or above your setting in this search.");
       var stats = $("counters");
       var excludedN = RMODE ? (M.excluded || []).length : M.excluded_count;
-      [["Announcements read", c.opportunities_listed], ["In deadline window", c.in_horizon], ["Checked", c.judged], ["Rated", all.length],
-       ["Rated Excluded", excludedN], ["Not checked (limit)", c.not_judged_due_to_cap], ["Could not be read", (c.model_call_failures || 0) + (c.source_failures || 0)]].forEach(function (s) {
+      /* one funnel line: the four narrowing steps, then the side counts */
+      [["announcements read", c.opportunities_listed, 1], ["in deadline window", c.in_horizon, 1], ["checked", c.judged, 1], ["rated", all.length, 1],
+       ["Rated Excluded", excludedN], ["not checked (limit)", c.not_judged_due_to_cap], ["could not be read", (c.model_call_failures || 0) + (c.source_failures || 0)]].forEach(function (s) {
         if (s[1] == null) return;
-        stats.appendChild(el("div", {}, [el("dt", {}, [s[0]]), el("dd", {}, [Number(s[1]).toLocaleString("en-US")])]));
+        stats.appendChild(el("div", s[2] ? { class: "step" } : {}, [el("dt", {}, [s[0]]), el("dd", {}, [Number(s[1]).toLocaleString("en-US")])]));
       });
       provenance();
       var when = M.screened_at || M.retrieved_at;
@@ -821,7 +822,7 @@
 
       /* one note instead of the same caveat on every row */
       var needAll = all.length > 1 && all.every(function (r) { return r.eligibility === "Needs verification"; });
-      if (needAll) $("shown").parentNode.insertBefore(el("div", { class: "alert warn mb2" }, [el("p", {}, [el("strong", {}, ["Every result needs eligibility verification. "]),
+      if (needAll) $("shown").parentNode.insertBefore(el("div", { class: "note-line warn" }, [el("p", {}, [el("strong", {}, ["Every result needs eligibility verification. "]),
         document.createTextNode("None of these announcements clearly says whether this researcher’s institution may apply. SIGNAL does not guess; check the sponsor page before any outreach.")])]), $("shown"));
 
       /* excluded opportunities, recorded example only (live ones are kept in the run log) */

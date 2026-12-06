@@ -453,6 +453,48 @@ Iteration 1 (foundation):
 
 ---
 
+## Iteration 5: Independent critique (2026-12-06)
+
+**Scope:** a fresh reviewer agent scored the `iteration-04/` screenshots against the `DESIGN-LOOP.md` rubric without seeing my scores, then the material findings were fixed.
+**Independent score of iteration 4: 70.5**, against my own 84.7. The 14-point gap is a calibration problem in my scoring, recorded here as it stands. From this iteration on, the gate decision uses the lower, independent scale.
+**Screenshots:** `iteration-05/` at all nine widths (243 shots; 1440/768/390 committed) and flows at 1440/390.
+
+**Independent scores (iteration 4):** visual 7, brand 7, type 7.5, colour 7.5, layout 7, IA 7, task 6.5, components 6.5, responsive 6.5, accessibility 7, edge states 7.5, trust 8.5.
+
+| ID | Pri | Finding (reviewer) | Decision | Status |
+|---|---|---|---|---|
+| C-01 | P1 | Bad recipient on Alert review: only a red border; the reason is grey text by the button | Error line with an icon under the field, tied to it with `aria-describedby`; shown after the field is left, not on every keystroke | Verified (flow `live-review-bad-recipient`) |
+| C-02 | P1 | 403: "Access code needed" first appears ~1,080 px down | When a code is needed, the access panel moves to the top of Review (CSS `order`, not DOM order, so reading order matches only when needed; the panel already takes focus) | Verified (flow `err-403-access`) |
+| C-03 | P1 | Error and success boxes have colour and a title but no icon | Every `.status.err`, `.alert.error`, `.status.ok`, `.alert.success` gets an 18 px "!" or check mark in a circle, the same mark as field errors | Verified (`match-error-502`, `err-*`, `live-review-*`, `live-done`) |
+| C-04 | P1 | No type chosen: the message is only in the bar, 260 px below the options | Inline error with icon above the options, linked to the fieldset; the bar keeps its message | Verified (`match-type-error`) |
+| C-05 | P1 | Results at 390: ~1.7 screens before the first result | Below 620 px the funnel wraps as one line, and the four filters and the sort sit behind "Filter and sort" (shows "(N on)"); search stays visible | Verified: first result at y≈1,150 (was ≈1,490); toggle tested (`aria-expanded`, count) |
+| C-06 | P2 | Results nav: two active "Results"; "See the input used" in its own band; on 390 Review the list follows the confirm button | **Deferred.** The top nav marks the area and the sub-tab the page; merging them is an IA change beyond a refinement pass. Reordering Review on phones would make visual order differ from reading order | Open |
+| C-07 | P2 | Recorded input is a boxed card; at 390 values wrap to 7 lines | Rebuilt with the Review hairline groups (`.rv`, `.rv-dl`); label stacks over value on phones | Verified (`match-recorded-input`) |
+| C-08 | P2 | Small buttons ~32 px beside 48 px | Two sizes: 40 px compact on desktop (toolbar fields too), 44 px on phones (iteration 4) | Verified |
+| C-09 | P2 | After recording, the confirm button stays primary and enabled | Button disabled after a recording until the draft or recipient changes, with the reason beside it; focus already moves to the message | Verified (flow `live-review-sent`) |
+| C-10 | P2 | ~230 px empty band above the first field at 1440 | **Deferred to iteration 6** (a G1 decision of mine, not the owner's; worth revisiting) | Open |
+| C-11 | P2 | Technical page: captions flush and one word a line at 390; diagram clipped without a cue | Captions 13 px `--text-2` with spacing, block in stacked tables; code blocks get the same "Scroll sideways" hint as tables | Verified |
+| C-12 | P3 | "Rated Excluded"; raw word stem in a shortlist reason; full underlines on Deadline titles; "Update before grading." on a public page | "Rated Excluded" and the word stem come from the engine, left alone. Underlines go to iteration 6. The grading note is the owner's text: **flagged for the owner**, not edited | Partly open |
+
+**Found while verifying (fixed):** the first version of C-01 inserted the error line when the email field lost focus. Clicking the checkbox straight after typing moved it down mid-click, so the click missed (the flow failed with "Clicking the checkbox did not change its state"). The error now waits for the click to finish.
+
+**Tests:**
+- pytest 304 passed, 5 skipped; recorded-run sha unchanged; guard diff empty; CSP clean; wording counts unchanged (disclaimer 8).
+- axe 0 on 27 states and 32 flows; 243 shots, 0 errors; no overflow.
+- `focus.js` 0 issues; keyboard pass through the guided form clean (error focus on `#runerror`); touch audit: nothing under 44 px except the 24 px checkbox inside its label; `clip.js` lists only the three hinted tables.
+
+| # | Dimension | Independent (it. 4) | Estimated after fixes | Evidence |
+|---|---|---|---|---|
+| 4 | Colour | 7.5 | 8 | Status colour always has an icon and a word |
+| 7 | Task | 6.5 | 7.5 | C-01, C-02, C-04, C-09: errors explained where they happen; no double recording |
+| 8 | Components | 6.5 | 7.5 | C-03, C-07, C-08: one alert pattern, one group pattern, two button sizes |
+| 9 | Responsive | 6.5 | 7.5 | C-05: results reachable on a phone |
+| 10 | Accessibility | 7 | 7.5 | Errors linked to their fields and fieldset |
+| 11 | Edge states | 7.5 | 8 | 403 and recipient errors visible in place |
+| | **Weighted** | **70.5** | **74.2** | Estimate on the independent scale; not re-reviewed. My own scale: 85.7 (components 8.5, task 9.5). Gates: fail |
+
+---
+
 ## Score history
 
 | Iteration | Score | Lowest dimension | Gates |
@@ -467,9 +509,12 @@ Iteration 1 (foundation):
 | Guided G3 | 83.3 | Responsive 7.5 | fail |
 | Guided G4 | 83.7 | Responsive 7.5 | fail |
 | Iteration 4 | 84.7 | Brand, type, layout, components 8 | fail (total) |
+| Iteration 4, independent review | 70.5 | Task, components, responsive 6.5 | fail |
+| Iteration 5 | 74.2 (independent scale, estimated); 85.7 (own scale) | Visual, brand, layout, IA 7 | fail |
 
 ## Recommendations requiring owner approval
 - **Career stage default: decided by the owner (2026-12-06): "Keep Not stated."** The guided form defaults career stage to "Not stated" (sent to the engine literally); the old form defaulted to "Established investigator". No code change.
 - **Element IDs on Find funding (for the record).** `DESIGN.md` §9 asks for approval before ID changes that `app.js` or the backend depend on. `#stage` and `#horizon` became radio groups named `stage` and `horizon`; `app.js` was changed with them and the backend is unaffected (request bodies verified per mode). `runactions`, `src-label` and `sys-status` were removed from this page only.
 - **B-19: decided by the owner (2026-12-06): "Tier only in calculation."** The fit word and bars appear everywhere; the rubric tier appears only inside "How this fit was calculated". Presentation only: rubric, fit values, API fields and element IDs unchanged. `DESIGN.md` §6 and `BRAND_KIT.md` §6 updated.
 - **Logo direction (brand kit Q6)** is still open and is not touched by the loop.
+- **"Update before grading." on For reviewers** (`technical.html`, section on pilot spend): the independent reviewer flagged a note to yourself on a public page. It is your text and a figure only you can confirm, so it is left as is for you to update or remove.

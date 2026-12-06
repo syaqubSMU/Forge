@@ -391,6 +391,11 @@
     function next() {
       if (cur === "type" && !modePanel()) {
         msg.textContent = "Choose what you are seeking funding for to continue.";
+        if (!$("type-err")) {                                     // C-04: the error sits with the options too
+          var fs = $("step-type").querySelector("fieldset");
+          fs.insertBefore(el("p", { class: "field-err", id: "type-err" }, ["Choose what you are seeking funding for to continue."]), fs.querySelector(".options"));
+          fs.setAttribute("aria-describedby", "type-err");
+        }
         document.querySelector('input[name="mode"]').focus(); return;
       }
       if (cur === "details") {
@@ -421,7 +426,7 @@
     form.addEventListener("input", function () { saveDraft(); advState(); counter(); });
     form.addEventListener("change", function (e) {
       saveDraft(); advState();
-      if (e.target.name === "mode") { clearInvalid(); $("runerror").hidden = true; msg.textContent = ""; }   // entries in other modes are kept, never sent
+      if (e.target.name === "mode") { clearInvalid(); $("runerror").hidden = true; msg.textContent = ""; var te = $("type-err"); if (te) { te.parentNode.removeChild(te); te = $("step-type").querySelector("fieldset"); te.removeAttribute("aria-describedby"); } }   // entries in other modes are kept, never sent
     });
     form.addEventListener("submit", function (e) {
       e.preventDefault();
@@ -572,7 +577,7 @@
     clear(host); host.hidden = false;
     var runBtn = $("runbtn"), need = $("runneed");
     function setRun(enabled, why) { if (runBtn) runBtn.disabled = !enabled; if (need) { need.hidden = !why; need.textContent = why || ""; } }
-    host.className = "card";
+    host.className = "card"; host.setAttribute("data-kind", kind);
     if (kind === "collapsed") {
       host.className = "access-collapsed";
       var h0 = el("h2", { id: "access-head", class: "sr", tabindex: "-1" }, ["Access code"]);
@@ -849,15 +854,16 @@
     if (gq) gq.textContent = "The recorded example\u2019s input";
     if (gs) gs.setAttribute("data-run", "recorded");
     function list(items) { return el("ul", { class: "rule-list" }, (items || []).map(function (t) { return el("li", {}, [t]); })); }
-    var kv = el("dl", { class: "kv" });
+    var kv = el("dl", { class: "rv-dl" });
     [["Researcher", (M.profile || {}).investigator], ["Institution", (M.profile || {}).institution], ["Career stage", pr.career_stage],
      ["Question put to the model", inp.question], ["Deadline window", st.horizon_months ? "Next " + st.horizon_months + " months" : null],
      ["Funding sources", "Federal (Grants.gov)"], ["Opportunities checked at most", inp.max_judgments]].forEach(function (p) {
       if (p[1] == null || p[1] === "") return;
       kv.appendChild(el("dt", {}, [p[0]])); kv.appendChild(el("dd", {}, [String(p[1])]));
     });
-    var panel = el("div", {}, [el("div", { class: "card" }, [el("h2", { class: "mb2" }, ["Input used for this recording"]), kv,
-      el("h3", { class: "mt3 mb1" }, ["Research areas"]), list(pr.lanes), el("h3", { class: "mt3 mb1" }, ["Positioning rules"]), list(pr.positioning_rules)])]);
+    function group(h, body) { return el("section", { class: "rv" }, [el("div", { class: "rv-h" }, [h]), body]); }
+    var panel = el("div", {}, [group(el("h2", {}, ["Input used for this recording"]), kv),
+      group(el("h3", {}, ["Research areas"]), list(pr.lanes)), group(el("h3", {}, ["Positioning rules"]), list(pr.positioning_rules))]);
     var btns = el("div", { class: "btn-row mt2" }, [el("a", { class: "btn", href: "results.html" }, ["See the recorded results"])]);
     if (LIVE) {
       var out = el("a", { class: "btn secondary", href: "match.html" }, ["Leave the example and search live"]);
@@ -1050,8 +1056,12 @@
           step: function (d) { var n = shownRows[i + d]; if (n) open(n, true); } });
       }
 
+      var filt = $("filt"), bar = document.querySelector(".toolbar");
+      filt.addEventListener("click", function () { var o = bar.classList.toggle("open"); filt.setAttribute("aria-expanded", String(o)); });
       function render() {
         clear(chips); clear(list);
+        var nOn = ["fit", "elig", "status", "sponsor"].filter(function (k) { return controls[k].value; }).length;
+        filt.textContent = "Filter and sort" + (nOn ? " (" + nOn + " on)" : "");
         if (controls.q.value.trim()) chip('Search: "' + controls.q.value.trim() + '"', function () { controls.q.value = ""; });
         [["fit", "Fit"], ["elig", "Eligibility"], ["status", "Status"], ["sponsor", "Sponsor"]].forEach(function (pp) {
           var cc = controls[pp[0]];
@@ -1218,17 +1228,32 @@
         $("noalert").hidden = false; $("draft").closest(".field").hidden = true; $("sendform").hidden = true; $("draft").disabled = true;
         tick.disabled = true; to.disabled = true;
       }
-      var busy = false;
+      var busy = false, recorded = false, toLeft = false;
+      function toErr(msg) {                                      // C-01: the error under the field, not only a red border
+        var e = $("to-err");
+        if (!msg) { if (e) e.parentNode.removeChild(e); to.removeAttribute("aria-invalid"); to.setAttribute("aria-describedby", "to-hint"); return; }
+        if (!e) { e = el("p", { class: "field-err", id: "to-err" }, [msg]); to.parentNode.insertBefore(e, to.nextSibling); } else e.textContent = msg;
+        to.setAttribute("aria-invalid", "true"); to.setAttribute("aria-describedby", "to-err to-hint");
+      }
       function validTo() { return /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(to.value.trim()); }
       function sync() {
-        var ok = surfaced.length && tick.checked && validTo() && !busy;
+        var ok = surfaced.length && tick.checked && validTo() && !busy && !recorded;
         send.disabled = !ok;
         why.hidden = !!ok;
         why.textContent = !validTo() && to.value.trim() ? "Enter a complete email address, such as name@university.edu." :
-          !validTo() ? "Add a recipient and tick the confirmation to continue." : !tick.checked ? "Tick the confirmation to continue." : "";
-        if (to.value.trim() && !validTo()) to.setAttribute("aria-invalid", "true"); else to.removeAttribute("aria-invalid");
+          !validTo() ? "Add a recipient and tick the confirmation to continue." : !tick.checked ? "Tick the confirmation to continue." :
+          recorded ? "This alert is recorded. Change the draft or the recipient to record another." : "";
+        toErr(to.value.trim() && !validTo() && (toLeft || $("to-err")) ? "Enter a complete email address, such as name@university.edu." : null);
       }
-      tick.addEventListener("change", sync); to.addEventListener("input", sync); sync();
+      function changed() { recorded = false; sync(); }               // C-09: one recording per draft and recipient
+      tick.addEventListener("change", sync); to.addEventListener("input", changed); $("draft").addEventListener("input", changed);
+      var down = false;                                              // a click elsewhere must land before the error line moves things
+      document.addEventListener("pointerdown", function () { down = true; }, true);
+      document.addEventListener("pointerup", function () { down = false; }, true);
+      to.addEventListener("blur", function () {
+        function go() { toLeft = true; sync(); }
+        if (down) document.addEventListener("pointerup", function () { setTimeout(go, 0); }, { once: true, capture: true }); else go();
+      }); sync();
       function done(cls, text) { sent.className = "alert " + cls + " mt2"; sent.textContent = text; sent.hidden = false; sent.focus(); }
       $("sendform").addEventListener("submit", function (e) {
         e.preventDefault(); if (send.disabled) return;
@@ -1236,7 +1261,7 @@
         if (isLive()) {
           busy = true; sync();
           api("/api/runs/" + encodeURIComponent(M.run_id) + "/email", { method: "POST", body: { draft: $("draft").value, recipient: to.value.trim(), confirmed: tick.checked } })
-            .then(function (r) { done("success", "Alert recorded. No email was sent. " + to.value.trim() + " is recorded in the run log as the recipient." + (r && r.message ? " (" + r.message + ")" : "")); },
+            .then(function (r) { recorded = true; done("success", "Alert recorded. No email was sent. " + to.value.trim() + " is recorded in the run log as the recipient." + (r && r.message ? " (" + r.message + ")" : "")); },
                   function (err) { done("error", "Alert not recorded: " + err.message + " Your draft is still here."); })
             .then(function () { busy = false; sync(); });
           return;
@@ -1310,11 +1335,11 @@
   });
   /* B-18: a table wider than its box says so in words, only while it actually scrolls (no gradients: DESIGN.md §4) */
   function scrollHints() {
-    document.querySelectorAll(".table-wrap:not(.stack), .table-scroll").forEach(function (w, i) {
+    document.querySelectorAll(".table-wrap:not(.stack), .table-scroll, .codebox pre").forEach(function (w, i) {
       var over = w.scrollWidth > w.clientWidth + 1, h = w.previousElementSibling;
       if (!(h && h.classList.contains("scroll-hint"))) {
         if (!over) return;
-        h = el("p", { class: "hint scroll-hint", id: "scroll-hint-" + i }, ["Scroll sideways to see the whole table."]);
+        h = el("p", { class: "hint scroll-hint", id: "scroll-hint-" + i }, [w.tagName === "PRE" ? "Scroll sideways to see every line." : "Scroll sideways to see the whole table."]);
         w.parentNode.insertBefore(h, w); w.setAttribute("aria-describedby", h.id);
       }
       h.hidden = !over;

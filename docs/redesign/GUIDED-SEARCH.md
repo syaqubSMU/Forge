@@ -60,7 +60,7 @@ Then one real harness run per mode reached "Your search is finished" with exactl
 
 | Case | Expected | Result | How verified |
 |---|---|---|---|
-| Continue with no type chosen | Message in the bar, focus on the first option | Pass | `edge.js`, screenshot `match-type-error` |
+| Continue with no type chosen | Error line with an icon above the options and in the bar, focus on the first option | Pass | `edge.js`, screenshot `match-type-error` |
 | Continue with empty required fields | Error under each, focus first, "2 fields need attention." | Pass | screenshot `match-validation` |
 | Abstract over 4,000 characters | Counter "4,010 of 4,000 characters, 10 over the limit" in the error colour; Continue blocked with the field error | Pass | `edge.js` |
 | Areas over 40 lines or 300 characters a line | Field error with the engine's limit | Pass (logic), not screenshotted | code path shared with the abstract check |
@@ -76,7 +76,7 @@ Then one real harness run per mode reached "Your search is finished" with exactl
 | 502 model unavailable | Engine message | Pass | state `match-error-502` |
 | 503 daily cap / public cap / budget / source | Engine messages verbatim | Pass | flows `err-503-*` (budget and source are fixtures with the engine's wording) |
 | 429 rate limit | Engine message | Pass | flow `err-429-rate` |
-| 403 access code required | Access panel on Review; Find funding disabled with the reason beside it | Pass | flow `err-403-access`, `guided-g2/` |
+| 403 access code required | Access panel at the top of Review; Find funding disabled with the reason beside it | Pass | flow `err-403-access`, `guided-g2/` |
 | Success | "Your search is finished", focus on Review the results | Pass | harness run per mode |
 | Partial success (`model_failures > 0`), zero candidates, zero rated | Existing done-note wording | **Unverified** | the mock model cannot produce them; the wording is unchanged code |
 | Leave with unsaved input | No prompt: the draft is kept in the tab | By design | owner decision (tab-only draft) |

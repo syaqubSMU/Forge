@@ -160,7 +160,7 @@ main{display:block;flex:1 0 auto;padding:var(--s7) 0 var(--s10)}
 .btn.quiet{background:transparent;border-color:transparent;color:var(--brand);padding:0 var(--s2)}
 .btn.quiet:hover{background:none;color:var(--brand-hover);text-decoration:underline;text-underline-offset:3px}
 .btn.accent{background:var(--brand);border-color:var(--brand);color:#fff}
-.btn.s{min-height:32px;padding:0 var(--s3);font-size:13px}
+.btn.s{min-height:40px;padding:0 var(--s3);font-size:13px}
 .btn.lg{min-height:48px;padding:0 var(--s6);font-size:16px}
 .btn.full{width:100%}
 .btn.quiet.s,.btn.quiet{padding-left:0;padding-right:0}   /* text buttons sit on the text grid */
@@ -224,7 +224,9 @@ details.disclosure > .body{padding:var(--s1) 0 var(--s4) var(--s6)}
 .alert .btn-row,.status .btn-row{margin-top:var(--s3)}
 .alert.warn,.notice.warn,.status.warn{border-color:var(--warning-line);background:var(--warning-bg)}
 .alert.error,.status.err{border-color:var(--error-line);background:var(--error-bg)}
-.status.err h3::before{content:"";display:inline-block;width:8px;height:8px;margin-right:8px;background:var(--error);transform:rotate(45deg) translateY(-1px)}
+.alert.error,.status.err,.alert.success,.status.ok{position:relative;padding-left:calc(var(--s4) + 28px)}   /* status colour never works alone: an icon and a word */
+.alert.error::before,.status.err::before,.alert.success::before,.status.ok::before{content:"!";position:absolute;left:var(--s4);top:calc(var(--s3) + 2px);display:grid;place-items:center;width:18px;height:18px;border-radius:50%;background:var(--error);color:#fff;font:700 12px/1 var(--f-body)}
+.alert.success::before,.status.ok::before{content:"\2713";background:var(--success)}
 .alert.success,.status.ok{border-color:var(--success-line);background:var(--success-bg)}
 .status.wait{border-color:var(--line);background:var(--surface)}
 .status.wait h2,.status.wait h3{display:flex;align-items:center;gap:var(--s2)}
@@ -323,10 +325,17 @@ th button.sortbtn:hover{color:var(--ink)}
 .note-line::before{content:"?";flex:none;display:inline-grid;place-items:center;width:18px;height:18px;margin-top:3px;border-radius:50%;font-size:12px;font-weight:700;background:var(--warning-bg);color:var(--warning);box-shadow:inset 0 0 0 1px var(--warning-line)}
 .toolbar .field{margin:0;gap:4px}
 .toolbar label{font-size:13px;font-weight:500;color:var(--text-2)}
-.toolbar input,.toolbar select{min-height:36px;padding-top:6px;padding-bottom:6px;font-size:14px}
+.toolbar input,.toolbar select{min-height:40px;padding-top:6px;padding-bottom:6px;font-size:14px}
 .toolbar .q{flex:1 1 220px;max-width:300px}
 .toolbar .sel{flex:0 1 150px}
 .toolbar .sort{margin-left:auto;flex:0 1 180px}
+.filt-toggle{display:none}
+@media(max-width:620px){
+  .runstats{display:flex;flex-wrap:wrap;gap:var(--s1) var(--s4);padding:var(--s3) 0;font-size:14px}
+  .runstats dd{font-size:18px}
+  .filt-toggle{display:inline-flex}
+  .toolbar:not(.open) > .field:not(.q){display:none}
+}
 @media(max-width:760px){.toolbar .q,.toolbar .sort{max-width:none;flex-basis:100%;margin-left:0}.toolbar .sel{flex:1 1 40%}}
 .chips{display:flex;flex-wrap:wrap;gap:var(--s2);align-items:center}
 .chips:not(:empty){margin-bottom:var(--s3)}
@@ -639,7 +648,9 @@ html:has(body.guided){scroll-padding-bottom:120px}   /* focus and errors stay cl
 .rv{padding:var(--s4) 0 var(--s5);border-top:1px solid var(--line)}
 .rv:first-child{border-top-color:var(--ink)}
 .rv-h{display:flex;justify-content:space-between;align-items:center;gap:var(--s3);margin-bottom:var(--s2)}
-.rv-h h3{font:600 16px/1.35 var(--f-body)}
+.rv-h h3,.rv-h h2{font:600 16px/1.35 var(--f-body)}
+#step-review > #access-slot:has(> #access[data-kind]:not([data-kind=accepted]):not([data-kind=entry]):not([data-kind=collapsed]):not([hidden])){order:-1}
+#type-err{margin-bottom:var(--s2)}   /* a code is needed: say so before the summary */
 .rv-dl{display:grid;grid-template-columns:minmax(120px,34%) minmax(0,1fr);gap:var(--s2) var(--s4);font-size:15px}
 .rv-dl dt{color:var(--text-2)}
 .rv-dl dd{margin:0;color:var(--ink);overflow-wrap:anywhere}

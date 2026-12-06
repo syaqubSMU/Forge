@@ -5,7 +5,7 @@ This kit describes the brand as the interface uses it on branch `redesign/ui`. T
 Visual sheet: [`brand-kit.html`](brand-kit.html). It shows the logo versions, construction and clear space, colour, type, indicators and scales, built on the real `app.css` and self-hosted fonts. Open it from disk; it uses no external origins. Its small monospace annotations belong to the sheet only; the interface never uses a monospace face for labels.
 
 Tagline: **Research intelligence. Connecting opportunities. Grounded in evidence.**
-Where the tagline appears in the interface is still to be decided (see open questions).
+It appears in the full footer, beside the large stacked logo (section 7).
 
 ---
 
@@ -216,13 +216,13 @@ The logo is the on-dark version (`forge-signal-logo-on-dark.svg`, a copy of `log
      - **Explore:** Find funding; Recorded example.
      - **Resources:** How it works (`about.html#how`); Methodology (`about.html`); Funding sources (`about.html#what`); Technical documentation.
      - **Information:** About SIGNAL (`about.html#built`); Privacy and data (`about.html#data`); Pilot limitations (`about.html#limits`).
-2. **Tonal wordmark:** "FORGE SIGNAL" in Sora 600, white at 12%, sized with container query units to about 95% of the footer width. It is hidden from screen readers. Below 620 px it becomes a two-line FORGE / SIGNAL lockup.
+2. **Sign-off:** the shipped, unaltered `forge-signal-logo-stacked-on-dark.svg` at up to 440 px wide, beside the tagline "Research intelligence. Connecting opportunities. Grounded in evidence." in Sora 400, white, about 32 to 60 px (one sentence per line on wide screens). A 20% white rule sits above it. The logo is decorative here (`alt=""`) because the brand block already names it. Stacked below 900 px. This replaced the earlier tonal wordmark (owner decision, open question 5).
 3. **Utility strip:** carries both lines, "© 2026 FORGE SIGNAL · Federal funding · Pilot release" and "© 2026–2030 Shazia Yaqub.", by owner decision ("Keep it", December 2026). The second line comes from baseline `86a224f`. Both variants use the same strip.
 
 **Compact variant** (Find funding, Results, Deadlines, Alert review):
 
 - One brand line: the logo, the disclaimer, and links to Methodology, Privacy and data, and Technical documentation.
-- Then the utility strip. No wordmark.
+- Then the utility strip. No sign-off logo or tagline.
 
 **On phones:** the groups stack, each separated by a rule. The lists are short, so they are not collapsed. There is no newsletter, no social links and no invented legal pages. No inline style or script, and no external origins.
 
@@ -259,13 +259,13 @@ The logo is the on-dark version (`forge-signal-logo-on-dark.svg`, a copy of `log
 
 ## Open questions for the owner
 
-Each of these needed a new colour, new wording or a change to the logo files, so none was decided in the kit itself. Questions 1 to 4 have since been answered by the owner; 5 and 6 are still open.
+Each of these needed a new colour, new wording or a change to the logo files, so none was decided in the kit itself. Questions 1 to 5 have since been answered by the owner; 6 is still open.
 
 1. **Footer navy.** *Decided:* navy footer, built as described in section 7.
 2. **Red outside the logo.** *Decided:* keep `--error #A3261F` for errors, Not eligible and passed deadlines. Rule: "No red anywhere except the logo dot and the error state (`--error #A3261F`, always paired with a word and an icon)." No other red; coral stays an accent only.
 3. **Input border contrast.** *Decided:* a darker grey for control borders. New token `--border-control #85919E`: 3.21:1 on white, 3.05:1 on the canvas `#F8F9FA` (the suggested `#8A96A3` measured 3.01 and 2.86, so it was darkened until both passed). Used for inputs, selects, textareas and the segmented control; `--line #DDE2E7` stays for panel and table dividers. Hover goes to `--text-3`, focus keeps the Trust Blue ring.
 4. **Logo file names.** *Decided:* keep the current file names in the app and in `logo-final`; the mapping table in section 1 is the canonical reference. No files renamed or moved.
-5. **Tagline placement.** Where should "Research intelligence. Connecting opportunities. Grounded in evidence." appear? For example, under the footer logo, or in the page title meta. It is not used in the interface yet.
+5. **Tagline placement.** *Decided:* in the full footer, beside the large stacked logo (section 7). Sentence case.
 6. **Logo direction.** `brand-kit.html` ends with two sketches marked "Not adopted":
    - A, modular funnel: the current arcs made strictly modular.
    - B, filter bands: straight narrowing bands.

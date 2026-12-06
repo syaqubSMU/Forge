@@ -68,13 +68,13 @@ There are no new colours without an owner decision. Components use semantic toke
 | `--ink` | #18232D | headings, strong text | 15.9:1 on white |
 | `--text` | #2E3A45 | body | 11.6:1 on white |
 | `--text-2` | #56616D | secondary text | 6.3:1 on white, 6.0:1 on canvas |
-| `--text-3` | #68737D | metadata, 13 px minimum | 4.8:1 on white, 4.6:1 on canvas |
+| `--text-3` | alias of `--text-2` (#56616D) | kept as a name only; three text levels: ink, body, secondary (D-24) | 6.3:1 on white, 6.0:1 on canvas |
 | `--brand` (Trust Blue) | #244B70 | the only action colour: buttons, links, focus, selection | 9.0:1 on white |
 | `--brand-hover` / `--brand-press` | #1B3A58 / #152E46 | hover, pressed | |
 | `--brand-tint` / `--brand-tint-2` | #EAF0F6 / #D6E2EE | selection only | |
 | `--coral` | #E98262 | evidence rule and `mark` underline only; **never text** | |
 | `--canvas` / `--surface` / `--sunk` | #F8F9FA / #FFFFFF / #F1F4F6 | page / panels / wells | |
-| `--line` / `--line-2` / `--line-3` | #DDE2E7 / #C5CDD5 / #9DA9B5 | dividers / secondary outlines / brand-sheet sketches | |
+| `--line` / `--line-2` / `--line-3` | #E5E9ED / #C5CDD5 / #9DA9B5 | dividers (lighter since D-24: "structure felt, not seen") / secondary outlines / brand-sheet sketches | 1.22:1 / 1.61:1 / 2.39:1 on white; dividers are not control edges, which use `--border-control` at 3.21:1 |
 | `--border-control` | #85919E | form-control borders (D-11) | 3.2:1 on white, 3.05:1 on canvas |
 | `--success`, `--warning`, `--error` | #1F6B4A, #7A5200, #A3261F | each with its `-bg` and `-line` tints; always paired with a word and an icon | ≥ 4.5:1 on its own bg |
 | Footer navy | #20354B | footer background (D-9); text #FFFFFF, secondary #CFD9E2, links #8FB4E8 | |
@@ -129,7 +129,7 @@ Fonts are Sora (titles) and Inter (everything else), as self-hosted variable wof
 
 - **Hairlines over boxes.** Tables, the detail panel, facts, steps and empty states are set with rules: a 1px ink top rule and `--line` between rows. Never wrap something in a box when alignment already groups it.
 - **Radii:** 4 px for tags, 6 px for inputs and buttons, 10 px for alerts and floating surfaces. Pills only where the shape carries meaning.
-- **Elevation:** one shadow token, `--shadow-pop`, used only for things that float: menus and the mobile detail view. No card shadows, gradients, glass or blur.
+- **Elevation:** two shadow tokens. `--shadow-pop` is only for things that float: menus and the mobile detail view. `--shadow-frame` (an ink-derived 1 px ring plus a soft long shadow, D-24) is only for the product frame in the Home hero. No card shadows, gradients, glass or blur.
 - **Z-order:**
   - content: 0
   - sticky header and bars: 10
@@ -297,7 +297,7 @@ Durations are 100, 160 and 220 ms. Motion only answers a user action; the search
 | Link each claim to its method | Assert quality ("accurate", "smart") |
 | Put a caveat next to its claim | Stack general warnings |
 | Use one primary action per view | Repeat calls to action |
-| Use rules and whitespace | Use cards, shadows or gradients |
+| Use rules and whitespace | Use cards, shadows or gradients (one exception: the Home product frame, D-24) |
 | Name the limits | Hide gaps or bury the method |
 
 **Never fake:** institution or partner logos, testimonials, user or search counts, "trusted by" lines, security or compliance badges (SOC 2, ISO and the like), awards, accuracy or speed figures, invented contacts, or live data shown as current when it is a stored copy.
@@ -338,4 +338,5 @@ Commit IDs in this file are the local `design/loop` hashes; their copies on GitH
 | About page | Nav "Methodology" becomes "About"; documentation links to the public repository; unDraw illustrations; Lucide-only icons (owner request, b17985a) |
 | 1,376 vs 787 | The Results provenance line explains the stored copy (posted and forecasted) against what a search reads (posted only) (owner decision, eae6663) |
 | Two shells | Marketing site (Home, How it works, About, For reviewers) and product (Find funding, Results, Deadlines, Alert review) on the same URLs; How it works split out of About (§1a; overview request, 6 Dec 2026) |
+| D-24 | Polish from the reference study (`docs/research/REFERENCE-STUDY.md`): product-first Home hero (the real recorded result framed beside the headline), lighter dividers (`--line` #E5E9ED), three text levels (`--text-3` aliased to `--text-2`), `--shadow-frame`. Cool neutrals kept (owner: "Yes, apply all", 6 Dec 2026) |
 | D-23 | The redesign is merged into `main` (PR #14, merge 861bb40, 6 Dec 2026) and is live at `/` and `/latest/`. Overrides §14's "never `main`" rule and `DESIGN-LOOP.md` §22 |

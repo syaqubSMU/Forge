@@ -661,6 +661,24 @@ Branch `site/two-shells` (commit A, 7cb0cf7, applied review 20's R-1 to R-11 to 
 
 **Kept on purpose:** the group label "Methodology" inside How it works' own index (it groups the three method sections); the footer label "Technical documentation" while the marketing nav says "For reviewers".
 
+## Iteration 9: Polish from the reference study (owner decision D-24, 2026-12-06)
+
+Study: `docs/research/REFERENCE-STUDY.md` (Ramp, Linear, Attio, Elicit, measured and read; owner: "Yes, apply all", cool neutrals kept). Branch `site/polish`, cut from `main` cdb11f9. Screenshots: `docs/redesign/screenshots/loop/iteration-09/`.
+
+| ID | Change | Where | Status |
+|---|---|---|---|
+| A-1 | Product-first hero: the real recorded result (`#homecard`, same `homeSpecimen()`) framed beside the headline at ≥ 1024 px, below the actions under that; the separate specimen section is gone and its heading is now the frame caption. If the recorded run cannot load, the frame hides and the hero is one column | `index.html`, `app.css`, `app.js` (one line in the load-failure path) | Verified at 1440, 1024, 768, 390, 320; fallback checked with the recorded file blocked |
+| A-2 | Fewer rules: no hero bottom border; inside the frame the specimen has no 2 px ink top rule or outer hairlines | `app.css` | Verified |
+| A-2 | `--line` #DDE2E7 → #E5E9ED (1.22:1; dividers only; control edges keep `--border-control` 3.21:1) | `app.css` `:root` | Verified |
+| A-3 | `--text-3` aliased to `--text-2` (#56616D, 6.31:1): three text levels | `app.css` `:root` | Verified; contrast only rises |
+| A-5 | New `--shadow-frame` (ink-derived ring plus soft long shadow), used only by the hero frame | `app.css` | Verified |
+| P5 | Medium weight for table headers and labels | — | No change needed: `th`, `.toolbar label` and `.field > label` were already 500 |
+| A-4 | Results provenance block | — | Not changed: it is required next to the data (D-20, T-2); shortening it is an owner decision |
+
+**Checks:** pytest 304 passed / 5 skipped; recorded-run sha unchanged; guard diff against `main` empty; CSP clean; wording counts unchanged (disclaimer 9). Capture of 9 states at 1440/1024/768/390/320: 45 shots, 0 errors, axe 0. Flows: 32 states, axe 0, no overflow. `overflow.js` clean; `focus.js` 0 issues; `touch.js` and `clip.js` show only the known items (24 px confirm checkbox; hinted tables at 320/390).
+
+**Score (independent scale, estimated, not re-reviewed):** about 81.5 (from 80.5). The gain is in brand, visual and first-screen task clarity on Home; Results changes are subtle. Gates still fail (brand below 8 on that scale).
+
 ## Score history
 
 | Iteration | Score | Lowest dimension | Gates |
@@ -681,6 +699,7 @@ Branch `site/two-shells` (commit A, 7cb0cf7, applied review 20's R-1 to R-11 to 
 | Iteration 7 | 77.2 (independent scale, estimated) | Brand 7 | fail |
 | Iteration 8, independent review | 79.9 | Brand, components 7.5 | fail |
 | Iteration 8, after fixes | 80.5 (independent scale, estimated) | Brand 7.5 | fail |
+| Iteration 9, polish (D-24) | about 81.5 (independent scale, estimated) | Brand 7.5 | fail |
 
 ## Recommendations requiring owner approval
 - **Career stage default: decided by the owner (2026-12-06): "Keep Not stated."** The guided form defaults career stage to "Not stated" (sent to the engine literally); the old form defaulted to "Established investigator". No code change.

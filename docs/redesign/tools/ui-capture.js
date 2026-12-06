@@ -5,10 +5,10 @@
 const path = require("path"), fs = require("fs"), vm = require("vm");
 const { chromium } = require(process.env.PW_PATH);
 const axeSrc = process.env.AXE_PATH ? fs.readFileSync(path.join(process.env.AXE_PATH, "axe.min.js"), "utf8") : null;
-const BASE = "http://127.0.0.1:8772";
+const BASE = process.env.UI_BASE || "http://127.0.0.1:8772";   // the design loop uses the replay harness on 8773
 const phase = process.argv[2] || "after";
-const VPS = { "1920": [1920, 1080], "1440": [1440, 900], "1280": [1280, 800], "1024": [1024, 768], "768": [768, 1024], "390": [390, 844], "320": [320, 640] };
-const want = (process.argv[3] || Object.keys(VPS).join(",")).split(",");
+const VPS = { "1920": [1920, 1080], "1440": [1440, 900], "1280": [1280, 800], "1024": [1024, 768], "768": [768, 1024], "390": [390, 844], "320": [320, 640], "900": [900, 1000], "600": [600, 900] };
+const want = (process.argv[3] || "1920,1440,1280,1024,768,390,320").split(",");
 const only = process.argv[4] ? process.argv[4].split(",") : null;
 const OUT = path.resolve(__dirname, "..", "screenshots", phase);
 
@@ -32,7 +32,7 @@ const SHOTS = {
   "match-advanced": { path: "/match.html", act: async (p) => { await p.locator("details.advanced summary, details.opts summary").first().click(); } },
   "match-validation": { path: "/match.html", act: async (p) => { await p.waitForFunction(() => !document.getElementById("runbtn").disabled, null, { timeout: 8000 }).catch(() => {}); await p.evaluate(() => { document.getElementById("pi-name").value = ""; document.getElementById("lanes").value = ""; }); await p.click("#runbtn", { force: true }); } },
   "match-processing": { path: "/match.html", setup: "slowrun", act: async (p) => { await p.waitForFunction(() => !document.getElementById("runbtn").disabled, null, { timeout: 8000 }).catch(() => {}); await p.click("#example").catch(() => {}); await p.click("#runbtn", { force: true }); await p.waitForTimeout(1500); } },
-  "match-error-502": { path: "/match.html", act: async (p) => { await p.waitForFunction(() => !document.getElementById("runbtn").disabled, null, { timeout: 8000 }).catch(() => {}); await p.click("#example").catch(() => {}); await p.click("#runbtn", { force: true }); await p.waitForSelector("#runerror:not([hidden])", { timeout: 60000 }); } },
+  "match-error-502": { path: "/match.html", setup: "err502", act: async (p) => { await p.waitForFunction(() => !document.getElementById("runbtn").disabled, null, { timeout: 8000 }).catch(() => {}); await p.click("#example").catch(() => {}); await p.click("#runbtn", { force: true }); await p.waitForSelector("#runerror:not([hidden])", { timeout: 60000 }); } },
   "match-recorded-input": { path: "/match.html", setup: "recorded" },
   "results-recorded": { path: "/results.html", setup: "recorded" },
   "results-detail": { path: "/results.html", setup: "recorded", act: async (p) => { const b = p.locator(".row-open").nth(1); if (await b.count()) await b.click(); } },
@@ -64,6 +64,8 @@ const SHOTS = {
         if (!u.startsWith(BASE)) return route.abort();                       // local preview only
         if (s.setup === "fixture" && /\/api\/runs\/qa-fixture\/calendar$/.test(u)) return route.fulfill({ json: FIX_CAL });
         if (s.setup === "slowrun" && /\/api\/runs$/.test(u)) return;          // never answered: shows the waiting state
+        // the engine's own 502 wording (backend/app/main.py), so no search reaches any backend
+        if (s.setup === "err502" && /\/api\/runs$/.test(u)) return route.fulfill({ status: 502, json: { detail: "The model could not be reached, so nothing was rated. The attempt was logged; please try again later." } });
         return route.continue();
       });
       if (s.setup === "recorded") await ctx.addInitScript(() => sessionStorage.setItem("signal.mode", "recorded"));

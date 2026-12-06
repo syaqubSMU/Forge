@@ -673,6 +673,8 @@ Study: `docs/research/REFERENCE-STUDY.md` (Ramp, Linear, Attio, Elicit, measured
 | A-3 | `--text-3` aliased to `--text-2` (#56616D, 6.31:1): three text levels | `app.css` `:root` | Verified; contrast only rises |
 | A-5 | New `--shadow-frame` (ink-derived ring plus soft long shadow), used only by the hero frame | `app.css` | Verified |
 | P5 | Medium weight for table headers and labels | — | No change needed: `th`, `.toolbar label` and `.field > label` were already 500 |
+| D-19 | Hero h1 fixed at 56 px from 1024 px up (inside D-19's 56–64; the mock gave about 41 px at 1024); 40 px under 1024 as before. Measured: 56 px and two lines at 1280–1920, three lines at 1024; no overflow (overview condition, follow-up commit) | `app.css`, `DESIGN.md` §4 | Verified |
+| §6 | `--shadow-frame` recorded as the only shadow on a resting surface and the one exception to "hairlines over boxes"; `--shadow-pop` stays for floating menus and the mobile detail view | `DESIGN.md` §6 | Done |
 | A-4 | Results provenance block | — | Not changed: it is required next to the data (D-20, T-2); shortening it is an owner decision |
 
 **Checks:** pytest 304 passed / 5 skipped; recorded-run sha unchanged; guard diff against `main` empty; CSP clean; wording counts unchanged (disclaimer 9). Capture of 9 states at 1440/1024/768/390/320: 45 shots, 0 errors, axe 0. Flows: 32 states, axe 0, no overflow. `overflow.js` clean; `focus.js` 0 issues; `touch.js` and `clip.js` show only the known items (24 px confirm checkbox; hinted tables at 320/390).

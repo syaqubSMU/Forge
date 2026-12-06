@@ -1,5 +1,7 @@
 # FORGE SIGNAL: UI/UX improvement plan
 
+> **Historical document (banner added 6 Dec 2026).** A draft of 2 Dec 2026. Its coral focus ring and the page names "Match" and "Calendar" were superseded: see `DESIGN.md` (focus ring, page names Find funding and Deadlines).
+
 Status: DRAFT for the project owner's approval. **No product code was changed.** Everything here is a plan.
 Date: 25 Nov 2026. Branch: `claude/practical-franklin-ze9hk2`. Demo: Dec 2. Testers: Dec 2 to 4.
 Scope: the seven static pages in `public/signal/`, in sample mode and in live mode (backend with the default **mock** model, so no paid calls).

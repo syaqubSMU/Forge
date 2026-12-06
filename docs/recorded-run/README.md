@@ -1,6 +1,6 @@
 # Recorded run (for review; NOT published)
 
-One real run of the FORGE SIGNAL pipeline on a FICTIONAL researcher against the stored public Grants.gov copy (retrieved 2026-11-25T14:34:02+00:00), recorded 2026-11-25. Data only: no page uses these files yet.
+One real run of the FORGE SIGNAL pipeline on a FICTIONAL researcher against the stored public Grants.gov copy (retrieved 2026-11-25T14:34:02+00:00), recorded 2026-11-25. The pages use `public/signal/recorded-run.js`, which is the same file (sha256 `0b8cac43…`).
 
 - `recorded-run.js`: the page-shaped data (`window.MOCK`), unedited, with its integrity block.
 - `recorded-run.run-detail.json`: the run's full logged detail. Its sha256 is recorded in the file (`recorded_run.run_detail.sha256`).

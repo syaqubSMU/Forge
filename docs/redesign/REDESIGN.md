@@ -1,5 +1,7 @@
 # FORGE SIGNAL interface redesign
 
+> **Historical document (banner added 6 Dec 2026).** This records the first local redesign pass (`redesign/ui`). It is superseded by the design loop (`DESIGN-REVIEW.md`, `docs/redesign/FINAL-REPORT.md`), merged into `main` on 6 Dec 2026 (D-23), so "not deployed" and "no git remote" no longer hold. Where it differs from `DESIGN.md` (for example the rubric tier beside the fit word, reversed by D-15), `DESIGN.md` wins.
+
 Status: **implemented and verified locally. Not deployed.** The work lives on branch `redesign/ui` in `~/Developer/forge-signal-ui`. That copy has no git remote. Production (Render, GitHub Pages, the Forge repository) was not touched.
 
 Local preview: http://127.0.0.1:8772/ (launch config "forge-signal-ui"; local SQLite and mock model; admin token and salt kept outside the repo)
@@ -340,11 +342,7 @@ Screenshots: `screenshots/distinct-before/` and `screenshots/distinct-after/` (1
 
 ## 11. Rollback
 
-Nothing is deployed, so production needs no rollback. In the local copy:
-
-```bash
-cd ~/Developer/forge-signal-ui && git reset --hard 6bacb0d
-```
+At the time nothing was deployed, so production needed no rollback. (A reset command that used to be here was removed on 6 Dec 2026: run on `main` it would discard the merged redesign. Undo changes with `git revert`.)
 
 To ship later, after approval:
 - Copy `public/signal/` from this branch onto a new branch of the real repository.

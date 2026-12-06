@@ -1,5 +1,7 @@
 # FORGE website redesign — audit, decisions and handover
 
+> **Historical document (banner added 6 Dec 2026).** This is the earlier Next.js redesign plan. Its instruction to merge `redesign` into `main` is withdrawn: `main` deploys the live FORGE SIGNAL pages, and the current design is `DESIGN.md` (merged by D-23).
+
 Branch: `redesign` (production on `main` is untouched until approved).
 
 ## Phase 1 — Audit (before the redesign)

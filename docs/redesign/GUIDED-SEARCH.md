@@ -2,7 +2,7 @@
 
 Find funding (`public/signal/match.html`) is now a guided form: one decision per step, a split screen at desktop widths, a sticky Back / Continue bar and a review step before anything is searched. It stays wired to the real engine: the request body is unchanged for every mode, and it was checked against the offline replay harness (127.0.0.1:8773, mock model). No live or paid search was run.
 
-Branch `design/loop`, local only. Patterns are in `DESIGN.md` §8a; the passes are logged in `DESIGN-REVIEW.md`.
+Built on branch `design/loop`, merged into `main` on 6 Dec 2026 (PR #14, D-23). Patterns are in `DESIGN.md` §8a; the passes are logged in `DESIGN-REVIEW.md`.
 
 ## 1. User flow
 
@@ -91,7 +91,7 @@ Then one real harness run per mode reached "Your search is finished" with exactl
 | Option rows are native radios in a fieldset with a legend; focus ring drawn on the row | Verified |
 | Bar message is a polite live region; field errors use `aria-describedby` and `aria-invalid` | Verified |
 | Sticky bar never covers a focused field (`scroll-padding-bottom`, `scroll-margin-bottom`) | Verified at 1440, 390, 320 and short viewports |
-| axe (WCAG 2.0–2.2 A/AA) on the 12 guided states and 32 flows | 0 violations |
+| axe (WCAG 2.0–2.2 A/AA) on the 12 guided states and the 16 flow states at 1440 (32 flows run, 1440 and 390) | 0 violations |
 | Short viewports (390×420, 320×400: on-screen keyboard stand-in) and 200% zoom (640×450): focused fields and the first error stay clear of the bar; no overflow | Verified (`g4.js`) |
 | The reason Find funding is disabled is in the bar and on the button (`aria-describedby`) | Verified |
 | Real screen reader (VoiceOver/NVDA) pass | **Not done**: semantics checked in markup and axe only |

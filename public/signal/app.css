@@ -84,6 +84,10 @@ main{display:block;flex:1 0 auto;padding:var(--s7) 0 var(--s10)}
 .mainnav a:hover{color:var(--ink)}
 .mainnav a[aria-current=page]{color:var(--ink);box-shadow:inset 0 -2px 0 var(--ink);border-radius:0}
 .status-chip{display:inline-flex;align-items:center;gap:var(--s2);flex:none;font-size:13px;color:var(--text-2);padding:5px 0;white-space:nowrap}
+/* two shells (DESIGN.md "Surfaces"): marketing = one primary action; product = source stamp + a quiet way back to the site */
+.site-header .site-cta{flex:none}
+.site-link{flex:none;font-size:15px;font-weight:500;color:var(--ink);text-decoration:underline;text-decoration-color:var(--line-3);text-underline-offset:4px;white-space:nowrap}
+.site-link:hover{color:var(--brand);text-decoration-color:currentColor}
 @media(max-width:760px){
   .site-header{position:static}
   .site-header .wrap{flex-wrap:wrap;gap:0 var(--s3);padding-top:var(--s2)}
@@ -91,7 +95,10 @@ main{display:block;flex:1 0 auto;padding:var(--s7) 0 var(--s10)}
   .status-chip{margin-left:auto}
   .mainnav{order:3;flex-basis:100%;margin:var(--s1) 0 0 calc(var(--s3) * -1);overflow-x:auto}
   .mainnav a{min-height:44px}
+  .site-header .site-cta{margin-left:auto;min-height:44px}
+  .site-link{display:inline-flex;align-items:center;min-height:44px}
 }
+@media(max-width:520px){.site-link{display:none}}   /* the compact footer links to About */
 
 /* recorded-example strip (contextual, under the header) */
 .rec-strip{background:var(--surface);border-bottom:1px solid var(--line);font-size:13px;color:var(--text)}
@@ -731,5 +738,5 @@ html:has(body.guided){scroll-padding-bottom:120px}   /* focus and errors stay cl
 #step-review .privacy h3{font:600 16px/1.35 var(--f-body);color:var(--ink);margin:0 0 var(--s2)}
 #step-review .privacy ul{margin:0;padding-left:20px;display:grid;gap:var(--s2)}
 #step-review .privacy li,#step-review .privacy li.hint{font-size:13px;color:var(--text-2);margin:0}
-@media(max-width:619px){.funnel{--fig:44px}.home-hero h1.display{font-size:40px}.funnel-head h2,.home-section > .wrap > h2,.split > header h2{font-size:22px}.site-footer .sf-tag{font-size:22px}}
+@media(max-width:619px){.funnel{--fig:40px}.home-hero h1.display{font-size:40px}.funnel-head h2,.home-section > .wrap > h2,.split > header h2{font-size:22px}.site-footer .sf-tag{font-size:22px}}
 @media(max-width:760px){.mainnav a,.sf-mini a{min-width:44px;justify-content:center}.doclist a{min-height:44px}}

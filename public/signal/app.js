@@ -1362,6 +1362,8 @@
   var hintQueued = false;
   function queueHints() { if (hintQueued) return; hintQueued = true; requestAnimationFrame(function () { hintQueued = false; scrollHints(); }); }
   document.addEventListener("DOMContentLoaded", function () {
+    /* How it works moved off About (6 Dec 2026): old about.html#how|rating|trust|people links land on the new page */
+    if (document.body.getAttribute("data-page") === "about" && /^#(how|rating|trust|people)$/.test(location.hash)) { location.replace("how-it-works.html" + location.hash); return; }
     if (window.ResizeObserver) new ResizeObserver(queueHints).observe(document.body);   // also catches tables drawn later
     var p = document.body.getAttribute("data-page");
     wireRecordedLinks();

@@ -4,20 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>About | FORGE SIGNAL</title>
-<meta name="description" content="What FORGE SIGNAL does and how: how it retrieves funding opportunities, rates fit, validates evidence and keeps people in charge of every decision.">
+<meta name="description" content="What FORGE SIGNAL does, its limits, how data is handled and the documents behind it. A capstone pilot for research development offices.">
 <link rel="icon" href="assets/forge-signal-icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="app.css">
 </head>
 <body data-page="about">
 <a class="skip" href="#main">Skip to main content</a>
-<header class="site-header"><div class="wrap">
+<header class="site-header" data-shell="marketing"><div class="wrap">
  <a class="brand" href="index.html"><img src="assets/forge-signal-logo.svg" alt="FORGE SIGNAL home" width="140" height="34"></a>
  <nav class="mainnav" aria-label="Main"><ul>
-  <li><a href="match.html">Find funding</a></li>
-  <li data-run-link hidden><a href="results.html">Results</a></li>
+  <li><a href="how-it-works.html">How it works</a></li>
   <li><a href="about.html" aria-current="page">About</a></li>
+  <li><a href="technical.html">For reviewers</a></li>
  </ul></nav>
- <span class="status-chip" id="sys-status">Federal pilot</span>
+ <a class="btn site-cta" href="match.html">Open SIGNAL</a>
 </div></header>
 <main id="main">
 <div class="wrap">
@@ -25,7 +25,7 @@
  <div class="doc-intro">
   <h1>About SIGNAL</h1>
   <p class="prov">Last reviewed 6 December 2026</p>
-  <p class="lead">What SIGNAL does, how a search works, and the method behind every rating. Written for research development staff and reviewers.</p>
+  <p class="lead">What SIGNAL does, its limits, how data is handled, and the documents behind it. Written for research development staff and reviewers. How a search works and the method behind every rating are on <a href="how-it-works.html">How it works</a>.</p>
  </div>
  <img class="head-art" src="assets/illustrations/file-search.svg" alt="" width="360" height="220">
 </div>
@@ -33,13 +33,7 @@
 <div class="doc">
 <nav aria-label="On this page"><ol>
  <li><a href="#what">What it does</a></li>
- <li><a href="#how">How a search works</a></li>
- <li><span class="grp" id="grp-m">Methodology</span><ol aria-labelledby="grp-m">
-  <li><a href="#rating">How fit is rated</a></li>
-  <li><a href="#trust">Evidence and eligibility</a></li>
-  <li><a href="#people">What people decide</a></li>
-  <li><a href="#limits">Limits</a></li>
- </ol></li>
+ <li><a href="#limits">Limits</a></li>
  <li><a href="#data">Data and privacy</a></li>
  <li><a href="#built">Pilot status</a></li>
  <li><a href="#docs">Documentation</a></li>
@@ -54,68 +48,6 @@
   <dt>Searched today</dt><dd>Federal opportunities from the public Grants.gov API</dd>
   <dt>Not yet searchable</dt><dd>State and foundation sources. They are planned and will use the same evidence checks.</dd>
  </dl>
-</section>
-
-<section id="how" aria-labelledby="how-h">
- <div class="sec-head"><div>
-  <h2 id="how-h">How a search works</h2>
-  <p>Retrieval, ranking, validation, rating and dates are ordinary code. The AI model does one job: it reads a shortlisted announcement and reports observations with quotes. People make the decisions.</p>
- </div><img class="sec-art" src="assets/illustrations/user-flow.svg" alt="" width="200" height="130" loading="lazy"></div>
- <ol class="pipeline" aria-label="Search pipeline">
-  <li class="code"><span class="who">Code</span><strong>Retrieve</strong>Public Grants.gov records, from a stored copy refreshed by the administrator.</li>
-  <li class="code"><span class="who">Code</span><strong>Shortlist</strong>Narrowed to your deadline window and ranked by terms shared with your entries. This limits cost; it is not a fit judgment.</li>
-  <li class="ai"><span class="who">AI model</span><strong>Assess</strong>Reads each shortlisted announcement and reports factor values, an eligibility call and exact quotes.</li>
-  <li class="code"><span class="who">Code</span><strong>Validate</strong>Every quote is matched against its source. Quotes that are not found are discarded.</li>
-  <li class="code"><span class="who">Code</span><strong>Rate</strong>The fit word is calculated from the published rubric. Deadlines are computed, never estimated.</li>
-  <li class="person"><span class="who">Person</span><strong>Review</strong>Checks eligibility on the sponsor page, decides what to pursue, and owns every message.</li>
- </ol>
-</section>
-
-<section id="rating" aria-labelledby="rating-h">
- <h2 id="rating-h">How fit is rated</h2>
- <p>The model never picks the rating. It reports observations, each with a quote, and a fixed rubric turns them into a fit word. Every result shows the rule that fired. Fit is never shown as a percentage or a chance of winning.</p>
- <div class="table-wrap mt2" tabindex="0" role="region" aria-label="Rubric tiers"><table>
-  <caption class="sr">Rubric tiers</caption>
-  <thead><tr><th scope="col">What the sources show</th><th scope="col">Rubric tier</th><th scope="col">Shown as</th></tr></thead>
-  <tbody>
-   <tr><td>The established science is central and nothing needs to change</td><td>Direct</td><td><span class="fit high"><span class="meter" aria-hidden="true"><i></i><i></i><i></i></span>High</span></td></tr>
-   <tr><td>Central, but needs sponsor-specific framing, or the researcher cannot lead</td><td>Very strong</td><td><span class="fit high"><span class="meter" aria-hidden="true"><i></i><i></i><i></i></span>High</span></td></tr>
-   <tr><td>Partial overlap, or depends on a partner or an application bridge</td><td>Strong</td><td><span class="fit medium"><span class="meter" aria-hidden="true"><i></i><i></i><i></i></span>Medium</span></td></tr>
-   <tr><td>Scientifically adjacent, or a positioning rule is not met</td><td>Conditional</td><td><span class="fit low"><span class="meter" aria-hidden="true"><i></i><i></i><i></i></span>Low</span></td></tr>
-   <tr><td>No real overlap, a stretch, or a stated restriction rules it out</td><td>Excluded</td><td><span class="fit excluded">Excluded</span></td></tr>
-  </tbody>
- </table></div>
- <p>An administrator can review and publish a new rubric version. Each search records the version it used.</p>
-</section>
-
-<section id="trust" aria-labelledby="trust-h">
- <div class="sec-head"><div>
-  <h2 id="trust-h">Evidence and eligibility</h2>
-  <p>Every rating has to point at the sponsor&rsquo;s own words.</p>
- </div><img class="sec-art" src="assets/illustrations/detailed-answer.svg" alt="" width="200" height="130" loading="lazy"></div>
- <ul class="plain">
-  <li><strong>Every claim has a citation.</strong> Each rating carries the quote, the official source link and the date the record was retrieved. With no support, the result says &ldquo;No explicit support found in the provided sources.&rdquo;</li>
-  <li><strong>Unsupported quotes cannot raise a rating.</strong> A quote that is not in its source is discarded and the observation falls back to its cautious value.</li>
-  <li><strong>Eligibility is separate from fit.</strong> It is Eligible, Not eligible or Needs verification. If the announcement is silent, it is Needs verification, never a guess. A High fit can still need verification.</li>
-  <li><strong>Dates are code.</strong> Sponsor deadlines come from the record; internal deadlines are counted back by a fixed number of days. A missing date stays &ldquo;Not stated&rdquo;.</li>
- </ul>
- <p>In the interface, a coral rule beside a quote means the sentence was found word for word in the announcement. A grey rule marks text from your own entries, which is never counted as support from the sponsor.</p>
-</section>
-
-<section id="people" aria-labelledby="people-h">
- <div class="sec-head"><div>
-  <h2 id="people-h">What people decide</h2>
-  <p>The model reads and quotes. People judge, decide and send.</p>
- </div><img class="sec-art" src="assets/illustrations/reviewing-design.svg" alt="" width="200" height="130" loading="lazy"></div>
- <div class="table-wrap" tabindex="0" role="region" aria-label="Division of work"><table>
-  <caption class="sr">Division of work</caption>
-  <thead><tr><th scope="col">The AI model</th><th scope="col">People</th></tr></thead>
-  <tbody>
-   <tr><td>First-pass reading of many announcements</td><td>Decide what to pursue</td></tr>
-   <tr><td>Quotes the sentences that support an observation</td><td>Check eligibility on the sponsor page</td></tr>
-   <tr><td>Drafts the wording of an alert</td><td>Edit, confirm and own every outward message</td></tr>
-  </tbody>
- </table></div>
 </section>
 
 <section id="limits" aria-labelledby="limits-h">
@@ -173,7 +105,7 @@
    <div class="sf-brand"><img class="logo" src="assets/forge-signal-logo-on-dark.svg" alt="FORGE SIGNAL" width="140" height="34"><p>FORGE SIGNAL &middot; capstone project, SMU Cox MS in AI in Business. Not an approved or endorsed university service, and not a replacement for university systems.</p></div>
    <nav class="sf-nav" aria-label="Footer">
     <div><h2>Explore</h2><ul><li><a href="match.html">Find funding</a></li><li><a href="results.html" data-recorded>Recorded example</a></li></ul></div>
-    <div><h2>Resources</h2><ul><li><a href="about.html#how">How it works</a></li><li><a href="about.html#rating">Methodology</a></li><li><a href="about.html#what">Funding sources</a></li><li><a href="technical.html">Technical documentation</a></li></ul></div>
+    <div><h2>Resources</h2><ul><li><a href="how-it-works.html">How it works</a></li><li><a href="how-it-works.html#rating">How fit is rated</a></li><li><a href="about.html#what">Funding sources</a></li><li><a href="technical.html">Technical documentation</a></li></ul></div>
     <div><h2>Information</h2><ul><li><a href="about.html#built">About SIGNAL</a></li><li><a href="about.html#data">Privacy and data</a></li><li><a href="about.html#limits">Pilot limitations</a></li></ul></div>
    </nav>
   </div>

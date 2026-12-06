@@ -896,3 +896,12 @@ body[data-page="match"] details.opts .body{padding:0 0 var(--s3)}
 .actions .btn.ghost:hover{background:var(--soft)}
 body[data-page="match"] details.opts>summary{align-items:flex-start;line-height:1.4}
 body[data-page="match"] details.opts>summary::before{margin-top:4px}
+
+/* Find funding: the button ends the form (left-aligned with the fields); the side column only explains */
+body[data-page="match"] .form-end details.opts{margin-top:0;border-top:0}
+.form-end details.opts>summary{padding-top:0}
+.form-end .actions{align-items:flex-start;gap:8px;margin-top:var(--s4)}
+.form-end .actions .btn:not(.ghost){flex:0 0 auto;min-width:240px}
+.form-end .actions .btn.ghost{justify-content:flex-start;padding-left:0;min-height:36px}
+@media(max-width:480px){.form-end .actions .btn:not(.ghost){width:100%}}
+.form-end #runstatus{margin-top:var(--s3)}

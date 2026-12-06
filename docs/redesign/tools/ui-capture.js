@@ -74,7 +74,7 @@ const SHOTS = {
         await page.waitForTimeout(500);
         const dir = path.join(OUT, vpName); fs.mkdirSync(dir, { recursive: true });
         const file = path.join(dir, id + ".png");
-        await page.screenshot({ path: file, fullPage: true, animations: "disabled" });
+        await page.evaluate(() => window.scrollTo(0, 0)); await page.screenshot({ path: file, fullPage: true, animations: "disabled" });
         manifest.push({ id, viewport: vpName, status: r && r.status(), file: path.relative(OUT, file) });
         if (axeSrc && vpName === "1440") {
           await page.addScriptTag({ content: axeSrc });

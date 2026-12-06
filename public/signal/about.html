@@ -3,187 +3,150 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>About | FORGE SIGNAL</title>
-<meta name="description" content="What FORGE SIGNAL does, what it deliberately does not do, and where human judgment is required.">
+<title>Methodology | FORGE SIGNAL</title>
+<meta name="description" content="How FORGE SIGNAL retrieves funding opportunities, rates fit, validates evidence and keeps people in charge of every decision.">
 <link rel="icon" href="assets/forge-signal-icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="app.css">
 </head>
 <body data-page="about">
 <a class="skip" href="#main">Skip to main content</a>
-<p class="mock-banner" role="region" aria-label="Preview notice"><strong>Preview.</strong> Every figure on these pages is fictional sample data.</p>
-<header class="nav"><div class="wrap">
- <a class="brand" href="index.html" aria-label="FORGE SIGNAL home"><img src="assets/forge-signal-logo.svg" alt="" width="189" height="46"></a>
- <nav aria-label="Main"><ul><li><a href="index.html">Home</a></li><li><a href="match.html">Find funding</a></li><li><a href="about.html" aria-current="page">About</a></li><li><a class="iconlink" href="settings.html" aria-label="Settings (admin preview)" title="Settings (admin preview)"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></a></li></ul></nav>
+<header class="site-header"><div class="wrap">
+ <a class="brand" href="index.html"><img src="assets/forge-signal-logo.svg" alt="FORGE SIGNAL home" width="140" height="34"></a>
+ <nav class="mainnav" aria-label="Main"><ul>
+  <li><a href="match.html">Find funding</a></li>
+  <li data-run-link hidden><a href="results.html">Results</a></li>
+  <li><a href="about.html" aria-current="page">Methodology</a></li>
+ </ul></nav>
+ <span class="status-chip" id="sys-status">Federal pilot</span>
 </div></header>
 <main id="main">
-<section class="hero about-hero"><div class="wrap">
- <div class="hero-grid">
-  <div class="about-copy">
-   <h1>FORGE SIGNAL screens federal funding announcements against the research areas a person provides, surfaces opportunities that may fit, and shows the sentence behind each rating.</h1>
-   <p class="lead">AI handles the first pass. People make the decisions.</p>
-   <div class="btn-row"><a class="btn" href="match.html">Find opportunities</a><a class="btn ghost" href="results.html">See the recorded example</a></div>
-  </div>
-  <div class="about-media">
- <figure class="hero-video">
-    <video id="hv" muted loop playsinline preload="metadata" poster="assets/poster.jpg" aria-label="Animated overview, 21 seconds, no sound. A text version follows the video." aria-describedby="vtext"><source src="assets/forge-signal-explainer.mp4" type="video/mp4"></video>
-    <button class="vctl" id="vb" type="button" aria-pressed="false">Pause video</button>
-   </figure>
-   <p class="vcap"><a href="#vtext">Text version of the video</a> &middot; an early concept animation; SIGNAL shows no percentages</p>
-  </div>
- </div>
- <ul class="toc" aria-label="On this page"><li><a href="#explainer">Video overview</a></li><li><a href="#why">Why it matters</a></li><li><a href="#how">How it works</a></li><li><a href="#collab">AI &amp; human collaboration</a></li><li><a href="#trust">What you can check</a></li><li><a href="#limits">Limits</a></li><li><a href="#rating">How a rating is produced</a></li><li><a href="#data">Data &amp; privacy</a></li><li><a href="#built">Who built this</a></li></ul>
-</div></section>
-
 <div class="wrap">
-<section id="explainer" aria-labelledby="explainer-h">
- <div class="sec-head"><p class="eyebrow">Video overview</p><h2 id="explainer-h">A 21-second animated overview</h2>
- <p>A silent animation about the problem SIGNAL is built for. It is an early concept, not a recording of the app. To see real output, <a href="results.html">open the recorded example</a>.</p></div>
- <div class="card mt2" id="vtext">
-  <h3>Text version of the video</h3>
-  <p class="hint">The video has no sound and nothing in it is needed to use SIGNAL. This is what it shows, in order:</p>
-  <ol class="rule-list mt1">
-   <li>Funding announcements and spreadsheets pile up on screen, with the line &ldquo;Too many opportunities. Too little time.&rdquo;</li>
-   <li>The name FORGE SIGNAL appears.</li>
-   <li>A fictional researcher profile (&ldquo;Dr. A. Rivera&rdquo;) is placed beside a funding opportunity, under the words &ldquo;Discover. Match. Assess.&rdquo;</li>
-   <li>An assessment card appears with example scores shown as percentages, then three options labelled Advance, Investigate and Pass, and the line &ldquo;Better intelligence. Better funding decisions.&rdquo;</li>
-   <li>It ends on the FORGE SIGNAL logo, the line &ldquo;Know which opportunities deserve your attention.&rdquo; and a project web address.</li>
-  </ol>
-  <p class="hint mt1"><strong>Please note:</strong> the percentages, the three options and the closing lines come from an early design concept. SIGNAL does not show percentages. It shows a rating word and the quote behind it, and a person makes the decision.</p>
- </div>
- <div class="btn-row mt2"><a class="btn" href="https://forge-signal.onrender.com/">Open the live app</a><a class="btn ghost" href="results.html">See the recorded example</a></div>
- <p class="hint mt1">The live app may take up to a minute to wake up the first time.</p>
+<div class="page-head">
+ <h1>Methodology</h1>
+ <p class="lead">What SIGNAL does, how a rating is produced, and what stays with people. Written for research development staff and reviewers.</p>
+</div>
+
+<div class="doc">
+<nav aria-label="On this page"><ol>
+ <li><a href="#what">What it does</a></li>
+ <li><a href="#how">How a search works</a></li>
+ <li><a href="#rating">How fit is rated</a></li>
+ <li><a href="#trust">Evidence and eligibility</a></li>
+ <li><a href="#people">What people decide</a></li>
+ <li><a href="#limits">Limits</a></li>
+ <li><a href="#data">Data and privacy</a></li>
+ <li><a href="#built">Pilot status</a></li>
+</ol></nav>
+
+<article>
+<section id="what" aria-labelledby="what-h">
+ <h2 id="what-h">What it does</h2>
+ <p>SIGNAL helps a research development office find funding opportunities that fit a researcher, a project or a topic. It reads current federal funding announcements, rates how well each fits what you described, and shows the sentence each rating rests on, so a person can check it in seconds and decide what to pursue.</p>
+ <p>It is built for research development professionals, research administrators and researchers. It is a screening aid: the sponsor&rsquo;s announcement stays the authority.</p>
+ <dl class="kv mt2">
+  <dt>Searched today</dt><dd>Federal opportunities from the public Grants.gov API</dd>
+  <dt>Not yet searchable</dt><dd>State and foundation sources. They are planned and will use the same evidence checks.</dd>
+ </dl>
 </section>
 
-<section id="who">
- <div class="sec-head"><p class="eyebrow">Who it is for</p><h2>Anyone looking for funding</h2>
- <p>Research offices, researchers and administrators.</p></div>
-</section>
-
-<section id="why">
- <div class="sec-head"><p class="eyebrow">Why it matters</p><h2>Too many announcements, too little time</h2>
- <p>Finding announcements is not the hard part. The burden is reading each long document against a researcher&rsquo;s expertise while deadlines do not move. SIGNAL does the first read and shows its workings, so a person spends time on judgment, not hunting.</p></div>
- <div class="btn-row"><a class="btn" href="match.html">Find opportunities</a></div>
-</section>
-
-<section id="how">
- <div class="sec-head">
-  <p class="eyebrow">How it works</p>
-  <h2>The model does the first pass. A person makes the calls.</h2>
-  <p>Every run follows the same five steps, and the last two always belong to a person.</p>
- </div>
- <ol class="flow">
-  <li><strong>Describe the researcher</strong>A person writes the research areas in the researcher&rsquo;s own words. SIGNAL checks only against those areas.</li>
-  <li><strong>Read the announcements</strong>Public Grants.gov records are read from a stored copy, then filtered to the deadline window in code.</li>
-  <li><strong>Check with evidence</strong>Each judgment quotes the sentence it rests on. A quote that cannot be found in its source is discarded.</li>
-  <li class="human"><strong>Review the evidence</strong>You confirm eligibility, check who was surfaced, and who was missed.</li>
-  <li class="human"><strong>Edit and send</strong>A person edits the alert and sends it under their own name. SIGNAL never sends anything.</li>
+<section id="how" aria-labelledby="how-h">
+ <h2 id="how-h">How a search works</h2>
+ <p>Retrieval, ranking, validation, rating and dates are ordinary code. The AI model does one job: it reads a shortlisted announcement and reports observations with quotes. People make the decisions.</p>
+ <ol class="pipeline" aria-label="Search pipeline">
+  <li class="code"><span class="who">Code</span><strong>Retrieve</strong>Public Grants.gov records, from a stored copy refreshed by the administrator.</li>
+  <li class="code"><span class="who">Code</span><strong>Shortlist</strong>Narrowed to your deadline window and ranked by terms shared with your entries. This limits cost; it is not a fit judgment.</li>
+  <li class="ai"><span class="who">AI model</span><strong>Assess</strong>Reads each shortlisted announcement and reports factor values, an eligibility call and exact quotes.</li>
+  <li class="code"><span class="who">Code</span><strong>Validate</strong>Every quote is matched against its source. Quotes that are not found are discarded.</li>
+  <li class="code"><span class="who">Code</span><strong>Rate</strong>The fit word is calculated from the published rubric. Deadlines are computed, never estimated.</li>
+  <li class="person"><span class="who">Person</span><strong>Review</strong>Checks eligibility on the sponsor page, decides what to pursue, and owns every message.</li>
  </ol>
- <p class="legend"><span>Done by the model, checked by code</span><span class="h">Human decision</span></p>
- <div class="btn-row"><a class="btn" href="match.html">Find opportunities</a><a class="btn ghost sample-only" href="results.html">See a sample result</a></div>
 </section>
 
-<section id="collab">
- <div class="sec-head"><p class="eyebrow">AI &amp; human collaboration</p><h2>Each does what it does best</h2>
- <p>These boundaries govern every SIGNAL workflow: the AI reads and proposes, and a person decides.</p></div>
- <div class="collab">
-  <article class="col ai"><h3>Where AI helps most</h3>
-   <p class="sub">Speed, volume and first-pass analysis, where speed is of the essence.</p>
-   <ul>
-    <li><strong>Rapid synthesis:</strong> summarizing announcements, policies and reports</li>
-    <li><strong>Drafting and structuring:</strong> first drafts of emails, summaries and tables</li>
-    <li><strong>Pattern identification:</strong> themes across many documents</li>
-    <li><strong>Consistency:</strong> shared language across communications</li>
-    <li><strong>Targeted analysis:</strong> opportunity and researcher matching</li>
-    <li><strong>Early sensemaking:</strong> framing questions and surfacing options quickly</li>
-   </ul></article>
-  <article class="col hu"><h3>Where human judgment is required</h3>
-   <p class="sub">To provide trust, context and accountability.</p>
-   <ul>
-    <li><strong>Final interpretation:</strong> strategic choices, priorities and trade-offs</li>
-    <li><strong>Policy and compliance:</strong> grant rules, legal and financial risk</li>
-    <li><strong>Equity and ethics:</strong> who is surfaced, and who is missed</li>
-    <li><strong>Institutional knowledge:</strong> culture, history and informal constraints</li>
-    <li><strong>Relationships:</strong> faculty engagement and leadership communication</li>
-    <li><strong>Accountability:</strong> owning outcomes in audits and reviews</li>
-   </ul></article>
- </div>
- <p class="pull">Humans are essential for setting the oversight, validation of information and direction, and the ethical guardrails.</p>
-</section>
-
-<section id="trust">
- <div class="sec-head">
-  <p class="eyebrow">What you can check</p>
-  <h2>Nothing is asserted without a source</h2>
- </div>
- <ul class="rules">
-  <li><strong>Check any claim in one click</strong>Each rating quotes the exact sentence it rests on, or says plainly that none was found, with a link to the sponsor page and the date it was read.</li>
-  <li><strong>Unsupported claims never help</strong>If a quote cannot be found in its source it is discarded, and the assessment falls back to the cautious value.</li>
-  <li><strong>Eligibility is never guessed</strong>If the announcement does not say, you see &ldquo;Needs verification&rdquo; and what to check next.</li>
-  <li><strong>The rating is calculated, not chosen</strong>The model reports observations. A published rubric turns them into High, Medium or Low, and every result shows the rule that fired.</li>
-  <li><strong>Dates are computed, not written</strong>Deadlines and the calendar are ordinary code. A missing deadline stays &ldquo;Not stated&rdquo;.</li>
-  <li><strong>No scores</strong>No percentages and no chance of winning, just a rating and the reason.</li>
- </ul>
-</section>
-
-<section id="limits">
- <div class="sec-head"><p class="eyebrow">Limits</p><h2>What it does not do</h2></div>
- <div class="card">
-   <ul class="rule-list mt1">
-    <li>Decide eligibility. If the sources are silent it says &ldquo;Needs verification&rdquo;</li>
-    <li>Send anything. Every message is sent by a person, under their name</li>
-    <li>Predict whether an award is likely, or score anyone as a percentage</li>
-    <li class="live-only">Keep a standing profile of anyone. What you describe is used for that search and kept only in the run log</li>
-    <li class="rec-only" hidden>Keep a standing profile of anyone. What you describe is used for that search only</li>
-    <li>Replace the sponsor announcement, which is always the authority</li>
-    <li>Cover every funder. This version reads federal announcements from Grants.gov only, and says so</li>
-    <li>Run without limits. Live searches are limited in this pilot and some need an access code. When a search cannot start, the recorded example shows a real recorded run for a fictional researcher</li>
-   </ul></div>
-</section>
-
-<section id="rating">
- <div class="sec-head"><p class="eyebrow">How a rating is produced</p><h2>The model reports. The rubric decides.</h2>
- <p>The model never picks the rating. It reports observations, each with an exact quote. A published rubric turns those observations into a rating, and every result shows which rule fired.</p></div>
- <div class="table-scroll" tabindex="0" role="region" aria-label="Table, scrolls sideways on small screens"><table>
-  <caption class="sr">Rating rules</caption>
-  <thead><tr><th scope="col">What the sources show</th><th scope="col">Rating</th></tr></thead>
+<section id="rating" aria-labelledby="rating-h">
+ <h2 id="rating-h">How fit is rated</h2>
+ <p>The model never picks the rating. It reports observations, each with a quote, and a fixed rubric turns them into a fit word. Every result shows the rule that fired. Fit is never shown as a percentage or a chance of winning.</p>
+ <div class="table-wrap mt2" tabindex="0" role="region" aria-label="Rubric tiers"><table>
+  <caption class="sr">Rubric tiers</caption>
+  <thead><tr><th scope="col">What the sources show</th><th scope="col">Rubric tier</th><th scope="col">Shown as</th></tr></thead>
   <tbody>
-   <tr><td data-label="What the sources show">The established science is central and nothing needs to change</td><td data-label="Rating"><span class="badge b-high">High &middot; Direct fit</span></td></tr>
-   <tr><td data-label="What the sources show">Central, but needs sponsor-specific framing, or the researcher cannot lead</td><td data-label="Rating"><span class="badge b-high">High &middot; Very strong fit</span></td></tr>
-   <tr><td data-label="What the sources show">Partial overlap, or depends on a partner or application bridge</td><td data-label="Rating"><span class="badge b-medium">Medium &middot; Strong fit</span></td></tr>
-   <tr><td data-label="What the sources show">Scientifically adjacent, or a positioning rule is unmet</td><td data-label="Rating"><span class="badge b-low">Low &middot; Conditional fit</span></td></tr>
-   <tr><td data-label="What the sources show">No real overlap, a stretch, or a stated restriction rules it out</td><td data-label="Rating"><span class="badge b-excluded">Excluded</span></td></tr>
+   <tr><td>The established science is central and nothing needs to change</td><td>Direct</td><td><span class="fit high"><span class="meter" aria-hidden="true"><i></i><i></i><i></i></span>High</span></td></tr>
+   <tr><td>Central, but needs sponsor-specific framing, or the researcher cannot lead</td><td>Very strong</td><td><span class="fit high"><span class="meter" aria-hidden="true"><i></i><i></i><i></i></span>High</span></td></tr>
+   <tr><td>Partial overlap, or depends on a partner or an application bridge</td><td>Strong</td><td><span class="fit medium"><span class="meter" aria-hidden="true"><i></i><i></i><i></i></span>Medium</span></td></tr>
+   <tr><td>Scientifically adjacent, or a positioning rule is not met</td><td>Conditional</td><td><span class="fit low"><span class="meter" aria-hidden="true"><i></i><i></i><i></i></span>Low</span></td></tr>
+   <tr><td>No real overlap, a stretch, or a stated restriction rules it out</td><td>Excluded</td><td><span class="fit excluded">Excluded</span></td></tr>
   </tbody>
  </table></div>
- <p class="hint mt2">If a supporting quote cannot be found in its source, it is discarded and the observation falls back to its cautious value, so an unsupported claim can never raise a rating. An administrator can review and change these rules; every version is kept and each search records which one it used.</p>
+ <p>An administrator can review and publish a new rubric version. Each search records the version it used.</p>
 </section>
 
-<section id="data">
- <div class="sec-head"><p class="eyebrow">Data &amp; privacy</p><h2>What is kept, and for how long</h2></div>
- <ul class="rules">
-  <li class="live-only"><strong>No account needed</strong>No account or sign-in. A search asks for the researcher&rsquo;s name and research areas, and Review for a recipient address; these are kept in the run log for 90 days then archived (archived is not deleted, and the archiving step is manual).</li>
-  <li class="rec-only" hidden><strong>No account needed</strong>No account or sign-in. This recorded example asks for nothing and keeps nothing.</li>
-  <li class="live-only"><strong>What a search keeps</strong>What you type into a search (for example a researcher&rsquo;s name and research areas), the results and the calendar are kept in a run log for 90 days, then archived. Only the administrator can see it. Your network address is not stored: only a shortened, salted code made from it is kept, to apply limits.</li>
-  <li class="live-only"><strong>Access codes</strong>If you use an access code, it stays in this browser tab and is sent only to the SIGNAL engine, with a search or a check of the code. It is never shown back or put in an address.</li>
-  <li class="rec-only" hidden><strong>This recorded example</strong>It makes no search request to the SIGNAL engine; GitHub, which hosts these pages, keeps its own server logs.</li>
-  <li><strong>Public and private data only</strong>No student records, health information or financial account details.</li>
-  <li><strong>Where the announcements come from</strong>Public Grants.gov records, held as a stored copy so every search starts from the same records. Every result shows when it was retrieved. Confirm every date on the sponsor page.</li>
-  <li class="live-only"><strong>No reuse of what you type</strong>SIGNAL does not use what you type to answer later searches. The administrator may read the run log for the pilot report.</li>
-  <li class="rec-only" hidden><strong>No reuse of what you type</strong>SIGNAL does not use what anyone types to answer later searches.</li>
+<section id="trust" aria-labelledby="trust-h">
+ <h2 id="trust-h">Evidence and eligibility</h2>
+ <ul class="plain">
+  <li><strong>Every claim has a citation.</strong> Each rating carries the quote, the official source link and the date the record was retrieved. With no support, the result says &ldquo;No explicit support found in the provided sources.&rdquo;</li>
+  <li><strong>Unsupported quotes cannot raise a rating.</strong> A quote that is not in its source is discarded and the observation falls back to its cautious value.</li>
+  <li><strong>Eligibility is separate from fit.</strong> It is Eligible, Not eligible or Needs verification. If the announcement is silent, it is Needs verification, never a guess. A High fit can still need verification.</li>
+  <li><strong>Dates are code.</strong> Sponsor deadlines come from the record; internal deadlines are counted back by a fixed number of days. A missing date stays &ldquo;Not stated&rdquo;.</li>
  </ul>
- <p class="hint mt2">Questions about research data handling go to your institution's research compliance office and your approved protocol.</p>
+ <p>In the interface, a coral rule beside a quote means the sentence was found word for word in the announcement. A grey rule marks text from your own entries, which is never counted as support from the sponsor.</p>
 </section>
 
-<section id="built">
- <div class="sec-head"><p class="eyebrow">Who built this</p><h2>A class capstone project</h2></div>
- <p>SIGNAL is a capstone project by Shazia Yaqub for the SMU Cox MS in AI in Business, class Generative AI for Business, built with a research development office as the intended user. It is a class project, not a university product.</p>
- <div class="notice warn mt3"><strong>Preview status.</strong> SIGNAL is a class capstone project under test. It is not an approved or endorsed university service, and it does not replace your institution's grants, pre-award or compliance systems. It is not a system of record. These pages were checked with automated accessibility tests and at phone width; a person using a screen reader has not reviewed them yet.</div>
- <p class="mt2">Reviewing this project? <a href="technical.html">Technical documentation for reviewers</a>: how it works, what it does with data, and how it was checked.</p>
- <div class="btn-row"><a class="btn" href="match.html">Find funding for a researcher</a></div>
+<section id="people" aria-labelledby="people-h">
+ <h2 id="people-h">What people decide</h2>
+ <div class="table-wrap" tabindex="0" role="region" aria-label="Division of work"><table>
+  <caption class="sr">Division of work</caption>
+  <thead><tr><th scope="col">The AI model</th><th scope="col">People</th></tr></thead>
+  <tbody>
+   <tr><td>First-pass reading of many announcements</td><td>Decide what to pursue</td></tr>
+   <tr><td>Quotes the sentences that support an observation</td><td>Check eligibility on the sponsor page</td></tr>
+   <tr><td>Drafts the wording of an alert</td><td>Edit, confirm and own every outward message</td></tr>
+  </tbody>
+ </table></div>
 </section>
 
+<section id="limits" aria-labelledby="limits-h">
+ <h2 id="limits-h">Limits</h2>
+ <ul class="plain">
+  <li>Covers federal opportunities from Grants.gov only. State and foundation sources are not searched yet.</li>
+  <li>Checks a capped number of the closest candidates per search; the results say how many were not checked.</li>
+  <li>Does not predict whether an award is likely and gives no scores or percentages.</li>
+  <li>Does not decide eligibility, send email or submit anything.</li>
+  <li>No accuracy figure has been measured yet; do not quote one. A learning or feedback mode is planned, not built.</li>
+  <li>Sponsor text goes into the model&rsquo;s prompt. The fixed rubric, code-computed ratings and human review limit the effect of misleading text, but there is no technical block.</li>
+  <li>Live searches are limited in this pilot and some need an access code. A recorded example shows a real earlier run for a fictional researcher.</li>
+ </ul>
+</section>
+
+<section id="data" aria-labelledby="data-h">
+ <h2 id="data-h">Data and privacy</h2>
+ <ul class="plain">
+  <li class="live-only"><strong>No account needed.</strong> What you enter for a search, its results and its calendar are kept in a run log for 90 days for the pilot report, then archived (archiving is a manual step, and archived is not deleted). Only the administrator can see the log.</li>
+  <li class="rec-only" hidden><strong>No account needed.</strong> The recorded example asks for nothing and keeps nothing.</li>
+  <li><strong>No standing profiles.</strong> What you describe is used for that search only and is not reused to answer later searches.</li>
+  <li class="live-only"><strong>Network address.</strong> Not stored. A shortened, salted code made from it is kept to apply limits.</li>
+  <li class="live-only"><strong>Access codes.</strong> Kept in this browser tab only and sent only to the SIGNAL engine. Never shown back or put in an address.</li>
+  <li><strong>Public information only.</strong> Do not enter student records, health information or financial account details.</li>
+  <li><strong>Results stay in your tab.</strong> A search&rsquo;s results live in this browser tab; closing it closes them. Download the spreadsheet to keep a copy.</li>
+ </ul>
+</section>
+
+<section id="built" aria-labelledby="built-h">
+ <h2 id="built-h">Pilot status</h2>
+ <p>SIGNAL is a capstone project by Shazia Yaqub for the SMU Cox MS in AI in Business (Generative AI for Business), built with a research development office as the intended user. It is a class project under test: not an approved or endorsed university service, not a system of record, and not a replacement for your institution&rsquo;s grants, pre-award or compliance systems.</p>
+ <p>These pages were checked with automated accessibility tests and keyboard use. A person using a screen reader has not reviewed them yet.</p>
+ <p>Reviewing the project? Read the <a href="technical.html">technical documentation</a>.</p>
+</section>
+</article>
+</div>
 </div>
 </main>
-<footer><div class="wrap"><p>FORGE SIGNAL &middot; capstone project, SMU Cox MS in AI in Business. Not an approved or endorsed university service, and not a replacement for university systems. <a href="about.html">About</a> &middot; <a href="technical.html">For reviewers</a></p><p class="copyright">&copy; 2026&ndash;2030 Shazia Yaqub.</p></div></footer>
+<footer class="site-footer"><div class="wrap">
+ <div class="cols">
+  <div class="about"><img class="logo" src="assets/forge-signal-logo.svg" alt="FORGE SIGNAL" width="99" height="24"><p>A capstone project for the SMU Cox MS in AI in Business. Not an approved or endorsed university service, and not a replacement for your institution&rsquo;s grants, pre-award or compliance systems.</p></div>
+  <div><h2>Product</h2><ul><li><a href="match.html">Find funding</a></li><li><a href="results.html" data-recorded>Recorded example</a></li><li><a href="about.html">Methodology</a></li><li><a href="technical.html">For reviewers</a></li></ul></div>
+  <div><h2>Pilot scope</h2><ul><li>Federal opportunities from Grants.gov</li><li>State and foundation sources are not yet searchable</li><li><a href="about.html#data">Privacy and run logging</a></li></ul></div>
+ </div>
+ <div class="fine"><span>&copy; 2026&ndash;2030 Shazia Yaqub.</span><span>Sponsor pages and your institution&rsquo;s systems remain the official record.</span></div>
+</div></footer>
 <script src="config.js"></script>
 <script src="app.js"></script>
 </body>

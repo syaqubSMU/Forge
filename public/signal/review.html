@@ -3,65 +3,71 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Review and send | FORGE SIGNAL</title>
-<meta name="description" content="Review what SIGNAL surfaced and what it held back, edit the draft alert, and send it yourself.">
+<title>Alert review | FORGE SIGNAL</title>
+<meta name="description" content="Review a draft funding alert before it is recorded. Sending is simulated in this pilot.">
 <link rel="icon" href="assets/forge-signal-icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="app.css">
 </head>
 <body data-page="review">
 <a class="skip" href="#main">Skip to main content</a>
-<p class="mock-banner" role="region" aria-label="Preview notice"><strong>Preview.</strong> Every figure on these pages is fictional sample data.</p>
-<header class="nav"><div class="wrap">
- <a class="brand" href="index.html" aria-label="FORGE SIGNAL home"><img src="assets/forge-signal-logo.svg" alt="" width="189" height="46"></a>
- <nav aria-label="Main"><ul><li><a href="index.html">Home</a></li><li><a href="match.html" aria-current="true">Find funding</a></li><li><a href="about.html">About</a></li><li><a class="iconlink" href="settings.html" aria-label="Settings (admin preview)" title="Settings (admin preview)"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></a></li></ul></nav>
+<header class="site-header"><div class="wrap wide">
+ <a class="brand" href="index.html"><img src="assets/forge-signal-logo.svg" alt="FORGE SIGNAL home" width="140" height="34"></a>
+ <nav class="mainnav" aria-label="Main"><ul>
+  <li><a href="match.html">Find funding</a></li>
+  <li data-run-link hidden><a href="results.html" aria-current="page">Results</a></li>
+  <li><a href="about.html">Methodology</a></li>
+ </ul></nav>
+ <span class="status-chip" id="sys-status">Federal pilot</span>
 </div></header>
+<nav class="runnav" aria-label="This search"><div class="wrap wide">
+ <ul><li><a href="results.html">Results</a></li><li><a href="calendar.html">Deadlines</a></li><li><a href="review.html" aria-current="page">Alert review</a></li></ul>
+ <a class="edit" href="match.html" id="edit-search">Edit search</a>
+</div></nav>
 <main id="main">
-<div class="subbar"><div class="wrap"><nav aria-label="Find funding steps"><ol class="steps4" aria-label="Steps in a run"><li class=""><a href="match.html"><span class="num" aria-hidden="true">1</span>Find funding</a></li><li class=""><a href="results.html"><span class="num" aria-hidden="true">2</span>Results</a></li><li class=""><a href="calendar.html"><span class="num" aria-hidden="true">3</span>Calendar</a></li><li class="you"><a href="review.html" aria-current="step"><span class="num" aria-hidden="true">4</span>Review: you decide</a></li></ol></nav></div></div>
-<section class="pagehead"><div class="wrap">
-<h1>Review and send</h1>
- <p class="lead">SIGNAL never sends anything. Check what would reach the researcher and what would not, edit the wording, then send it under your own name.</p>
-</div></section>
-<div class="wrap pt-main">
-<div class="sidebar-layout">
- <div class="card">
-  <h2>Draft alert</h2>
-  <p class="hint mb2">This is a draft. Edit it freely; nothing is sent until you tick the confirmation and choose a recipient.</p>
-  <div class="status none mb2" id="noalert" hidden><h3>Nothing to include in an alert</h3><p>This run has no High or Medium results. You can change the run, or write your own message outside SIGNAL.</p><div class="btn-row"><a class="btn" href="match.html">Change the run</a></div></div>
-  <label for="draft" class="sr">Draft alert text</label>
-  <textarea id="draft" class="draft"></textarea>
+<div class="wrap wide" id="run-main">
+<div class="page-head pagehead" data-run-content>
+ <h1>Alert review <span class="sim-tag">Simulated sending</span></h1>
+ <p class="lead">A draft alert built from the High and Medium results. Edit it, check it against the sponsor pages, and confirm. In this pilot the alert is recorded in the run log and no email is sent.</p>
+</div>
 
-  <form id="sendform" class="mt2">
-   <div class="field"><label for="to">Send to</label>
-    <input type="email" id="to" placeholder="name@university.edu" required>
-    <p class="hint live-only">The recipient is recorded in the run log for each send.</p></div>
-   <label class="choice"><input type="checkbox" id="confirm">
-    <span><strong>I have reviewed this draft.</strong><span class="hint">I have checked the deadlines and eligibility statements against the sponsor pages, and I take responsibility for sending it.</span></span></label>
-   <button class="btn" type="submit" id="send" disabled>Log alert (nothing is emailed)</button>
-   <p class="notice warn mt2" id="sent" role="status" hidden></p>
-   <p class="hint mt1" data-rec="Test mode: nothing is sent and nothing is saved.">Test mode: the alert is written to the run log and no email leaves the system.</p>
+<div class="review-layout" data-run-content>
+ <div>
+  <div class="status none mb2" id="noalert" hidden><h2>Nothing to include in an alert</h2><p>This search has no High or Medium results, so there is nothing to draft. You can edit the search, or write your own message outside SIGNAL.</p><div class="btn-row"><a class="btn" href="match.html">Edit search</a></div></div>
+  <div class="field"><label for="draft">Draft alert</label>
+   <textarea id="draft" class="draft" aria-describedby="draft-hint"></textarea>
+   <p class="hint" id="draft-hint">Edit freely. Every deadline and eligibility statement should be checked against the sponsor page before you confirm.</p></div>
+
+  <form id="sendform" novalidate>
+   <div class="field w-m"><label for="to">Recipient email</label>
+    <input type="email" id="to" placeholder="name@university.edu" autocomplete="off" aria-describedby="to-hint" required>
+    <p class="hint" id="to-hint"><span class="live-only">The recipient is recorded in the run log. </span>No email is sent in this pilot.</p></div>
+   <div class="confirm-box">
+    <label class="choice"><input type="checkbox" id="confirm">
+     <span><strong>I have reviewed this draft</strong><span class="hint">I checked the deadlines and eligibility statements against the sponsor pages, and I take responsibility for what it says.</span></span></label>
+   </div>
+   <div class="btn-row"><button class="btn" type="submit" id="send" disabled>Review and confirm simulated alert</button>
+    <p class="hint" id="send-why">Add a valid recipient and tick the confirmation to continue.</p></div>
+   <div class="alert success mt2" id="sent" role="status" tabindex="-1" hidden></div>
   </form>
  </div>
 
- <aside>
-  <div class="card">
-   <h3>Who this reaches</h3>
-   <p class="hint mb1">Included in the draft.</p>
-   <ul class="rule-list" id="surfaced"></ul>
-   <h3 class="mt2">Not in the draft</h3>
-   <p class="hint mb1">Rated Low. Listed here so that leaving them out is your choice.</p>
-   <ul class="rule-list" id="held"></ul>
-   <h3 class="mt2">Excluded</h3>
-   <p class="hint mb1" data-rec="Set aside by the rules. Each one is listed with its reason on the Results page.">Ruled out by a stated restriction, with the quote in the run log.</p>
-   <ul class="rule-list" id="excluded"></ul>
-  </div>
-  <div class="notice mt2"><strong>Check who is missing.</strong> Search can only see what the
-  sources say. Before sending, consider whether anyone who should have been surfaced was not.<br>SIGNAL helps you find and check opportunities. The sponsor's page and your institution's own systems stay the official record.</div>
+ <aside class="side-list" aria-label="What this alert covers">
+  <section><h2>Opportunities in this alert</h2><p class="hint">Rated High or Medium.</p><ul id="surfaced"></ul></section>
+  <section><h2>Left out</h2><p class="hint">Rated Low. Listed so that leaving them out is your choice.</p><ul id="held"></ul></section>
+  <section><h2>Excluded</h2><p class="hint" id="excluded-note">Ruled out by a stated restriction or no real overlap. The reasons are on the Results page.</p><ul id="excluded"></ul></section>
+  <section><h2>Before you confirm</h2><p class="hint">A search only sees what the sources say. Consider whether anyone who should hear about these opportunities is missing.</p></section>
  </aside>
 </div>
 </div>
-
 </main>
-<footer><div class="wrap"><p>FORGE SIGNAL &middot; capstone project, SMU Cox MS in AI in Business. Not an approved or endorsed university service, and not a replacement for university systems. <a href="about.html">About</a> &middot; <a href="technical.html">For reviewers</a></p><p class="copyright">&copy; 2026&ndash;2030 Shazia Yaqub.</p></div></footer>
+<footer class="site-footer"><div class="wrap wide">
+ <div class="cols">
+  <div class="about"><img class="logo" src="assets/forge-signal-logo.svg" alt="FORGE SIGNAL" width="99" height="24"><p>A capstone project for the SMU Cox MS in AI in Business. Not an approved or endorsed university service, and not a replacement for your institution&rsquo;s grants, pre-award or compliance systems.</p></div>
+  <div><h2>Product</h2><ul><li><a href="match.html">Find funding</a></li><li><a href="results.html" data-recorded>Recorded example</a></li><li><a href="about.html">Methodology</a></li><li><a href="technical.html">For reviewers</a></li></ul></div>
+  <div><h2>Pilot scope</h2><ul><li>Federal opportunities from Grants.gov</li><li>State and foundation sources are not yet searchable</li><li><a href="about.html#data">Privacy and run logging</a></li></ul></div>
+ </div>
+ <div class="fine"><span>&copy; 2026&ndash;2030 Shazia Yaqub.</span><span>Sponsor pages and your institution&rsquo;s systems remain the official record.</span></div>
+</div></footer>
 <script src="config.js"></script>
 <script src="app.js"></script>
 </body>

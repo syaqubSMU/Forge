@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<base href="../">
+<title>Administration | FORGE SIGNAL</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="FORGE SIGNAL administration: service status and the administrator API.">
+<link rel="icon" href="assets/forge-signal-icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="app.css">
+</head>
+<body data-page="settings">
+<a class="skip" href="admin/#main">Skip to main content</a>
+<header class="site-header"><div class="wrap">
+ <a class="brand" href="index.html"><img src="assets/forge-signal-logo.svg" alt="FORGE SIGNAL home" width="140" height="34"></a>
+ <nav class="mainnav" aria-label="Main"><ul>
+  <li><a href="match.html">Find funding</a></li>
+  <li data-run-link hidden><a href="results.html">Results</a></li>
+  <li><a href="about.html">Methodology</a></li>
+ </ul></nav>
+ <span class="status-chip" id="sys-status">Federal pilot</span>
+</div></header>
+<main id="main">
+<div class="wrap">
+<div class="page-head pagehead">
+ <h1>Administration</h1>
+ <p class="lead">For the pilot administrator. This page shows the public service status and what the administrator API can do today. It does not sign you in and shows no private settings, run logs or keys.</p>
+</div>
+
+<div class="alert warn mb3"><h2>No sign-in on this page yet</h2><p>Administration today uses the administrator API with the <code>X-Admin-Token</code> header, from a terminal (see the project README). A signed-in console on this page is planned. Nothing below is a working control.</p></div>
+
+<section class="mb3" aria-labelledby="svc-h">
+ <h2 id="svc-h" class="mb2">Service status</h2>
+ <div class="table-wrap" tabindex="0" role="region" aria-label="Service status"><table>
+  <caption class="sr">Public status checks, read when this page loaded</caption>
+  <thead><tr><th scope="col">Check</th><th scope="col">Result</th><th scope="col">Source</th></tr></thead>
+  <tbody>
+   <tr><td>Engine</td><td id="adm-health"><span class="nostate">Checking&hellip;</span></td><td><code>GET /api/health</code></td></tr>
+   <tr><td>Live search access</td><td id="adm-access"><span class="nostate">Checking&hellip;</span></td><td><code>GET /api/access/check</code></td></tr>
+   <tr><td>Notice shown to searchers</td><td id="adm-notice"><span class="nostate">Checking&hellip;</span></td><td><code>GET /api/notice</code></td></tr>
+  </tbody>
+ </table></div>
+ <p class="hint mt1">These are the same public checks any visitor&rsquo;s browser makes. Model, budget and limits are private settings and are only available through the administrator API.</p>
+</section>
+
+<section aria-labelledby="api-h">
+ <h2 id="api-h" class="mb2">Administrator API</h2>
+ <div class="table-wrap" tabindex="0" role="region" aria-label="Admin features"><table>
+  <caption class="sr">What exists today and what is planned for this page</caption>
+  <thead><tr><th scope="col">Area</th><th scope="col">What the API does today</th><th scope="col">Endpoints</th><th scope="col">On this page</th></tr></thead>
+  <tbody>
+   <tr><td>Model and settings</td><td>Read and change settings, including the active model (mock or Claude), deadline defaults and limits. Changes are written to the audit trail.</td><td><code>GET/PUT /api/admin/settings</code></td><td class="state-planned">Planned</td></tr>
+   <tr><td>Budget and limits</td><td>Pilot budget stop, hourly, daily and public caps, and estimated cost per search, all held in settings.</td><td><code>/api/admin/settings</code>, <code>/api/admin/api-calls</code></td><td class="state-planned">Planned</td></tr>
+   <tr><td>Access codes</td><td>Create, list and revoke tester access codes.</td><td><code>/api/admin/access-codes</code></td><td class="state-planned">Planned</td></tr>
+   <tr><td>Run log</td><td>Every search with inputs, results, citations, failures and cost; CSV export; reviewer annotations.</td><td><code>/api/admin/runs</code>, <code>runs.csv</code></td><td class="state-planned">Planned</td></tr>
+   <tr><td>Funding sources</td><td>Refresh the stored Grants.gov copy and check its status.</td><td><code>/api/admin/ingest</code></td><td class="state-planned">Planned</td></tr>
+   <tr><td>Fit criteria</td><td>Read the published rubric, preview a revision against the worked examples, and publish it.</td><td><code>/api/admin/rubric</code></td><td class="state-planned">Planned</td></tr>
+   <tr><td>Audit and retention</td><td>Audit trail of administrator changes; archive runs past the retention period.</td><td><code>/api/admin/audit</code>, <code>retention/run</code></td><td class="state-planned">Planned</td></tr>
+   <tr><td>Evaluation</td><td>No evaluation results exist yet. The gold-set labels are blank, so no accuracy figure is available.</td><td>None</td><td class="state-planned">Not built</td></tr>
+  </tbody>
+ </table></div>
+ <p class="hint mt1">Keys are held on the server only. They are never returned by the API, shown on a page or written to the log.</p>
+</section>
+</div>
+</main>
+<footer class="site-footer"><div class="wrap">
+ <div class="cols">
+  <div class="about"><img class="logo" src="assets/forge-signal-logo.svg" alt="FORGE SIGNAL" width="99" height="24"><p>A capstone project for the SMU Cox MS in AI in Business. Not an approved or endorsed university service, and not a replacement for your institution&rsquo;s grants, pre-award or compliance systems.</p></div>
+  <div><h2>Product</h2><ul><li><a href="match.html">Find funding</a></li><li><a href="results.html" data-recorded>Recorded example</a></li><li><a href="about.html">Methodology</a></li><li><a href="technical.html">For reviewers</a></li></ul></div>
+  <div><h2>Pilot scope</h2><ul><li>Federal opportunities from Grants.gov</li><li>State and foundation sources are not yet searchable</li><li><a href="about.html#data">Privacy and run logging</a></li></ul></div>
+ </div>
+ <div class="fine"><span>&copy; 2026&ndash;2030 Shazia Yaqub.</span><span>Sponsor pages and your institution&rsquo;s systems remain the official record.</span></div>
+</div></footer>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

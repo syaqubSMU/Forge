@@ -24,6 +24,7 @@ from .adapters.claude import KEY_VARS
 from .pipeline import run_match, MODEL_MAX_CONCURRENT
 from .schemas import FIT, SchemaError
 from .sources.grants_gov import SourceError
+from .sources import live as live_sources
 from .sources import openalex
 from .template_xlsx import preview
 from .validator import validate
@@ -123,8 +124,7 @@ def create_app(db_path: str = None, lister=None, detailer=None, openalex_client=
     if db.pg and not os.environ.get("FORGE_SALT"):
         import logging
         logging.getLogger("uvicorn.error").warning("FORGE_SALT is not set: visitor hashes use a public default salt. Set it in every hosted environment.")
-    if lister is None and detailer is None:                    # not under test: use the stored copy once it exists
-        lister, detailer = store.sources(db)
+    injected = lister is not None or detailer is not None      # tests pass fakes; otherwise every search reads its sources live
 
     @app.middleware("http")
     async def cap_body(request: Request, call_next):
@@ -350,7 +350,11 @@ def create_app(db_path: str = None, lister=None, detailer=None, openalex_client=
             if not profile["lanes"]:
                 profile["lanes"] = [body.input_text.strip()]
             try:
-                out = run_match(db, rid, adapter, s, profile, body.question, lister=lister, detailer=detailer)
+                if injected:
+                    L, D, src = lister, detailer, store.provenance(db)
+                else:                                   # live: Grants.gov, the funder list and a Texas web search, read now
+                    L, D, src = live_sources.sources(profile, adapter)
+                out = run_match(db, rid, adapter, s, profile, body.question, lister=L, detailer=D)
             except SourceError as e:
                 db.finish_run(rid, "failed", int((time.time() - t0) * 1000), f"source unavailable: {e}")
                 refund()                                    # nothing was spent: do not charge the tester's allowance
@@ -374,8 +378,9 @@ def create_app(db_path: str = None, lister=None, detailer=None, openalex_client=
             db.finish_run(rid, "ok", c["latency_ms"], None, c["input_tokens"], c["output_tokens"],
                           c["opportunities_listed"], c["details_fetched"], c["cost_usd"])
             return {"run_id": rid, "results": out["results"], "counters": c, **({"access": access_info()} if code_row is not None else {}),
-                    "retrieved_at": store.as_of(db) if store.status(db)["with_full_text"] else datetime.now(timezone.utc).isoformat(timespec="seconds"),
-                    "source": store.provenance(db), "notice": NOTICE}
+                    "retrieved_at": (store.as_of(db) if injected and store.status(db)["with_full_text"]
+                                     else datetime.now(timezone.utc).isoformat(timespec="seconds")),
+                    "source": src, "notice": NOTICE}
 
         for sid, text in body.sources.items():
             db.add_source(rid, sid, sid if sid.startswith("http") else "", hashlib.sha256(text.encode()).hexdigest()[:16])

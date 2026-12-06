@@ -50,6 +50,8 @@ def fetch_page(url, timeout=30.0) -> str:
         raise SourceError(f"{url}: {type(e).__name__}")
     if r.status_code != 200:
         raise SourceError(f"{url}: HTTP {r.status_code}")
+    if "html" not in r.headers.get("content-type", ""):   # a PDF or file download has no text we can quote reliably
+        raise SourceError(f"{url}: not a web page ({r.headers.get('content-type', 'unknown type')})")
     text = page_text(r.text)
     if len(text.split()) < 50:          # an empty shell or a page that needs a browser: nothing to quote
         raise SourceError(f"{url}: page has too little readable text")
@@ -63,4 +65,4 @@ def detail(e: dict, text: str) -> dict:
             "close_date": date.fromisoformat(e["deadline"]) if e.get("deadline") else None,
             "posting_date": None, "archive_date": None, "last_updated": None,
             "award_floor": None, "award_ceiling": None, "cost_sharing": None, "related_opportunity_ids": [],
-            "funder_type": e["type"], "deadline_checked": e.get("checked"), "url": e["url"]}
+            "funder_type": e["type"], "found_by": "funder list", "deadline_checked": e.get("checked"), "url": e["url"]}

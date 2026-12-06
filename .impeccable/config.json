@@ -35,6 +35,15 @@
         ],
         "createdAt": "2026-12-06T08:54:03.649Z",
         "reason": "false positive: only hits are .table-scroll wrappers whose cells are padded"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "docs/brand/brand-kit.html"
+        ],
+        "createdAt": "2026-12-06T09:18:56.544Z",
+        "reason": "intentional: the .crop strip bleeds an oversized, aria-hidden logo past its top rule as a presentation device (requested from the cosmos.so references); its only text is inset 16-32px"
       }
     ]
   }

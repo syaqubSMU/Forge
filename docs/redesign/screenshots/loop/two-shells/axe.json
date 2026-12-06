@@ -1,0 +1,38 @@
+[
+ {
+  "id": "home",
+  "violations": []
+ },
+ {
+  "id": "match-researcher",
+  "violations": []
+ },
+ {
+  "id": "results-recorded",
+  "violations": []
+ },
+ {
+  "id": "calendar-recorded",
+  "violations": []
+ },
+ {
+  "id": "review-recorded",
+  "violations": []
+ },
+ {
+  "id": "how-it-works",
+  "violations": []
+ },
+ {
+  "id": "about-old-anchor",
+  "violations": []
+ },
+ {
+  "id": "about",
+  "violations": []
+ },
+ {
+  "id": "technical",
+  "violations": []
+ }
+]

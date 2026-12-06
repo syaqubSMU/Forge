@@ -9,7 +9,8 @@ Static pages served at the site root by `.github/workflows/deploy.yml`. Scope: `
 | `results.html` | Screened opportunities, quotes, "How this fit was calculated" |
 | `calendar.html` | Deadlines: sponsor and internal deadlines, with exports |
 | `review.html` | Alert review: draft alert, confirmation gate, simulated sending |
-| `about.html` | About: what SIGNAL does, how a rating is produced, limits, data handling, documentation |
+| `how-it-works.html` | How it works: how a search works, how fit is rated, evidence and eligibility, what people decide |
+| `about.html` | About: what SIGNAL does, limits, data handling, pilot status, documentation |
 | `technical.html` | For reviewers: technical documentation |
 | `admin/index.html` | Administrator: health, access, notice |
 | `settings.html` | Redirects to `admin/` |

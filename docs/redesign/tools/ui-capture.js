@@ -61,6 +61,8 @@ const SHOTS = {
   "calendar-fixture-live": { path: "/calendar.html", setup: "fixture" },
   "review-recorded": { path: "/review.html", setup: "recorded" },
   "review-fixture-live": { path: "/review.html", setup: "fixture" },
+  "how-it-works": { path: "/how-it-works.html" },
+  "about-old-anchor": { path: "/about.html#rating" },   // must land on how-it-works.html#rating
   "about": { path: "/about.html" },
   "admin": { path: "/admin/" },
   "settings": { path: "/settings.html" },

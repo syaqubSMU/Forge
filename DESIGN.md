@@ -36,6 +36,19 @@ The signature idea is **the funnel**: the recorded run's real narrowing, 787 →
 
 **Register (D-19):** calm and institutional on every page. Home and About may have a larger title, but nothing on any page is set at marketing scale.
 
+### 1a. Surfaces: marketing site and product (6 Dec 2026)
+
+One codebase and the same URLs, two shells. The `data-shell` attribute on `.site-header` says which.
+
+| Surface | Job | Pages | Header | Footer |
+|---|---|---|---|---|
+| Marketing site (`data-shell="marketing"`) | Persuade and read | `index.html` Home, `how-it-works.html` How it works, `about.html` About, `technical.html` For reviewers | Logo → Home; nav: How it works, About, For reviewers; one primary button "Open SIGNAL" → `match.html`. No source stamp. | Full |
+| Product (`data-shell="product"`) | Operate | `match.html` Find funding, `results.html` Results, `calendar.html` Deadlines, `review.html` Alert review | Logo → Home; nav: Find funding, plus Results once a run exists (`data-run-link`); the source stamp (§9.1); a quiet "About SIGNAL" text link back to the site (hidden ≤ 520 px, where the compact footer carries About) | Compact |
+
+- The Results area keeps its `.runnav` tabs (Opportunities, Deadlines, Alert review). Find funding keeps its guided header with "Leave search" (§8a) and adds only the product shell marker.
+- How it works holds the method (`#how`, `#rating`, `#trust`, `#people`). About holds `#what`, `#limits`, `#data`, `#built`, `#docs`. Old `about.html#how|rating|trust|people` links are sent to `how-it-works.html` with the same anchor by `app.js`.
+- Header controls are at least 44 px tall under 760 px. No new tokens: both shells use the existing header, button and link styles.
+
 ## 2. Brand and logo
 
 - **Logo files:** the logo SVGs in `public/signal/assets/` must never be altered. Their names stay as they are; the brand kit's mapping table is canonical (D-12). The logo direction (brand kit Q6) is open and decided only by the owner.
@@ -81,7 +94,7 @@ Fonts are Sora (titles) and Inter (everything else), as self-hosted variable wof
 | Role | Desktop | Mobile (<620 px) | Weight | Line height | Tracking | Use |
 |---|---|---|---|---|---|---|
 | Display | `clamp(40px, 4.4vw, 64px)` | 40 | Sora 400 | 1.02 | −0.03em | Home h1 only (D-19) |
-| Figure | `clamp(40px, 3.8vw, 56px)` | 44 | Sora 400, tabular | 0.95 | −0.02em | The four funnel figures. All four are one size and share one baseline (D-18, D-19). |
+| Figure | `clamp(40px, 3.8vw, 56px)` | 40 | Sora 400, tabular | 0.95 | −0.02em | The four funnel figures. All four are one size and share one baseline (D-18, D-19). |
 | Page title | 40 | 32 | Sora 400 | 1.1 | −0.025em | Every other h1, About included |
 | Question | `clamp(32px, 2.8vw, 42px)` | 30 | Sora 400 | 1.12 | −0.02em | Guided-form step question |
 | Section | 28 | 22 | Sora 400 | 1.2 | −0.015em | Home section headings |
@@ -182,7 +195,7 @@ Find funding is a guided form: one decision per step, four steps (Search type, R
 ## 9. Trust patterns
 
 ### 9.1 Source stamp (header)
-- **Live mode:** "Source: Grants.gov (federal)" as plain metadata text. No dot and no "Live" (D-20).
+- **Live mode:** "Source: Grants.gov (federal)" as plain metadata text. No dot and no "Live" (D-20). Product header only (§1a).
 - **Recorded mode:** "Recorded example". The recorded banner states the date and that the researcher is fictional.
 
 ### 9.2 Provenance line (next to data)
@@ -324,4 +337,5 @@ Commit IDs in this file are the local `design/loop` hashes; their copies on GitH
 | D-22 | No © on the left utility-strip line |
 | About page | Nav "Methodology" becomes "About"; documentation links to the public repository; unDraw illustrations; Lucide-only icons (owner request, b17985a) |
 | 1,376 vs 787 | The Results provenance line explains the stored copy (posted and forecasted) against what a search reads (posted only) (owner decision, eae6663) |
+| Two shells | Marketing site (Home, How it works, About, For reviewers) and product (Find funding, Results, Deadlines, Alert review) on the same URLs; How it works split out of About (§1a; overview request, 6 Dec 2026) |
 | D-23 | The redesign is merged into `main` (PR #14, merge 861bb40, 6 Dec 2026) and is live at `/` and `/latest/`. Overrides §14's "never `main`" rule and `DESIGN-LOOP.md` §22 |

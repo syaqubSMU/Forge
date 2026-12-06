@@ -224,7 +224,7 @@ The logo is the on-dark version (`forge-signal-logo-on-dark.svg`, a copy of `log
    - Brand block, 4 columns: the logo and the disclaimer.
    - Three ruled navigation columns, 8 columns. Every link goes to a real page or anchor:
      - **Explore:** Find funding; Recorded example.
-     - **Resources:** How it works (`about.html#how`); Methodology (`about.html#rating`); Funding sources (`about.html#what`); Technical documentation.
+     - **Resources:** How it works (`how-it-works.html`); How fit is rated (`how-it-works.html#rating`); Funding sources (`about.html#what`); Technical documentation.
      - **Information:** About SIGNAL (`about.html#built`); Privacy and data (`about.html#data`); Pilot limitations (`about.html#limits`).
 2. **Sign-off:** the shipped, unaltered `forge-signal-logo-stacked-on-dark.svg` at up to 200 px wide, beside the tagline "Research intelligence. Connecting opportunities. Grounded in evidence." in Sora 400, white, 26 px (22 px on phones; D-19, inside 24–28 px; one sentence per line on wide screens). A 20% white rule sits above it. The logo is decorative here (`alt=""`) because the brand block already names it. Stacked below 900 px. This replaced the earlier tonal wordmark (owner decision, open question 5).
 3. **Utility strip:** carries both lines, "FORGE SIGNAL · Federal funding · Pilot release" (no ©, D-22) and "© 2026–2030 Shazia Yaqub.", by owner decision ("Keep it", December 2026). The second line comes from baseline `86a224f`. Both variants use the same strip.

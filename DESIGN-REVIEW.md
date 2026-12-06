@@ -640,6 +640,27 @@ Iteration 1 (foundation):
 
 ---
 
+## Two shells: marketing site and product (overview request, 2026-12-06)
+
+Branch `site/two-shells` (commit A, 7cb0cf7, applied review 20's R-1 to R-11 to the docs). This entry is commit B. Screenshots: `docs/redesign/screenshots/loop/two-shells/`.
+
+| Change | Where | Status |
+|---|---|---|
+| Marketing header (logo → Home; How it works, About, For reviewers; one "Open SIGNAL" button → Find funding; no source stamp) on Home, How it works, About, For reviewers | 4 HTML pages, `app.css` | Verified: exactly 4 pages carry `data-shell="marketing"` |
+| Product header (logo → Home; Find funding, Results when a run exists; source stamp; quiet "About SIGNAL" link, hidden ≤ 520 px) on Find funding, Results, Deadlines, Alert review. Find funding keeps its guided header and "Leave search"; `.runnav` unchanged | 4 HTML pages, `app.css` | Verified: exactly 4 pages carry `data-shell="product"` |
+| New `how-it-works.html` (`data-page="how"`): About's `#how`, `#rating`, `#trust`, `#people` moved word for word, same IDs, About's layout and sticky index, verbatim disclaimer footer | new page | Verified: the four sections match `main` byte for byte; About and How it works share no section heading (About: What it does, Limits, Data and privacy, Pilot status, Documentation; How it works: How a search works, How fit is rated, Evidence and eligibility, What people decide) |
+| About keeps `#what`, `#limits`, `#data`, `#built`, `#docs`; new lead pointing to How it works; index retitled | `about.html` | Verified |
+| Links: every `about.html#how|rating|trust|people` repointed (Home principles, "Read the methodology", footer Resources "How it works" and "How fit is rated", formerly "Methodology") | all pages, admin footer | Verified: none left in HTML or `app.js` |
+| Old anchors: `app.js` sends `about.html#how|rating|trust|people` to `how-it-works.html` with the same anchor | `app.js` | Verified in the browser and in the `about-old-anchor` capture |
+| Home hero primary button "Open SIGNAL" → `match.html`; "Explore an example" kept | `index.html` | Verified |
+| Phone Figure 44 → 40 px, so it no longer exceeds the 40 px phone Display (review 20) | `app.css`, `DESIGN.md` §4 | Verified |
+| `DESIGN.md` §1a "Surfaces"; decision-index row; BRAND_KIT footer Resources; TECHNICAL_DOCUMENTATION label note; page table in `public/signal/README.md` | docs | Done |
+| `ui-capture.js`: states `how-it-works` and `about-old-anchor` | tools | Done |
+
+**Checks:** pytest 304 passed / 5 skipped; recorded-run sha unchanged; guard diff unchanged (only the deploy.yml comment from commit A); CSP clean; disclaimer on 9 files (eight content pages + admin), other required wording unchanged. Capture of 9 states at 1440/1024/768/390/320: 45 shots, 0 errors, axe 0. Flows: 32 states, axe 0, no overflow (console lines are the intended 4xx/5xx fixtures). `overflow.js` clean; `focus.js` 0 issues; `touch.js` nothing under 24 px; `clip.js` lists the rubric table on How it works at 320, the same hinted table that scrolled on About before. Link crawl of all pages: no missing file or anchor (the only hits are the admin `<base>` tag and `match.html#review`, a step hash).
+
+**Kept on purpose:** the group label "Methodology" inside How it works' own index (it groups the three method sections); the footer label "Technical documentation" while the marketing nav says "For reviewers".
+
 ## Score history
 
 | Iteration | Score | Lowest dimension | Gates |

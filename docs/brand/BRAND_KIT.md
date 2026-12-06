@@ -78,7 +78,7 @@ Contrast ratios below were measured with the WCAG 2 formula. The surfaces are wh
 | `--warning` (+ bg `#FBF2DE`, line `#E8CF98`) | `#7A5200` | 6.92 | | Needs verification, cautions; on its bg 6.21 |
 | `--error` (+ bg `#FBEAE8`, line `#EDB9B4`) | `#A3261F` | 7.36 | | errors, Not eligible, Passed; on its bg 6.32 |
 | `--info` | = `--brand` | | | information alerts |
-| footer navy (owner rule) | `#20354B` | white on it 12.56 | | **not used yet** (see open questions) |
+| footer navy | `#20354B` | white on it 12.56 | | footer background (decided; see section 7) |
 
 Rules:
 
@@ -192,22 +192,40 @@ Add new icons from the same family and at the same stroke weight. No icon font a
 
 ## 7. Footer
 
-The footer is the same on every page:
+**Decided:** the owner chose a navy footer ("Yes, navy footer", December 2026). See `.site-footer` in `app.css`.
 
-- **Logo,** with the capstone disclaimer beneath it.
-- **Product:** Find funding, Recorded example, Methodology, For reviewers.
-- **Pilot scope:** Federal opportunities from Grants.gov; State and foundation sources are not yet searchable; Privacy and run logging.
-- **Bottom line:** © 2026–2030 Shazia Yaqub, and "Sponsor pages and your institution's systems remain the official record."
+| Footer colour | Value | Contrast on navy |
+|---|---|---|
+| Background | `#20354B` footer navy | |
+| Headings | `#FFFFFF` | 12.56:1 |
+| Secondary text | `#CFD9E2` | 8.78:1 |
+| Links | `#8FB4E8`, underlined; white on hover | 5.90:1 |
+| Rules | 1 px white at 20% | decorative |
+| Focus ring | 2 px white, 3 px offset | 12.56:1 |
 
-There are no social links, newsletter or invented legal pages.
+The logo is the on-dark version (`forge-signal-logo-on-dark.svg`, a copy of `logo-final/forge-signal-logo-main-on-dark.svg`), at 140 px wide.
 
-The capstone disclaimer, verbatim:
+**Full variant** (Home, Methodology, For reviewers, Admin):
 
-> A capstone project for the SMU Cox MS in AI in Business. Not an approved or endorsed university service, and not a replacement for your institution's grants, pre-award or compliance systems.
+1. **Top region,** on a 12-column grid.
+   - Brand block, 4 columns: the logo and the disclaimer.
+   - Three ruled navigation columns, 8 columns. Every link goes to a real page or anchor:
+     - **Explore:** Find funding; Recorded example.
+     - **Resources:** How it works (`about.html#how`); Methodology (`about.html`); Funding sources (`about.html#what`); Technical documentation.
+     - **Information:** About SIGNAL (`about.html#built`); Privacy and data (`about.html#data`); Pilot limitations (`about.html#limits`).
+2. **Tonal wordmark:** "FORGE SIGNAL" in Sora 600, white at 12%, sized with container query units to about 95% of the footer width. It is hidden from screen readers. Below 620 px it becomes a two-line FORGE / SIGNAL lockup.
+3. **Utility strip:** "© 2026 FORGE SIGNAL · Federal funding · Pilot release" and "© 2026–2030 Shazia Yaqub."
 
-The owner's rule says the footer is navy `#20354B`. Today it is on the light canvas (see open questions).
+**Compact variant** (Find funding, Results, Deadlines, Alert review):
 
----
+- One brand line: the logo, the disclaimer, and links to Methodology, Privacy and data, and Technical documentation.
+- Then the utility strip. No wordmark.
+
+**On phones:** the groups stack, each separated by a rule. The lists are short, so they are not collapsed. There is no newsletter, no social links and no invented legal pages. No inline style or script, and no external origins.
+
+**The disclaimer,** verbatim from the baseline (`86a224f`), on every page:
+
+> FORGE SIGNAL · capstone project, SMU Cox MS in AI in Business. Not an approved or endorsed university service, and not a replacement for university systems.
 
 ## 8. Voice and required wording
 
@@ -226,7 +244,7 @@ The owner's rule says the footer is navy `#20354B`. Today it is on the light can
 
 | Wording | Where |
 |---|---|
-| The capstone disclaimer (section 7) | every page |
+| The capstone disclaimer (section 7), as in baseline `86a224f` | every page footer |
 | "Needs verification" | eligibility value |
 | "No explicit support found in the provided sources." | evidence with no support |
 | "DRAFT. Review and edit before sending." and the "[DRAFT]" subject prefix | the alert draft |
@@ -240,7 +258,7 @@ The owner's rule says the footer is navy `#20354B`. Today it is on the light can
 
 These are not decided in this kit, because each needs a new colour, new wording or a change to the logo files.
 
-1. **Footer navy.** Your rule is a navy `#20354B` footer, but the redesign footer is light. Switch to navy, with white logo version, `#CFD9E2` text (8.78:1) and `#8FB4E8` links (5.90:1)? Or keep light?
+1. **Footer navy.** *Decided:* navy footer, built as described in section 7.
 2. **Red outside the logo.** The rule is "no red except the logo dot", but `--error #A3261F` (a dark red) marks errors, Not eligible and passed deadlines, which is the convention users expect. Keep it, or replace it with a non-red error colour?
 3. **Input border contrast.** Input borders (`#C5CDD5`) are 1.61:1 against white. WCAG 2.2 asks for 3:1 for control boundaries. The fix needs a darker border: either an existing token such as `--text-3` (4.84:1, heavier look) or a new grey near `#8A96A3` (about 3:1).
 4. **Logo file names.** The shipped files are exact copies of `logo-final` under shorter names. Rename them in the app to the canonical names, or keep the mapping table above?

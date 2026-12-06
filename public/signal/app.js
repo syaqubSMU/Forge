@@ -100,14 +100,14 @@
     return plural(r.days_to_deadline, "day") + " left";
   }
 
-  /* links go only to Grants.gov, or to a funder page the research office put on its funder list (the server's own
+  /* links go only to Grants.gov, or to a page the server itself read for this search (a funder-list page, or a Texas government page from the web search; the server's own
      record url, never an address found in sponsor text); anything else is shown as plain text */
   function safeUrl(u) {
     if (typeof u !== "string") return null;
     if (/^https:\/\/www\.grants\.gov\//.test(u)) return u;
     return /^https:\/\//.test(u) && (M.results || []).some(function (r) { return r.url === u && r.funder_type && r.funder_type !== "federal"; }) ? u : null;
   }
-  function funderTypeText(r) { return r.funder_type === "foundation" ? "Foundation (funder list)" : r.funder_type === "state" ? "State (funder list)" : null; }
+  function funderTypeText(r) { return r.funder_type === "foundation" ? "Foundation (funder list)" : r.funder_type === "state" ? (r.found_by === "web search" ? "Texas state (web search)" : "State (funder list)") : null; }
   function isProfile(c) { return c.source_id === "researcher-profile"; }
 
   function citationBlock(c, r) {
@@ -174,7 +174,7 @@
     var chip = $("sys-status");
     if (chip) {
       if (RMODE) { chip.textContent = "Recorded example"; chip.setAttribute("data-state", "recorded"); }
-      else if (isLive()) { chip.textContent = "Sources: Grants.gov and funder list"; chip.setAttribute("data-state", "live"); }
+      else if (isLive()) { chip.textContent = "Sources: Grants.gov, funder list, Texas web search"; chip.setAttribute("data-state", "live"); }
     }
     var hasRun = RMODE || !!(readRun() && readRun().response);
     document.querySelectorAll("[data-run-link]").forEach(function (n) { n.hidden = !hasRun; });
@@ -361,7 +361,7 @@
         var a = $("abstract").value.trim();
         group("Project", "details", [["Description", a.length > 280 ? a.slice(0, 280).trim() + "…" : a], ["Length", n0(a.length) + " characters"]]);
       } else group("Topics", "details", [["Topics", $("kw").value.trim()]]);
-      group("Search criteria", "criteria", [["Deadline window", pick("horizon")], ["Funding sources", "Federal (Grants.gov) and the funder list"],
+      group("Search criteria", "criteria", [["Deadline window", pick("horizon")], ["Funding sources", "Federal (Grants.gov), the funder list and a Texas state web search"],
         ["Internal deadline", firstNumber($("lead").value, 14) + " days before each sponsor deadline"], ["Show results rated", $("minfit").value]]);
     }
     function steps(i) {
@@ -423,7 +423,7 @@
     function summary() {
       var p = modePanel(), what = p === "p-pi" ? "the research areas you entered for " + $("pi-name").value.trim()
         : p === "p-project" ? "your project description" : "your topics";
-      return "Checking federal opportunities closing in the " + pick("horizon").replace(/^Next/, "next") + ", and the funders on the office\u2019s list, against " + what + ".";
+      return "Checking federal opportunities closing in the " + pick("horizon").replace(/^Next/, "next") + ", the funders on the office\u2019s list and Texas state agency pages, against " + what + ".";
     }
 
     $("g-next").addEventListener("click", next);
@@ -462,7 +462,7 @@
     var picked = document.querySelector("[data-panel]:checked"), panel = picked ? picked.getAttribute("data-panel") : "p-pi";
     var horizon = firstNumber(pick("horizon"), 3);
     var body = { options: { horizon_months: horizon, lead_time_days: firstNumber($("lead").value, 14) } };
-    var input = { minfit: $("minfit").value, funders: "Federal and funder list", horizon: horizon, name: "", lanes: [], type: "" };
+    var input = { minfit: $("minfit").value, funders: "Federal, funder list and Texas web search", horizon: horizon, name: "", lanes: [], type: "" };
     clearInvalid(); $("runerror").hidden = true; $("done").hidden = true;
     var dup0 = $("rec-offer"); if (dup0) dup0.hidden = false;
 
@@ -519,7 +519,7 @@
       var keep = RANKS[input.minfit] || RANKS["All"];
       var n = resp.results.filter(function (r) { return keep.indexOf(r.fit) >= 0; }).length;
       var note = n === 0 ? " Nothing was rated at or above your setting; the results page explains why." : "";
-      note += " Federal opportunities from Grants.gov and the funders on the office\u2019s list were searched.";
+      note += " Federal opportunities from Grants.gov, the funders on the office\u2019s list and Texas state agency pages were searched.";
       if (resp.access && typeof resp.access.remaining === "number") {
         ACC.remaining = resp.access.remaining;
         note += " " + plural(ACC.remaining, "live search", "live searches") + " left on this code.";
@@ -978,7 +978,7 @@
       ctxItem(type, p.type === "project" || p.type === "keywords" ? (lanes[0] || "").slice(0, 80) + ((lanes[0] || "").length > 80 ? "…" : "") : p.investigator);
       if (type === "Researcher" && lanes.length) ctxItem("Research areas", lanes.slice(0, 3).join("; ") + (lanes.length > 3 ? " and " + (lanes.length - 3) + " more" : ""));
       var hz = (M.settings || {}).horizon_months; ctxItem("Deadline window", hz ? "next " + hz + " months" : null);
-      ctxItem("Sources", RMODE ? "federal (Grants.gov)" : "federal (Grants.gov) and the funder list");   /* the recorded search (Nov 25) read Grants.gov only */
+      ctxItem("Sources", RMODE ? "federal (Grants.gov)" : "federal (Grants.gov), the funder list and a Texas state web search");   /* the recorded search (Nov 25) read Grants.gov only */
 
       var c = M.counters || {};
       /* the counters below already say how many were checked and rated; the lead only adds what they do not */
@@ -1228,7 +1228,7 @@
         "DRAFT. Review and edit before sending.\n\n" +
         "Subject: [DRAFT] Funding opportunities for your consideration (" + surfaced.length + " to review)\n\n" +
         greeting() + "\n\n" +
-        (RMODE ? "I checked current federal funding opportunities against your research areas. " : "I checked current federal funding opportunities and the funders on the office\u2019s list against your research areas. ") +
+        (RMODE ? "I checked current federal funding opportunities against your research areas. " : "I checked current federal funding opportunities, the funders on the office\u2019s list and Texas state agency pages against your research areas. ") +
         surfaced.length + " may be worth a look:\n\n" +
         surfaced.map(function (r) {
           return "• " + r.title + " (" + r.sponsor + ", " + r.number + ")\n" +

@@ -499,7 +499,7 @@ td .days{display:block;font-size:13px;color:var(--text-2);font-weight:400}
 .demo figcaption{margin-top:var(--s3);font-size:13px;color:var(--fg-3)}
 .demo figcaption a{font-weight:500}
 /* the reveal: set-aside rows recede, rated rows stay, the best fit opens on its quote */
-.demo .demo-detail{opacity:0;transform:translateY(6px)}
+.demo .demo-detail{opacity:.5}   /* present from the start, so the panel is never empty; the reveal brings it into focus */
 .demo .dd-block.confirmed mark{background:linear-gradient(var(--coral),var(--coral)) 0 100%/0% 2px no-repeat;text-decoration:none;padding-bottom:2px;transition:background-size .9s var(--ease-out) .25s}
 .demo.is-sifted li.aside{opacity:.32}
 .demo.is-open li.pick{background:var(--action-tint)}

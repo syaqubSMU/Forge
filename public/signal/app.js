@@ -78,7 +78,7 @@
      Fit and eligibility always carry words; the meter and the symbols are shapes, so colour is never the only signal. */
   /* the fit word only; the rubric tier is shown and explained in "How this fit was calculated" (owner decision B-19) */
   function fitLabel(r) {
-    if (!r.fit) return el("span", { class: "fit excluded" }, ["Excluded"]);
+    if (!r.fit) return el("span", { class: "fit excluded" }, ["Set aside"]);
     return el("span", { class: "fit " + r.fit.toLowerCase() }, [el("span", { class: "meter", "aria-hidden": "true" }, [el("i"), el("i"), el("i")]), r.fit]);
   }
   function eligLabel(e) {
@@ -1305,7 +1305,7 @@
       fill("surfaced", surfaced, "Nothing would be included.");
       fill("held", held, "Nothing left out.");
       var exN = RMODE ? (M.excluded || []).length : (M.excluded_count || 0);
-      $("excluded").appendChild(el("li", {}, [exN ? plural(exN, "opportunity", "opportunities") + " excluded." : "Nothing excluded."]));
+      $("excluded").appendChild(el("li", {}, [exN ? plural(exN, "opportunity", "opportunities") + " set aside." : "Nothing set aside."]));
       $("draft").value = !surfaced.length ? "" :
         "DRAFT. Review and edit before sending.\n\n" +
         "Subject: [DRAFT] Funding opportunities for your consideration (" + surfaced.length + " to review)\n\n" +

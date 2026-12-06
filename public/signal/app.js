@@ -973,16 +973,18 @@
     body.appendChild(el("header", {}, [el("h2", { id: "detail-title", tabindex: "-1" }, [r.title]), ids,
       el("div", { class: "verdict" }, [el("span", {}, [el("span", { class: "sr" }, ["Fit: "]), fitLabel(r)]), el("span", {}, [el("span", { class: "sr" }, ["Eligibility: "]), eligLabel(r.eligibility)])])]));
 
-    var why = el("section", { "aria-labelledby": "why-h" }, [el("h3", { id: "why-h" }, ["Why it matches"]), el("p", {}, [r.rationale || "No explanation was returned."])]);
-    body.appendChild(why);
+    /* three kinds of information, kept visibly apart: quoted (confirmed), SIGNAL's reading (inferred), Not stated */
+    var why = el("section", { class: "kind-inferred", "aria-labelledby": "why-h" }, [el("h3", { id: "why-h" }, ["Why it matches ", el("span", { class: "kind" }, ["SIGNAL\u2019s reading"])]),
+      el("p", {}, [r.rationale || "No explanation was returned."]), el("p", { class: "hint" }, ["A summary written by the model from the quotes above. It is not a quote, and it does not set the rating."])]);
 
     var cites = r.citations || [], src = cites.filter(function (c) { return !isProfile(c); }), mine = cites.filter(isProfile);
-    var ev = el("section", { "aria-labelledby": "ev-h" }, [el("h3", { id: "ev-h" }, ["Evidence"])]);
+    var ev = el("section", { class: "kind-confirmed", "aria-labelledby": "ev-h" }, [el("h3", { id: "ev-h" }, ["Evidence ", el("span", { class: "kind" }, ["Quoted from the source"])])]);
     if (!cites.length) ev.appendChild(el("p", { class: "nostate" }, ["No explicit support found in the provided sources."]));
     if (src.length) ev.appendChild(el("div", { class: "ev-group" }, [el("h4", {}, ["From the announcement (" + src.length + ") ", el("span", { class: "hint" }, ["found word for word in the source"])])].concat(src.map(function (c) { return citationBlock(c, r); }))));
     if (mine.length) ev.appendChild(el("div", { class: "ev-group" }, [el("h4", {}, ["From your entries (" + mine.length + ") ", el("span", { class: "hint" }, ["not counted as support from the sponsor"])])].concat(mine.map(function (c) { return citationBlock(c, r); }))));
     ev.appendChild(howCalculated(r));
     body.appendChild(ev);
+    body.appendChild(why);
 
     var elig = el("section", { "aria-labelledby": "elig-h" }, [el("h3", { id: "elig-h" }, ["Eligibility"]),
       el("p", {}, [eligLabel(r.eligibility)]), el("p", { class: "mt1" }, [yourCheck(r)])]);
@@ -1029,7 +1031,8 @@
       var p = M.profile || {}, ctxN = $("context"), lanes = p.lanes || ((M.recorded_run || {}).input_sent || {}).profile && M.recorded_run.input_sent.profile.lanes || [];
       function ctxItem(label, value) { if (value) ctxN.appendChild(el("span", {}, [label + ": ", el("b", {}, [value])])); }
       var type = p.type === "project" ? "Project" : p.type === "keywords" ? "Keywords" : "Researcher";
-      ctxItem(type, p.type === "project" || p.type === "keywords" ? (lanes[0] || "").slice(0, 80) + ((lanes[0] || "").length > 80 ? "…" : "") : p.investigator);
+      var what = p.type === "project" || p.type === "keywords" ? (lanes[0] || "").slice(0, 60) + ((lanes[0] || "").length > 60 ? "\u2026" : "") : p.investigator;
+      if (what) $("run-h").textContent = (p.type === "project" ? "Results for the project \u201c" + what + "\u201d" : p.type === "keywords" ? "Results for \u201c" + what + "\u201d" : "Results for " + what);   /* the title names the search (F24) */
       if (type === "Researcher" && lanes.length) ctxItem("Research areas", lanes.slice(0, 3).join("; ") + (lanes.length > 3 ? " and " + (lanes.length - 3) + " more" : ""));
       var hz = (M.settings || {}).horizon_months; ctxItem("Deadline window", hz ? "next " + hz + " months" : null);
       ctxItem("Sources", RMODE ? "federal (Grants.gov)" : "federal (Grants.gov), the funder list and a Texas state web search");   /* the recorded search (Nov 25) read Grants.gov only */
@@ -1043,12 +1046,12 @@
       var stats = $("counters");
       var excludedN = RMODE ? (M.excluded || []).length : M.excluded_count;
       /* the funnel: the four narrowing steps; the side counts are stated, zeros included, in About these results */
-      [["announcements read", c.opportunities_listed], ["in deadline window", c.in_horizon], ["checked", c.judged], ["rated", all.length]].forEach(function (s) {
+      [["read", c.opportunities_listed], ["in window", c.in_horizon], ["read in full", c.judged], ["rated", all.length]].forEach(function (s) {
         if (s[1] == null) return;
         stats.appendChild(el("div", { class: "step" }, [el("dt", {}, [s[0]]), el("dd", {}, [Number(s[1]).toLocaleString("en-US")])]));
       });
       var side = [], nf = function (n) { return Number(n).toLocaleString("en-US"); };
-      if (excludedN != null) side.push(nf(excludedN) + " rated Excluded (ruled out by a stated restriction or no real overlap).");
+      if (excludedN != null) side.push(nf(excludedN) + " set aside, each with the rule that excluded it (a stated restriction or no real overlap).");
       if (c.not_judged_due_to_cap != null) side.push(nf(c.not_judged_due_to_cap) + " in the window were not checked because of the per-search limit.");
       side.push(nf((c.model_call_failures || 0) + (c.source_failures || 0)) + " could not be read.");
       $("sidecounts").textContent = side.join(" ");
@@ -1080,7 +1083,7 @@
           (x.reasons || []).forEach(function (why) { li.appendChild(el("div", { class: "hint" }, [why])); });
           ul.appendChild(li);
         });
-        $("workspace").parentNode.insertBefore(el("details", { class: "disclosure mt3" }, [el("summary", {}, ["Rated Excluded (" + ex.length + ")", el("span", { class: "hint" }, ["checked and set aside, with the rule that excluded each"])]),
+        $("workspace").parentNode.insertBefore(el("details", { class: "disclosure mt3" }, [el("summary", {}, ["Set aside (" + ex.length + ")", el("span", { class: "hint" }, ["read in full and set aside, with the rule that excluded each"])]),
           el("div", { class: "body" }, [ul])]), $("workspace").nextSibling);
       }
 
@@ -1204,6 +1207,29 @@
           if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
           else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
         }
+      });
+      /* F22: j and k move through the rows (on wide screens the detail follows); Enter on a row opens it */
+      document.addEventListener("keydown", function (e) {
+        if (e.metaKey || e.ctrlKey || e.altKey || (e.key !== "j" && e.key !== "k")) return;
+        if (/^(INPUT|TEXTAREA|SELECT)$/.test((e.target || {}).tagName || "") || !shownRows.length || document.body.classList.contains("detail-open")) return;
+        e.preventDefault();
+        var btns = [].slice.call(list.querySelectorAll(".row-open")), cur = btns.indexOf(document.activeElement);
+        if (cur < 0 && selected) cur = shownRows.indexOf(selected);
+        var n = Math.min(btns.length - 1, Math.max(0, cur + (e.key === "j" ? 1 : -1)));
+        if (cur < 0) n = 0;
+        btns[n].focus(); btns[n].scrollIntoView({ block: "nearest" });
+        if (WIDE()) open(shownRows[n], false, false);
+      });
+      /* F22: the rows as shown (filters and sort applied), as a CSV file built here; nothing is sent */
+      $("csv").addEventListener("click", function () {
+        function cell(v) { v = v == null ? "" : String(v); if (/^[=+\-@\t\r]/.test(v)) v = "'" + v; return '"' + v.replace(/"/g, '""') + '"'; }
+        var head = ["Title", "Sponsor", "Number", "Fit", "Eligibility", "Award", "Sponsor deadline", "Status", "Announcement"];
+        var out = [head.map(cell).join(",")].concat(shownRows.map(function (r) {
+          return [r.title, r.sponsor, r.number, r.fit, r.eligibility || "Needs verification", awardText(r) || "Not stated", r.close_date || "Not stated", statusText(r) || "Not stated", r.url].map(cell).join(",");
+        }));
+        var blob = new Blob(["\ufeff" + out.join("\r\n")], { type: "text/csv;charset=utf-8" });
+        var a = el("a", { href: URL.createObjectURL(blob), download: "signal-results-" + isoDay(new Date()) + ".csv" });
+        document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.parentNode.removeChild(a); }, 0);
       });
       render();
     },

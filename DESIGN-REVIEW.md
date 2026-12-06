@@ -79,29 +79,31 @@ Severity: P0 = functional, accessibility or trust blocker; P1 = significant usab
 
 | ID | Page | Issue | Sev | Evidence | Proposed fix | Status | Verification |
 |---|---|---|---|---|---|---|---|
-| B-01 | Results, Deadlines | Tables hide or clip essential columns. Results: sponsor deadline off-screen at 768, clipped at 900 and at 1280 with the panel open; Award clipped at 768. Deadlines clips at 768/900. No scroll cue. | P0 | `clip.js`: results 892>720 @768, 892>852 @900, 782>732 @1280; calendar 910>720 @768. `768/results-recorded`, `900/results-recorded` | Move the card layout up to ≤1023 for both tables. Give the Opportunity column room at 1100–1439 so nothing scrolls | Resolved | Verified: `clip.js` after: results and deadlines clip at no width (only Methodology/Admin data tables at 320/390, B-18). `iteration-01/768/results-recorded`, `iteration-01/1280/results-detail`, `iteration-01/1024/calendar-recorded` |
-| B-02 | Alert review | A failed send says "…then choose Find opportunities again. Your draft is still here." The search-page instruction leaks into Review and "still here" is repeated. | P1 | `flows/1440/live-review-send-fail` | `api()` gives a context-free network message; the search flow adds its own next step | Identified | |
-| B-03 | All | Two container systems: Home, Find funding, Methodology at 1152 px (logo x=144 at 1440), Results/Deadlines/Review at 1392 (logo x=24). The header jumps on Find funding → Results. | P1 | `1440/match-researcher` vs `1440/results-recorded` | Put Find funding (an app page) on the wide shell. Marketing and document pages keep the narrower one, a deliberate "bold front / calm app" boundary | Resolved | Verified: Find funding, Results, Deadlines and Review share the wide shell; logo at x=24 on all four at 1440 (`iteration-01/1440/match-researcher`) |
-| B-04 | All | Heading roles drift: 8 h2 treatments; panel labels 15 px vs 16 px spec; form sections 20 px vs 24 px spec | P1 | CSS inventory; `1440/match-researcher`, `1440/review-recorded` | Three roles: display section (Sora 400 clamp 28–40), section (Sora 500 24), panel label (Inter 600 16) | Resolved | Verified: Form sections 24/500, panel labels Inter 16/600, record title 20/500, home sections one clamp (`iteration-01/1440/match-researcher`, `review-recorded`) |
-| B-05 | Results detail | Evidence, the product's core trust element, starts below the panel fold; the panel ends at the "Evidence" label at 1440×900 | P1 | `1440/results-detail` | Evidence-first order: title → indicators → evidence → why it matches → facts → calculation | Identified | |
-| B-06 | Results (no run), short pages | Footer floats mid-viewport with empty canvas below | P1 | `1440/results-no-run` | Body is a min-height 100dvh column; main grows | Resolved | Verified: `iteration-01/1440/results-no-run`: footer on the viewport bottom |
-| B-07 | Find funding | "Constraints" has a trailing rule and 65 px under it; "Start from" has neither | P2 | `1440/match-researcher` | One form-section heading treatment | Resolved | Verified: Legend floated into the section: same rule and spacing as "Start from" (`iteration-01/1440/match-researcher`) |
-| B-08 | Deadlines | Every opportunity title is a blue, fully underlined link, a dense wall of underlines; the same titles are ink on Results | P2 | `1440/calendar-recorded` | Table-title links: ink text with a quiet underline that turns Trust Blue on hover/focus | Identified | |
-| B-09 | Results, Find funding, banner | Disclosure markers: native triangle (calc), chevron (Advanced, Rated Excluded), "▶" (Recording details) | P2 | `1440/results-detail`, `1440/results-recorded` | One chevron marker for every `details` | Resolved | Verified: Calc and the recorded-strip summary use the disclosure chevron (`iteration-01/1280/results-detail`). Technical page TOC still native: T-03 |
-| B-10 | Find funding (403) | Access-code panel is the only bordered card; its "See the recorded example" link is indented 13 px off the grid | P2 | `flows/1440/err-403-access` | Hairline section; align the link | Identified | |
-| B-14 | CSS | 8 breakpoints (400, 520, 620, 760, 860, 900, 960, 1099) | P2 | `app.css` | Consolidate 860/900 into 960 | Resolved | Verified: 860/900/1099/400 retired: 520, 620, 760, 960, 1023, 1279; overflow none at 7 widths |
-| B-15 | Header | Status chip text 12 px at ≤400 | P2 | `app.css:98` | 13 px | Resolved | Verified: Rule removed; chip stays 13 px |
-| B-16 | Results | Counters line breaks with an arrow at a line start and a dangling divider at 768–900 | P2 | `768/results-recorded` | Grid form up to 1023 | Resolved | Verified: `iteration-01/768/results-recorded`: counters in an even grid, no orphan arrow |
+| B-01 | Results, Deadlines | Tables hide or clip essential columns. Results: sponsor deadline off-screen at 768, clipped at 900 and at 1280 with the panel open; Award clipped at 768. Deadlines clips at 768/900. No scroll cue. | P0 | `clip.js`: results 892>720 @768, 892>852 @900, 782>732 @1280; calendar 910>720 @768. `768/results-recorded`, `900/results-recorded` | Move the card layout up to ≤1023 for both tables. Give the Opportunity column room at 1100–1439 so nothing scrolls | Verified | `clip.js` after: results and deadlines clip at no width (only Methodology/Admin data tables at 320/390, B-18). `iteration-01/768/results-recorded`, `iteration-01/1280/results-detail`, `iteration-01/1024/calendar-recorded` |
+| B-02 | Alert review | A failed send says "…then choose Find opportunities again. Your draft is still here." The search-page instruction leaks into Review and "still here" is repeated. | P1 | `flows/1440/live-review-send-fail` | `api()` gives a context-free network message; the search flow adds its own next step | Verified | `api()` network failure is context-free; the search flow adds its own next step. `iteration-02/flows/*/live-review-send-fail` reads "Alert not recorded: The SIGNAL server could not be reached. Check your connection and try again. Your draft is still here."; `err-network` keeps "choose Find opportunities again" |
+| B-03 | All | Two container systems: Home, Find funding, Methodology at 1152 px (logo x=144 at 1440), Results/Deadlines/Review at 1392 (logo x=24). The header jumps on Find funding → Results. | P1 | `1440/match-researcher` vs `1440/results-recorded` | Put Find funding (an app page) on the wide shell. Marketing and document pages keep the narrower one, a deliberate "bold front / calm app" boundary | Verified | Find funding, Results, Deadlines and Review share the wide shell; logo at x=24 on all four at 1440 (`iteration-01/1440/match-researcher`) |
+| B-04 | All | Heading roles drift: 8 h2 treatments; panel labels 15 px vs 16 px spec; form sections 20 px vs 24 px spec | P1 | CSS inventory; `1440/match-researcher`, `1440/review-recorded` | Three roles: display section (Sora 400 clamp 28–40), section (Sora 500 24), panel label (Inter 600 16) | Verified | Form sections 24/500, panel labels Inter 16/600, record title 20/500, home sections one clamp (`iteration-01/1440/match-researcher`, `review-recorded`) |
+| B-05 | Results detail | Evidence, the product's core trust element, starts below the panel fold; the panel ends at the "Evidence" label at 1440×900 | P1 | `1440/results-detail` | Evidence-first order: title → indicators → evidence → why it matches → facts → calculation | Verified | Detail order: title, indicators, Why it matches, Evidence (with the calculation), Eligibility, facts, Next steps. Evidence starts inside the panel at 1440×900 (`iteration-02/flows/1440/live-detail`) |
+| B-06 | Results (no run), short pages | Footer floats mid-viewport with empty canvas below | P1 | `1440/results-no-run` | Body is a min-height 100dvh column; main grows | Verified | `iteration-01/1440/results-no-run`: footer on the viewport bottom |
+| B-07 | Find funding | "Constraints" has a trailing rule and 65 px under it; "Start from" has neither | P2 | `1440/match-researcher` | One form-section heading treatment | Verified | Legend floated into the section: same rule and spacing as "Start from" (`iteration-01/1440/match-researcher`) |
+| B-08 | Deadlines | Every opportunity title is a blue, fully underlined link, a dense wall of underlines; the same titles are ink on Results | P2 | `1440/calendar-recorded` | Table-title links: ink text with a quiet underline that turns Trust Blue on hover/focus | Verified | Agenda titles are ink with a `--line-3` underline, Trust Blue on hover/focus (`iteration-02/768/calendar-recorded`; scratch check at 1024) |
+| B-09 | Results, Find funding, banner | Disclosure markers: native triangle (calc), chevron (Advanced, Rated Excluded), "▶" (Recording details) | P2 | `1440/results-detail`, `1440/results-recorded` | One chevron marker for every `details` | Verified | Calc and the recorded-strip summary use the disclosure chevron (`iteration-01/1280/results-detail`). Technical page TOC still native: T-03 |
+| B-10 | Find funding (403) | Access-code panel is the only bordered card; its "See the recorded example" link is indented 13 px off the grid | P2 | `flows/1440/err-403-access` | Hairline section; align the link | Verified | Hairline section with no box and no stacked double rule; "See the recorded example" on the grid (`iteration-02/flows/1440/err-403-access`) |
+| B-14 | CSS | 8 breakpoints (400, 520, 620, 760, 860, 900, 960, 1099) | P2 | `app.css` | Consolidate 860/900 into 960 | Verified | 860/900/1099/400 retired: 520, 620, 760, 960, 1023, 1279; overflow none at 7 widths |
+| B-15 | Header | Status chip text 12 px at ≤400 | P2 | `app.css:98` | 13 px | Verified | Rule removed; chip stays 13 px |
+| B-16 | Results | Counters line breaks with an arrow at a line start and a dangling divider at 768–900 | P2 | `768/results-recorded` | Grid form up to 1023 | Verified | `iteration-01/768/results-recorded`: counters in an even grid, no orphan arrow |
 | B-17 | Results (no run) | No h1; the empty state starts with an h2 | P2 | `1440/results-no-run` | Empty-state title becomes the page h1 | No change needed | Verified: The page already has a visually hidden h1 (`app.js` noRun); the visible title is its h2. axe 0 |
 | B-18 | Methodology, Admin | Wide data tables scroll horizontally at 320/390 with no cue | P3 | `clip.js` (about 341>288 @320, admin 522>358 @390) | Edge shadow cue on scrollable tables (CSS only) | Identified | |
 | B-19 | Results detail | "Medium Strong": fit word next to rubric tier can read as contradictory | P2 | `1440/results-detail` | Needs owner approval (fit wording); see recommendations | Blocked | |
-| B-20 | Results 390 | "Edit search" sits above the subnav tabs | P3 | `flows/390/live-results` | Place it after the tabs | Identified | |
+| B-20 | Results 390 | "Edit search" sits above the subnav tabs | P3 | `flows/390/live-results` | Place it after the tabs | Verified | "Edit search" on its own row below the tabs (`iteration-02/flows/390/live-results`) |
 | B-21 | Recorded banner 768–900 | "Recording details" and "Leave the example" wrap onto odd lines | P3 | `768/results-recorded` | Let the banner wrap as two clean rows | Identified | |
-| B-22 | Alert review | "Simulated sending" tag sits high against the h1 baseline | P3 | `1440/review-recorded` | Align to baseline | Identified | |
-| I1-01 | Deadlines 1024–1279 | "Next action" column squeezed to six lines while titles get the width | P2 | `iteration-01/1024/calendar-recorded` | Minimum width on the next-action column | Identified | |
+| B-22 | Alert review | "Simulated sending" tag sits high against the h1 baseline | P3 | `1440/review-recorded` | Align to baseline | Verified | Tag raised to the cap height, no tracking (`iteration-02/1440/review-recorded`) |
+| I1-01 | Deadlines 1024–1279 | "Next action" column squeezed to six lines while titles get the width | P2 | `iteration-01/1024/calendar-recorded` | Minimum width on the next-action column | Verified | Next action min-width 200 px at ≥1024: three lines instead of six (scratch check at 1024; `iteration-02/1440/calendar-recorded`) |
 | T-01 | For reviewers | Contents list numbers entries twice and clips two-digit markers ("0. 10.", ".1. 11.") | P2 | `baseline/1440/technical` (top) | No list marker (entries carry numbers); Methodology index style | Identified | |
 | T-02 | For reviewers | ASCII data-flow diagram striped line by line (inline-code background inside `pre`) | P2 | `baseline/1440/technical` (top) | `pre code` without background | Identified | |
 | T-03 | For reviewers | Contents uses the native triangle, weight 700; h3 18 px; stacked-table labels 12 px in bordered cards at ≤600 | P2 | `technical.css` | Shared chevron, 600 weight, 16 px h3, 13 px labels, hairline rows | Identified | |
+
+| I2-01 | Results | The summary line "7 opportunities rated from 15 checked." repeats the counters directly below it | P3 | `iteration-02/1440/results-recorded` | Drop the sentence or fold it into the counters | Identified | |
 
 ### Next iteration priorities
 Iteration 1 (foundation):
@@ -177,12 +179,59 @@ Iteration 1 (foundation):
 
 ---
 
+## Iteration 2: Usability (2026-12-06)
+
+**Scope:** the detail panel's reading order, recovery copy, the access step, link density on Deadlines, phone navigation order.
+**Starting score:** 76.2. **Ending score:** 77.8.
+**Perspectives:** research development professional (scanning deadlines), faculty researcher (checking a rating), accessibility specialist, frontend engineer.
+**Screenshots inspected:** `iteration-02/` at 1440/768/390, all flows at 1440/390, plus a scratch check at 1440/1024 (deleted after inspection) for the detail, Deadlines and Review.
+
+**Implemented** (`public/signal/app.js`, `public/signal/app.css`; no IDs changed):
+- **Evidence first (B-05).** The detail now reads: title, indicators, Why it matches, Evidence with "How this fit was calculated", Eligibility, facts, Next steps. At 1440×900 the first quote is inside the panel without scrolling.
+- **Recovery copy (B-02).** A network failure in `api()` now says only what happened and what to do; the search page adds "choose Find opportunities again" itself, so Review no longer inherits it.
+- **Access step (B-10).** The only bordered card in the app is now a hairline section; quiet buttons lose side padding so the recorded-example link sits on the grid. A stacked double rule found during this iteration was removed before commit.
+- **Deadlines (B-08, I1-01).** Titles are ink with a quiet underline, Trust Blue on hover and focus. The next-action column keeps 200 px at ≥1024.
+- **Phones (B-20).** "Edit search" moves below the subnav tabs.
+- **Review (B-22).** The "Simulated sending" tag aligns with the title.
+
+**Tests:** pytest 304 passed, 5 skipped. recorded-run sha256 unchanged. Guard diff empty. CSP clean. Required wording counts unchanged. axe 0 (23 capture states + 16 flow states). Overflow none at 7 widths. `focus.js` 0 issues on 9 pages. Keyboard path unchanged (row, detail, Esc returns focus). Flows: 32 states, no errors; .xlsx and .ics 200. Console errors are the expected 4xx/5xx network logs on error flows only.
+**Regressions discovered:** the access section's double rule (fixed in this iteration).
+**Changes reverted:** none.
+
+**Remaining weaknesses:**
+- For reviewers page outside the system (T-01 to T-03).
+- Recorded banner wrapping at 768–900 (B-21).
+- Repeated summary line on Results (I2-01).
+- No scroll cue on wide data tables at 320/390 (B-18).
+- Fit word beside the rubric tier (B-19, owner).
+
+**Next iteration priorities (craft and cross-page consistency):** T-01, T-02, T-03, B-21, I2-01.
+
+| # | Dimension | It. 1 | It. 2 | Evidence |
+|---|---|---|---|---|
+| 1 | Visual craftsmanship | 7.5 | 7.5 | Cleaner access step and Deadlines; For reviewers unchanged |
+| 2 | Brand distinctiveness | 8 | 8 | Unchanged |
+| 3 | Typography | 7.5 | 7.5 | Unchanged |
+| 4 | Colour | 8 | 8 | Blue now only on actions in the agenda |
+| 5 | Layout and spacing | 7.5 | 7.5 | Unchanged |
+| 6 | Information architecture | 8 | 8 | Unchanged |
+| 7 | Task efficiency | 7.5 | 8 | Evidence in view on opening a result; next action readable at 1024 |
+| 8 | Component consistency | 7 | 7.5 | No bordered card left in the app; technical TOC remains |
+| 9 | Responsive | 7 | 7.5 | Phone nav order; next-action column; scroll cue still missing |
+| 10 | Accessibility | 7.5 | 7.5 | Same checks pass; 12 px labels remain on For reviewers |
+| 11 | Edge cases | 8 | 8.5 | Recovery copy fits its page |
+| 12 | Trust | 8.5 | 8.5 | Unchanged |
+| | **Weighted** | **76.2** | **77.8** | Gates: fail (below 90; dimensions under 8) |
+
+---
+
 ## Score history
 
 | Iteration | Score | Lowest dimension | Gates |
 |---|---|---|---|
 | Baseline | 70.9 | Responsive 5 | fail |
 | Iteration 1 | 76.2 | Component consistency 7, Responsive 7 | fail |
+| Iteration 2 | 77.8 | Visual, type, layout, components, responsive, a11y 7.5 | fail |
 
 ## Recommendations requiring owner approval
 - **B-19.** The detail and Methodology show the fit word with the rubric tier beside it ("Medium Strong", "High Direct"). Consider a label such as "Medium (rubric tier: Strong)", or show the tier only in "How this fit was calculated". This changes fit wording, so it is not decided here.

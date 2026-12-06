@@ -114,7 +114,7 @@ main{display:block;flex:1 0 auto;padding:var(--s7) 0 var(--s10)}
 .runnav li a:hover{color:var(--ink)}
 .runnav li a[aria-current=page]{color:var(--ink);border-bottom-color:var(--ink)}
 .runnav .edit{margin-left:auto;padding-bottom:10px;font-size:14px;white-space:nowrap}
-@media(max-width:520px){.runnav .wrap{flex-wrap:wrap;gap:0}.runnav .edit{margin-left:0;order:-1;flex-basis:100%;padding:var(--s2) 0 0}}
+@media(max-width:520px){.runnav .wrap{flex-wrap:wrap;gap:0}.runnav .edit{margin-left:0;flex-basis:100%;padding:0 0 var(--s3)}}
 
 /* footer ----------------------------------------------------------------- */
 /* signature footer: navy field (owner decision), white logo, 20% white rules */
@@ -162,6 +162,7 @@ main{display:block;flex:1 0 auto;padding:var(--s7) 0 var(--s10)}
 .btn.s{min-height:32px;padding:0 var(--s3);font-size:13px}
 .btn.lg{min-height:48px;padding:0 var(--s6);font-size:16px}
 .btn.full{width:100%}
+.btn.quiet.s,.btn.quiet{padding-left:0;padding-right:0}   /* text buttons sit on the text grid */
 .btn:disabled,.btn[aria-disabled=true]{background:var(--sunk);border-color:var(--line);color:var(--text-3);cursor:not-allowed}
 .btn svg,.icon{width:16px;height:16px;flex:none}
 .btn-row{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2)}
@@ -417,7 +418,7 @@ td .days{display:block;font-size:13px;color:var(--text-2);font-weight:400}
 .privacy{font-size:13px;color:var(--text-2);max-width:68ch;display:grid;gap:var(--s1)}
 .privacy strong{color:var(--text)}
 .access-collapsed{font-size:14px;color:var(--text-2)}
-#access.card{padding:var(--s5)}
+#access.card{padding:0 0 var(--s5);background:none;border:0;border-radius:0}
 #access h2{font:600 16px/1.35 var(--f-body);margin-bottom:var(--s2);letter-spacing:0}
 #access .field{margin:var(--s3) 0}
 #access .btn-row + .btn-row{margin-top:var(--s2)}
@@ -493,7 +494,10 @@ td .days{display:block;font-size:13px;color:var(--text-2);font-weight:400}
 .decide{margin-bottom:var(--s5)}
 .decide ul{list-style:none;padding:0;margin:var(--s2) 0 0;display:grid;gap:4px}
 table.agenda td.title{min-width:240px;font-weight:500;color:var(--ink)}
+@media(min-width:1024px){table.agenda td[data-label="Next action"]{min-width:200px}}
 table.agenda td.title .row-sub{font-weight:400}
+table.agenda td.title a{color:var(--ink);text-decoration-color:var(--line-3)}
+table.agenda td.title a:hover,table.agenda td.title a:focus-visible{color:var(--brand);text-decoration-color:currentColor}
 @media(max-width:1023px){
   table.agenda thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
   table.agenda,table.agenda tbody,table.agenda tr,table.agenda td,table.agenda th{display:block}
@@ -513,7 +517,7 @@ textarea.draft{min-height:440px;font:400 14px/1.65 var(--f-body)}
 .side-list section + section{margin-top:var(--s6);padding-top:var(--s5);border-top:1px solid var(--line)}
 .side-list ul{list-style:none;padding:0;margin:var(--s3) 0 0;display:grid;gap:var(--s3);font-size:14px}
 .side-list li{display:grid;gap:2px}
-.sim-tag{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:500;color:var(--warning);background:var(--warning-bg);border:1px solid var(--warning-line);border-radius:var(--r-1);padding:1px 8px;vertical-align:middle}
+.sim-tag{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:500;color:var(--warning);background:var(--warning-bg);border:1px solid var(--warning-line);border-radius:var(--r-1);padding:1px 8px;vertical-align:.45em;letter-spacing:0}
 
 .doc-head{padding:var(--s9) 0 var(--s7);margin-bottom:var(--s9);border-bottom:1px solid var(--line)}
 .doc-head h1{font:400 clamp(44px,5.4vw,76px)/1 var(--f-head);letter-spacing:-.04em}

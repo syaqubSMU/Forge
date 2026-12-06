@@ -37,7 +37,7 @@
       });
     }, function (e) {
       if (e && e.name === "AbortError") throw e;
-      throw new Error("The SIGNAL server could not be reached. Your entries are still here. Check your connection, then choose Find opportunities again.");
+      var ne = new Error("The SIGNAL server could not be reached. Check your connection and try again."); ne.network = true; throw ne;
     });
   }
   function readRun() { try { return JSON.parse(sessionStorage.getItem(RUN_KEY) || "null"); } catch (e) { return null; } }
@@ -367,7 +367,7 @@
         if (e.code === "budget_reached") { showError("Live searches are paused", e.message); offerInError(); }
         else { showError("Service not available", e.message + " Your entries are still here."); offerInError(); }
       } else {
-        showError("The search did not finish", e.message);
+        showError("The search did not finish", e.network ? "The SIGNAL server could not be reached. Your entries are still here. Check your connection, then choose Find opportunities again." : e.message);
       }
       reveal($("runerror"));
     }).then(function () {
@@ -738,18 +738,6 @@
     body.appendChild(el("header", {}, [el("h2", { id: "detail-title", tabindex: "-1" }, [r.title]), ids,
       el("div", { class: "verdict" }, [el("span", {}, [el("span", { class: "sr" }, ["Fit: "]), fitLabel(r, true)]), el("span", {}, [el("span", { class: "sr" }, ["Eligibility: "]), eligLabel(r.eligibility)])])]));
 
-    var lead = (M.settings && M.settings.lead_time_days) || 14;
-    function fact(label, value, sub) { return el("div", {}, [el("dt", {}, [label]), el("dd", {}, [value, sub ? el("span", { class: "sub" }, [sub]) : null])]); }
-    var st = statusText(r);
-    body.appendChild(el("dl", { class: "facts" }, [
-      fact("Sponsor deadline", orNot(dateLong(r.close_date), "Not stated"), daysText(r)),
-      fact("Internal deadline", orNot(dateLong(r.internal_deadline), "Not available"), r.internal_deadline ? lead + " days before the sponsor deadline" : "No sponsor date to count from"),
-      fact("Award", orNot(awardText(r), "Not stated"), awardText(r) && !r.amount ? "As listed on Grants.gov" : null),
-      fact("Status", orNot(st, "Not stated"), null)]));
-    var conds = (r.flags || []).map(function (f) { return el("span", { class: "tag" }, [f]); })
-      .concat((r.currency_flags || []).map(function (f) { return el("span", { class: "tag warn" }, [f]); }));
-    if (conds.length) body.lastChild.parentNode.insertBefore(el("div", {}, [el("h3", {}, ["Conditions"]), el("div", { class: "conditions" }, conds)]), null);
-
     var why = el("section", { "aria-labelledby": "why-h" }, [el("h3", { id: "why-h" }, ["Why it matches"]), el("p", {}, [r.rationale || "No explanation was returned."])]);
     body.appendChild(why);
 
@@ -765,6 +753,18 @@
       el("p", {}, [eligLabel(r.eligibility)]), el("p", { class: "mt1" }, [yourCheck(r)])]);
     if (r.fit === "High" && r.eligibility !== "Eligible") elig.appendChild(el("p", { class: "hint mt1" }, ["Fit and eligibility are separate. This High fit holds only if the sponsor page confirms the researcher’s institution may apply."]));
     body.appendChild(elig);
+    var lead = (M.settings && M.settings.lead_time_days) || 14;
+    function fact(label, value, sub) { return el("div", {}, [el("dt", {}, [label]), el("dd", {}, [value, sub ? el("span", { class: "sub" }, [sub]) : null])]); }
+    var st = statusText(r);
+    body.appendChild(el("dl", { class: "facts" }, [
+      fact("Sponsor deadline", orNot(dateLong(r.close_date), "Not stated"), daysText(r)),
+      fact("Internal deadline", orNot(dateLong(r.internal_deadline), "Not available"), r.internal_deadline ? lead + " days before the sponsor deadline" : "No sponsor date to count from"),
+      fact("Award", orNot(awardText(r), "Not stated"), awardText(r) && !r.amount ? "As listed on Grants.gov" : null),
+      fact("Status", orNot(st, "Not stated"), null)]));
+    var conds = (r.flags || []).map(function (f) { return el("span", { class: "tag" }, [f]); })
+      .concat((r.currency_flags || []).map(function (f) { return el("span", { class: "tag warn" }, [f]); }));
+    if (conds.length) body.appendChild(el("div", {}, [el("h3", {}, ["Conditions"]), el("div", { class: "conditions" }, conds)]));
+
 
     var actions = el("div", { class: "btn-row" });
     if (url) actions.appendChild(el("a", { class: "btn s", href: url, rel: "noopener noreferrer", target: "_blank" }, ["Open the official announcement", el("span", { class: "sr" }, [" (opens in a new tab)"])]));

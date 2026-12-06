@@ -44,6 +44,15 @@
         ],
         "createdAt": "2026-12-06T09:18:56.544Z",
         "reason": "intentional: the .crop strip bleeds an oversized, aria-hidden logo past its top rule as a presentation device (requested from the cosmos.so references); its only text is inset 16-32px"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "public/signal/index.html"
+        ],
+        "createdAt": "2026-12-06T15:58:33.989Z",
+        "reason": "Funnel columns: the first column has no border or fill and aligns to the page text edge; later columns are inset 20px from their divider rule."
       }
     ]
   }

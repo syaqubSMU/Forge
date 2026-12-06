@@ -514,6 +514,41 @@ Iteration 1 (foundation):
 
 ---
 
+## Iteration 7: Results, cramped and confusing (owner request, 2026-12-06)
+
+**Trigger:** the owner said Results felt "cramped, confusing and non intuitive" and asked for a review against the references (Ramp, Linear, Attio, Elicit), with a screenshot of the live page at about 1280 px. Owner decisions: **side panel on click** (Attio) and **funnel plus one toolbar** (Linear/Attio).
+**Screenshots:** `iteration-07/` (Results, Deadlines and Alert review states at 1440/1280/1024/768/390) and flows at 1440/390.
+
+**Diagnosis:**
+- Two active "Results" tabs (C-06).
+- Six layers before the first row.
+- The detail panel opening on its own and squeezing the table to about 65%, so titles wrapped to three lines.
+- An Eligibility column repeating "Needs verification" on every row under a note that already says it.
+- Side counts mixed into the funnel.
+
+**Implemented:**
+- **One nav level (C-06 closed).** The per-search sub-tab is now "Opportunities" on Results, Deadlines and Alert review; "Results" names the area only. Less space between the sub-tabs and the h1.
+- **The funnel tells one story.** Only the four narrowing steps (read → in window → checked → rated). Excluded, not checked (limit) and could not be read moved into "About these results" as sentences, zeros stated.
+- **One note.** When every result needs verification, that note replaces the caveat line and carries the "About these results" link; the general "screening results, not decisions" sentence moved inside the disclosure.
+- **One toolbar row.** Search, a Filter button ("Filter and sort" on phones, "(N on)" when filters are set), the count and Sort. The four filter selects open in a row below. Same IDs throughout.
+- **Table full width.** Nothing opens on its own. Choosing a row opens the panel, and the table then keeps Opportunity, Fit and Sponsor deadline. Esc and Close bring back the full table, with focus on the row.
+- **Fewer, truer columns.** The sponsor moved under the title ("National Institutes of Health, PAR-25-079"), as on Deadlines. Eligibility is a column only when it differs between rows.
+- **Not needed:** the plan's smaller detail title. It was already Sora 500 at 20 px; it only looked large beside a narrow table.
+
+**Measured (recorded run, 1440×900 and 1280×900):** with the panel closed no title wraps past two lines (was three); with the panel open at 1280 one long title takes three. At 1440, five rows show in the first screen (was two, beside the panel). On phones each card loses two cells (Sponsor, Eligibility), so it is shorter.
+
+**Tests:** keyboard: Enter on a title opens the panel and focuses its title, Esc closes it and returns focus to the row, Filter toggles `aria-expanded`, and a filter shows "(1 on)", a chip and "Showing 4 of 7…". axe 0 on 7 states and 32 flows; flows 0 errors; no overflow; focus 0 issues; touch audit unchanged; pytest 304/5, sha unchanged, guard diff empty, CSP clean, wording counts unchanged.
+
+| # | Dimension | Before (independent scale) | After | Evidence |
+|---|---|---|---|---|
+| 1 | Visual | 7 | 7.5 | One quiet toolbar; table with room |
+| 5 | Layout | 7.5 | 8 | Results first screen holds the list |
+| 6 | IA | 7 | 8 | One "Results", one note, funnel without side counts |
+| 7 | Task | 7.5 | 8 | Scan the full table; open detail on demand |
+| | **Weighted** | **74.7** | **77.2** | Estimate; not re-reviewed. Gates fail |
+
+---
+
 ## Score history
 
 | Iteration | Score | Lowest dimension | Gates |
@@ -531,6 +566,7 @@ Iteration 1 (foundation):
 | Iteration 4, independent review | 70.5 | Task, components, responsive 6.5 | fail |
 | Iteration 5 | 74.2 (independent scale, estimated); 85.7 (own scale) | Visual, brand, layout, IA 7 | fail |
 | Iteration 6 | 74.7 (independent scale, estimated) | Visual, brand, IA 7 | fail |
+| Iteration 7 | 77.2 (independent scale, estimated) | Brand 7 | fail |
 
 ## Recommendations requiring owner approval
 - **Career stage default: decided by the owner (2026-12-06): "Keep Not stated."** The guided form defaults career stage to "Not stated" (sent to the engine literally); the old form defaulted to "Established investigator". No code change.

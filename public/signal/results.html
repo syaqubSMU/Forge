@@ -20,7 +20,7 @@
  <span class="status-chip" id="sys-status">Federal pilot</span>
 </div></header>
 <nav class="runnav" aria-label="This search"><div class="wrap wide">
- <ul><li><a href="results.html" aria-current="page">Results</a></li><li><a href="calendar.html">Deadlines</a></li><li><a href="review.html">Alert review</a></li></ul>
+ <ul><li><a href="results.html" aria-current="page">Opportunities</a></li><li><a href="calendar.html">Deadlines</a></li><li><a href="review.html">Alert review</a></li></ul>
  <a class="edit" href="match.html#review" id="edit-search">Edit search</a>
 </div></nav>
 <main id="main">
@@ -33,6 +33,7 @@
  <details class="caveat" id="caveat">
   <summary>These are screening results, not decisions. Confirm deadlines and eligibility on the sponsor page before acting. <span class="more">About these results</span></summary>
   <div class="body">
+   <p id="sidecounts"></p>
    <p>A High rating means the established science is central to the program. It does not mean an award is likely, and it says nothing about eligibility, which is shown separately.</p>
    <p><strong>Needs verification</strong> means the announcement does not clearly say who may apply. Read the eligibility section on the sponsor page or ask the program officer.</p>
    <p>Ratings can differ between searches on the same entries. Treat them as a screening aid.</p>
@@ -47,7 +48,8 @@
  <h2 class="sr" id="opp-h">Opportunities</h2>
  <div class="toolbar" role="search" aria-label="Filter results">
   <div class="field q"><label for="q">Search results</label><input id="q" type="search" placeholder="Title, sponsor or ID" aria-keyshortcuts="/"></div>
-  <button class="btn secondary filt-toggle" type="button" id="filt" aria-expanded="false">Filter and sort</button>
+  <button class="btn secondary filt-toggle" type="button" id="filt" aria-expanded="false">Filter</button>
+  <p id="shown" class="shown" aria-live="polite"></p>
   <div class="field sel"><label for="f-fit">Fit</label><select id="f-fit"><option value="">Any fit</option><option>High</option><option>Medium</option><option>Low</option></select></div>
   <div class="field sel"><label for="f-elig">Eligibility</label><select id="f-elig"><option value="">Any</option><option>Eligible</option><option>Needs verification</option><option>Not eligible</option></select></div>
   <div class="field sel"><label for="f-status">Status</label><select id="f-status"><option value="">Any status</option></select></div>
@@ -55,7 +57,6 @@
   <div class="field sort"><label for="sort">Sort by</label><select id="sort"><option value="fit">Fit, highest first</option><option value="deadline">Sponsor deadline, soonest first</option><option value="title">Title, A to Z</option></select></div>
  </div>
  <div id="chips" class="chips" role="group" aria-label="Active filters"></div>
- <p id="shown" class="shown" aria-live="polite"></p>
  <div class="workspace" id="workspace">
   <div id="list"></div>
   <section class="detail" id="detail" aria-labelledby="detail-title" hidden></section>

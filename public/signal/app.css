@@ -108,7 +108,8 @@ main{display:block;flex:1 0 auto;padding:var(--s7) 0 var(--s10)}
 @media(max-width:1279px){.rec-strip .wrap > p{flex-basis:100%}}
 
 /* run navigation: the three views of one search ------------------------------ */
-.runnav{border-bottom:1px solid var(--line);margin-bottom:var(--s6)}
+.runnav{border-bottom:1px solid var(--line);margin-bottom:0}
+.runnav + main{padding-top:var(--s6)}
 .runnav .wrap{display:flex;align-items:flex-end;gap:var(--s6)}
 .runnav ul{display:flex;gap:var(--s5);list-style:none;margin:0;padding:0;overflow-x:auto}
 .runnav li a{display:block;padding:var(--s3) 0 10px;color:var(--text-2);text-decoration:none;font-weight:500;font-size:15px;border-bottom:2px solid transparent;white-space:nowrap}
@@ -311,7 +312,6 @@ th button.sortbtn:hover{color:var(--ink)}
 .runstats dt{order:2;color:var(--text-2)}
 .runstats dd{order:1;margin:0;font:400 24px/1 var(--f-head);letter-spacing:-.02em;color:var(--ink);font-variant-numeric:tabular-nums}
 .runstats .step + .step::before{content:"\2192";order:0;color:var(--text-2);margin-right:var(--s3)}
-.runstats .step:nth-child(4){margin-right:var(--s5);padding-right:var(--s5);border-right:1px solid var(--line)}
 .runstats div:not(.step) dd{font:500 16px/1 var(--f-body)}
 @media(max-width:1023px){.runstats{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:var(--s3) var(--s4)}.runstats .step + .step::before{display:none}.runstats .step:nth-child(4){margin:0;padding:0;border:0}}
 .caveat{margin-top:var(--s4);font-size:13px;color:var(--text-2);max-width:80ch}
@@ -329,12 +329,19 @@ th button.sortbtn:hover{color:var(--ink)}
 .toolbar .q{flex:1 1 220px;max-width:300px}
 .toolbar .sel{flex:0 1 150px}
 .toolbar .sort{margin-left:auto;flex:0 1 180px}
-.filt-toggle{display:none}
+.toolbar > .q{order:1}.toolbar > .filt-toggle{order:2}.toolbar > .shown{order:3}.toolbar > .sort{order:4}
+.toolbar.open::after{content:"";order:5;flex-basis:100%;height:0;margin-bottom:calc(-1 * var(--s2))}
+.toolbar > .sel{order:6}
+.toolbar:not(.open) > .sel{display:none}
+.m-only{display:none}
+.caveat.warn{font-size:15px;color:var(--text);max-width:110ch}
+.caveat.warn > summary{display:flex;gap:var(--s3);align-items:flex-start}
+.caveat.warn > summary::before{content:"?";flex:none;display:inline-grid;place-items:center;width:18px;height:18px;margin-top:3px;border-radius:50%;font-size:12px;font-weight:700;background:var(--warning-bg);color:var(--warning);box-shadow:inset 0 0 0 1px var(--warning-line)}
 @media(max-width:620px){
   .runstats{display:flex;flex-wrap:wrap;gap:var(--s1) var(--s4);padding:var(--s3) 0;font-size:14px}
   .runstats dd{font-size:18px}
-  .filt-toggle{display:inline-flex}
-  .toolbar:not(.open) > .field:not(.q){display:none}
+  .m-only{display:inline}
+  .toolbar:not(.open) > .sort{display:none}
 }
 @media(max-width:760px){.toolbar .q,.toolbar .sort{max-width:none;flex-basis:100%;margin-left:0}.toolbar .sel{flex:1 1 40%}}
 .chips{display:flex;flex-wrap:wrap;gap:var(--s2);align-items:center}
@@ -343,7 +350,7 @@ th button.sortbtn:hover{color:var(--ink)}
 .chip button{display:inline-grid;place-items:center;width:24px;height:24px;border:0;background:none;color:var(--text-2);border-radius:var(--r-1);cursor:pointer;font-size:16px;line-height:1}
 .chip button:hover{background:var(--brand-tint-2);color:var(--ink)}
 .clear-all{background:none;border:0;color:var(--brand);font:500 13px var(--f-body);cursor:pointer;text-decoration:underline;text-underline-offset:2px;padding:4px}
-.shown{font-size:13px;color:var(--text-2);margin-bottom:var(--s2)}
+.shown{font-size:13px;color:var(--text-2);margin:0;align-self:flex-end;min-height:40px;display:flex;align-items:center}
 
 .workspace{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--s5);align-items:start}
 @media(min-width:1280px){.workspace.has-detail{grid-template-columns:minmax(0,1fr) clamp(380px,30vw,480px)}}
@@ -360,7 +367,7 @@ td .days{display:block;font-size:13px;color:var(--text-2);font-weight:400}
 .col-title{min-width:220px}
 @media(min-width:1024px) and (max-width:1279px){table.results .col-status{display:none}}
 @media(max-width:620px){.table-wrap th,.table-wrap td{padding-right:12px}}
-@media(min-width:1280px){.workspace.has-detail .col-sponsor,.workspace.has-detail .col-status{display:none}}
+@media(min-width:1280px){.workspace.has-detail :is(.col-sponsor,.col-status,.col-elig,.col-award){display:none}}   /* panel open: Opportunity, Fit and deadline only */
 @media(max-width:1023px){
   .table-wrap.stack{border:0;background:none;overflow:visible}
   table.results thead{display:none} /* each cell carries its own data-label instead */

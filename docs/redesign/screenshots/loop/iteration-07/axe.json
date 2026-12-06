@@ -1,0 +1,30 @@
+[
+ {
+  "id": "results-recorded",
+  "violations": []
+ },
+ {
+  "id": "results-detail",
+  "violations": []
+ },
+ {
+  "id": "results-filter-empty",
+  "violations": []
+ },
+ {
+  "id": "results-fixture-live",
+  "violations": []
+ },
+ {
+  "id": "results-no-run",
+  "violations": []
+ },
+ {
+  "id": "calendar-recorded",
+  "violations": []
+ },
+ {
+  "id": "review-recorded",
+  "violations": []
+ }
+]

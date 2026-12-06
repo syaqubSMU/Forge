@@ -982,12 +982,16 @@
       $("count").hidden = !$("count").textContent;
       var stats = $("counters");
       var excludedN = RMODE ? (M.excluded || []).length : M.excluded_count;
-      /* one funnel line: the four narrowing steps, then the side counts */
-      [["announcements read", c.opportunities_listed, 1], ["in deadline window", c.in_horizon, 1], ["checked", c.judged, 1], ["rated", all.length, 1],
-       ["Rated Excluded", excludedN], ["not checked (limit)", c.not_judged_due_to_cap], ["could not be read", (c.model_call_failures || 0) + (c.source_failures || 0)]].forEach(function (s) {
+      /* the funnel: the four narrowing steps; the side counts are stated, zeros included, in About these results */
+      [["announcements read", c.opportunities_listed], ["in deadline window", c.in_horizon], ["checked", c.judged], ["rated", all.length]].forEach(function (s) {
         if (s[1] == null) return;
-        stats.appendChild(el("div", s[2] ? { class: "step" } : {}, [el("dt", {}, [s[0]]), el("dd", {}, [Number(s[1]).toLocaleString("en-US")])]));
+        stats.appendChild(el("div", { class: "step" }, [el("dt", {}, [s[0]]), el("dd", {}, [Number(s[1]).toLocaleString("en-US")])]));
       });
+      var side = [], nf = function (n) { return Number(n).toLocaleString("en-US"); };
+      if (excludedN != null) side.push(nf(excludedN) + " rated Excluded (ruled out by a stated restriction or no real overlap).");
+      if (c.not_judged_due_to_cap != null) side.push(nf(c.not_judged_due_to_cap) + " in the window were not checked because of the per-search limit.");
+      side.push(nf((c.model_call_failures || 0) + (c.source_failures || 0)) + " could not be read.");
+      $("sidecounts").textContent = side.join(" ");
       provenance();
       var when = M.screened_at || M.retrieved_at;
       if (when) $("screened").textContent = (RMODE ? "Recorded " + recStamp(when) : "Searched " + new Date(when).toLocaleString("en-US", { dateStyle: "medium", timeStyle: "short" })) + ".";
@@ -998,8 +1002,13 @@
 
       /* one note instead of the same caveat on every row */
       var needAll = all.length > 1 && all.every(function (r) { return r.eligibility === "Needs verification"; });
-      if (needAll) $("shown").parentNode.insertBefore(el("div", { class: "note-line warn" }, [el("p", {}, [el("strong", {}, ["Every result needs eligibility verification. "]),
-        document.createTextNode("None of these announcements clearly says whether this researcher’s institution may apply. SIGNAL does not guess; check the sponsor page before any outreach.")])]), $("shown"));
+      if (needAll) {                                          // the caveat's line becomes this note; its general sentence moves inside
+        var cv = $("caveat"), sum = cv.querySelector("summary"), more = sum.querySelector(".more"), gen = sum.firstChild.textContent.trim();
+        cv.querySelector(".body").insertBefore(el("p", {}, [gen]), cv.querySelector(".body").firstChild);
+        clear(sum); cv.classList.add("warn");
+        sum.appendChild(el("span", {}, [el("strong", {}, ["Every result needs eligibility verification. "]),
+          "None of these announcements clearly says whether this researcher’s institution may apply. SIGNAL does not guess; check the sponsor page before any outreach. ", more]));
+      }
 
       /* excluded opportunities, recorded example only (live ones are kept in the run log) */
       var ex = RMODE ? (M.excluded || []) : [];
@@ -1061,7 +1070,7 @@
       function render() {
         clear(chips); clear(list);
         var nOn = ["fit", "elig", "status", "sponsor"].filter(function (k) { return controls[k].value; }).length;
-        filt.textContent = "Filter and sort" + (nOn ? " (" + nOn + " on)" : "");
+        clear(filt); filt.appendChild(el("span", {}, ["Filter", el("span", { class: "m-only" }, [" and sort"]), nOn ? " (" + nOn + " on)" : ""]));
         if (controls.q.value.trim()) chip('Search: "' + controls.q.value.trim() + '"', function () { controls.q.value = ""; });
         [["fit", "Fit"], ["elig", "Eligibility"], ["status", "Status"], ["sponsor", "Sponsor"]].forEach(function (pp) {
           var cc = controls[pp[0]];
@@ -1093,8 +1102,9 @@
           if (selected) closeDetail();
           return;
         }
-        var cols = [["Opportunity", "col-title"], ["Sponsor", "col-sponsor"], ["Fit", ""], ["Eligibility", ""]];
-        if (hasAward) cols.push(["Award", "num"]);
+        var cols = [["Opportunity", "col-title"], ["Fit", ""]];     // the sponsor sits under the title, as on Deadlines
+        if (!needAll) cols.push(["Eligibility", "col-elig"]);    // when every row needs verification, the note above says it once
+        if (hasAward) cols.push(["Award", "num col-award"]);
         cols.push(["Sponsor deadline", "num"], ["Status", "col-status"]);
         var t = el("table", { class: "results" }, [el("caption", { class: "sr" }, ["Rated opportunities. Select a title to see its evidence."]),
           el("thead", {}, [el("tr", {}, cols.map(function (cc) { return el("th", { scope: "col", class: cc[1] }, [cc[0]]); }))])]);
@@ -1102,11 +1112,10 @@
         shown.forEach(function (r) {
           var b = el("button", { class: "row-open", type: "button" }, [r.title]);
           b.addEventListener("click", function (e) { e.stopPropagation(); open(r, !WIDE()); if (WIDE()) $("detail-title").focus(); });
-          var cells = [el("td", { class: "col-title" }, [b, el("span", { class: "row-sub" }, [r.number])]),
-            el("td", { class: "col-sponsor", "data-label": "Sponsor" }, [r.sponsor]),
-            el("td", { "data-label": "Fit" }, [fitLabel(r)]),
-            el("td", { "data-label": "Eligibility" }, [eligLabel(r.eligibility)])];
-          if (hasAward) cells.push(el("td", { class: "num", "data-label": "Award" }, [orNot(awardText(r), "Not stated")]));
+          var cells = [el("td", { class: "col-title" }, [b, el("span", { class: "row-sub" }, [(r.sponsor ? r.sponsor + ", " : "") + (r.number || "")])]),
+            el("td", { "data-label": "Fit" }, [fitLabel(r)])];
+          if (!needAll) cells.push(el("td", { class: "col-elig", "data-label": "Eligibility" }, [eligLabel(r.eligibility)]));
+          if (hasAward) cells.push(el("td", { class: "num col-award", "data-label": "Award" }, [orNot(awardText(r), "Not stated")]));
           var dd = el("td", { class: "num", "data-label": "Sponsor deadline" }, [orNot(dateLong(r.close_date), "Not stated")]);
           var dt = daysText(r); if (dt) dd.appendChild(el("span", { class: "days" + (dt === "Passed" ? " passed" : "") }, [dt]));
           cells.push(dd, el("td", { class: "col-status", "data-label": "Status" }, [orNot(statusText(r), "Not stated")]));
@@ -1117,8 +1126,7 @@
         t.appendChild(tb);
         list.appendChild(el("div", { class: "table-wrap stack", tabindex: "0", role: "region", "aria-label": "Rated opportunities table" }, [t]));
         if (selected && shown.indexOf(selected) >= 0) open(selected, false);
-        else if (WIDE()) open(shown[0], false);
-        else if (selected) closeDetail();
+        else if (selected) closeDetail();                        // nothing opens on its own: the table starts full width
       }
 
       Object.keys(controls).forEach(function (k) { controls[k].addEventListener(k === "q" ? "input" : "change", render); });

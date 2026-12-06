@@ -563,6 +563,28 @@ Iteration 1 (foundation):
 
 ---
 
+## About page, Lucide icons, illustrations (owner request, 2026-12-06)
+
+**Request:** label Methodology as "About"; the page covers what the site does, how it does it and the methodology; visuals from an open-source illustration source; icons from Lucide only; link the technical documentation and the PRD.
+
+**Owner answers:** link the public repository; open-source illustrations (not photographs); download approved; About page plus Lucide sitewide.
+
+| Change | Where |
+|---|---|
+| Nav label "Methodology" → "About" on every page header and compact footer; full footer keeps "Methodology" → `about.html#rating` | all pages |
+| h1 "About SIGNAL", lead names the three parts; side index groups How fit is rated, Evidence, What people decide and Limits under "Methodology" | `about.html` |
+| New "Documentation" section: technical documentation (on site), PRD v0.2, architecture, AI/people boundaries, source code, each with one line; GitHub links marked with the Lucide external-link icon | `about.html` |
+| Technical page "12. Links": file names become links; "address given in the course submission" replaced by the repository link | `technical.html` |
+| Four unDraw illustrations (File Search, User flow, Detailed Answer, Reviewing Design), recoloured to tokens only, people monochrome; header and three section heads; credit line | `assets/illustrations/`, `app.css` |
+| Status glyphs (!, ✓, ×, ?), the funnel arrow, the chip "×" and the pipeline markers replaced with Lucide icons (package files, ISC licence copied) | `assets/icons/`, `app.css`, `app.js` |
+| Find funding option icons updated to current Lucide geometry (file-text, search) | `match.html` |
+
+**Not done, on purpose:** no padlock or shield illustration for privacy (it would suggest a security certification); the repository links point at branch `latest/main-2026-11-29`, whose four documents were checked byte-identical to this repo's copies.
+
+**Verified:** `screenshots/loop/about-page/` (About, technical, Home, Results, detail, validation at 1440 / 1024 / 768 / 390): axe 0; 32 flows, 0 errors, axe 0; no overflow; pytest 304/5, sha unchanged, guard diff empty; CSP: 0 inline styles or scripts, 0 external resources, links only to grants.gov and the project repository; wording counts unchanged.
+
+---
+
 ## Score history
 
 | Iteration | Score | Lowest dimension | Gates |

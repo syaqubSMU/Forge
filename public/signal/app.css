@@ -347,6 +347,7 @@ th button.sortbtn:hover{color:var(--ink)}
 .chips:not(:empty){margin-bottom:var(--s3)}
 .chip{display:inline-flex;align-items:center;gap:2px;font-size:13px;color:var(--ink);background:var(--brand-tint);border-radius:var(--r-1);padding:2px 2px 2px 8px}
 .chip button{display:inline-grid;place-items:center;width:24px;height:24px;border:0;background:none;color:var(--text-2);border-radius:var(--r-1);cursor:pointer;font-size:16px;line-height:1}
+.chip button svg{width:14px;height:14px}
 .chip button:hover{background:var(--brand-tint-2);color:var(--ink)}
 .clear-all{background:none;border:0;color:var(--brand);font:500 13px var(--f-body);cursor:pointer;text-decoration:underline;text-underline-offset:2px;padding:4px}
 .shown{font-size:13px;color:var(--text-2);margin:0;align-self:flex-end;min-height:40px;display:flex;align-items:center}
@@ -555,10 +556,10 @@ textarea.draft{min-height:440px;font:400 14px/1.65 var(--f-body)}
 .pipeline .who{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--ink)}
 .doc article .pipeline li{max-width:none}
 .pipeline strong{font-size:15px;color:var(--ink)}
-.pipeline .who::before{content:"";flex:none;width:8px;height:8px}
-.pipeline li.code .who::before{background:var(--ink)}
-.pipeline li.ai .who::before{background:var(--brand);border-radius:50%}
-.pipeline li.person .who::before{border:1.5px solid var(--ink);border-radius:50%}
+.pipeline .who::before{content:"";flex:none;width:16px;height:16px;background:currentColor;-webkit-mask:var(--ico) center/contain no-repeat;mask:var(--ico) center/contain no-repeat}
+.pipeline li.code .who::before{--ico:url(assets/icons/code.svg)}
+.pipeline li.ai .who::before{--ico:url(assets/icons/bot.svg);color:var(--brand)}
+.pipeline li.person .who::before{--ico:url(assets/icons/user.svg)}
 @media(max-width:620px){.pipeline li{grid-template-columns:1fr;gap:2px}}
 
 /* admin ------------------------------------------------------------------------- */
@@ -692,7 +693,7 @@ html:has(body.guided){scroll-padding-bottom:120px}   /* focus and errors stay cl
 #g-next,#runbtn{margin-left:auto}
 @media(max-width:520px){.gbar-in{flex-wrap:wrap;row-gap:var(--s2)}.gbar-msg:not(:empty){order:-1;flex:1 0 100%}}   /* a message gets its own row above the buttons */
 @media(max-width:760px){.guided .mainnav{order:0;flex-basis:auto;margin:0}.guided .site-header .wrap{padding-top:0;flex-wrap:nowrap}}   /* one row: the guided header is minimal */
-@media(max-width:520px){.guided .mainnav{display:none}}   /* Methodology stays in the footer; after a search the done panel links to the results */
+@media(max-width:520px){.guided .mainnav{display:none}}   /* About stays in the footer; after a search the done panel links to the results */
 .scroll-hint{margin:0 0 var(--s2);font-size:13px}
 .scroll-hint + .table-wrap,.scroll-hint + .table-scroll{margin-top:0}
 /* iteration 4: touch targets at phone widths. 44 px is the aim (DESIGN-LOOP), WCAG 2.5.8's 24 px the floor. Desktop unchanged. */
@@ -705,3 +706,28 @@ html:has(body.guided){scroll-padding-bottom:120px}   /* focus and errors stay cl
 }
 @media(max-width:760px){.toolbar input,.toolbar select,.btn.s{min-height:44px}.row-open{padding-block:1px}}   /* the toolbar, Print/Copy and row titles reach 44 px on phones */
 @media(max-width:760px){.sf-mini ul{row-gap:0}}   /* the 44 px link boxes already space the rows */
+
+/* Icons: Lucide only (owner decision 2026-12-06). Status glyphs are Lucide files drawn as masks, so they take the text colour; each still sits beside a word */
+.field-err::before,.alert.error::before,.status.err::before,.alert.success::before,.status.ok::before,.elig::before,.note-line::before,.caveat.warn > summary::before,.runstats .step + .step::before,.doclist a[href^="https:"]::after{content:"";background:currentColor;box-shadow:none;border-radius:0;-webkit-mask:var(--ico) center/contain no-repeat;mask:var(--ico) center/contain no-repeat}
+.field-err::before,.alert.error::before,.status.err::before{--ico:url(assets/icons/circle-alert.svg);color:var(--error)}
+.alert.success::before,.status.ok::before,.elig.yes::before{--ico:url(assets/icons/circle-check.svg);color:var(--success)}
+.elig.no::before{--ico:url(assets/icons/circle-x.svg);color:var(--error)}
+.elig.check::before,.note-line::before,.caveat.warn > summary::before{--ico:url(assets/icons/circle-help.svg);color:var(--warning)}
+.runstats .step + .step::before{--ico:url(assets/icons/arrow-right.svg);width:16px;height:16px;align-self:center;color:var(--text-2)}
+
+/* About: illustrations (unDraw, recoloured to the tokens) and the documentation list */
+.doc-head:has(.head-art){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,360px);gap:var(--s8);align-items:center}
+.head-art{width:100%;height:auto}
+.sec-head{display:grid;grid-template-columns:minmax(0,1fr) 200px;gap:var(--s6);align-items:center;margin-bottom:var(--s4)}
+.sec-head h2{margin-bottom:var(--s3);font-weight:400;font-size:28px;letter-spacing:-.02em}
+.sec-head p{margin:0;max-width:60ch}
+.sec-art{width:100%;height:auto}
+.doc > nav .grp{display:block;padding:var(--s3) 0 2px var(--s4);font-size:13px;font-weight:600;color:var(--ink)}
+.doc > nav ol ol{border-left:0;padding-left:var(--s3)}
+.doclist{list-style:none;padding:0;margin:var(--s4) 0 0;border-top:1px solid var(--line)}
+.doclist li{display:grid;gap:2px;padding:var(--s3) 0;border-bottom:1px solid var(--line)}
+.doclist a{display:inline-flex;align-items:center;gap:6px;font-weight:600;justify-self:start}
+.doclist a[href^="https:"]::after{--ico:url(assets/icons/external-link.svg);flex:none;width:14px;height:14px}
+.doclist span{font-size:15px;color:var(--text-2)}
+.credits{font-size:13px;color:var(--text-2)}
+@media(max-width:760px){.doc-head:has(.head-art){grid-template-columns:1fr;gap:var(--s5)}.head-art{max-width:240px}.sec-head{grid-template-columns:1fr}.sec-art{max-width:180px;order:-1}}

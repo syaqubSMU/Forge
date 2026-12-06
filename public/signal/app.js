@@ -1044,7 +1044,7 @@
       }
       function chip(label, reset) {
         var cN = el("span", { class: "chip" }, [label]);
-        var b = el("button", { type: "button", "aria-label": "Remove filter: " + label }, ["×"]);
+        var b = el("button", { type: "button", "aria-label": "Remove filter: " + label }, [icon("close")]);
         b.onclick = function () { reset(); render(); controls.q.focus(); };
         cN.appendChild(b); chips.appendChild(cN);
       }

@@ -25,9 +25,11 @@ A research funding matcher. It reads Grants.gov announcements, narrows hundreds 
 
 The signature idea is **the funnel**: hundreds of announcements narrowed to a few you can defend. The logo is a funnel; the home page and the results counters show the recorded run's real narrowing (787 → 253 → 15 → 7), each set at one figure size so the four read as equals; the order and the rules carry the narrowing. (RD §9c; owner decision 2026-12-06 replaced the stepped sizes)
 
-**Bold front, calm app.** Home, Methodology and the full footer carry the brand expression. Find funding, Results, Deadlines and Review are quiet work surfaces with the same type and palette discipline. (OD, RD §9c)
+**Bold front, calm app.** Home, About and the full footer carry the brand expression. Find funding, Results, Deadlines and Review are quiet work surfaces with the same type and palette discipline. (OD, RD §9c)
 
 References are the brief's product references only: Linear (left-aligned regular-weight display type), Ramp (live figures in tabular type), Attio (edge-to-edge tables, a rule-separated record panel), Elicit (evidence-first presentation). Principles only; nothing is copied. No imagery. (OD, RD §9c)
+
+**About page** (owner decision 2026-12-06): the nav label "Methodology" became **About**. `about.html` covers what SIGNAL does, how a search works, the methodology (rating, evidence and eligibility, what people decide, limits), data and privacy, pilot status, and a Documentation list linking the technical documentation and, on GitHub (public repo `syaqubSMU/Forge`, branch `latest/main-2026-11-29`), the PRD, architecture, AI/people boundaries and source. "Methodology" stays as a footer link to `about.html#rating`.
 
 ## 2. Colour (BK §2, CSS)
 
@@ -65,7 +67,7 @@ Sora (display, titles) and Inter (UI, body), self-hosted variable woff2, no exte
 |---|---|
 | Display (home only) | Sora 400, `clamp(48px, 7vw, 96px)` / 0.98, −0.04em |
 | Funnel figures (home) | Sora 400, one size `--fig` = `clamp(46px, 5.6vw, 84px)` / 0.9, tabular, one baseline. **Owner decision (2026-12-06):** the figures no longer step down in size; the narrowing reads from the order and the column rules |
-| Page title h1 | Sora 400, 40 / 1.1, −0.025em (32 under 620 px); Methodology `clamp(44px, 5.4vw, 76px)` |
+| Page title h1 | Sora 400, 40 / 1.1, −0.025em (32 under 620 px); About `clamp(44px, 5.4vw, 76px)` |
 | Section h2 | Sora 500, 24 / 1.25, −0.015em (21 under 620 px) |
 | Sub-section | Inter 600, 16 / 1.35 |
 | Body | Inter 400, 16 / 1.6 |
@@ -75,7 +77,7 @@ Sora (display, titles) and Inter (UI, body), self-hosted variable woff2, no exte
 - **Size carries hierarchy, not weight.** Sora stays 400–500. (RD §9c)
 - Nothing below 13 px. Sentence case everywhere; no all-caps labels, no tracked eyebrows. (BK §3)
 - Tabular numerals for dates, counts, amounts, IDs. IDs in Inter, no monospace labels. (BK §3)
-- Prose under 80 characters per line (72 on Methodology, 68 for leads). (BK §3)
+- Prose under 80 characters per line (72 on About, 68 for leads). (BK §3)
 
 ## 4. Space, shape, surfaces (BK §4, RD §9c)
 
@@ -90,7 +92,9 @@ Sora (display, titles) and Inter (UI, body), self-hosted variable woff2, no exte
 
 ## 6. Icons and indicators (BK §6)
 
-Lucide-style inline SVG, 24 viewBox, 2 px stroke, `currentColor`, 16–18 px, `aria-hidden`; the control carries the label. No icon font, no emoji.
+**Lucide only** (owner decision 2026-12-06): every icon comes from Lucide (lucide.dev, ISC licence) at its published geometry: 24 viewBox, 2 px stroke, `currentColor`, 14–18 px, `aria-hidden`; the control or the word beside it carries the meaning. Inline in markup and `app.js` (`ICON`, `icon()`); status glyphs (circle-alert, circle-check, circle-x, circle-help, arrow-right, code, bot, user, external-link) are the package's own files in `assets/icons/`, drawn as CSS masks so they take the text colour. No icon font, no emoji, no text glyphs (!, ✓, ×, →) standing in for icons.
+
+**Illustrations** (owner decision 2026-12-06, replacing "no imagery" for this page): the About page uses four unDraw illustrations (`assets/illustrations/`), recoloured to the tokens only: `--brand` accent, `--ink`, `--line`, `--line-2`, `--sunk`, white; people are monochrome. Decorative (`alt=""`). No photographs of people, no padlocks or shields that suggest certifications. Credited on the page.
 
 | Indicator | Treatment |
 |---|---|
@@ -103,7 +107,7 @@ Lucide-style inline SVG, 24 viewBox, 2 px stroke, `currentColor`, 16–18 px, `a
 ## 7. Footer (BK §7, OD)
 
 - Navy `#20354B`; headings white, secondary `#CFD9E2`, links `#8FB4E8` underlined, 2 px white focus ring.
-- **Full variant** (Home, Methodology, For reviewers, Admin): brand block + three ruled nav columns; then the sign-off: the shipped, unaltered stacked on-dark logo beside the tagline "Research intelligence. Connecting opportunities. Grounded in evidence." in Sora 400 (OD Q5); then the utility strip.
+- **Full variant** (Home, About, For reviewers, Admin): brand block + three ruled nav columns; then the sign-off: the shipped, unaltered stacked on-dark logo beside the tagline "Research intelligence. Connecting opportunities. Grounded in evidence." in Sora 400 (OD Q5); then the utility strip.
 - **Compact variant** (Find funding, Results, Deadlines, Review): one brand line, then the utility strip.
 - Utility strip keeps both lines, including "© 2026–2030 Shazia Yaqub." (OD)
 - Logo files keep their names; the BK §1 mapping table is canonical (OD Q4). Logo SVGs are never altered. Logo direction (BK Q6, sketches A/B) is **open** and is not decided by the loop.
@@ -115,7 +119,7 @@ Find funding is a guided form: one decision per step, four steps (Search type, R
 | Element | Rule |
 |---|---|
 | Shell | ≥1024 px: two columns, 34 / 66. Left guidance on `--canvas` with a 1px `--line` rule, sticky under the header; right form on `--surface`, content max 600 px centred. Under 1024 px: one column (count, question, guidance, form, bar); the step list and coverage note are hidden, the count "Step N of 4" stands in. |
-| Header | Logo, Methodology, "Leave search" (to Home). No status chip. The compact footer stays. |
+| Header | Logo, About, "Leave search" (to Home). No status chip. The compact footer stays. |
 | Step list | Ordered list. Done: tinted circle with a check, the label a link-style button back to that step (screen readers hear ", completed"). Current: ink circle, `aria-current="step"`. Upcoming: outlined, plain text. Never a percentage. |
 | Question | Sora 400, `clamp(32px, 2.8vw, 42px)`, max 15ch, the focus target after every step change (`tabindex="-1"`). One or two lines of guidance in `--text-2` below. |
 | Option row | Full-width label: icon (24 px, `--text-2`), title Inter 500 17 px, one line of description, the native radio at the right. Border `--line-2`, radius `--r-2`. Hover: `--canvas`, `--border-control`. Selected: `--brand-tint`, `--brand` border, brand icon, filled radio. Focus ring on the row. A compact variant (no icon) for career stage and deadline window. No auto-advance. |

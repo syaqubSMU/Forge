@@ -97,8 +97,8 @@ Rules:
 |---|---|---|---|
 | Display (home hero only) | Sora | `clamp(48px, 7vw, 96px)` / 0.98, tracking −0.04em | 400 |
 | Funnel figures (home) | Sora | one size, `clamp(46px, 5.6vw, 84px)` / 0.9, tabular, one baseline (owner decision 2026-12-06; was 104 → 84 → 66 → 50 stepping down) | 400 |
-| Page title (h1) | Sora | 40 px / 1.1, −0.025em (32 px under 620 px); Methodology `clamp(44px, 5.4vw, 76px)` | 400 |
-| Home and Methodology section | Sora | 28–40 px / 1.15, −0.025em | 400 |
+| Page title (h1) | Sora | 40 px / 1.1, −0.025em (32 px under 620 px); About `clamp(44px, 5.4vw, 76px)` | 400 |
+| Home and About section | Sora | 28–40 px / 1.15, −0.025em | 400 |
 | Section (h2) | Sora | 24 px / 1.25, −0.015em | 500 |
 | Sub-section, labels in panels | Inter | 16 px / 1.35 | 600 |
 | Body | Inter | 16 px / 1.6 (leads 17 px / 1.55) | 400 |
@@ -110,7 +110,7 @@ Size carries the hierarchy, not weight: Sora stays at 400–500 and gets larger 
 - **Self-hosted fonts.** Both are variable woff2 files in `public/signal/assets/fonts/`, Latin subset, under the SIL Open Font License (`OFL-Inter.txt`, `OFL-Sora.txt`). There are no external font origins.
 - **Sentence case everywhere,** including buttons, labels and table headers. No all-caps labels and no tracked-out eyebrows.
 - **Tabular numerals** (`font-variant-numeric: tabular-nums`) for dates, amounts, counts and opportunity IDs. IDs use Inter, not a monospace face. Code blocks on the reviewers page use the system monospace stack.
-- **Line length:** prose stays under 80 characters per line (72 on the Methodology page, 68 for leads).
+- **Line length:** prose stays under 80 characters per line (72 on the About page, 68 for leads).
 
 ---
 
@@ -168,7 +168,7 @@ Pills use 999 px, status dots 50%, and the fit-meter bars 1 px. No other radii.
 
 ### Icons
 
-Lucide-style inline SVG, defined in `app.js` (`ICON`, `icon()`):
+Lucide icons only (lucide.dev, ISC licence; owner decision 2026-12-06), inline in `app.js` (`ICON`, `icon()`) and markup, or as the package's own files in `public/signal/assets/icons/` drawn as CSS masks for status glyphs:
 
 - 24 × 24 viewBox
 - 2 px stroke, round caps and joins
@@ -180,9 +180,16 @@ Lucide-style inline SVG, defined in `app.js` (`ICON`, `icon()`):
 | close | close the detail panel |
 | back (chevron-left) | back to results on small screens |
 | up / down (chevrons) | previous / next opportunity |
-| ext (external link) | reserved for links that open a new tab |
+| ext (external link) | GitHub links in the About page's Documentation list |
+| circle-alert / circle-check / circle-x / circle-help | error, success, Not eligible, Needs verification (always beside a word) |
+| arrow-right | between the Results funnel steps |
+| code / bot / user | who does each step in "How a search works" |
 
-Add new icons from the same family and at the same stroke weight. No icon font and no emoji.
+Add new icons only from Lucide, at the same stroke weight. No icon font, no emoji, no text glyphs standing in for icons.
+
+### Illustrations
+
+The About page uses four unDraw illustrations (`public/signal/assets/illustrations/`), recoloured to the existing tokens only (brand blue accent, ink, the line greys, white; people monochrome). Decorative, credited on the page.
 
 ### Fit, eligibility and status: three deliberately different treatments
 
@@ -211,20 +218,20 @@ Add new icons from the same family and at the same stroke weight. No icon font a
 
 The logo is the on-dark version (`forge-signal-logo-on-dark.svg`, a copy of `logo-final/forge-signal-logo-main-on-dark.svg`), at 140 px wide.
 
-**Full variant** (Home, Methodology, For reviewers, Admin):
+**Full variant** (Home, About, For reviewers, Admin):
 
 1. **Top region,** on a 12-column grid.
    - Brand block, 4 columns: the logo and the disclaimer.
    - Three ruled navigation columns, 8 columns. Every link goes to a real page or anchor:
      - **Explore:** Find funding; Recorded example.
-     - **Resources:** How it works (`about.html#how`); Methodology (`about.html`); Funding sources (`about.html#what`); Technical documentation.
+     - **Resources:** How it works (`about.html#how`); Methodology (`about.html#rating`); Funding sources (`about.html#what`); Technical documentation.
      - **Information:** About SIGNAL (`about.html#built`); Privacy and data (`about.html#data`); Pilot limitations (`about.html#limits`).
 2. **Sign-off:** the shipped, unaltered `forge-signal-logo-stacked-on-dark.svg` at up to 440 px wide, beside the tagline "Research intelligence. Connecting opportunities. Grounded in evidence." in Sora 400, white, about 32 to 60 px (one sentence per line on wide screens). A 20% white rule sits above it. The logo is decorative here (`alt=""`) because the brand block already names it. Stacked below 900 px. This replaced the earlier tonal wordmark (owner decision, open question 5).
 3. **Utility strip:** carries both lines, "© 2026 FORGE SIGNAL · Federal funding · Pilot release" and "© 2026–2030 Shazia Yaqub.", by owner decision ("Keep it", December 2026). The second line comes from baseline `86a224f`. Both variants use the same strip.
 
 **Compact variant** (Find funding, Results, Deadlines, Alert review):
 
-- One brand line: the logo, the disclaimer, and links to Methodology, Privacy and data, and Technical documentation.
+- One brand line: the logo, the disclaimer, and links to About, Privacy and data, and Technical documentation.
 - Then the utility strip. No sign-off logo or tagline.
 
 **On phones:** the groups stack, each separated by a rule. The lists are short, so they are not collapsed. There is no newsletter, no social links and no invented legal pages. No inline style or script, and no external origins.

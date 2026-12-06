@@ -1,0 +1,13 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "",
+  "buildCommand": "",
+  "outputDirectory": "public/signal",
+  "redirects": [
+    { "source": "/match.html", "destination": "https://forge-signal.onrender.com/match.html", "permanent": false },
+    { "source": "/admin", "destination": "https://forge-signal.onrender.com/admin/", "permanent": false },
+    { "source": "/admin/(.*)", "destination": "https://forge-signal.onrender.com/admin/$1", "permanent": false },
+    { "source": "/settings.html", "destination": "https://forge-signal.onrender.com/admin/", "permanent": false }
+  ]
+}

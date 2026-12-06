@@ -28,11 +28,11 @@ To provide trust, context, and accountability.
 
 | Boundary | Where it shows up in SIGNAL |
 |---|---|
-| Rapid synthesis (AI) | NOFO to Fact Sheet extraction |
-| Drafting & structuring (AI) | Draft chair email, PI digest, match table; always marked DRAFT |
-| Targeted analysis (AI) | Two-way opportunity/faculty screening with quoted evidence |
+| Rapid synthesis (AI) | NOFO to Fact Sheet extraction *(planned, not built)* |
+| Drafting & structuring (AI) | Draft alert and match table, always marked DRAFT (built); PI digest *(planned, not built)* |
+| Targeted analysis (AI) | Opportunity screening for one researcher, project or topic with quoted evidence (built); two-way opportunity/faculty screening *(planned, not built)* |
 | Final interpretation & decisions (human) | Rating is a screening result; RD confirms every High and Medium |
-| Policy, eligibility & compliance (human) | Eligibility is never assumed; defaults to "Unclear: RD must verify"; High requires RD-confirmed Clear |
+| Policy, eligibility & compliance (human) | Eligibility is never assumed; without a supporting quote it is "Needs verification". Fit and eligibility are separate: a High fit does not depend on eligibility, and a person confirms eligibility on the sponsor page |
 | Equity & ethical considerations (human) | RD reviews the outreach list for who is surfaced and who is missed before any alert; Low and unverified profiles are not silently dropped from RD's view |
 | Context & institutional knowledge (human) | Limited-submission status, internal deadlines, politics: entered by RD, never inferred |
 | Relationship-based work (human) | Nothing is sent by the system; RD edits and sends every message |

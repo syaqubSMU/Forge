@@ -17,7 +17,7 @@ Leave at least the height of the funnel's top arc (about one third of the logo's
 
 ## Do not
 - Redraw or re-space the letters, or change the arcs.
-- Recolour the dot, or use any other red.
+- Recolour the dot, or use any other red (except `--error`, which the interface uses for errors only; D-10).
 - Put the main logo on a background where the navy or white version loses contrast.
 - Use the full icon below 32 px; use `forge-signal-icon.svg`, which has two arcs and a bolder dot.
 - Use SMU logos, seals or wordmarks with it. FORGE SIGNAL is not an approved or endorsed university service.

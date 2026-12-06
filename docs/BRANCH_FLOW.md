@@ -1,6 +1,6 @@
 # FORGE SIGNAL: Branch and integration flow
 
-Status: in force. Proposed by the architect session; the owner's approval rule below was added on 25 Nov 2026 at the owner's direction; the release target was changed to `latest/main-2026-11-29` by the owner's decision of 1 Dec 2026 (draft text, awaiting the owner's approval). (Original note: Today all three sessions commit to `claude/practical-franklin-ze9hk2`, so a proposal and an approval cannot be separated: whatever is committed is already "published" on the shared branch.)
+Status: in force, amended 6 Dec 2026 by owner decision D-23 (the redesign was merged into `main`, PR #14; `main` is now the release line for the pages). Proposed by the architect session; the owner's approval rule below was added on 25 Nov 2026 at the owner's direction; the release target was changed to `latest/main-2026-11-29` by the owner's decision of 1 Dec 2026 (draft text, awaiting the owner's approval). (Original note: Today all three sessions commit to `claude/practical-franklin-ze9hk2`, so a proposal and an approval cannot be separated: whatever is committed is already "published" on the shared branch.)
 
 ## Approval rule (owner, 25 Nov 2026)
 The owner is the customer, admin, super user and system owner of FORGE SIGNAL.
@@ -19,8 +19,8 @@ Every proposal carries an **alignment note**: the decisions and documents it fol
 ## Branches
 | Branch | Owner | Rule |
 |---|---|---|
-| `main` | owner (changed by the project manager only with the owner's approval) | Holds the owner's submitted version of 21 Nov 2026, served at `/`. Not the release target. See the main rules below. |
-| `latest/main-2026-11-29` | project manager | **The release target (owner decision, 1 Dec 2026).** Our newest approved work, including the access-code and open-window backend. Served at `/latest/`. The production engine deploys from this branch or from a tag on it. Changed only by the project manager, only after the approval rule above is met and the tests pass (SQLite and Postgres). |
+| `main` | owner (changed by the project manager only with the owner's approval) | **The release line for the pages (D-23, 6 Dec 2026).** Holds the redesign and the current engine. Served at `/`; a push to `main` deploys the pages automatically. See the main rules below. |
+| `latest/main-2026-11-29` | project manager | Release target for the hosted engine (owner decision, 1 Dec 2026). Served at `/latest/`. The production engine deploys from this branch or from a tag on it. Changed only by the project manager, only after the approval rule above is met and the tests pass (SQLite and Postgres). |
 | `integration` | project manager | Approved work staged for the release target. Tests must pass here (SQLite and Postgres) before anything moves to `latest/main-2026-11-29`. |
 | `feat/backend-<topic>` | engineer | Backend work. Touches `backend/` only. |
 | `feat/ux-<topic>` | UI/UX session | Touches `public/signal/` and UX docs only. |
@@ -43,13 +43,13 @@ Start each new topic branch from the current `latest/main-2026-11-29`; a branch 
 - Do not push build artefacts or large images; screenshots belong in one folder with a size budget (docs/ux is already 19 MB of the 21 MB repository).
 - Commit messages carry the approval ids.
 
-## Rules for `main` and the public site (owner decision, 1 Dec 2026)
-- `main` holds the owner's submitted version and is changed only by the owner, or by the project manager with the owner's approval.
-- The Pages workflow (`.github/workflows/deploy.yml` on `main`) builds `/` from `main` and `/latest/` from `latest/main-2026-11-29`. It does not run on a push to the latest branch. After each approved change the owner runs it by hand: Actions, "Deploy to GitHub Pages", Run workflow, **with branch `main` selected**. Run from any other branch it builds but does not deploy.
+## Rules for `main` and the public site (owner decision, 1 Dec 2026; amended by D-23, 6 Dec 2026)
+- `main` is the release line for the pages. It is changed only by the owner, or by the project manager with the owner's approval.
+- The Pages workflow (`.github/workflows/deploy.yml` on `main`) builds `/` from `main` and `/latest/` from `latest/main-2026-11-29`, and **deploys automatically on every push to `main`**. `/latest/` mirrors `latest/main-2026-11-29` as it stood when the workflow last ran: a push to that branch alone does not refresh it, so after one the owner runs the workflow by hand (Actions, "Deploy to GitHub Pages", Run workflow, with branch `main` selected). Run from any other branch it builds but does not deploy.
 - **Never merge `integration` or `latest/main-2026-11-29` into `main`** unless `main`'s two-site `deploy.yml` is kept. Both of those branches carry the older root-only `deploy.yml`; merging either would replace `main`'s workflow and `/latest/` would disappear.
-- The hosted engine (Render) deploys from `latest/main-2026-11-29` or a tag on it, never from `main`. Pages on `/latest/` need the engine address in `config.js` to run live.
+- The hosted engine (Render) deploys by hand, from `latest/main-2026-11-29` or a tag on it. Pages on `/latest/` need the engine address in `config.js` to run live.
 
-## Current state (25 Nov 2026; release target changed 1 Dec 2026)
+## Current state (25 Nov 2026; release target changed 1 Dec 2026; `main` updated by D-23 on 6 Dec 2026)
 `integration` was created at 2684f33 (baseline ca51468 plus these two documents); it is now at da43450 after the PRD wording and the approved backend (P1 to P5) were merged. The project owner agreed to this flow. From 1 Dec base every new branch, documents included, on `latest/main-2026-11-29`, never on the shared branch (a branch based on the shared tip carries its unapproved commits into any merge). The project manager does not delete or rewrite the shared branch.
 
 ## Triage of the shared branch `claude/practical-franklin-ze9hk2`

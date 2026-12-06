@@ -1,8 +1,24 @@
 # FORGE SIGNAL design loop: final report
 
-The closing report the loop's §23 asks for, covering branch `design/loop` from the baseline `255434b` to `ea0265d` (2026-12-06). The branch is local only: nothing has been pushed, merged or deployed. The full per-iteration record is in `DESIGN-REVIEW.md`, and the spec the work is measured against is `DESIGN.md` ("Standard v2" since iteration 8).
+The closing report the loop's §23 asks for, covering branch `design/loop` from the baseline `255434b` to `ea0265d` (2026-12-06). **Since then (6 Dec 2026):** the branch was pushed as `signal-redesign/design-loop` and merged into `main` (PR #14, merge 861bb40, owner decision D-23). The redesign now replaces the Nov 21 version at the root and is live at https://syaqubsmu.github.io/Forge/ and /latest/. Commit IDs in this report are the local `design/loop` hashes; see the mapping table below for their copies on `main`. The full per-iteration record is in `DESIGN-REVIEW.md`, and the spec the work is measured against is `DESIGN.md` ("Standard v2" since iteration 8).
 
 **Result in one line:** the quality gates (90 or more, no dimension under 8) are **not met**. Independent review scored iteration 8 at **79.9**; after five fixes from that review the estimate is **80.5**, with brand distinctiveness at 7.5. The loop stops here on its documented stop condition: what is left needs owner decisions (listed in §17), not further refinement passes.
+
+### Local and GitHub commit IDs
+
+The copies on GitHub's `main` were re-authored (noreply author), so the same commits have different IDs there:
+
+| Local (`design/loop`) | On `main` |
+|---|---|
+| 255434b (baseline) | c56c32d |
+| 95d3a9c | 18dfec9 |
+| 06ccc6c | c93daf8 |
+| b17985a | 92db92c |
+| ea0265d | 852cbad |
+| d9027f8 | 25d6c19 |
+| eae6663 | c41bd03 |
+
+Earlier loop commits were re-authored the same way; `git log main` lists them.
 
 ## 1. Baseline versus final score
 
@@ -28,7 +44,7 @@ The closing report the loop's §23 asks for, covering branch `design/loop` from 
 
 | Step | Commit | What changed | Score |
 |---|---|---|---|
-| Baseline | 255434b | Captured 23 states × 9 widths, 32 flows; 22 issues logged | 70.9 (own) |
+| Baseline | 255434b | Captured 23 states × 9 widths and 32 flows (axe on the 16 at 1440); 22 issues logged | 70.9 (own) |
 | 1 Foundation | 46f7b8e | One app shell, type roles, tables reflow before they clip, footer on the viewport bottom, one disclosure chevron, 6 breakpoints instead of 8 | 76.2 (own) |
 | 2 Usability | e972fd2 | Evidence first in the detail panel, recovery copy per page, hairline access step, quiet Deadlines links | 77.8 (own) |
 | 3 Craft | 56ea734 | For reviewers page brought into the system, banner wrap, no repeated summary line, fit word only (B-19) | 79.9 (own) |
@@ -40,6 +56,9 @@ The closing report the loop's §23 asks for, covering branch `design/loop` from 
 | D-18 | 06ccc6c | Owner decision: funnel figures one size | — |
 | About page | b17985a | Owner request: Methodology becomes About, documentation links, unDraw illustrations, Lucide-only icons | — |
 | 8 Trust pass | ea0265d | Trust study and Standard v2 spec; source stamp, provenance under the h1, calmer type, one notes list, dated About, linked promises | **79.9 independent**; 80.5 after fixes (estimated) |
+| Final report | d9027f8 | This report, the final capture and the gallery | — |
+| 1,376 vs 787 | eae6663 | Owner decision: the Results provenance line explains the stored copy against what a search reads | — |
+| Merge to `main` | 861bb40 | PR #14 (D-23): the redesign is live at `/` and `/latest/`; `main`'s two-version `deploy.yml` kept (merge d0e1c6c) | — |
 
 ## 3. Before and after screenshots
 
@@ -111,7 +130,7 @@ The final capture covers nine widths (1920, 1440, 1280, 1024, 900, 768, 600, 390
 
 ## 10. Accessibility
 
-- axe (WCAG 2.0 to 2.2, A and AA) finds 0 violations on all 27 capture states and 32 flow states.
+- axe (WCAG 2.0 to 2.2, A and AA) finds 0 violations on all 27 capture states and on the 16 flow states at 1440 (the flows are also captured at 390, without axe).
 - Focus is visible on every focusable element of the 9 pages, and every input is labelled.
 - Under reduced motion there are no transitions.
 - After each step, error and run, focus moves to the question, the error message or the results action.
@@ -124,7 +143,7 @@ The final capture covers nine widths (1920, 1440, 1280, 1024, 900, 768, 600, 390
 |---|---|
 | pytest | 304 passed, 5 skipped (same as the baseline) |
 | `recorded-run.js` sha256 | unchanged (`0b8cac43…`) |
-| `backend/`, `config.js`, `.github/` diff against 255434b | empty |
+| `backend/`, `config.js`, `.github/` diff against 255434b | empty on `design/loop`. On `main`, merge d0e1c6c kept `main`'s own two-version `deploy.yml` |
 | CSP | 0 inline styles or scripts, 0 external resources; outside links only to grants.gov and the project repository |
 | Required wording | all present word for word; disclaimer on all 8 pages |
 | Request bodies | identical per mode (intercepted); API contract unchanged |
@@ -159,7 +178,7 @@ The final capture covers nine widths (1920, 1440, 1280, 1024, 900, 768, 600, 390
 - Any live Grants.gov search. Every run in the loop used the offline replay harness with the mock model, and no paid or billable search was run.
 - Real email sending. It is disabled by design, and only the simulated flow was tested.
 - Real phones and tablets. Widths and touch were emulated in Playwright.
-- Production. Nothing was deployed, and the public application is untouched.
+- Production. During the loop nothing was deployed. On 6 Dec 2026 the merge to `main` (D-23) replaced the Nov 21 version at the root with the redesign; the hosted engine on Render was not redeployed by this work.
 
 ## 14. Modified files
 
@@ -171,20 +190,25 @@ The final capture covers nine widths (1920, 1440, 1280, 1024, 900, 768, 600, 390
 | Spec and records | `DESIGN.md`, `DESIGN-LOOP.md`, `DESIGN-REVIEW.md`, `docs/redesign/GUIDED-SEARCH.md`, `docs/redesign/FINAL-REPORT.md`, `docs/research/TRUST-STUDY.md`, `docs/brand/BRAND_KIT.md`, `.gitignore` |
 | Tools | `docs/redesign/tools/ui-capture.js`, `ui-flows.js` |
 
-**Not touched:** `backend/**`, `config.js`, `recorded-run.js`, the API, deployment configuration, `.github/**`, and the logo files.
+**Not touched on `design/loop`:** `backend/**`, `config.js`, `recorded-run.js`, the API, deployment configuration, `.github/**`, and the logo files. (Merge d0e1c6c on `main` kept `main`'s two-version `deploy.yml`.)
 
 **Element IDs:** two IDs on Find funding changed. `#stage` and `#horizon` became radio groups named `stage` and `horizon`, and `app.js` reads them by name. Three IDs that only the old layout used were removed from that page: `runactions`, `src-label` and `sys-status`. Nothing else, and nothing in the backend, refers to any of them.
 
-## 15. Local preview
+## 15. Preview
 
-The replay harness runs at http://127.0.0.1:8773/ on this machine only. It is the real, unmodified backend with a scratch database and the mock model, so a search there is free and goes no further than this machine. Open "Explore an example" for the recorded run.
+**Live (since 6 Dec 2026, D-23):** https://syaqubsmu.github.io/Forge/ and https://syaqubsmu.github.io/Forge/latest/ (both serve the redesign; the root's `config.js` is `live: false`, so it shows the recorded example only).
+
+**Local:** the replay harness runs at http://127.0.0.1:8773/ on this machine only. It is the real, unmodified backend with a scratch database and the mock model, so a search there is free and goes no further than this machine. Open "Explore an example" for the recorded run.
 
 ## 16. Review log
 
 `DESIGN-REVIEW.md` at the repository root holds, for every iteration:
 - the evidence, issue table and scores;
 - the regressions;
-- the owner decisions taken during the loop: B-19, career stage, D-18 and D-19 to D-22.
+- the owner decisions taken during the loop: B-19, career stage, D-18 and D-19 to D-22;
+- the 1,376 vs 787 decision (eae6663).
+
+The merge into `main` (D-23, PR #14) is recorded in the project's decision log and in `DESIGN.md`.
 
 ## 17. Recommendations requiring owner approval
 
@@ -198,7 +222,7 @@ The replay harness runs at http://127.0.0.1:8773/ on this machine only. It is th
 
 ## Why the final design is stronger
 
-- **Nothing essential is hidden or clipped.** At the baseline the sponsor deadline was cut off on tablets, the evidence sat below the fold, and errors were sometimes only a red border. Now the deadline shows at every width, the evidence comes first, and every error sits where it happened, with an icon and a next step.
+- **Almost nothing essential is hidden or clipped.** At the baseline the sponsor deadline was cut off on tablets, the evidence sat below the fold, and errors were sometimes only a red border. Now the deadline shows at every width, the evidence comes first, and every error sits where it happened, with an icon and a next step. Two exceptions remain: a long "Why it matches" still pushes the first quote below the detail panel's edge (T-9), and the scope line is hidden on Find funding under 1024 px (R8-3).
 - **The search is a conversation, not a form.** Researchers answer one question at a time, see everything on a review step before anything is sent, and keep their entries through every error.
 - **One system.** One shell, one type scale, one chevron, one alert pattern, one group pattern and one icon set now run across all nine pages. The baseline had two containers, eight heading treatments and three disclosure markers.
 - **Trust comes from evidence, not decoration.** The green "Live" dot, which suggested a real-time health check, is gone. Each result now carries its source and the date it was read, under the page title. The promises on Home link to how they are kept. The About page is dated and states its limits. Nothing is borrowed: no badges, logos, testimonials or invented figures.

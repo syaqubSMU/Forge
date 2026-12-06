@@ -1,5 +1,7 @@
 # What is published, and how to publish more
 
+> **Scope (6 Dec 2026):** this page is about the Next.js site in `app/`. That site is **not deployed by this repository's Pages workflow**: `.github/workflows/deploy.yml` publishes only `public/signal/` (FORGE SIGNAL) at `/` and `/latest/`. "Published" below means published in the Next.js site's own build.
+
 **Published now:** Home (`/`), Products (`/products`, plus each product page) and AI & Automation (`/ai-automation`).
 
 **Unpublished (kept in the repo, not built into the site):** everything in `app/_unpublished/`:

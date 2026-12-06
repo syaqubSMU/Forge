@@ -1,4 +1,4 @@
-# 17. Trust study: how finance and funding platforms earn trust, and what FORGE SIGNAL adopts
+# Trust study: how finance and funding platforms earn trust, and what FORGE SIGNAL adopts
 
 Date: 6 December 2026. Method:
 - Public pages only. No sign-ins and nothing submitted.
@@ -47,14 +47,14 @@ Ratings, from the pages read: ● strong, ◐ partial, ○ absent or weak.
 | P2 | Exact units and identifiers, and an explicit word when a value is missing | 8/10 | Stripe /pricing; Grants.gov times; RePORT identifiers | **Already does.** PAR numbers, "Up to $500,000", "Not stated". |
 | P3 | Dated figures and records | 7/10 | Ramp "accurate as of" (/pricing); Instrumentl "Last updated" on each grant | **Partly.** Quotes carry the retrieved date; the header chip and the Results context line do not. Adopt. |
 | P4 | Method explained, with a worked example | 7/10 | Wise /us/compare; RePORT /faqs; Mercury pricing FAQ | **Strong on Methodology, missing where claims are made.** Link each claim to its method. |
-| P5 | Plain-language data handling page | 7/10 | Plaid /how-we-handle-data; Mercury /security | **Already does.** Methodology › Data and privacy. |
+| P5 | Plain-language data handling page | 7/10 | Plaid /how-we-handle-data; Mercury /security | **Already does.** About › Data and privacy. |
 | P6 | Caveat attached to the claim it qualifies | 6/10 | Mercury footnotes; RePORT limits beside each data type | **Partly.** Find funding › Review stacks five notes in three styles. Use one pattern. |
 | P7 | A status channel (status page or maintenance banner) | 6/10 | Grants.gov maintenance calendar and banner | **No status page exists.** The green-dot "Live" chip implies one. Replace it with a source stamp. |
 | P8 | A route for corrections | 6/10 | RePORT topic-based correction form (/faqs) | **Owner decision D-21:** no contact is published; explain the authority and the course route instead. |
 | P9 | Restraint in institutional tools | consistent | Grants.gov one primary action; RePORT plain | **The core finding**, see §4. |
 | P10 | Borrowed proof: logos, testimonials, badges, user counts | 7 commercial sites | Stripe, Ramp, Instrumentl | **Never.** FORGE has none; inventing any is prohibited. |
 | P11 | Figures that drift between pages lose trust | negative on 7/10 | Plaid, Candid, Instrumentl, Dimensions | **Already safe.** All FORGE figures come from one file (`recorded-run.js`). Keep that rule. |
-| P12 | Self-critical disclosure of known gaps | 3/10, strongest on the most trusted public tool | RePORT: patent data "is incomplete" (/faqs) | **Already does**, on Methodology › Limits ("No accuracy figure has been measured yet"). Keep it visible. |
+| P12 | Self-critical disclosure of known gaps | 3/10, strongest on the most trusted public tool | RePORT: patent data "is incomplete" (/faqs) | **Already does**, on About › Limits ("No accuracy figure has been measured yet"). Keep it visible. |
 
 ## 4. Diagnosis: why FORGE SIGNAL reads as untrustworthy
 

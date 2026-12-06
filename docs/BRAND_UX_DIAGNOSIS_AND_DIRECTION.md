@@ -1,5 +1,7 @@
 # FORGE SIGNAL: product, brand and UX diagnosis, and recommended direction
 
+> **Historical document (banner added 6 Dec 2026).** Some directions here were later reversed by owner decisions: red is used for errors (D-10, not "no red"), and the palette and fonts are those in `DESIGN.md` (no purple, no brown errors, no IBM Plex Mono). `DESIGN.md` is the current spec.
+
 Status: **for your review. Nothing in the product has been changed.** Implementation starts only after you approve (section E).
 Date: 25 Nov 2026. Builds on `docs/UX_IMPROVEMENT_PLAN.md` (detailed page-by-page findings, WCAG check, test script, wireframes). This document adds the brand, positioning and conversion view and turns both into one design direction. Finding IDs like M1 or S2 refer to that plan.
 

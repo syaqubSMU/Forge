@@ -1,6 +1,6 @@
 # FORGE SIGNAL brand kit
 
-This kit describes the brand as the interface uses it on branch `redesign/ui`. The logo files and their rules come from `logo-final/LOGO_USAGE.md` and are unchanged. Every colour, size and ratio below is taken from `public/signal/app.css`. Where the kit and the owner's rules still disagree, the item is listed under [Open questions](#open-questions-for-the-owner) and not decided here.
+This kit describes the brand as the interface uses it on `main` (the redesign, merged 6 Dec 2026, D-23); `DESIGN.md` is the governing spec. The logo files and their rules come from `logo-final/LOGO_USAGE.md` and are unchanged. Every colour, size and ratio below is taken from `public/signal/app.css`. Where the kit and the owner's rules still disagree, the item is listed under [Open questions](#open-questions-for-the-owner) and not decided here.
 
 Visual sheet: [`brand-kit.html`](brand-kit.html). It shows the logo versions, construction and clear space, colour, type, indicators and scales, built on the real `app.css` and self-hosted fonts. Open it from disk; it uses no external origins. Its small monospace annotations belong to the sheet only; the interface never uses a monospace face for labels.
 
@@ -66,7 +66,7 @@ Contrast ratios below were measured with the WCAG 2 formula. The surfaces are wh
 | `--ink` | `#18232D` | 15.94 | 15.13 | headings, strong text |
 | `--text` | `#2E3A45` | 11.62 | 11.02 | body |
 | `--text-2` | `#56616D` | 6.31 | 5.99 | secondary text, hints |
-| `--text-3` | `#68737D` | 4.84 | 4.59 | metadata (smallest text allowed in this colour: 12 px) |
+| `--text-3` | `#68737D` | 4.84 | 4.59 | metadata (smallest text allowed in this colour: 13 px) |
 | `--brand` Trust Blue | `#244B70` | 9.07 | 8.60 | buttons, links, focus, selection; white on it 9.07 |
 | `--brand-hover` / `--brand-press` | `#1B3A58` / `#152E46` | 11.71 / – | | hover and pressed |
 | `--brand-tint` / `--brand-tint-2` | `#EAF0F6` / `#D6E2EE` | | | selected row, AI step, chips; ink on tint 13.89 |
@@ -95,10 +95,10 @@ Rules:
 
 | Role | Face | Size / line height | Weight |
 |---|---|---|---|
-| Display (home hero only) | Sora | `clamp(48px, 7vw, 96px)` / 0.98, tracking −0.04em | 400 |
-| Funnel figures (home) | Sora | one size, `clamp(46px, 5.6vw, 84px)` / 0.9, tabular, one baseline (owner decision 2026-12-06; was 104 → 84 → 66 → 50 stepping down) | 400 |
-| Page title (h1) | Sora | 40 px / 1.1, −0.025em (32 px under 620 px); About `clamp(44px, 5.4vw, 76px)` | 400 |
-| Home and About section | Sora | 28–40 px / 1.15, −0.025em | 400 |
+| Display (home hero only) | Sora | `clamp(40px, 4.4vw, 64px)` / 1.02, tracking −0.03em (D-19) | 400 |
+| Funnel figures (home) | Sora | one size, `clamp(40px, 3.8vw, 56px)` / 0.9, tabular, one baseline (D-18, D-19; was 104 → 84 → 66 → 50 stepping down) | 400 |
+| Page title (h1) | Sora | 40 px / 1.1, −0.025em (32 px under 620 px), About included (D-19) | 400 |
+| Home section | Sora | 28 px / 1.2, −0.015em (22 px under 620 px; D-19). About sections use the 24 px section role | 400 |
 | Section (h2) | Sora | 24 px / 1.25, −0.015em | 500 |
 | Sub-section, labels in panels | Inter | 16 px / 1.35 | 600 |
 | Body | Inter | 16 px / 1.6 (leads 17 px / 1.55) | 400 |
@@ -141,7 +141,7 @@ Size carries the hierarchy, not weight: Sora stays at 400–500 and gets larger 
 | `--r-2` | 6 px | inputs, buttons, code blocks |
 | `--r-3` | 10 px | panels, tables, alerts, cards |
 
-Pills use 999 px, status dots 50%, and the fit-meter bars 1 px. No other radii.
+Pills use 999 px and the fit-meter bars 1 px; the header carries no status dot (D-20). No other radii.
 
 **Borders do the separating.** 1 px `--line` between items; `--line-2` around inputs and secondary buttons.
 
@@ -226,8 +226,8 @@ The logo is the on-dark version (`forge-signal-logo-on-dark.svg`, a copy of `log
      - **Explore:** Find funding; Recorded example.
      - **Resources:** How it works (`about.html#how`); Methodology (`about.html#rating`); Funding sources (`about.html#what`); Technical documentation.
      - **Information:** About SIGNAL (`about.html#built`); Privacy and data (`about.html#data`); Pilot limitations (`about.html#limits`).
-2. **Sign-off:** the shipped, unaltered `forge-signal-logo-stacked-on-dark.svg` at up to 440 px wide, beside the tagline "Research intelligence. Connecting opportunities. Grounded in evidence." in Sora 400, white, about 32 to 60 px (one sentence per line on wide screens). A 20% white rule sits above it. The logo is decorative here (`alt=""`) because the brand block already names it. Stacked below 900 px. This replaced the earlier tonal wordmark (owner decision, open question 5).
-3. **Utility strip:** carries both lines, "© 2026 FORGE SIGNAL · Federal funding · Pilot release" and "© 2026–2030 Shazia Yaqub.", by owner decision ("Keep it", December 2026). The second line comes from baseline `86a224f`. Both variants use the same strip.
+2. **Sign-off:** the shipped, unaltered `forge-signal-logo-stacked-on-dark.svg` at up to 200 px wide, beside the tagline "Research intelligence. Connecting opportunities. Grounded in evidence." in Sora 400, white, 26 px (22 px on phones; D-19, inside 24–28 px; one sentence per line on wide screens). A 20% white rule sits above it. The logo is decorative here (`alt=""`) because the brand block already names it. Stacked below 900 px. This replaced the earlier tonal wordmark (owner decision, open question 5).
+3. **Utility strip:** carries both lines, "FORGE SIGNAL · Federal funding · Pilot release" (no ©, D-22) and "© 2026–2030 Shazia Yaqub.", by owner decision ("Keep it", December 2026). The second line comes from baseline `86a224f`. Both variants use the same strip.
 
 **Compact variant** (Find funding, Results, Deadlines, Alert review):
 

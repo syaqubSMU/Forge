@@ -1,5 +1,7 @@
 # SIGNAL workflow: opportunity-to-PI matching (Dedman College)
 
+> **Historical document (banner added 6 Dec 2026).** A design draft. Several parts were never built or conflict with later rules: a "Verified Profile Registry" and saved profiles conflict with hard rule 1 (no stored researcher profile); `explorer.js` and `workflow.html` do not exist; and the site is no longer "sample-data-only" (it shows the recorded run and can run live). See `docs/PRD_v0.2.md` and `DESIGN.md` for what exists.
+
 Status: design draft v0.1. Owner: Research Development (Dedman). Human decision at every outward-facing step.
 
 ## 1. Two entry points, one shared core

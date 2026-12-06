@@ -8,7 +8,7 @@ The refinement loop's working record (`DESIGN-LOOP.md` §17). The spec it measur
 
 | Tool | What it does |
 |---|---|
-| `docs/redesign/tools/ui-capture.js` | 23 page states × 9 widths (1920, 1440, 1280, 1024, 900, 768, 600, 390, 320), plus axe (WCAG 2.2 A/AA tags) at 1440. The 502 state is a fixture using the engine's own wording. |
+| `docs/redesign/tools/ui-capture.js` | 23 page states × 9 widths at the baseline (27 states, 243 shots, from the guided search on) (1920, 1440, 1280, 1024, 900, 768, 600, 390, 320), plus axe (WCAG 2.2 A/AA tags) at 1440. The 502 state is a fixture using the engine's own wording. |
 | `docs/redesign/tools/ui-flows.js` | Live-mode flows on the harness: search → done → results → detail → calendar → .xlsx/.ics download check → review (empty, bad recipient, no confirmation, sent, send failure). Engine errors come from real scratch-DB settings: 403 access code, 429 rate limit, 503 daily cap, 503 public cap. Budget, source-down, 502 and network loss are fixtures using the engine's own wording. Runs at 1440 and 390, with axe at 1440. |
 | Scratchpad `overflow.js`, `clip.js`, `focus.js`, `kbd2.js`, `checks.sh` | Page overflow at 7 widths; tables hiding content; a tab pass on 9 pages checking for a visible focus indicator, input labels and reduced-motion durations; keyboard path results → detail → Esc; pytest, recorded-run sha256, guard diff, CSP grep and required wording. |
 
@@ -71,7 +71,7 @@ The refinement loop's working record (`DESIGN-LOOP.md` §17). The spec it measur
 | 10 | Accessibility | 8 | 7.5 | axe 0, focus visible everywhere, keyboard path correct. A 12 px text size. No-run page has no h1 (B-17). Wide data tables scroll without a cue (B-18). Screen reader: **Unverified**. |
 | 11 | Edge-case handling | 6 | 8 | Each engine error says what happened and offers a next step; entries are kept (`flows/*/err-*`). Validation is inline plus a summary (`1440/match-validation`). The send-failure copy is wrong (B-02). |
 | 12 | Trust and credibility | 4 | 8.5 | Fit and eligibility are kept separate, quotes carry provenance, the recorded example is unmistakable, no percentages. |
-| | **Weighted total** | | **70.9** | Gates: **fail** (score < 90; six dimensions < 8; responsive gate fails on clipped essential content) |
+| | **Weighted total** | | **70.9** | Gates: **fail** (score < 90; seven dimensions < 8; responsive gate fails on clipped essential content) |
 
 ### Issues
 
@@ -93,7 +93,7 @@ Severity: P0 = functional, accessibility or trust blocker; P1 = significant usab
 | B-15 | Header | Status chip text 12 px at ≤400 | P2 | `app.css:98` | 13 px | Verified | Rule removed; chip stays 13 px |
 | B-16 | Results | Counters line breaks with an arrow at a line start and a dangling divider at 768–900 | P2 | `768/results-recorded` | Grid form up to 1023 | Verified | `iteration-01/768/results-recorded`: counters in an even grid, no orphan arrow |
 | B-17 | Results (no run) | No h1; the empty state starts with an h2 | P2 | `1440/results-no-run` | Empty-state title becomes the page h1 | No change needed | Verified: The page already has a visually hidden h1 (`app.js` noRun); the visible title is its h2. axe 0 |
-| B-18 | Methodology, Admin | Wide data tables scroll horizontally at 320/390 with no cue | P3 | `clip.js` (about 341>288 @320, admin 522>358 @390) | Edge shadow cue on scrollable tables (CSS only) | Verified | Done as a text cue, not a shadow (DESIGN.md §4 forbids gradients): "Scroll sideways to see the whole table." above a table only while it overflows, linked by `aria-describedby`. `b18.js`: hints exactly where `clip.js` reports overflow (About @320, Admin @320 and @390), none elsewhere at 320/390/768/1440. `iteration-04/390/admin` |
+| B-18 | Methodology, Admin | Wide data tables scroll horizontally at 320/390 with no cue | P3 | `clip.js` (about 341>288 @320, admin 522>358 @390) | Edge shadow cue on scrollable tables (CSS only) | Verified | Done as a text cue, not a shadow (DESIGN.md §6 forbids gradients): "Scroll sideways to see the whole table." above a table only while it overflows, linked by `aria-describedby`. `b18.js`: hints exactly where `clip.js` reports overflow (About @320, Admin @320 and @390), none elsewhere at 320/390/768/1440. `iteration-04/390/admin` |
 | B-19 | Results detail | "Medium Strong": fit word next to rubric tier can read as contradictory | P2 | `1440/results-detail` | Owner decided "Tier only in calculation": the fit word and bars everywhere; the rubric tier only inside "How this fit was calculated" | Verified | Owner decision applied: `fitLabel` shows the word only; "Rubric tier: Strong, shown as Medium" is the first row of the calculation (`iteration-03/1440/results-detail`, home specimen at 1440/390) |
 | B-20 | Results 390 | "Edit search" sits above the subnav tabs | P3 | `flows/390/live-results` | Place it after the tabs | Verified | "Edit search" on its own row below the tabs (`iteration-02/flows/390/live-results`) |
 | B-21 | Recorded banner 768–900 | "Recording details" and "Leave the example" wrap onto odd lines | P3 | `768/results-recorded` | Let the banner wrap as two clean rows | Verified | At ≤1279 the sentence takes the first row; "Recording details" and "Leave the example" share the second (`iteration-03/900/results-recorded`, `390/results-recorded`) |
@@ -243,7 +243,7 @@ Iteration 1 (foundation):
   - the "Prompt and rubric are public" note gets space before section 1.
 - **Recorded banner (B-21):** below 1280 the sentence takes the first row and the two actions share the second.
 - **Results lead (I2-01):** no longer repeats the counters. It appears only for hidden results or an empty search (`#count` kept, `hidden` when empty).
-- **B-19 (owner decision, "Tier only in calculation"):** the fit word and bars only, everywhere. "Rubric tier: Strong, shown as Medium" opens "How this fit was calculated", using the Methodology table's own terms. No rubric, API or ID change. `DESIGN.md` §6 and `BRAND_KIT.md` §6 updated.
+- **B-19 (owner decision, "Tier only in calculation"):** the fit word and bars only, everywhere. "Rubric tier: Strong, shown as Medium" opens "How this fit was calculated", using the Methodology table's own terms. No rubric, API or ID change. `DESIGN.md` §7 and `BRAND_KIT.md` §6 updated.
 - The rule sentence inside the calculation is 14 px, like the rest of the block.
 
 **Regression found and fixed:**
@@ -256,7 +256,7 @@ Iteration 1 (foundation):
 **Tests:**
 - pytest 304 passed, 5 skipped.
 - recorded-run sha256 unchanged, guard diff empty, CSP clean, wording counts unchanged.
-- axe 0 (23 capture states + 32 flow states).
+- axe 0 (23 capture states + the 16 flow states at 1440; flows also run at 390 without axe).
 - Overflow none at 7 widths.
 - `clip.js` clean except B-18 (Methodology/Admin data tables at 320/390).
 - `focus.js` 0 issues; keyboard path unchanged.
@@ -290,7 +290,7 @@ Iteration 1 (foundation):
 **Scope:** the owner brief "Guided Funding Search Experience". Find funding becomes a four-step guided form (Search type, Research details, Search criteria, Review) with a split screen, a step list, a sticky Back / Continue bar and an honest processing state. Owner answers: coral stays evidence-only, Porcelain = `--canvas`, the draft is kept for this tab only, sequencing after iteration 3.
 **Starting score:** 79.9. **Ending score:** 81.7.
 **Screenshots:** `guided-before/` (the old form, 1440/1024/768/390) and `guided-after/` (12 states × 1440/1024/768/390/320, flows at 1440/390; 1440 and 390 committed).
-**Documentation:** `docs/redesign/GUIDED-SEARCH.md` (flow, field-to-API map, edge matrix, accessibility, files, limitations); `DESIGN.md` §7a.
+**Documentation:** `docs/redesign/GUIDED-SEARCH.md` (flow, field-to-API map, edge matrix, accessibility, files, limitations); `DESIGN.md` §8a.
 
 **Implemented:**
 - `match.html` rewritten as the guided shell. Field IDs kept except two: the career stage `<select id="stage">` and the deadline window `<select id="horizon">` became radio groups named `stage` and `horizon`, read by name in `app.js` (`pick()`). Three non-field IDs went with the old layout: `runactions`, `src-label` and `sys-status` (the status chip; its code checks the element exists). No other page or the backend referred to any of them. The request body, access-code flow, errors and duplicate-submit guard are the existing code.
@@ -307,7 +307,7 @@ Iteration 1 (foundation):
 **Tests:**
 - Request body per mode (intercepted): exact `input_type`, `input_text`, `profile`, `options`; nothing from other modes.
 - One real harness run per mode completed with one POST each despite a double click.
-- Edge script: 14 cases pass (see GUIDED-SEARCH.md §3).
+- Edge script: all its checks pass. `edge.js` covers 10 of the 20 rows in GUIDED-SEARCH.md §3; the other rows were verified by flows, payload tests and screenshots (corrected 6 Dec 2026; this line said "14 cases").
 - Keyboard-only through all four steps at 1440 / 390 / 320: every stop visible and unobscured; failure lands on the message.
 - Flows: all engine messages verbatim (403 shows the access panel, 429, 503 ×4, network).
 - axe 0 on the 12 guided states; no overflow at 5 widths.
@@ -425,14 +425,14 @@ Iteration 1 (foundation):
 **Screenshots:** `iteration-04/` at all nine widths (243 shots; 1440/768/390 committed) and flows at 1440/390.
 
 **Implemented:**
-- **B-18 scroll cue.** `scrollHints()` in `app.js` puts "Scroll sideways to see the whole table." above any data table that actually overflows, and ties it to the table region with `aria-describedby`. A ResizeObserver on the page re-checks when the layout changes, so tables drawn later are covered too. **Deviation:** the planned cue was a CSS edge shadow; it is words instead, because `DESIGN.md` §4 rules out gradients, and words are clearer.
+- **B-18 scroll cue.** `scrollHints()` in `app.js` puts "Scroll sideways to see the whole table." above any data table that actually overflows, and ties it to the table region with `aria-describedby`. A ResizeObserver on the page re-checks when the layout changes, so tables drawn later are covered too. **Deviation:** the planned cue was a CSS edge shadow; it is words instead, because `DESIGN.md` §6 rules out gradients, and words are clearer.
 - **Touch targets at ≤760 px** (desktop unchanged):
   - 44 px for footer links (full and compact), the recorded-strip controls, Leave search, Edit search, the header logo link, the Methodology index, the contents links on For reviewers, the home text links, the results toolbar, small buttons (Print, Copy) and inputs, selects and buttons generally;
   - result titles 44 px;
   - the review checkbox 24 px, inside its full-width label.
 - **Contrast** (computed):
   - Disabled button text moves from `--text-3` on `--sunk` (4.38:1) to `--text-2` (5.72:1). WCAG exempts disabled controls, but Find funding's disabled label sits beside the reason it is disabled.
-  - Guided option rows now use `--border-control` (3.21:1) instead of `--line-2` (1.61:1), per `DESIGN.md` §2 for control boundaries.
+  - Guided option rows now use `--border-control` (3.21:1) instead of `--line-2` (1.61:1), per `DESIGN.md` §3 for control boundaries.
   - Checked and passing: `--text-2` 6.31 / 5.99, `--text-3` 4.84 / 4.59 (surface / canvas), brand on tint 7.90, footer text 8.78, footer links 5.90, error 7.36.
 
 **Regression found and fixed in the iteration:** the first footer-spacing rule (`.site-footer ul{gap:0}`) also removed the compact footer's column gap at 390 ("MethodologyPrivacy and data…"). It is now scoped to `.sf-nav`, and the compact row gap alone is zeroed. Seen in the recapture of `390/results-no-run`.
@@ -480,7 +480,7 @@ Iteration 1 (foundation):
 
 **Tests:**
 - pytest 304 passed, 5 skipped; recorded-run sha unchanged; guard diff empty; CSP clean; wording counts unchanged (disclaimer 8).
-- axe 0 on 27 states and 32 flows; 243 shots, 0 errors; no overflow.
+- axe 0 on 27 states and the 16 flow states at 1440; 32 flows, 0 errors; 243 shots, 0 errors; no overflow.
 - `focus.js` 0 issues; keyboard pass through the guided form clean (error focus on `#runerror`); touch audit: nothing under 44 px except the 24 px checkbox inside its label; `clip.js` lists only the three hinted tables.
 
 | # | Dimension | Independent (it. 4) | Estimated after fixes | Evidence |
@@ -537,7 +537,7 @@ Iteration 1 (foundation):
 
 **Measured (recorded run, 1440×900 and 1280×900):** with the panel closed no title wraps past two lines (was three); with the panel open at 1280 one long title takes three. At 1440, five rows show in the first screen (was two, beside the panel). On phones each card loses two cells (Sponsor, Eligibility), so it is shorter.
 
-**Tests:** keyboard: Enter on a title opens the panel and focuses its title, Esc closes it and returns focus to the row, Filter toggles `aria-expanded`, and a filter shows "(1 on)", a chip and "Showing 4 of 7…". axe 0 on 7 states and 32 flows; flows 0 errors; no overflow; focus 0 issues; touch audit unchanged; pytest 304/5, sha unchanged, guard diff empty, CSP clean, wording counts unchanged.
+**Tests:** keyboard: Enter on a title opens the panel and focuses its title, Esc closes it and returns focus to the row, Filter toggles `aria-expanded`, and a filter shows "(1 on)", a chip and "Showing 4 of 7…". axe 0 on 7 states and the 16 flow states at 1440 (32 flows run); flows 0 errors; no overflow; focus 0 issues; touch audit unchanged; pytest 304/5, sha unchanged, guard diff empty, CSP clean, wording counts unchanged.
 
 | # | Dimension | Before (independent scale) | After | Evidence |
 |---|---|---|---|---|
@@ -559,7 +559,7 @@ Iteration 1 (foundation):
 
 **Docs:** `DESIGN.md` (signature idea and type table), `docs/brand/BRAND_KIT.md` (type table). `brand-kit.html` never listed the stepped sizes. `docs/redesign/REDESIGN.md` keeps the earlier pass as history.
 
-**Verified:** Home at 1920 / 1440 / 1024 / 768 / 390 / 320 (`screenshots/loop/funnel-type/`): equal figures on one baseline and labels in one row at 1440; the size holds in the single column at 320. axe 0; no overflow; pytest 304/5, sha unchanged, guard diff empty, CSP clean, wording counts unchanged.
+**Verified:** Home at 1920 / 1440 / 1024 / 768 / 390 / 320 (`docs/redesign/screenshots/loop/funnel-type/`): equal figures on one baseline and labels in one row at 1440; the size holds in the single column at 320. axe 0; no overflow; pytest 304/5, sha unchanged, guard diff empty, CSP clean, wording counts unchanged.
 
 ---
 
@@ -581,7 +581,7 @@ Iteration 1 (foundation):
 
 **Not done, on purpose:** no padlock or shield illustration for privacy (it would suggest a security certification); the repository links point at branch `latest/main-2026-11-29`, whose four documents were checked byte-identical to this repo's copies.
 
-**Verified:** `screenshots/loop/about-page/` (About, technical, Home, Results, detail, validation at 1440 / 1024 / 768 / 390): axe 0; 32 flows, 0 errors, axe 0; no overflow; pytest 304/5, sha unchanged, guard diff empty; CSP: 0 inline styles or scripts, 0 external resources, links only to grants.gov and the project repository; wording counts unchanged.
+**Verified:** `docs/redesign/screenshots/loop/about-page/` (About, technical, Home, Results, detail, validation at 1440 / 1024 / 768 / 390): axe 0; 32 flows, 0 errors, axe 0 on the 16 at 1440; no overflow; pytest 304/5, sha unchanged, guard diff empty; CSP: 0 inline styles or scripts, 0 external resources, links only to grants.gov and the project repository; wording counts unchanged.
 
 ## Iteration 8: Trust pass (owner decisions D-19 to D-22, 2026-12-06)
 
@@ -618,7 +618,7 @@ Iteration 1 (foundation):
 | R8-9 | P2 Header logo shifts 120 px between 1200 and 1440 containers | Next pass | Open |
 | R8-10 | P3 "Rated Excluded" casing, raw calculation values, mixed date formats, "up to"/"Up to", no h1 on `results-no-run`, dummy-mode suffix after the required sent wording | Engine text left alone (owner decision if changed); the rest next pass | Open |
 
-**Tests:** pytest 304 passed, 5 skipped; recorded-run sha unchanged; guard diff empty; CSP: 0 inline styles or scripts, 0 external resources, links only to grants.gov and the project repository; wording counts unchanged (disclaimer 8). axe 0 on every captured state and 32 flows, flows 0 errors; no overflow; `clip.js` lists only hinted tables; `focus.js` 0 issues; touch: nothing under 44 px under 760 px except the 24 px checkbox inside its label.
+**Tests:** pytest 304 passed, 5 skipped; recorded-run sha unchanged; guard diff empty; CSP: 0 inline styles or scripts, 0 external resources, links only to grants.gov and the project repository; wording counts unchanged (disclaimer 8). axe 0 on every captured state and the 16 flow states at 1440; 32 flows, 0 errors; no overflow; `clip.js` lists only hinted tables; `focus.js` 0 issues; touch: nothing under 44 px under 760 px except the 24 px checkbox inside its label.
 
 | | Independent review (iteration 8 as captured) | After R8 fixes (estimate) |
 |---|---|---|
@@ -636,7 +636,7 @@ Iteration 1 (foundation):
 
 **Change (`app.js` `provenance()`, stored-copy branch only):** after "(1,376 records)." the line adds "The copy holds posted and forecasted announcements; a search reads only the posted ones, 787 of them here." Both figures come from the run data. The sentence appears only when both are present and the listed count is smaller, so a live pull or a copy with no difference reads as before. It also shows on Deadlines, which uses the same line.
 
-**Verified:** `screenshots/loop/provenance-gap/` (Results recorded, fixture-live and detail; Deadlines recorded and fixture-live, at 1440 / 768 / 390 / 320; 1440, 768 and 390 committed): axe 0 on 5 states; no overflow; pytest 304/5, sha unchanged, guard diff empty, CSP clean, wording counts unchanged. Final report §17 item 4 marked decided.
+**Verified:** `docs/redesign/screenshots/loop/provenance-gap/` (Results recorded, fixture-live and detail; Deadlines recorded and fixture-live, at 1440 / 768 / 390 / 320; 1440, 768 and 390 committed): axe 0 on 5 states; no overflow; pytest 304/5, sha unchanged, guard diff empty, CSP clean, wording counts unchanged. Final report §17 item 4 marked decided.
 
 ---
 
@@ -663,7 +663,7 @@ Iteration 1 (foundation):
 
 ## Recommendations requiring owner approval
 - **Career stage default: decided by the owner (2026-12-06): "Keep Not stated."** The guided form defaults career stage to "Not stated" (sent to the engine literally); the old form defaulted to "Established investigator". No code change.
-- **Element IDs on Find funding (for the record).** `DESIGN.md` §9 asks for approval before ID changes that `app.js` or the backend depend on. `#stage` and `#horizon` became radio groups named `stage` and `horizon`; `app.js` was changed with them and the backend is unaffected (request bodies verified per mode). `runactions`, `src-label` and `sys-status` were removed from this page only.
-- **B-19: decided by the owner (2026-12-06): "Tier only in calculation."** The fit word and bars appear everywhere; the rubric tier appears only inside "How this fit was calculated". Presentation only: rubric, fit values, API fields and element IDs unchanged. `DESIGN.md` §6 and `BRAND_KIT.md` §6 updated.
+- **Element IDs on Find funding (for the record).** `DESIGN.md` §14 asks for approval before ID changes that `app.js` or the backend depend on. `#stage` and `#horizon` became radio groups named `stage` and `horizon`; `app.js` was changed with them and the backend is unaffected (request bodies verified per mode). `runactions`, `src-label` and `sys-status` were removed from this page only.
+- **B-19: decided by the owner (2026-12-06): "Tier only in calculation."** The fit word and bars appear everywhere; the rubric tier appears only inside "How this fit was calculated". Presentation only: rubric, fit values, API fields and element IDs unchanged. `DESIGN.md` §7 and `BRAND_KIT.md` §6 updated.
 - **Logo direction (brand kit Q6)** is still open and is not touched by the loop.
 - **"Update before grading." on For reviewers** (`technical.html`, section on pilot spend): the independent reviewer flagged a note to yourself on a public page. It is your text and a figure only you can confirm, so it is left as is for you to update or remove.

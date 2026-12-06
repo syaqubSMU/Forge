@@ -5,18 +5,21 @@ Static pages served at the site root by `.github/workflows/deploy.yml`. Scope: `
 | File | Page |
 |---|---|
 | `index.html` | Home: what SIGNAL is and is not |
-| `match.html` | Start a run: input type, researcher profile, per-run settings, progress |
+| `match.html` | Find funding: the four-step guided search, review, processing |
 | `results.html` | Screened opportunities, quotes, "How this fit was calculated" |
-| `calendar.html` | Deadline calendar grouped Fixed / Rolling / Watch, with exports |
-| `review.html` | Draft alert, coverage panel, confirmation gate before sending |
-| `about.html` | Scope, AI/human boundaries, how a rating is produced, data handling |
-| `settings.html` | Administrator: scope, model switch, limits, email mode, criteria, run log |
+| `calendar.html` | Deadlines: sponsor and internal deadlines, with exports |
+| `review.html` | Alert review: draft alert, confirmation gate, simulated sending |
+| `about.html` | About: what SIGNAL does, how a rating is produced, limits, data handling, documentation |
+| `technical.html` | For reviewers: technical documentation |
+| `admin/index.html` | Administrator: health, access, notice |
+| `settings.html` | Redirects to `admin/` |
 | `app.css` | Design tokens (mirrors `lib/tokens.ts`) and components |
 | `app.js` | Shared rendering; takes the API response shape from `backend/app/pipeline.py` |
-| `mock-data.js` | **Fictional** sample run. Replaced by `fetch()` calls when wired. |
+| `recorded-run.js` | The recorded run (one real run on a fictional researcher), shown when `config.js` is `live: false` or on request |
+| `mock-data.js` | Old fictional sample run; no page loads it |
 
-**Nothing here is connected yet.** Every figure is fictional sample data and the export and
-send buttons are inactive. Wiring to the backend API is the next step.
+**Connected (6 Dec 2026).** With `live: true` the pages call the engine's API (searches, exports, simulated alerts). With
+`live: false`, as on GitHub Pages, they show the recorded run and call nothing.
 
 Design carries forward the earlier SIGNAL build (git `55cca27`): navy hero with the explainer
 video, alternating bands, the numbered flow that marks **human-decision steps** in `--human`, the

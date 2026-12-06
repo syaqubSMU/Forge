@@ -1,3 +1,10 @@
+> **Editor's note (6 Dec 2026).** The prompt below is kept verbatim. Where it names things that differ in this repository:
+> - `CLAUDE-PROMPT.md` does not exist (§02 and §24 name it).
+> - The PRD is at `docs/PRD_v0.2.md`.
+> - `docs/user-flows.md`, `docs/edge-cases.md` and a top-level `screenshots/` folder do not exist. The user flow and edge-case matrix are in `docs/redesign/GUIDED-SEARCH.md` (§1 and §3), and the screenshots are in `docs/redesign/screenshots/loop/`.
+> - "About" and "Methodology" are one page, `about.html`, since the owner's request of 6 Dec 2026.
+> - §22's "Do not merge into main" was overridden by owner decision D-23 on 6 Dec 2026: the redesign was merged into `main` (PR #14).
+
 What you need is a self-critique and iterative refinement loop that prevents Claude from treating the first working implementation as the finished design.
 It should behave like a senior designer conducting multiple design reviews: implement, inspect, critique, prioritize, refine, test and repeat.
 The most important requirement is that Claude evaluates actual browser screenshots and user interactions, not just its own source code.

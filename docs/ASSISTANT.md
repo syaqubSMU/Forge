@@ -1,5 +1,7 @@
 # Forge assistant (Chatling) — setup and design brief
 
+> **Historical document (banner added 6 Dec 2026).** This describes a Chatling assistant on the old Next.js site. It is not part of FORGE SIGNAL and is not deployed by this repository's Pages workflow.
+
 The site already loads a floating assistant on every page except the Travel Budget Calculator page (which has its own bot).
 Currently it uses the same bot as the calculator (6621135586). To use a separate Forge-trained bot, follow the steps below.
 

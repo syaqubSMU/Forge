@@ -1,5 +1,7 @@
 # Recorded run versus live run: design (design only, not built)
 
+> **Historical document (banner added 6 Dec 2026).** Its status lines disagree with each other, and its "Live run" label is superseded: `DESIGN.md` §9.7 sets the recorded and live labels ("Recorded example" and the source stamp).
+
 Status: proposal for the architect and project manager, written to `docs/ARCHITECTURE.md` DR-8 as relayed on 25 Nov 2026. Nothing here is wired.
 
 ## The two modes

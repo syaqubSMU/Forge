@@ -2,7 +2,7 @@
 
 **Direction:** Modern intelligence. Institutional confidence.
 **Status:** Standard v2, 6 December 2026. It replaces the loop-era spec (git history keeps that version). It changes only when the owner decides something, and each decision is logged by D-number.
-**Basis:** the trust study (`docs/research/TRUST-STUDY.md`) and owner decisions D-8 to D-22. Tokens are the ones in `public/signal/app.css :root`. If a value here and in the CSS ever differ, fix the code to match this file.
+**Basis:** the trust study (`docs/research/TRUST-STUDY.md`) and owner decisions D-8 to D-23. Tokens are the ones in `public/signal/app.css :root`. If a value here and in the CSS ever differ, fix the code to match this file.
 
 Each rule uses one of four words:
 - **must:** a hard requirement;
@@ -43,7 +43,7 @@ The signature idea is **the funnel**: the recorded run's real narrowing, 787 →
 - **Footer logos:**
   - brand block: 140 px wide;
   - sign-off: at most 200 px wide (D-19).
-- **Tagline** (full footer only): "Research intelligence. Connecting opportunities. Grounded in evidence." Sora 400, 24–28 px (D-19). Never edited.
+- **Tagline** (full footer only): "Research intelligence. Connecting opportunities. Grounded in evidence." Sora 400, 26 px (22 px on phones), inside D-19's 24–28 px range. Never edited.
 - **Imagery (owner request, b17985a):** illustrations only, no photos. The four unDraw illustrations on About are recoloured to tokens, with monochrome people and a visible credit line. Never use padlocks, shields or other security imagery, never show people as customers, and never imply partners. Home and the work surfaces carry no imagery.
 
 ## 3. Colour
@@ -86,7 +86,7 @@ Fonts are Sora (titles) and Inter (everything else), as self-hosted variable wof
 | Question | `clamp(32px, 2.8vw, 42px)` | 30 | Sora 400 | 1.12 | −0.02em | Guided-form step question |
 | Section | 28 | 22 | Sora 400 | 1.2 | −0.015em | Home section headings |
 | Sub-head | 24 | 21 | Sora 500 | 1.25 | −0.015em | h2 inside pages |
-| Panel title | 22 | 20 | Sora 500 | 1.25 | −0.01em | Detail panel title |
+| Panel title | 20 | 20 | Sora 500 | 1.25 | −0.01em | Detail panel title |
 | Tagline | 26 | 22 | Sora 400 | 1.2 | −0.01em | Footer sign-off only |
 | Label head | 16 | 16 | Inter 600 | 1.35 | 0 | h3, group labels |
 | Body | 16 | 16 | Inter 400 | 1.6 | 0 | Prose |
@@ -105,7 +105,7 @@ Fonts are Sora (titles) and Inter (everything else), as self-hosted variable wof
 
 - **Spacing tokens:** `--s1`–`--s12` = 4, 8, 12, 16, 20, 24, 32, 40, 48, 64, 80, 96 px. Use a token wherever one fits.
 - **Container:** max 1200 px for content and 1440 px for work surfaces (Results, Deadlines), with 24 px gutters (16 px under 620 px).
-- **Breakpoints:** 620, 760, 1024 and 1280 px. Check layouts at 320, 390, 768, 1024, 1280, 1440 and 1920.
+- **Breakpoints:** six: 520, 620, 760, 960, 1024 and 1280 px. Check layouts at 320, 390, 768, 1024, 1280, 1440 and 1920.
 - **Sections:**
   - Home sections are separated by 64–96 px.
   - Work surfaces use 24–40 px between blocks.
@@ -151,7 +151,7 @@ Every interactive component must define all of these states: **default, hover, f
 | Step indicator | An `ol` with done, current (`aria-current="step"`) and upcoming states. Never a percentage. |
 | Action bar | Sticky at the foot of the form column, with a 1 px top rule. Back on the left, the primary on the right, and a polite live message between them. |
 | Table | 1 px ink top rule, `--line` rows, a sortable column header that shows its direction. The first column is the title with sponsor · ID under it. An empty value reads "Not stated". |
-| Detail panel | Opens on click (iteration 7, owner choice). Rule-separated, sticky at viewport height so evidence is never clipped (T-9). Order: title, sponsor and ID, official link, fit and eligibility, why it matches, evidence, how the fit was calculated, deadlines, next step. |
+| Detail panel | Opens on click (iteration 7, owner choice). Rule-separated, sticky at viewport height (T-9, partly met: a long "Why it matches" still pushes the first quote below the panel's edge, so the panel scrolls). Order: title, sponsor and ID, official link, fit and eligibility, why it matches, evidence, how the fit was calculated, deadlines, next step. |
 | Toolbar | Search, then Filter (a disclosure showing "(N on)"), then the count (`aria-live`), then sort. |
 | Notice | One line with an icon and a word: info or warning (circle-help), error (circle-alert). Use a tinted box only for an error that blocks the task. |
 | Disclosure | A native `details`/`summary`. The summary states what is inside and its count. |
@@ -268,12 +268,12 @@ Durations are 100, 160 and 220 ms. Motion only answers a user action; the search
 
 ## 14. Hard constraints
 
-- No changes to `backend/**`, `config.js`, `recorded-run.js` (sha256 `0b8cac43…`), the API, deployment config or `.github/**`.
+- No changes to `backend/**` code, `config.js`, `recorded-run.js` (sha256 `0b8cac43…`), the API, deployment config or `.github/**` (comments in `deploy.yml` excepted).
 - No element-ID or API contract changes without owner approval.
 - No inline `style` or `script`; no external origins (CSP).
 - No real email, no paid or live AI searches, no secrets or private data.
 - Never show a fit percentage. Never invent a deadline, eligibility rule, amount, quote, source or count.
-- Git: work on local branches only. Push only to `signal-redesign/design-loop` with the noreply author (D-17). Never push to `main` or `redesign`.
+- Git: work on local branches; the project overview pushes, with the noreply author (D-17). **D-23 (6 Dec 2026) overrides the old "never `main`" rule here and in `DESIGN-LOOP.md` §22:** the redesign was merged into `main` (PR #14), which is now the release line for the pages. Merging into `main` still needs the owner's approval.
 
 ## 15. Do and don't
 
@@ -303,6 +303,8 @@ Durations are 100, 160 and 220 ms. Motion only answers a user action; the search
 
 ## Decision index
 
+Commit IDs in this file are the local `design/loop` hashes; their copies on GitHub's `main` have other IDs, mapped in `docs/redesign/FINAL-REPORT.md`.
+
 | ID | Decision |
 |---|---|
 | D-8 | The redesign is done in its own copy of the repository |
@@ -316,8 +318,10 @@ Durations are 100, 160 and 220 ms. Motion only answers a user action; the search
 | D-16 | Career stage defaults to "Not stated" |
 | D-17 | Push only to `signal-redesign/design-loop`, with the noreply author |
 | D-18 | The funnel figures share one size |
-| D-19 | Calm, institutional scale: Display ≤ 64 px, Figure ≤ 56 px, footer logo ≤ 200 px, tagline 24–28 px |
+| D-19 | Calm, institutional scale: Display ≤ 64 px, Figure ≤ 56 px, footer logo ≤ 200 px, tagline 24–28 px (set at 26) |
 | D-20 | Source stamp instead of the "Live" dot chip |
 | D-21 | No published contact; authority and course-route sentence instead |
 | D-22 | No © on the left utility-strip line |
 | About page | Nav "Methodology" becomes "About"; documentation links to the public repository; unDraw illustrations; Lucide-only icons (owner request, b17985a) |
+| 1,376 vs 787 | The Results provenance line explains the stored copy (posted and forecasted) against what a search reads (posted only) (owner decision, eae6663) |
+| D-23 | The redesign is merged into `main` (PR #14, merge 861bb40, 6 Dec 2026) and is live at `/` and `/latest/`. Overrides §14's "never `main`" rule and `DESIGN-LOOP.md` §22 |

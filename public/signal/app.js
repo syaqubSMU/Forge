@@ -1318,7 +1318,10 @@
     var when = s.retrieved_at ? (RMODE ? recStamp(s.retrieved_at) : new Date(s.retrieved_at).toLocaleString("en-US", { dateStyle: "medium", timeStyle: "short" })) : null;
     n.textContent = "Source: " + s.system + " public API. " +
       (s.mode === "stored copy"
-        ? "Read from a stored copy retrieved " + when + (s.records ? " (" + s.records.toLocaleString("en-US") + " records)" : "") + ". Confirm every date on the sponsor page."
+        ? "Read from a stored copy retrieved " + when + (s.records ? " (" + s.records.toLocaleString("en-US") + " records)" : "") + ". " +
+          /* store.ingest keeps posted and forecasted records; a search lists only posted ones (pipeline statuses) */
+          (function () { var k = (M.counters || {}).opportunities_listed; return s.records && k != null && k < s.records ? "The copy holds posted and forecasted announcements; a search reads only the posted ones, " + k.toLocaleString("en-US") + " of them here. " : ""; })() +
+          "Confirm every date on the sponsor page."
         : "Read live from Grants.gov for this search" + (function () { var t = s.retrieved_at || M.screened_at || M.retrieved_at; return t ? " on " + new Date(t).toLocaleString("en-US", { dateStyle: "medium", timeStyle: "short" }) : ""; })() + ".") +
       (RMODE ? " " + asOfLine() : "");
   }

@@ -624,6 +624,20 @@ Iteration 1 (foundation):
 |---|---|---|
 | **Weighted** | **79.9** | **80.5** (components 8, trust 8.5; not re-reviewed). Gates fail: brand 7.5 |
 
+## 1,376 against 787: provenance gap explained (owner decision, 2026-12-06)
+
+**Decision:** explain on Results, in one sentence, why the provenance line says 1,376 records while the funnel says 787 announcements read (final report §17 item 4). Reason given: figures that disagree across pages without explanation cost trust (marketing-sites audit §7).
+
+**What each number counts (traced, not assumed):**
+- **1,376** is `source.records` in the run: `store.provenance()` returns `status()["opportunities"]`, the count of every row in the stored copy. `store.ingest()` lists statuses `("posted", "forecasted")` by default (also the default of `scripts/ingest.py`).
+- **787** is `counters.opportunities_listed`: `pipeline.run_match()` lists `settings.opportunity_statuses or ("posted",)` from the same copy (`store.stored_lister` filters rows by status).
+- The owner's technical documentation already says so: "Ingest stores both posted and forecasted records, but a search reads only the posted ones" (`technical.html` step 0).
+- **Not stated, on purpose:** the 589 difference is not called "forecasted". The same documentation says records that disappear from Grants.gov stay in the copy, so the run data does not prove what every one of the 589 is.
+
+**Change (`app.js` `provenance()`, stored-copy branch only):** after "(1,376 records)." the line adds "The copy holds posted and forecasted announcements; a search reads only the posted ones, 787 of them here." Both figures come from the run data. The sentence appears only when both are present and the listed count is smaller, so a live pull or a copy with no difference reads as before. It also shows on Deadlines, which uses the same line.
+
+**Verified:** `screenshots/loop/provenance-gap/` (Results recorded, fixture-live and detail; Deadlines recorded and fixture-live, at 1440 / 768 / 390 / 320; 1440, 768 and 390 committed): axe 0 on 5 states; no overflow; pytest 304/5, sha unchanged, guard diff empty, CSP clean, wording counts unchanged. Final report §17 item 4 marked decided.
+
 ---
 
 ## Score history

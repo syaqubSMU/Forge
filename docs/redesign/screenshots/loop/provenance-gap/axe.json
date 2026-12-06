@@ -1,0 +1,22 @@
+[
+ {
+  "id": "results-recorded",
+  "violations": []
+ },
+ {
+  "id": "results-detail",
+  "violations": []
+ },
+ {
+  "id": "results-fixture-live",
+  "violations": []
+ },
+ {
+  "id": "calendar-recorded",
+  "violations": []
+ },
+ {
+  "id": "calendar-fixture-live",
+  "violations": []
+ }
+]

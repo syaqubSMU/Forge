@@ -191,7 +191,7 @@ The replay harness runs at http://127.0.0.1:8773/ on this machine only. It is th
 1. **Q6, logo and brand direction** (still open). This is the main lever for brand distinctiveness, and the loop never decides it.
 2. **Scope line on phones (R8-3).** `DESIGN.md` §8a hides "Federal opportunities from Grants.gov…" on Find funding below 1024 px, while §0.2 asks for scope wherever a search starts. Which rule wins?
 3. **Text after the required alert wording.** The dummy-mode note that follows "Alert recorded. No email was sent." may be engine text. Should it stay as it is?
-4. **1,376 against 787.** The Results provenance line says the stored copy holds 1,376 records, while Home says 787 announcements were read. Should one sentence explain the difference (for example, the records not yet open or already closed)? The wording has to come from the run data, which you can confirm.
+4. **1,376 against 787: decided and done (2026-12-06).** The Results provenance line now says the stored copy holds posted and forecasted announcements and a search reads only the posted ones (787 here), traced to `store.ingest` and the pipeline's status filter. See `DESIGN-REVIEW.md`.
 5. **503 budget (R8-4).** Should "Find funding" become secondary after a budget error and the recorded example become primary? That changes behaviour in an error state.
 6. **"Update before grading."** This is your note on For reviewers (pilot spend). It is left for you to update or remove.
 7. **Corrections route.** By your decision (D-21) no contact is published. Reviewers reach you through the course. Revisit this if the pilot opens to outside users.

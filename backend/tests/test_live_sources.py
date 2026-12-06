@@ -48,6 +48,7 @@ def test_one_search_reads_all_three_sources_and_labels_where_each_came_from():
     assert by["funder list"]["funder_type"] == "foundation" and by["web search"]["funder_type"] == "state"
     assert by["web search"]["sponsor"] == "Texas state agency (www.twdb.texas.gov)" and by["web search"]["close_date"] is None
     assert info["texas_search"] == "1 pages found" and info["mode"] == "live"
+    assert isinstance(info["texas_s"], float)                                  # each run says how long the Texas search took
 
 
 def test_the_texas_search_runs_while_grants_gov_is_read():
@@ -101,6 +102,7 @@ def test_the_texas_search_keeps_only_texas_government_addresses_and_counts_its_t
     hits, note = live.texas_search(adapter, {"lanes": ["transportation safety"]})
     assert [h["url"] for h in hits] == ["https://gov.texas.gov/grants", "https://www.txdot.gov/research.html"] and note == "2 pages found"
     assert sent["tools"][0]["allowed_domains"] == live.TEXAS_DOMAINS and "transportation safety" in sent["messages"][0]["content"]
+    assert sent["tools"][0]["type"] == "web_search_20250305"                  # basic search: only the addresses are used, no filtering sandbox
     assert recorded == [{"input_tokens": 900, "output_tokens": 40}]          # its tokens count toward the search's cost
 
 

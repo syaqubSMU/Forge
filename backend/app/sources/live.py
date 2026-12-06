@@ -7,6 +7,7 @@
 Every page is read by this server, and the model quotes only that text, so the validator checks quotes from all
 three sources the same way. A page that cannot be read is a recorded failure, never a silent gap.
 """
+import time
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date
 from urllib.parse import urlparse
@@ -33,7 +34,9 @@ def texas_search(adapter, profile) -> tuple:
     try:
         r = client.messages.create(
             model=adapter.model, max_tokens=4000, output_config={"effort": "low"},
-            tools=[{"type": "web_search_20260209", "name": "web_search", "max_uses": TEXAS_SEARCHES,
+            # ponytail: the basic search. The 20260209 version has Claude write and run filtering code first, which
+            # costs time and tokens for text this module never reads: only the result addresses are used.
+            tools=[{"type": "web_search_20250305", "name": "web_search", "max_uses": TEXAS_SEARCHES,
                     "allowed_domains": TEXAS_DOMAINS}],
             messages=[{"role": "user", "content": prompt}])
     except Exception as e:                           # never let the extra source break the search; the type only, never a key
@@ -82,9 +85,12 @@ def sources(profile, adapter, funders=None, search=texas_search, fetch=fl.fetch_
             return None, {"source_record_id": e["url"], "error": str(x)[:200]}
 
     def texas_job(timeout):
+        t = time.time()
         hits, info["texas_search"] = search(adapter, profile)
         with ThreadPoolExecutor(max_workers=max(1, len(hits))) as pool:
-            return list(pool.map(lambda h: read(_texas_entry(h), "web search", timeout), hits))
+            done = list(pool.map(lambda h: read(_texas_entry(h), "web search", timeout), hits))
+        info["texas_s"] = round(time.time() - t, 1)  # the search and its page reads, so a slow run says where the time went
+        return done
 
     def lister(statuses=("posted",), timeout=30.0, cache_ttl_minutes=15, **_):
         bg = ThreadPoolExecutor(max_workers=1)

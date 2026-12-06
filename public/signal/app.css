@@ -105,6 +105,7 @@ main{display:block;flex:1 0 auto;padding:var(--s7) 0 var(--s10)}
 .rec-strip dl{display:grid;grid-template-columns:max-content 1fr;gap:2px var(--s4);margin-top:var(--s2)}
 .rec-strip dt{color:var(--text-2)} .rec-strip dd{margin:0;color:var(--text);overflow-wrap:anywhere}
 .rec-strip .leave{margin-left:auto}
+@media(max-width:1279px){.rec-strip .wrap > p{flex-basis:100%}}
 
 /* run navigation: the three views of one search ------------------------------ */
 .runnav{border-bottom:1px solid var(--line);margin-bottom:var(--s6)}
@@ -241,6 +242,7 @@ details.disclosure > .body{padding:var(--s1) 0 var(--s4) var(--s6)}
 /* lists and key-value ------------------------------------------------------- */
 .rule-list{list-style:none;padding:0;margin:0;display:grid;gap:var(--s2)}
 .rule-list li{padding-left:16px;position:relative}
+details.calc .rule-list{font-size:14px}
 .rule-list li::before{content:"";position:absolute;left:2px;top:.7em;width:5px;height:5px;border-radius:50%;background:var(--line-2)}
 .kv{display:grid;grid-template-columns:minmax(120px,max-content) 1fr;gap:6px var(--s5);font-size:14px}
 .kv dt{color:var(--text-2)} .kv dd{margin:0;color:var(--ink)}
@@ -255,7 +257,6 @@ details.disclosure > .body{padding:var(--s1) 0 var(--s4) var(--s6)}
 .fit .meter i{display:block;background:var(--line-2);border-radius:1px}
 .fit .meter i:nth-child(1){height:5px} .fit .meter i:nth-child(2){height:8px} .fit .meter i:nth-child(3){height:12px}
 .fit.high .meter i,.fit.medium .meter i:nth-child(-n+2),.fit.low .meter i:nth-child(1){background:var(--brand)}
-.fit .tier{font-weight:400;color:var(--text-2)}
 .fit.excluded{color:var(--text-2)}
 /* eligibility: kept apart from fit; uncertainty is amber, not red */
 .elig{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:500;white-space:nowrap;color:var(--ink)}
@@ -494,7 +495,8 @@ td .days{display:block;font-size:13px;color:var(--text-2);font-weight:400}
 .decide{margin-bottom:var(--s5)}
 .decide ul{list-style:none;padding:0;margin:var(--s2) 0 0;display:grid;gap:4px}
 table.agenda td.title{min-width:240px;font-weight:500;color:var(--ink)}
-@media(min-width:1024px){table.agenda td[data-label="Next action"]{min-width:200px}}
+@media(min-width:1024px){table.agenda td[data-label="Next action"]{min-width:150px}}
+@media(min-width:1280px){table.agenda td[data-label="Next action"]{min-width:200px}}
 table.agenda td.title .row-sub{font-weight:400}
 table.agenda td.title a{color:var(--ink);text-decoration-color:var(--line-3)}
 table.agenda td.title a:hover,table.agenda td.title a:focus-visible{color:var(--brand);text-decoration-color:currentColor}
@@ -552,6 +554,7 @@ textarea.draft{min-height:440px;font:400 14px/1.65 var(--f-body)}
 .health::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--line-2)}
 .health.ok::before{background:var(--success)} .health.down::before{background:var(--error)}
 code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.88em;background:var(--sunk);border-radius:var(--r-1);padding:1px 5px;color:var(--ink)}
+pre code{background:none;padding:0;border-radius:0;font-size:inherit}
 .state-real{color:var(--success);font-weight:500;white-space:nowrap}
 .state-planned{color:var(--text-2);white-space:nowrap}
 

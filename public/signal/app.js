@@ -72,11 +72,10 @@
 
   /* ---------------------------------------------------------------- status vocabulary
      Fit and eligibility always carry words; the meter and the symbols are shapes, so colour is never the only signal. */
-  function fitLabel(r, withTier) {
+  /* the fit word only; the rubric tier is shown and explained in "How this fit was calculated" (owner decision B-19) */
+  function fitLabel(r) {
     if (!r.fit) return el("span", { class: "fit excluded" }, ["Excluded"]);
-    var n = el("span", { class: "fit " + r.fit.toLowerCase() }, [el("span", { class: "meter", "aria-hidden": "true" }, [el("i"), el("i"), el("i")]), r.fit]);
-    if (withTier && r.tier) n.appendChild(el("span", { class: "tier" }, [r.tier]));
-    return n;
+    return el("span", { class: "fit " + r.fit.toLowerCase() }, [el("span", { class: "meter", "aria-hidden": "true" }, [el("i"), el("i"), el("i")]), r.fit]);
   }
   function eligLabel(e) {
     var c = e === "Eligible" ? "yes" : e === "Not eligible" ? "no" : "check";
@@ -124,6 +123,7 @@
     var body = el("div", { class: "body" });
     body.appendChild(el("p", { class: "hint" }, ["The model reported these factor values with quotes. The rating is calculated from the published rubric, not chosen by the model."]));
     var kv = el("dl", { class: "kv" });
+    if (r.tier) { kv.appendChild(el("dt", {}, ["Rubric tier"])); kv.appendChild(el("dd", {}, [r.tier + (r.fit ? ", shown as " + r.fit : "")])); }
     Object.keys(h.factors || {}).forEach(function (k) {
       kv.appendChild(el("dt", {}, [factorLabel(k)]));
       kv.appendChild(el("dd", {}, [String(h.factors[k])]));
@@ -617,7 +617,7 @@
     fig.appendChild(el("figcaption", { class: "label" }, [el("span", {}, ["Recorded example, " + (dateLong((R.recorded_at || "").slice(0, 10)) || "earlier run")]), el("span", {}, ["Fictional researcher"])]));
     fig.appendChild(el("div", { class: "spec-row" }, [
       el("div", { class: "spec-opp" }, [el("p", { class: "opp" }, [r.title]), el("p", { class: "opp-meta" }, [r.sponsor + ", " + r.number])]),
-      el("div", { class: "spec-cell" }, [el("span", { class: "k" }, ["Fit"]), fitLabel(r, true)]),
+      el("div", { class: "spec-cell" }, [el("span", { class: "k" }, ["Fit"]), fitLabel(r)]),
       el("div", { class: "spec-cell" }, [el("span", { class: "k" }, ["Eligibility"]), eligLabel(r.eligibility)]),
       el("div", { class: "spec-cell" }, [el("span", { class: "k" }, ["Sponsor deadline"]), el("span", { class: "tnum" }, [r.close_date ? dateLong(r.close_date) : "Not specified"])])]));
     var link = el("a", { href: "results.html" }, ["See all results from this search"]);
@@ -736,7 +736,7 @@
     var ids = el("p", { class: "ids" }, [el("span", {}, [r.sponsor]), el("span", { class: "tnum" }, [r.number]),
       url ? el("a", { href: url, rel: "noopener noreferrer", target: "_blank" }, ["Official announcement", el("span", { class: "sr" }, [" (opens in a new tab)"])]) : null]);
     body.appendChild(el("header", {}, [el("h2", { id: "detail-title", tabindex: "-1" }, [r.title]), ids,
-      el("div", { class: "verdict" }, [el("span", {}, [el("span", { class: "sr" }, ["Fit: "]), fitLabel(r, true)]), el("span", {}, [el("span", { class: "sr" }, ["Eligibility: "]), eligLabel(r.eligibility)])])]));
+      el("div", { class: "verdict" }, [el("span", {}, [el("span", { class: "sr" }, ["Fit: "]), fitLabel(r)]), el("span", {}, [el("span", { class: "sr" }, ["Eligibility: "]), eligLabel(r.eligibility)])])]));
 
     var why = el("section", { "aria-labelledby": "why-h" }, [el("h3", { id: "why-h" }, ["Why it matches"]), el("p", {}, [r.rationale || "No explanation was returned."])]);
     body.appendChild(why);
@@ -800,10 +800,11 @@
       ctxItem("Sources", "federal (Grants.gov)");
 
       var c = M.counters || {};
+      /* the counters below already say how many were checked and rated; the lead only adds what they do not */
       $("count").textContent = all.length
-        ? (RMODE ? "Recorded example: " : "") + plural(all.length, "opportunity", "opportunities") + " rated from " + c.judged + " checked." +
-          (M.hidden_by_filter ? " " + M.hidden_by_filter + " more rated below your setting are hidden." : "")
+        ? (M.hidden_by_filter ? M.hidden_by_filter + " more rated below your setting are hidden." : "")
         : (c.judged === 0 ? "Nothing was checked in this search." : "Nothing was rated at or above your setting in this search.");
+      $("count").hidden = !$("count").textContent;
       var stats = $("counters");
       var excludedN = RMODE ? (M.excluded || []).length : M.excluded_count;
       /* one funnel line: the four narrowing steps, then the side counts */

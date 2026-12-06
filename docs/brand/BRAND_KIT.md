@@ -188,7 +188,7 @@ Add new icons from the same family and at the same stroke weight. No icon font a
 
 | Indicator | Shape | Words | Notes |
 |---|---|---|---|
-| **Fit** | three-bar meter (3 / 2 / 1 bars filled), Trust Blue | High · Medium · Low, plus the rubric tier in grey (Direct, Very strong, Strong, Conditional); Excluded has no meter | Never a percentage, score or chance of winning |
+| **Fit** | three-bar meter (3 / 2 / 1 bars filled), Trust Blue | High · Medium · Low; the rubric tier (Direct, Very strong, Strong, Conditional) appears only in "How this fit was calculated" (owner decision, December 2026); Excluded has no meter | Never a percentage, score or chance of winning |
 | **Eligibility** | 16 px circle with a glyph: ✓ green, ? amber, × red | Eligible · **Needs verification** · Not eligible | Kept separate from fit. When the announcement is silent the value is Needs verification, never a guess |
 | **Status** | plain text; flags as outlined tags | Posted, Forecasted, Rolling, Watch, Not stated | No colour of its own |
 | **Deadlines** | filled dot = sponsor deadline; outlined diamond = internal deadline | date, plus "n days left" or "Passed" | Internal deadline = sponsor deadline − lead time, computed in code |

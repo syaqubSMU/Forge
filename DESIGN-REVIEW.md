@@ -94,16 +94,16 @@ Severity: P0 = functional, accessibility or trust blocker; P1 = significant usab
 | B-16 | Results | Counters line breaks with an arrow at a line start and a dangling divider at 768–900 | P2 | `768/results-recorded` | Grid form up to 1023 | Verified | `iteration-01/768/results-recorded`: counters in an even grid, no orphan arrow |
 | B-17 | Results (no run) | No h1; the empty state starts with an h2 | P2 | `1440/results-no-run` | Empty-state title becomes the page h1 | No change needed | Verified: The page already has a visually hidden h1 (`app.js` noRun); the visible title is its h2. axe 0 |
 | B-18 | Methodology, Admin | Wide data tables scroll horizontally at 320/390 with no cue | P3 | `clip.js` (about 341>288 @320, admin 522>358 @390) | Edge shadow cue on scrollable tables (CSS only) | Identified | |
-| B-19 | Results detail | "Medium Strong": fit word next to rubric tier can read as contradictory | P2 | `1440/results-detail` | Needs owner approval (fit wording); see recommendations | Blocked | |
+| B-19 | Results detail | "Medium Strong": fit word next to rubric tier can read as contradictory | P2 | `1440/results-detail` | Owner decided "Tier only in calculation": the fit word and bars everywhere; the rubric tier only inside "How this fit was calculated" | Verified | Owner decision applied: `fitLabel` shows the word only; "Rubric tier: Strong, shown as Medium" is the first row of the calculation (`iteration-03/1440/results-detail`, home specimen at 1440/390) |
 | B-20 | Results 390 | "Edit search" sits above the subnav tabs | P3 | `flows/390/live-results` | Place it after the tabs | Verified | "Edit search" on its own row below the tabs (`iteration-02/flows/390/live-results`) |
-| B-21 | Recorded banner 768–900 | "Recording details" and "Leave the example" wrap onto odd lines | P3 | `768/results-recorded` | Let the banner wrap as two clean rows | Identified | |
+| B-21 | Recorded banner 768–900 | "Recording details" and "Leave the example" wrap onto odd lines | P3 | `768/results-recorded` | Let the banner wrap as two clean rows | Verified | At ≤1279 the sentence takes the first row; "Recording details" and "Leave the example" share the second (`iteration-03/900/results-recorded`, `390/results-recorded`) |
 | B-22 | Alert review | "Simulated sending" tag sits high against the h1 baseline | P3 | `1440/review-recorded` | Align to baseline | Verified | Tag raised to the cap height, no tracking (`iteration-02/1440/review-recorded`) |
 | I1-01 | Deadlines 1024–1279 | "Next action" column squeezed to six lines while titles get the width | P2 | `iteration-01/1024/calendar-recorded` | Minimum width on the next-action column | Verified | Next action min-width 200 px at ≥1024: three lines instead of six (scratch check at 1024; `iteration-02/1440/calendar-recorded`) |
-| T-01 | For reviewers | Contents list numbers entries twice and clips two-digit markers ("0. 10.", ".1. 11.") | P2 | `baseline/1440/technical` (top) | No list marker (entries carry numbers); Methodology index style | Identified | |
-| T-02 | For reviewers | ASCII data-flow diagram striped line by line (inline-code background inside `pre`) | P2 | `baseline/1440/technical` (top) | `pre code` without background | Identified | |
-| T-03 | For reviewers | Contents uses the native triangle, weight 700; h3 18 px; stacked-table labels 12 px in bordered cards at ≤600 | P2 | `technical.css` | Shared chevron, 600 weight, 16 px h3, 13 px labels, hairline rows | Identified | |
+| T-01 | For reviewers | Contents list numbers entries twice and clips two-digit markers ("0. 10.", ".1. 11.") | P2 | `baseline/1440/technical` (top) | No list marker (entries carry numbers); Methodology index style | Verified | Contents list has no second marker; entries in the Methodology index style with a hairline rail (`iteration-03/1440/technical`) |
+| T-02 | For reviewers | ASCII data-flow diagram striped line by line (inline-code background inside `pre`) | P2 | `baseline/1440/technical` (top) | `pre code` without background | Verified | `pre code` has no background; the diagram reads as one block (`iteration-03/1440/technical`) |
+| T-03 | For reviewers | Contents uses the native triangle, weight 700; h3 18 px; stacked-table labels 12 px in bordered cards at ≤600 | P2 | `technical.css` | Shared chevron, 600 weight, 16 px h3, 13 px labels, hairline rows | Verified | Shared chevron, weight 600, h3 16 px, stacked rows as hairlines with 13 px `--text-2` labels at ≤960 (`iteration-03/320/technical`) |
 
-| I2-01 | Results | The summary line "7 opportunities rated from 15 checked." repeats the counters directly below it | P3 | `iteration-02/1440/results-recorded` | Drop the sentence or fold it into the counters | Identified | |
+| I2-01 | Results | The summary line "7 opportunities rated from 15 checked." repeats the counters directly below it | P3 | `iteration-02/1440/results-recorded` | Drop the sentence or fold it into the counters | Verified | The lead is hidden unless it adds something (hidden results or an empty search); the counters carry the numbers (`iteration-03/1440/results-recorded`) |
 
 ### Next iteration priorities
 Iteration 1 (foundation):
@@ -225,6 +225,66 @@ Iteration 1 (foundation):
 
 ---
 
+## Iteration 3: Craft and cross-page consistency (2026-12-06)
+
+**Scope:** the For reviewers page brought into the shared system, the recorded banner, the Results lead line, the B-19 owner decision, small type consistency.
+**Starting score:** 77.8. **Ending score:** 79.9.
+**Perspectives:** visual designer, IT reviewer (For reviewers), faculty researcher (reading a rating), accessibility specialist.
+**Screenshots inspected:** `iteration-03/` at 1440, 1024, 900, 768, 390, 320 (1440/768/390 committed), flows at 1440/390, plus scratch checks (deleted after inspection).
+
+**Implemented:**
+- **For reviewers (T-01 to T-03)** in `technical.css`:
+  - contents list without a double marker, in the Methodology index style;
+  - the shared chevron;
+  - h3 16 px;
+  - stacked tables as hairline rows with 13 px labels;
+  - its breakpoint aligned to 960;
+  - `pre code` loses the inline-code background, so the diagram is one block;
+  - the "Prompt and rubric are public" note gets space before section 1.
+- **Recorded banner (B-21):** below 1280 the sentence takes the first row and the two actions share the second.
+- **Results lead (I2-01):** no longer repeats the counters. It appears only for hidden results or an empty search (`#count` kept, `hidden` when empty).
+- **B-19 (owner decision, "Tier only in calculation"):** the fit word and bars only, everywhere. "Rubric tier: Strong, shown as Medium" opens "How this fit was calculated", using the Methodology table's own terms. No rubric, API or ID change. `DESIGN.md` §6 and `BRAND_KIT.md` §6 updated.
+- The rule sentence inside the calculation is 14 px, like the rest of the block.
+
+**Regression found and fixed:**
+- Iteration 2's 200 px minimum on the Deadlines "Next action" column made the table 47 px too wide at 1024 (`clip.js`: 1023>976).
+- It was missed because iteration 2 did not run `clip.js`. The minimum is now 150 px at 1024–1279 and 200 px from 1280.
+- `clip.js` is now part of every iteration's checks.
+
+**Process note:** the first iteration 3 capture was stopped and deleted when B-19 arrived, so that no evidence predates the final state.
+
+**Tests:**
+- pytest 304 passed, 5 skipped.
+- recorded-run sha256 unchanged, guard diff empty, CSP clean, wording counts unchanged.
+- axe 0 (23 capture states + 32 flow states).
+- Overflow none at 7 widths.
+- `clip.js` clean except B-18 (Methodology/Admin data tables at 320/390).
+- `focus.js` 0 issues; keyboard path unchanged.
+- Flows 32 states, no errors; .xlsx and .ics 200.
+- No reading text below 13 px. The only smaller sizes are glyphs inside 16–18 px status icons whose word sits beside them.
+
+**Changes reverted:** none.
+
+**Remaining weaknesses:** B-18 scroll cue; Find funding is still one long technical form (next: the guided search brief); layout at 1440 leaves a wide gap between form and rail.
+
+| # | Dimension | It. 2 | It. 3 | Evidence |
+|---|---|---|---|---|
+| 1 | Visual craftsmanship | 7.5 | 8 | For reviewers clean; banner rows; nothing off-grid in the inspected states |
+| 2 | Brand distinctiveness | 8 | 8 | Unchanged |
+| 3 | Typography | 7.5 | 8 | One system across all 9 pages; no 12 px reading text |
+| 4 | Colour | 8 | 8 | Unchanged |
+| 5 | Layout and spacing | 7.5 | 7.5 | Find funding gap at 1440 remains |
+| 6 | Information architecture | 8 | 8 | Unchanged |
+| 7 | Task efficiency | 8 | 8 | Unchanged |
+| 8 | Component consistency | 7.5 | 8 | Disclosures, contents and stacked tables share one pattern |
+| 9 | Responsive | 7.5 | 7.5 | 1024 regression fixed; B-18 open |
+| 10 | Accessibility | 7.5 | 8 | 12 px labels gone; axe 0 everywhere tested |
+| 11 | Edge cases | 8.5 | 8.5 | Unchanged |
+| 12 | Trust | 8.5 | 9 | Fit reads as one word; the tier is shown where it is explained |
+| | **Weighted** | **77.8** | **79.9** | Gates: fail (below 90; layout and responsive 7.5) |
+
+---
+
 ## Score history
 
 | Iteration | Score | Lowest dimension | Gates |
@@ -232,7 +292,8 @@ Iteration 1 (foundation):
 | Baseline | 70.9 | Responsive 5 | fail |
 | Iteration 1 | 76.2 | Component consistency 7, Responsive 7 | fail |
 | Iteration 2 | 77.8 | Visual, type, layout, components, responsive, a11y 7.5 | fail |
+| Iteration 3 | 79.9 | Layout 7.5, Responsive 7.5 | fail |
 
 ## Recommendations requiring owner approval
-- **B-19.** The detail and Methodology show the fit word with the rubric tier beside it ("Medium Strong", "High Direct"). Consider a label such as "Medium (rubric tier: Strong)", or show the tier only in "How this fit was calculated". This changes fit wording, so it is not decided here.
+- **B-19: decided by the owner (2026-12-06): "Tier only in calculation."** The fit word and bars appear everywhere; the rubric tier appears only inside "How this fit was calculated". Presentation only: rubric, fit values, API fields and element IDs unchanged. `DESIGN.md` §6 and `BRAND_KIT.md` §6 updated.
 - **Logo direction (brand kit Q6)** is still open and is not touched by the loop.

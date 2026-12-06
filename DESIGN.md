@@ -94,7 +94,7 @@ Lucide-style inline SVG, 24 viewBox, 2 px stroke, `currentColor`, 16–18 px, `a
 
 | Indicator | Treatment |
 |---|---|
-| Fit | three-bar meter in Trust Blue + the word High / Medium / Low + rubric tier in grey. **Never a percentage.** |
+| Fit | three-bar meter in Trust Blue + the word High / Medium / Low. The rubric tier (Direct, Very strong, Strong, Conditional) appears only inside "How this fit was calculated", where it is explained (OD, B-19). **Never a percentage.** |
 | Eligibility | circle glyph ✓ / ? / × + Eligible / **Needs verification** / Not eligible. Separate from fit. |
 | Status | plain text; flags as outlined tags |
 | Deadlines | filled dot = sponsor; outlined diamond = internal (sponsor − lead time, computed in code) |

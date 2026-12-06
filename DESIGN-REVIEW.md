@@ -285,6 +285,54 @@ Iteration 1 (foundation):
 
 ---
 
+## Guided search: implementation (2026-12-06)
+
+**Scope:** the owner brief "Guided Funding Search Experience". Find funding becomes a four-step guided form (Search type, Research details, Search criteria, Review) with a split screen, a step list, a sticky Back / Continue bar and an honest processing state. Owner answers: coral stays evidence-only, Porcelain = `--canvas`, the draft is kept for this tab only, sequencing after iteration 3.
+**Starting score:** 79.9. **Ending score:** 81.7.
+**Screenshots:** `guided-before/` (the old form, 1440/1024/768/390) and `guided-after/` (12 states × 1440/1024/768/390/320, flows at 1440/390; 1440 and 390 committed).
+**Documentation:** `docs/redesign/GUIDED-SEARCH.md` (flow, field-to-API map, edge matrix, accessibility, files, limitations); `DESIGN.md` §7a.
+
+**Implemented:**
+- `match.html` rewritten as the guided shell; every field ID kept, so the request body, access-code flow, errors and duplicate-submit guard are the existing code.
+- Step controller in `app.js`: validation on Continue with the engine's own limits, focus to the question after each step, URL hash per step with browser Back, a deep link honoured only when earlier steps are complete, the draft in `sessionStorage["signal.draft"]`, review groups with Edit, a run hook that hides the steps while searching.
+- Career stage defaults to "Not stated" (sent literally, never inferred). Unsupported brief fields (institution, methods, minimum award, sources picker) are not shown.
+- Guided-shell CSS: tokens only, no coral, no new colours.
+- Capture and flow tools walk the steps; full-page shots lay the sticky bar out in flow.
+
+**Found and fixed during verification:**
+- Focus fell to the page body after a failed search (the button it came from hides while running). Now: the "Searching for funding" heading while running, the error message after.
+- At 390 the sticky bar partly covered the focused rules field and a review Edit button. `scroll-padding-bottom` on the page and `scroll-margin-bottom` on every focusable in a step fixed it.
+- Advanced criteria lost the space between its two fields; recorded-example mode showed "Your entries are kept in this browser tab"; the privacy rule stopped short of the column.
+
+**Tests:**
+- Request body per mode (intercepted): exact `input_type`, `input_text`, `profile`, `options`; nothing from other modes.
+- One real harness run per mode completed with one POST each despite a double click.
+- Edge script: 14 cases pass (see GUIDED-SEARCH.md §3).
+- Keyboard-only through all four steps at 1440 / 390 / 320: every stop visible and unobscured; failure lands on the message.
+- Flows: all engine messages verbatim (403 shows the access panel, 429, 503 ×4, network).
+- axe 0 on the 12 guided states; no overflow at 5 widths.
+- pytest 304 passed, 5 skipped; recorded-run sha unchanged; guard diff empty; CSP clean; wording counts unchanged (disclaimer 8).
+
+**Open for the passes:** the reason Find funding is disabled ("Enter an access code first.") sits far from the button; the header wraps to two rows at 390; the guidance column is empty below the lead on long steps.
+
+| # | Dimension | It. 3 | Guided | Evidence |
+|---|---|---|---|---|
+| 1 | Visual craftsmanship | 8 | 8 | Clean shell; small spacing faults fixed |
+| 2 | Brand distinctiveness | 8 | 8 | Unchanged |
+| 3 | Typography | 8 | 8 | Sora question, Inter controls |
+| 4 | Colour | 8 | 8 | Tokens only, coral untouched |
+| 5 | Layout and spacing | 7.5 | 8 | The 1440 form/rail gap is gone; 34/66 split |
+| 6 | Information architecture | 8 | 8.5 | One decision per step; review before search |
+| 7 | Task efficiency | 8 | 8.5 | Example fills in one click; defaults carry step 3 |
+| 8 | Component consistency | 8 | 8 | Option rows, hairline review |
+| 9 | Responsive | 7.5 | 7.5 | Guided form fine at 320–1440; B-18 still open |
+| 10 | Accessibility | 8 | 8 | Keyboard and focus verified; one focus loss fixed |
+| 11 | Edge cases | 8.5 | 9 | Draft, deep link, mode switch, every engine error |
+| 12 | Trust | 9 | 9 | Unsupported fields omitted; honest processing |
+| | **Weighted** | **79.9** | **81.7** | Gates: fail (below 90; responsive 7.5) |
+
+---
+
 ## Score history
 
 | Iteration | Score | Lowest dimension | Gates |
@@ -293,6 +341,7 @@ Iteration 1 (foundation):
 | Iteration 1 | 76.2 | Component consistency 7, Responsive 7 | fail |
 | Iteration 2 | 77.8 | Visual, type, layout, components, responsive, a11y 7.5 | fail |
 | Iteration 3 | 79.9 | Layout 7.5, Responsive 7.5 | fail |
+| Guided search | 81.7 | Responsive 7.5 | fail |
 
 ## Recommendations requiring owner approval
 - **B-19: decided by the owner (2026-12-06): "Tier only in calculation."** The fit word and bars appear everywhere; the rubric tier appears only inside "How this fit was calculated". Presentation only: rubric, fit values, API fields and element IDs unchanged. `DESIGN.md` §6 and `BRAND_KIT.md` §6 updated.

@@ -108,6 +108,26 @@ Lucide-style inline SVG, 24 viewBox, 2 px stroke, `currentColor`, 16–18 px, `a
 - Utility strip keeps both lines, including "© 2026–2030 Shazia Yaqub." (OD)
 - Logo files keep their names; the BK §1 mapping table is canonical (OD Q4). Logo SVGs are never altered. Logo direction (BK Q6, sketches A/B) is **open** and is not decided by the loop.
 
+## 7a. Guided form (Find funding)
+
+Find funding is a guided form: one decision per step, four steps (Search type, Research details, Search criteria, Review). It is the only guided surface; every other page keeps its working layout. (Owner brief "Guided Funding Search", December 2026)
+
+| Element | Rule |
+|---|---|
+| Shell | ≥1024 px: two columns, 34 / 66. Left guidance on `--canvas` with a 1px `--line` rule, sticky under the header; right form on `--surface`, content max 600 px centred. Under 1024 px: one column (count, question, guidance, form, bar); the step list and coverage note are hidden, the count "Step N of 4" stands in. |
+| Header | Logo, Methodology, "Leave search" (to Home). No status chip. The compact footer stays. |
+| Step list | Ordered list. Done: tinted circle with a check, the label a link-style button back to that step (screen readers hear ", completed"). Current: ink circle, `aria-current="step"`. Upcoming: outlined, plain text. Never a percentage. |
+| Question | Sora 400, `clamp(32px, 2.8vw, 42px)`, max 15ch, the focus target after every step change (`tabindex="-1"`). One or two lines of guidance in `--text-2` below. |
+| Option row | Full-width label: icon (24 px, `--text-2`), title Inter 500 17 px, one line of description, the native radio at the right. Border `--line-2`, radius `--r-2`. Hover: `--canvas`, `--border-control`. Selected: `--brand-tint`, `--brand` border, brand icon, filled radio. Focus ring on the row. A compact variant (no icon) for career stage and deadline window. No auto-advance. |
+| Action bar | Sticky at the bottom of the form column: white, 1px `--line` top rule. Back (secondary) left, absent on step 1; Continue right; on Review the primary reads "Find funding". The message between them is a polite live region ("2 fields need attention."). Inputs have `scroll-margin-bottom: 120px` so the bar never covers a focused field or its error. |
+| Validation | On Continue only, plus the existing blur check on required fields. Errors sit under the field with the error icon and the word, the first invalid field gets focus, the bar says how many. Limits are the engine's (4,000 characters; 40 lines × 300; 20 × 600); the abstract has a live counter. |
+| Advanced criteria | A disclosure on step 3. Its summary says "defaults in use" or "N changed from the defaults" (ink, 500), and the changed values appear on Review. |
+| Review | Hairline groups (ink top rule, `--line` between) with an Edit button each; then the access panel, the verbatim privacy notice and the run notes. |
+| Processing | While the search runs the steps, bar and step list hide (`data-run`); the question reads "Searching for funding", the guidance repeats what was searched, and the existing honest progress view (elapsed time, Stop waiting) shows. No stages, percentages or time remaining. |
+| Draft | The form as typed is kept in `sessionStorage["signal.draft"]` for this tab only (OD). Nothing in localStorage. |
+| URL | Each step sets `#type`, `#details`, `#criteria` or `#review`; browser Back and Forward move between steps; a deep link opens only a step whose earlier steps are complete. |
+| Colour | No coral (evidence only), no new colours. |
+
 ## 8. Voice and required wording (BK §8, PRD §4)
 
 Plain, specific and calm. Active verbs; buttons say what happens. Errors say what happened and what to do next, never apologise, never blame. Never claim a fit percentage, accuracy, speed, learning, or invented data; Grants.gov is the only searchable source today.

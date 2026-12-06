@@ -10,6 +10,8 @@ const phase = process.argv[2] || "after";
 const VPS = { "1920": [1920, 1080], "1440": [1440, 900], "1280": [1280, 800], "1024": [1024, 768], "768": [768, 1024], "390": [390, 844], "320": [320, 640], "900": [900, 1000], "600": [600, 900] };
 const want = (process.argv[3] || "1920,1440,1280,1024,768,390,320").split(",");
 const only = process.argv[4] ? process.argv[4].split(",") : null;
+// Full-page shots only: the guided form's sticky action bar is laid out in flow so it does not cover content mid-image.
+const FULLPAGE_CSS = ".gbar{position:static!important}";
 const OUT = path.resolve(__dirname, "..", "screenshots", phase);
 
 const sandbox = { window: {} }; vm.runInNewContext(fs.readFileSync(path.resolve(__dirname, "../../../public/signal/recorded-run.js"), "utf8"), sandbox);
@@ -24,15 +26,30 @@ M.results.filter((r) => r.fit).forEach((r) => (r.status === "Rolling" ? groups.R
 const FIX_CAL = { lead_days: 14, groups };
 
 // id -> { path, setup: "recorded" | "fixture" | "none", act: async (page) => {} , full?: bool }
+// Walk the guided form to a step: choose the mode, fill the example (researcher) or a short text, Continue.
+async function walk(p, mode, to) {
+  const order = ["type", "details", "criteria", "review"];
+  await p.check('input[name=mode][value="' + mode + '"]', { force: true }); await p.click("#g-next");
+  if (to === "details") return;
+  if (mode === "pi") await p.click("#example");
+  else await p.fill(mode === "project" ? "#abstract" : "#kw", mode === "project" ? "Low-cost sensors for early detection of crop disease in smallholder farms." : "Molecular biophysics, biological sensing, photochemistry");
+  for (let i = 1; i < order.indexOf(to); i++) await p.click("#g-next");
+  await p.waitForSelector('.gshell[data-step="' + to + '"]', { timeout: 5000 });
+}
 const SHOTS = {
   "home": { path: "/index.html" },
-  "match-researcher": { path: "/match.html" },
-  "match-project": { path: "/match.html", act: async (p) => { await p.locator('[data-panel="p-project"]').check({ force: true }); } },
-  "match-keywords": { path: "/match.html", act: async (p) => { await p.locator('[data-panel="p-keywords"]').check({ force: true }); } },
-  "match-advanced": { path: "/match.html", act: async (p) => { await p.locator("details.advanced summary, details.opts summary").first().click(); } },
-  "match-validation": { path: "/match.html", act: async (p) => { await p.waitForFunction(() => !document.getElementById("runbtn").disabled, null, { timeout: 8000 }).catch(() => {}); await p.evaluate(() => { document.getElementById("pi-name").value = ""; document.getElementById("lanes").value = ""; }); await p.click("#runbtn", { force: true }); } },
-  "match-processing": { path: "/match.html", setup: "slowrun", act: async (p) => { await p.waitForFunction(() => !document.getElementById("runbtn").disabled, null, { timeout: 8000 }).catch(() => {}); await p.click("#example").catch(() => {}); await p.click("#runbtn", { force: true }); await p.waitForTimeout(1500); } },
-  "match-error-502": { path: "/match.html", setup: "err502", act: async (p) => { await p.waitForFunction(() => !document.getElementById("runbtn").disabled, null, { timeout: 8000 }).catch(() => {}); await p.click("#example").catch(() => {}); await p.click("#runbtn", { force: true }); await p.waitForSelector("#runerror:not([hidden])", { timeout: 60000 }); } },
+  // Find funding is a guided form: states walk the steps the way a person does (choose, Continue, fill, Continue ...)
+  "match-type": { path: "/match.html" },
+  "match-type-error": { path: "/match.html", act: async (p) => { await p.click("#g-next"); } },
+  "match-researcher": { path: "/match.html", act: async (p) => { await walk(p, "pi", "details"); } },
+  "match-project": { path: "/match.html", act: async (p) => { await walk(p, "project", "details"); } },
+  "match-keywords": { path: "/match.html", act: async (p) => { await walk(p, "keywords", "details"); } },
+  "match-validation": { path: "/match.html", act: async (p) => { await walk(p, "pi", "details"); await p.click("#g-next"); } },
+  "match-criteria": { path: "/match.html", act: async (p) => { await walk(p, "pi", "criteria"); } },
+  "match-advanced": { path: "/match.html", act: async (p) => { await walk(p, "pi", "criteria"); await p.click("details.advanced summary"); } },
+  "match-review": { path: "/match.html", act: async (p) => { await walk(p, "pi", "review"); } },
+  "match-processing": { path: "/match.html", setup: "slowrun", act: async (p) => { await walk(p, "pi", "review"); await p.waitForFunction(() => !document.getElementById("runbtn").disabled, null, { timeout: 8000 }).catch(() => {}); await p.click("#runbtn"); await p.waitForTimeout(1500); } },
+  "match-error-502": { path: "/match.html", setup: "err502", act: async (p) => { await walk(p, "pi", "review"); await p.waitForFunction(() => !document.getElementById("runbtn").disabled, null, { timeout: 8000 }).catch(() => {}); await p.click("#runbtn"); await p.waitForSelector("#runerror:not([hidden])", { timeout: 60000 }); } },
   "match-recorded-input": { path: "/match.html", setup: "recorded" },
   "results-recorded": { path: "/results.html", setup: "recorded" },
   "results-detail": { path: "/results.html", setup: "recorded", act: async (p) => { const b = p.locator(".row-open").nth(1); if (await b.count()) await b.click(); } },
@@ -76,7 +93,7 @@ const SHOTS = {
         await page.waitForTimeout(500);
         const dir = path.join(OUT, vpName); fs.mkdirSync(dir, { recursive: true });
         const file = path.join(dir, id + ".png");
-        await page.evaluate(() => window.scrollTo(0, 0)); await page.screenshot({ path: file, fullPage: true, animations: "disabled" });
+        await page.evaluate(() => window.scrollTo(0, 0)); await page.screenshot({ path: file, fullPage: true, animations: "disabled", style: FULLPAGE_CSS });
         manifest.push({ id, viewport: vpName, status: r && r.status(), file: path.relative(OUT, file) });
         if (axeSrc && vpName === "1440") {
           await page.addScriptTag({ content: axeSrc });

@@ -10,6 +10,8 @@ const TOKEN = fs.readFileSync(process.env.HARNESS_TOKEN_FILE, "utf8").trim();   
 const phase = process.argv[2] || "flows";
 const VPS = { "1440": [1440, 900], "390": [390, 844] };
 const want = (process.argv[3] || "1440,390").split(",");
+// Full-page shots only: the guided form's sticky action bar is laid out in flow so it does not cover content mid-image.
+const FULLPAGE_CSS = ".gbar{position:static!important}";
 const OUT = path.resolve(__dirname, "..", "screenshots", phase, "flows");
 const SAFE = { require_access_code: false, rate_limit_per_hour: 500, daily_cap: 500, public_daily_cap: 500 };
 const RECIPIENT = "reviewer@example.org";                                         // reserved domain; email_mode stays "dummy"
@@ -21,8 +23,10 @@ async function settings(changes) {
 async function startRun(p) {
   await p.goto(BASE + "/match.html", { waitUntil: "networkidle" });
   await p.waitForFunction(() => !document.getElementById("runbtn").disabled, null, { timeout: 15000 }).catch(() => {});
-  await p.click("#example").catch(() => {});
-  await p.click("#runbtn", { force: true });
+  await p.check('input[name=mode][value="pi"]', { force: true }); await p.click("#g-next");   // guided form: type, details, criteria, review
+  await p.click("#example"); await p.click("#g-next"); await p.click("#g-next");
+  await p.waitForSelector('.gshell[data-step="review"]', { timeout: 5000 });
+  await p.click("#runbtn", { force: true });   // force: with an access code required the button is held disabled, and the panel is the state
 }
 const ERR = (opts) => async (p) => { await startRun(p); await p.waitForSelector("#runerror:not([hidden]), #access-code", { timeout: 60000 }); };
 
@@ -81,7 +85,7 @@ const FLOWS = {
         }
         row.message = await page.evaluate(() => { const e = document.querySelector("#runerror:not([hidden]), #sent:not([hidden]), #send-why:not([hidden])"); return e ? e.innerText.replace(/\s+/g, " ").slice(0, 400) : null; });
         const dir = path.join(OUT, vpName); fs.mkdirSync(dir, { recursive: true });
-        await page.evaluate(() => window.scrollTo(0, 0)); await page.screenshot({ path: path.join(dir, id + ".png"), fullPage: true, animations: "disabled" });
+        await page.evaluate(() => window.scrollTo(0, 0)); await page.screenshot({ path: path.join(dir, id + ".png"), fullPage: true, animations: "disabled", style: FULLPAGE_CSS });
         row.overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
         if (axeSrc && vpName === "1440") {
           await page.addScriptTag({ content: axeSrc });

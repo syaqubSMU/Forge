@@ -565,3 +565,111 @@ pre code{background:none;padding:0;border-radius:0;font-size:inherit}
 /* motion ------------------------------------------------------------------------ */
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 @media print{.site-header,.site-footer,.runnav,.toolbar,.rec-strip{display:none}body{background:#fff}}
+
+/* guided search (Find funding) -------------------------------------------------------
+   One decision per step. Guidance on the canvas at left (34%), the form on white at right, a sticky action bar.
+   Tokens only; coral is not used here (it means evidence). */
+.leave-search{margin-left:auto;flex:none;font-size:15px;font-weight:500;color:var(--ink);text-decoration:underline;text-decoration-color:var(--line-3);text-underline-offset:4px}
+.leave-search:hover{color:var(--brand);text-decoration-color:currentColor}
+.guided main.gshell{padding:0;position:relative;display:grid;grid-template-columns:minmax(0,34fr) minmax(0,66fr);background:var(--surface)}
+.gshell::before{content:"";position:absolute;top:0;bottom:0;left:0;right:66%;background:var(--canvas);border-right:1px solid var(--line)}
+.guide{position:sticky;top:var(--hdr);align-self:start;z-index:1;min-height:calc(100dvh - var(--hdr));padding:var(--s9) var(--s9) var(--s7) var(--s10);display:flex;flex-direction:column;gap:var(--s5)}
+.gcount{display:none;font-size:13px;color:var(--text-2)}
+.gsteps{list-style:none;padding:0;margin:0 0 var(--s5);display:grid;gap:var(--s1);font-size:14px}
+.gsteps li{display:flex;align-items:center;gap:var(--s3);min-height:32px;color:var(--text-2)}
+.gs-n{flex:none;display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;border:1px solid var(--line-2);font-size:13px;line-height:1;font-variant-numeric:tabular-nums;color:var(--text-2);background:var(--surface)}
+.gsteps .current .gs-n{background:var(--ink);border-color:var(--ink);color:#fff}
+.gsteps .current .gs-l{color:var(--ink);font-weight:600}
+.gsteps .done .gs-n{border-color:var(--brand);background:var(--brand-tint)}
+.gsteps .done .gs-n::after{content:"";width:8px;height:4px;border-left:1.5px solid var(--brand);border-bottom:1.5px solid var(--brand);transform:translateY(-1px) rotate(-45deg)}
+.gsteps button.gs-l{background:none;border:0;padding:0;min-height:32px;font:inherit;color:var(--brand);text-decoration:underline;text-decoration-color:var(--line-3);text-underline-offset:3px;cursor:pointer}
+.gsteps button.gs-l:hover{text-decoration-color:currentColor}
+.gq{font:400 clamp(32px,2.8vw,42px)/1.12 var(--f-head);letter-spacing:-.025em;color:var(--ink);max-width:15ch}
+.gq:focus{outline:none}
+.gq:focus-visible{outline:2px solid var(--focus);outline-offset:4px}
+.glead{font-size:16px;line-height:1.55;color:var(--text-2);max-width:40ch}
+.gfoot{margin-top:auto;padding-top:var(--s5);border-top:1px solid var(--line);font-size:13px;color:var(--text-2);display:grid;gap:var(--s2);max-width:40ch}
+.gpanel{display:flex;flex-direction:column;min-height:calc(100dvh - var(--hdr));min-width:0}
+.gpanel > *:not(form),#runform > #runstatus,.gstep,.gbar-in{width:100%;max-width:calc(600px + 2 * var(--s9));margin-left:auto;margin-right:auto;padding-left:var(--s9);padding-right:var(--s9)}
+.gpanel > .status{margin-top:var(--s7);max-width:600px;padding:var(--s3) var(--s4)}
+.gpanel > div:not(.status){padding-top:var(--s9);padding-bottom:var(--s9)}
+#runform{flex:1 0 auto;display:flex;flex-direction:column}
+#runform > #runstatus{padding-top:var(--s8)}
+#runform > #runstatus:not(:has(> :not([hidden]):not(.sr))){display:none}
+.gstep{flex:1 0 auto;display:flex;flex-direction:column;gap:var(--s7);padding-top:var(--s9);padding-bottom:var(--s9)}
+#runstatus:not([hidden]) ~ .gstep{padding-top:var(--s6)}
+.gshell[data-step=type] #step-type{justify-content:center}
+.gstep .field,.gstep .input-panel{margin:0}
+.gstep .input-panel{display:grid;gap:var(--s7)}
+.gstep .field{gap:var(--s2)}
+.gstep legend.label{margin-bottom:var(--s2)}
+.gstep fieldset.field > .hint{margin-top:var(--s2)}
+.gstep input[type=text],.gstep select{min-height:46px}
+html:has(body.guided){scroll-padding-bottom:120px}   /* focus and errors stay clear of the sticky action bar */
+.gstep :is(input,textarea,select,button,a,summary){scroll-margin-bottom:120px}
+.gstep .example-row{margin:0}
+.fact{font-size:15px;color:var(--text);max-width:52ch}
+#adv-state.changed{color:var(--ink);font-weight:500}
+#abstract-count.over{color:var(--error);font-weight:500}
+.options{display:grid;gap:var(--s3)}
+.option{display:grid;grid-template-columns:24px minmax(0,1fr) 20px;align-items:center;gap:var(--s4);padding:var(--s5) var(--s5) var(--s5) var(--s6);border:1px solid var(--line-2);border-radius:var(--r-2);background:var(--surface);cursor:pointer;transition:background var(--t-fast),border-color var(--t-fast)}
+.option:hover{background:var(--canvas);border-color:var(--border-control)}
+.option:has(input:checked){background:var(--brand-tint);border-color:var(--brand)}
+.option:has(input:focus-visible){outline:2px solid var(--focus);outline-offset:2px}
+.option input{grid-column:3;grid-row:1;width:20px;height:20px;margin:0;accent-color:var(--brand);cursor:pointer}
+.option input:focus-visible{outline:none}
+.option .o-icon{grid-column:1;grid-row:1;width:24px;height:24px;color:var(--text-2)}
+.option:has(input:checked) .o-icon{color:var(--brand)}
+.option .o-text{grid-column:2;grid-row:1;display:grid;gap:2px}
+.o-t{font:500 17px/1.35 var(--f-body);color:var(--ink)}
+.o-d{font-size:14px;line-height:1.5;color:var(--text-2)}
+.options.compact{gap:var(--s2)}
+.options.compact .option{grid-template-columns:minmax(0,1fr) 20px;padding:var(--s3) var(--s4)}
+.options.compact .option .o-text{grid-column:1}
+.options.compact .option input{grid-column:2}
+.options.compact .o-t{font-size:15px}
+.options.compact .o-d{font-size:13px}
+.gbar{position:sticky;bottom:0;z-index:2;margin-top:auto;background:var(--surface);border-top:1px solid var(--line)}
+.gbar-in{display:flex;align-items:center;gap:var(--s4);padding-top:var(--s4);padding-bottom:var(--s4)}
+.gbar .btn{min-height:48px;padding:0 var(--s6);font-size:16px}
+.gbar-msg{flex:1;font-size:14px;color:var(--ink);font-weight:500}
+#g-back[hidden] + .gbar-msg{margin-left:0}
+.gshell[data-run] .gstep,.gshell[data-run] .gbar,.gshell[data-run] .gsteps,.gshell[data-run] .gcount{display:none!important}
+#review-list{display:grid}
+.rv{padding:var(--s4) 0 var(--s5);border-top:1px solid var(--line)}
+.rv:first-child{border-top-color:var(--ink)}
+.rv-h{display:flex;justify-content:space-between;align-items:center;gap:var(--s3);margin-bottom:var(--s2)}
+.rv-h h3{font:600 16px/1.35 var(--f-body)}
+.rv-dl{display:grid;grid-template-columns:minmax(120px,34%) minmax(0,1fr);gap:var(--s2) var(--s4);font-size:15px}
+.rv-dl dt{color:var(--text-2)}
+.rv-dl dd{margin:0;color:var(--ink);overflow-wrap:anywhere}
+.rv-list{margin:0;padding-left:18px}
+#step-review .privacy{max-width:none;padding-top:var(--s5);border-top:1px solid var(--line)}
+.gshell[data-run=recorded] .gfoot p:last-child{display:none}
+#step-review #access.card{padding:0}
+@media(max-width:1279px){.guide{padding:var(--s8) var(--s7) var(--s7) var(--s8)}.gpanel > *:not(form),#runform > #runstatus,.gstep,.gbar-in{padding-left:var(--s8);padding-right:var(--s8)}}
+@media(max-width:1023px){
+  .guided main.gshell{grid-template-columns:1fr}
+  .gshell::before{display:none}
+  .guide{position:static;min-height:0;padding:var(--s7) var(--s6) 0;gap:var(--s3);max-width:calc(600px + 2 * var(--s6));width:100%;margin:0 auto}
+  .gsteps,.gfoot{display:none}
+  .gcount{display:block}
+  .gq{font-size:30px;max-width:none}
+  .gpanel{min-height:0}
+  .gpanel > *:not(form),#runform > #runstatus,.gstep,.gbar-in{padding-left:var(--s6);padding-right:var(--s6);max-width:calc(600px + 2 * var(--s6))}
+  .gstep{padding-top:var(--s6);padding-bottom:var(--s8)}
+  #runform > #runstatus{padding-top:var(--s6)}
+  .gshell[data-step=type] #step-type{justify-content:flex-start}
+}
+@media(max-width:520px){
+  .guide{padding:var(--s6) var(--s5) 0}
+  .gq{font-size:26px}
+  .gpanel > *:not(form),#runform > #runstatus,.gstep,.gbar-in{padding-left:var(--s5);padding-right:var(--s5)}
+  .option{grid-template-columns:24px minmax(0,1fr) 20px;gap:var(--s3);padding:var(--s4)}
+  .gbar-in{gap:var(--s3)}
+  .gbar .btn{padding:0 var(--s5)}
+  .rv-dl{grid-template-columns:1fr;gap:0}
+  .rv-dl dd{margin-bottom:var(--s2)}
+}
+.gstep .advanced > .body{display:grid;gap:var(--s6);padding-top:var(--s3)}
+.gstep .advanced > summary #adv-state{margin-left:auto}

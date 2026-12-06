@@ -4,154 +4,165 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Find funding | FORGE SIGNAL</title>
-<meta name="description" content="Start a SIGNAL search from a researcher, a project description or keywords, and check current federal funding opportunities.">
+<meta name="description" content="Start a SIGNAL search from a researcher, a project description or research topics, and check current federal funding opportunities.">
 <link rel="icon" href="assets/forge-signal-icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="app.css">
 </head>
-<body data-page="match">
+<body data-page="match" class="guided">
 <a class="skip" href="#main">Skip to main content</a>
 <header class="site-header"><div class="wrap wide">
  <a class="brand" href="index.html"><img src="assets/forge-signal-logo.svg" alt="FORGE SIGNAL home" width="140" height="34"></a>
  <nav class="mainnav" aria-label="Main"><ul>
-  <li><a href="match.html" aria-current="page">Find funding</a></li>
-  <li data-run-link hidden><a href="results.html">Results</a></li>
+  <li data-run-link hidden><a href="results.html">Your results</a></li>
   <li><a href="about.html">Methodology</a></li>
  </ul></nav>
- <span class="status-chip" id="sys-status">Federal pilot</span>
+ <a class="leave-search" href="index.html">Leave search</a>
 </div></header>
-<main id="main">
-<div class="wrap wide">
-<div class="page-head pagehead">
- <h1>Find funding</h1>
- <p class="lead">Describe the research you want funding for. SIGNAL checks current announcements against what you enter here and nothing else.</p>
-</div>
-<p class="status wait mb2" id="wakenote" role="status" hidden>The service is waking up after a quiet period. The first response can take up to a minute; your entries are safe.</p>
+<main id="main" class="gshell" data-step="type">
+<h1 class="sr">Find funding</h1>
 
-<div class="search-layout">
-<div>
+<aside class="guide" aria-label="Search guide">
+ <p class="gcount" id="g-count">Step 1 of 4</p>
+ <ol class="gsteps" id="g-steps" aria-label="Search steps">
+  <li data-for="type"><span class="gs-n" aria-hidden="true">1</span><span class="gs-l">Search type</span></li>
+  <li data-for="details"><span class="gs-n" aria-hidden="true">2</span><span class="gs-l">Research details</span></li>
+  <li data-for="criteria"><span class="gs-n" aria-hidden="true">3</span><span class="gs-l">Search criteria</span></li>
+  <li data-for="review"><span class="gs-n" aria-hidden="true">4</span><span class="gs-l">Review</span></li>
+ </ol>
+ <h2 class="gq" id="g-q" tabindex="-1">What are you seeking funding for?</h2>
+ <p class="glead" id="g-lead">Choose a starting point for your funding search.</p>
+ <div class="gfoot">
+  <p>Federal opportunities from Grants.gov. State and foundation sources are not yet searchable.</p>
+  <p>Your entries are kept in this browser tab until you close it.</p>
+ </div>
+</aside>
+
+<div class="gpanel">
+<p class="status wait" id="wakenote" role="status" hidden>The service is waking up after a quiet period. The first response can take up to a minute; your entries are safe.</p>
 <form id="runform" novalidate>
-
- <fieldset class="form-section">
-  <legend>Start from</legend>
-  <div class="segmented">
-   <label><input type="radio" name="mode" value="pi" data-panel="p-pi" checked><span>Researcher</span></label>
-   <label><input type="radio" name="mode" value="project" data-panel="p-project"><span>Project</span></label>
-   <label><input type="radio" name="mode" value="keywords" data-panel="p-keywords"><span>Keywords</span></label>
+ <div id="runstatus">
+  <div class="status err" id="runerror" role="alert" tabindex="-1" hidden></div>
+  <div class="status wait" id="progress" hidden>
+   <h2>Searching</h2>
+   <p id="runtimer" aria-hidden="true"></p>
+   <p>Reading announcements in your deadline window, then checking the closest candidates against your entries. The server does not report each step, so there is no progress bar.</p>
+   <p id="runwake" hidden>The service may be waking up after a quiet period. This can add up to a minute.</p>
+   <p id="runstill" hidden></p>
+   <div class="btn-row"><button class="btn secondary s" type="button" id="stopwait">Stop waiting</button><button class="btn secondary s" type="button" id="runrecbtn" hidden>See the recorded example</button></div>
   </div>
+  <p class="sr" id="runsay" role="status"></p>
+  <div class="status ok" id="done" tabindex="-1" hidden>
+   <h2 id="donehead">Search finished</h2>
+   <p><span id="donecount" class="tnum">0</span> opportunities rated.<span id="donenote"></span></p>
+   <div class="btn-row"><a class="btn" href="results.html" aria-describedby="donehead">Review the results</a><button class="btn secondary" type="button" id="g-again">Edit this search</button></div>
+  </div>
+ </div>
 
+ <section class="gstep" id="step-type" data-step="type">
+  <fieldset>
+   <legend class="sr">Search type</legend>
+   <div class="options">
+    <label class="option"><input type="radio" name="mode" value="pi" data-panel="p-pi">
+     <svg class="o-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+     <span class="o-text"><span class="o-t">A researcher</span><span class="o-d">Opportunities that fit one investigator&rsquo;s established research areas, as you describe them.</span></span></label>
+    <label class="option"><input type="radio" name="mode" value="project" data-panel="p-project">
+     <svg class="o-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M16 13H8M16 17H8M10 9H8"/></svg>
+     <span class="o-text"><span class="o-t">A research project</span><span class="o-d">Funding for a specific proposal, read from its description or abstract.</span></span></label>
+    <label class="option"><input type="radio" name="mode" value="keywords" data-panel="p-keywords">
+     <svg class="o-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+     <span class="o-text"><span class="o-t">Research topics</span><span class="o-d">An exploratory search on topics or keywords, not tied to a person.</span></span></label>
+   </div>
+  </fieldset>
+ </section>
+
+ <section class="gstep" id="step-details" data-step="details" hidden>
   <div class="input-panel" id="p-pi">
-   <p class="mode-intro">Funding that fits one person&rsquo;s established research. SIGNAL will not infer new research areas from an announcement.</p>
-   <div class="example-row mt2" id="example-row" hidden><button type="button" class="btn secondary s" id="example">Fill in the example researcher</button>
+   <div class="example-row" id="example-row" hidden><button type="button" class="btn secondary s" id="example">Fill in the example researcher</button>
     <p class="hint" id="example-note" role="status"></p></div>
-   <div class="field w-m mt2"><label for="pi-name">Researcher name</label>
+   <div class="field"><label for="pi-name">Researcher name</label>
     <input type="text" id="pi-name" value="Dr. R. Alvarez (fictional)" autocomplete="off" aria-describedby="pi-name-hint">
-    <p class="hint" id="pi-name-hint">Used to label this search and the draft alert. Stored with the search in the run log.</p></div>
+    <p class="hint" id="pi-name-hint">Labels this search and the draft alert. SIGNAL does not look the name up. Stored with the search in the run log.</p></div>
    <div class="field"><label for="lanes">Established research areas</label>
     <textarea id="lanes" rows="5" placeholder="For example: Cancer early detection and biomarkers" aria-describedby="lanes-hint">Photochemistry and flavin chemistry
 Structural biology and protein dynamics
 Biological sensing and signal transduction
 Protein engineering and molecular tools</textarea>
     <p class="hint" id="lanes-hint">One area per line, in the researcher&rsquo;s own words. These are the only areas the search checks against.</p></div>
-   <div class="w-m">
-    <div class="field"><label for="stage">Career stage</label>
-     <select id="stage" aria-describedby="stage-hint"><option selected>Established investigator</option><option>Early career (within 7 years of the doctorate)</option><option>Not stated</option></select>
-     <p class="hint" id="stage-hint">Programs limited to another stage are excluded, with the quote that says so.</p></div>
-   </div>
+   <fieldset class="field" aria-describedby="stage-hint">
+    <legend class="label">Career stage</legend>
+    <div class="options compact">
+     <label class="option"><input type="radio" name="stage" value="Not stated" checked><span class="o-text"><span class="o-t">Not stated</span></span></label>
+     <label class="option"><input type="radio" name="stage" value="Established investigator"><span class="o-text"><span class="o-t">Established investigator</span></span></label>
+     <label class="option"><input type="radio" name="stage" value="Early career (within 7 years of the doctorate)"><span class="o-text"><span class="o-t">Early career</span><span class="o-d">Within 7 years of the doctorate</span></span></label>
+    </div>
+    <p class="hint" id="stage-hint">Programs limited to another stage are excluded, with the quote that says so. SIGNAL never guesses a stage.</p>
+   </fieldset>
    <div class="field"><label for="rules">Positioning rules <span class="opt">(optional)</span></label>
     <textarea id="rules" rows="3" aria-describedby="rules-hint">Cancer only where a real mechanism or collaborator bridge exists
 Defense only where sensing or biophysics is central</textarea>
-    <p class="hint" id="rules-hint">One rule per line. A rule that is not met caps the rating, and the result says which rule did it.</p></div>
+    <p class="hint" id="rules-hint">One rule per line, for example &ldquo;Clinical trials only where a named clinical collaborator is in place&rdquo;. A rule that is not met caps the rating, and the result says which rule did it.</p></div>
   </div>
 
   <div class="input-panel" id="p-project" hidden>
-   <p class="mode-intro">Funding for a specific project. SIGNAL reads the description as written; it does not pick out key terms or add research characteristics.</p>
-   <div class="field mt2"><label for="abstract">Project description</label>
-    <textarea id="abstract" rows="8" placeholder="Paste an abstract or a short summary of aims and methods." aria-describedby="abstract-hint"></textarea>
-    <p class="hint" id="abstract-hint">An abstract-length description works best. Very short descriptions give the model little to compare against.</p></div>
+   <div class="field"><label for="abstract">Project description</label>
+    <textarea id="abstract" rows="10" placeholder="Paste an abstract or a short summary of aims and methods." aria-describedby="abstract-hint abstract-count"></textarea>
+    <p class="hint" id="abstract-hint">An abstract-length description works best: the aims, the methods and the field. Very short descriptions give the model little to compare against.</p>
+    <p class="hint tnum" id="abstract-count">0 of 4,000 characters</p></div>
   </div>
 
   <div class="input-panel" id="p-keywords" hidden>
-   <p class="mode-intro">Exploratory search on a topic. Results show what mentions these topics, not what fits a particular person.</p>
-   <div class="field mt2"><label for="kw">Topics</label>
-    <input type="text" id="kw" placeholder="For example: protein dynamics, biological sensing" aria-describedby="kw-hint">
-    <p class="hint" id="kw-hint">Separate topics with commas.</p></div>
+   <div class="field"><label for="kw">Topics</label>
+    <input type="text" id="kw" placeholder="For example: molecular biophysics, biological sensing, photochemistry" aria-describedby="kw-hint">
+    <p class="hint" id="kw-hint">Separate topics with commas. Results show what mentions these topics, not what fits a particular person.</p></div>
   </div>
- </fieldset>
+ </section>
 
- <fieldset class="form-section">
-  <legend>Constraints</legend>
-  <div>
-   <div class="field w-m"><label for="horizon">Deadline window</label>
-    <select id="horizon" aria-describedby="horizon-hint"><option selected>Next 3 months</option><option>Next 6 months</option><option>Next 12 months</option></select>
-    <p class="hint" id="horizon-hint">Only opportunities closing in this window are checked.</p></div>
-   <div class="field w-m"><span class="label" id="src-label">Funding sources</span>
-    <ul class="coverage" aria-labelledby="src-label">
-     <li><span>Federal (Grants.gov)</span><span class="on">Searched</span></li>
-     <li><span>State</span><span class="off">Not yet searchable</span></li>
-     <li><span>Foundation</span><span class="off">Not yet searchable</span></li>
-    </ul></div>
+ <section class="gstep" id="step-criteria" data-step="criteria" hidden>
+  <fieldset class="field" aria-describedby="horizon-hint">
+   <legend class="label">Deadline window</legend>
+   <div class="options compact">
+    <label class="option"><input type="radio" name="horizon" value="Next 3 months" checked><span class="o-text"><span class="o-t">Next 3 months</span></span></label>
+    <label class="option"><input type="radio" name="horizon" value="Next 6 months"><span class="o-text"><span class="o-t">Next 6 months</span></span></label>
+    <label class="option"><input type="radio" name="horizon" value="Next 12 months"><span class="o-text"><span class="o-t">Next 12 months</span></span></label>
+   </div>
+   <p class="hint" id="horizon-hint">Only opportunities closing in this window are checked.</p>
+  </fieldset>
+  <div class="field">
+   <span class="label">Funding sources</span>
+   <p class="fact">Federal opportunities from Grants.gov. State and foundation sources are not yet searchable.</p>
   </div>
-  <details class="disclosure advanced">
-   <summary>Advanced criteria <span class="hint">internal deadline, which ratings to show</span></summary>
+  <details class="disclosure advanced" id="advanced">
+   <summary>Advanced criteria <span class="hint" id="adv-state">defaults in use</span></summary>
    <div class="body">
-    <div class="field w-m"><label for="lead">Internal deadline</label>
+    <div class="field"><label for="lead">Internal deadline</label>
      <select id="lead" aria-describedby="lead-hint"><option selected>14 days before deadline</option><option>30 days</option><option>45 days</option></select>
-     <p class="hint" id="lead-hint">Your office&rsquo;s own cut-off, counted back from each sponsor deadline.</p></div>
-    <div class="field w-m"><label for="minfit">Show results rated</label>
-     <select id="minfit"><option>High only</option><option>Medium and above</option><option selected>All</option></select></div>
+     <p class="hint" id="lead-hint">Your office&rsquo;s own cut-off, counted back from each sponsor deadline. Default: 14 days.</p></div>
+    <div class="field"><label for="minfit">Show results rated</label>
+     <select id="minfit" aria-describedby="minfit-hint"><option>High only</option><option>Medium and above</option><option selected>All</option></select>
+     <p class="hint" id="minfit-hint">Changes what the results page shows, not what is searched. Default: all ratings.</p></div>
    </div>
   </details>
- </fieldset>
+ </section>
 
- <div class="actions-bar" id="runactions">
+ <section class="gstep" id="step-review" data-step="review" hidden>
+  <div id="review-list"></div>
   <div id="access-slot"></div>
   <div class="privacy">
    <p class="live-only"><strong>This search is logged.</strong> What you enter, the results and the calendar are kept in the run log for 90 days for the pilot report, then archived. Only the administrator can see them.</p>
    <p><strong>Public information only.</strong> Do not enter student records, health information, financial account details or anything else your institution treats as restricted.</p>
   </div>
-  <div class="btn-row">
-   <button class="btn lg" type="submit" id="runbtn">Find opportunities</button>
-   <p class="hint" id="runhint">A search can take a minute or more. Keep this tab open. Nothing is sent or submitted.</p>
-  </div>
-  <div id="runstatus">
-   <div class="status err" id="runerror" role="alert" tabindex="-1" hidden></div>
-   <div class="status wait" id="progress" hidden>
-    <h2>Searching</h2>
-    <p id="runtimer" aria-hidden="true"></p>
-    <p>Reading announcements in your deadline window, then checking the closest candidates against your entries. The server does not report each step, so there is no progress bar.</p>
-    <p id="runwake" hidden>The service may be waking up after a quiet period. This can add up to a minute.</p>
-    <p id="runstill" hidden></p>
-    <div class="btn-row"><button class="btn secondary s" type="button" id="stopwait">Stop waiting</button><button class="btn secondary s" type="button" id="runrecbtn" hidden>See the recorded example</button></div>
-   </div>
-   <p class="sr" id="runsay" role="status"></p>
-   <div class="status ok" id="done" tabindex="-1" hidden>
-    <h2 id="donehead">Search finished</h2>
-    <p><span id="donecount" class="tnum">0</span> opportunities rated.<span id="donenote"></span></p>
-    <div class="btn-row"><a class="btn" href="results.html" aria-describedby="donehead">Review the results</a></div>
-   </div>
+  <p class="hint" id="runhint">A search can take a minute or more. Keep this tab open. Nothing is sent or submitted.</p>
+ </section>
+
+ <div class="gbar" id="g-bar">
+  <div class="gbar-in">
+   <button type="button" class="btn secondary" id="g-back" hidden>Back</button>
+   <p class="gbar-msg" id="g-msg" role="status"></p>
+   <button type="button" class="btn" id="g-next">Continue</button>
+   <button class="btn" type="submit" id="runbtn" hidden>Find funding</button>
   </div>
  </div>
 </form>
-</div>
-
-<aside class="rail" aria-label="About this search">
- <section>
-  <h2>What happens when you search</h2>
-  <ol>
-   <li>Public Grants.gov records are read from a stored copy.<span class="who">Code</span></li>
-   <li>They are narrowed to your deadline window and ranked by shared terms.<span class="who">Code</span></li>
-   <li>The closest candidates are read in full and rated against your entries, with quotes.<span class="who">AI model</span></li>
-   <li>Every quote is checked against its source; unsupported quotes are discarded.<span class="who">Code</span></li>
-   <li>Fit is calculated from the published rubric.<span class="who">Code</span></li>
-   <li>You check eligibility and decide what to pursue.<span class="who">You</span></li>
-  </ol>
- </section>
- <section>
-  <h2>What you get</h2>
-  <p class="hint">A ranked list with the sentence behind each rating, a deadline agenda you can export, and a draft alert for you to review. Some searches find nothing that fits; the results say why.</p>
- </section>
-</aside>
-</div>
 </div>
 </main>
 <footer class="site-footer" data-variant="compact"><div class="wrap wide">

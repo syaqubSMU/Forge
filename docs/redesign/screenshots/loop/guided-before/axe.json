@@ -1,0 +1,26 @@
+[
+ {
+  "id": "match-researcher",
+  "violations": []
+ },
+ {
+  "id": "match-project",
+  "violations": []
+ },
+ {
+  "id": "match-keywords",
+  "violations": []
+ },
+ {
+  "id": "match-advanced",
+  "violations": []
+ },
+ {
+  "id": "match-validation",
+  "violations": []
+ },
+ {
+  "id": "match-processing",
+  "violations": []
+ }
+]

@@ -233,7 +233,7 @@
     });
   }
   /* required fields: checked when the person leaves a field they have typed in, cleared as soon as it is fixed */
-  var REQUIRED = { "pi-name": "Enter the researcher\u2019s name.", lanes: "Enter at least one research area, one per line.",
+  var REQUIRED = { "pi-name": "Enter the researcher\u2019s name.", lanes: "Enter at least one research area to help us identify relevant funding opportunities.",
                    abstract: "Paste a project description.", kw: "Enter at least one topic." };
   function unmark(id) {
     var f = $(id), e = $(id + "-err"); if (e) e.parentNode.removeChild(e);
@@ -281,11 +281,173 @@
     setTimeout(function () { btn.disabled = false; showDone(7); }, 1400);
   }
 
+  /* ---------------------------------------------------------------- guided search: one decision at a time
+     The steps only show, hide and check the fields liveRun() reads; the request it sends is unchanged. */
+  var RUNHOOK = null;                    // the guided shell follows the search: running, done or error
+  var DRAFT_KEY = "signal.draft";        // the form as typed, kept in this browser tab only (owner decision)
+  var DRAFT_FIELDS = ["pi-name", "lanes", "rules", "abstract", "kw", "lead", "minfit"];
+  var STEPS = ["type", "details", "criteria", "review"];
+  var GUIDE = {
+    type: ["What are you seeking funding for?", "Choose a starting point for your funding search."],
+    details: {
+      "p-pi": ["Tell us about the researcher.", "SIGNAL compares announcements with the research areas you enter here, and nothing else."],
+      "p-project": ["What is the research project about?", "SIGNAL reads the description as written. It does not pick out key terms or add research characteristics."],
+      "p-keywords": ["What research topics are you exploring?", "An exploratory search: results show what mentions these topics, not what fits a particular person."]
+    },
+    criteria: ["Refine your funding search.", "Set the boundaries of your search, or continue with the default criteria."],
+    review: ["Ready to find funding?", "Check your entries. Nothing is searched until you choose Find funding."]
+  };
+  /* the engine's own limits (backend RunIn): characters per field, or [lines, characters per line] */
+  var LIMITS = { "pi-name": [4000], abstract: [4000], kw: [4000], lanes: [40, 300], rules: [20, 600] };
+  function pick(name) { var r = document.querySelector('input[name="' + name + '"]:checked'); return r ? r.value : ""; }
+  function modePanel() { var r = document.querySelector("[data-panel]:checked"); return r ? r.getAttribute("data-panel") : ""; }
+  function n0(v) { return Number(v).toLocaleString("en-US"); }
+  function saveDraft() {
+    var d = { mode: pick("mode"), stage: pick("stage"), horizon: pick("horizon") };
+    DRAFT_FIELDS.forEach(function (id) { var f = $(id); if (f) d[id] = f.value; });
+    try { sessionStorage.setItem(DRAFT_KEY, JSON.stringify(d)); } catch (e) { /* private mode: the draft is not kept */ }
+  }
+  function restoreDraft() {
+    var d = null; try { d = JSON.parse(sessionStorage.getItem(DRAFT_KEY) || "null"); } catch (e) { d = null; }
+    if (!d) return;
+    DRAFT_FIELDS.forEach(function (id) { var f = $(id); if (f && typeof d[id] === "string") f.value = d[id]; });
+    ["mode", "stage", "horizon"].forEach(function (n) {
+      document.querySelectorAll('input[name="' + n + '"]').forEach(function (r) { if (r.value === d[n]) r.checked = true; });
+    });
+  }
+  function fieldProblem(id) {
+    var f = $(id), v = f.value.trim(), lim = LIMITS[id];
+    if (REQUIRED[id] && !v) return REQUIRED[id];
+    if (lim.length === 1 && v.length > lim[0]) return "Shorten this to " + n0(lim[0]) + " characters or fewer. It is now " + n0(v.length) + ".";
+    if (lim.length === 2) {
+      var ls = lines(id);
+      if (ls.length > lim[0]) return "Use at most " + lim[0] + " lines. There are now " + ls.length + ".";
+      if (ls.some(function (l) { return l.length > lim[1]; })) return "Keep each line to " + lim[1] + " characters or fewer.";
+    }
+    return null;
+  }
+  function detailFields() { var p = modePanel(); return p === "p-pi" ? ["pi-name", "lanes", "rules"] : p === "p-project" ? ["abstract"] : ["kw"]; }
+  function complete(step) {
+    if (step === "type") return !!modePanel();
+    if (step === "details") return !!modePanel() && detailFields().every(function (id) { return !fieldProblem(id); });
+    return true;
+  }
+  function reached(step) { for (var i = 0; i < STEPS.indexOf(step); i++) if (!complete(STEPS[i])) return false; return true; }
+
+  function guided(form) {
+    var cur = "type", main = document.querySelector(".gshell"), q = $("g-q"), lead = $("g-lead"), msg = $("g-msg");
+    function listNode(items) { return el("ul", { class: "rv-list" }, items.map(function (t) { return el("li", {}, [t]); })); }
+    function renderReview() {
+      var host = $("review-list"), p = modePanel(); clear(host);
+      function group(title, step, rows) {
+        var b = el("button", { type: "button", class: "btn quiet s" }, ["Edit", el("span", { class: "sr" }, [" " + title.toLowerCase()])]);
+        b.addEventListener("click", function () { show(step, true); });
+        var dl = el("dl", { class: "rv-dl" });
+        rows.forEach(function (r) { if (r[1] == null || r[1] === "") return; dl.appendChild(el("dt", {}, [r[0]])); dl.appendChild(el("dd", {}, [r[1]])); });
+        host.appendChild(el("section", { class: "rv" }, [el("div", { class: "rv-h" }, [el("h3", {}, [title]), b]), dl]));
+      }
+      group("Search type", "type", [["Seeking funding for", { "p-pi": "A researcher", "p-project": "A research project", "p-keywords": "Research topics" }[p]]]);
+      if (p === "p-pi") {
+        var rules = lines("rules");
+        group("Researcher", "details", [["Name", $("pi-name").value.trim()], ["Research areas", listNode(lines("lanes"))],
+          ["Career stage", pick("stage")], ["Positioning rules", rules.length ? listNode(rules) : "None"]]);
+      } else if (p === "p-project") {
+        var a = $("abstract").value.trim();
+        group("Project", "details", [["Description", a.length > 280 ? a.slice(0, 280).trim() + "…" : a], ["Length", n0(a.length) + " characters"]]);
+      } else group("Topics", "details", [["Topics", $("kw").value.trim()]]);
+      group("Search criteria", "criteria", [["Deadline window", pick("horizon")], ["Funding sources", "Federal (Grants.gov)"],
+        ["Internal deadline", firstNumber($("lead").value, 14) + " days before each sponsor deadline"], ["Show results rated", $("minfit").value]]);
+    }
+    function steps(i) {
+      $("g-count").textContent = "Step " + (i + 1) + " of " + STEPS.length;
+      $("g-steps").querySelectorAll("li").forEach(function (li, k) {
+        var s = li.getAttribute("data-for"), lab = li.getAttribute("data-label") || li.textContent.replace(/^\d+/, "").trim();
+        li.setAttribute("data-label", lab); clear(li);
+        li.className = k < i ? "done" : k === i ? "current" : "todo";
+        li.appendChild(el("span", { class: "gs-n", "aria-hidden": "true" }, [k < i ? "" : String(k + 1)]));
+        if (k < i) {
+          var b = el("button", { type: "button", class: "gs-l" }, [lab, el("span", { class: "sr" }, [", completed"])]);
+          b.addEventListener("click", function () { show(s, true); });
+          li.appendChild(b);
+        } else li.appendChild(el("span", k === i ? { class: "gs-l", "aria-current": "step" } : { class: "gs-l" }, [lab]));
+      });
+    }
+    function show(step, focus, fromHistory) {
+      cur = step; main.setAttribute("data-step", step);
+      STEPS.forEach(function (s) { $("step-" + s).hidden = s !== step; });
+      var p = modePanel() || "p-pi", i = STEPS.indexOf(step);
+      document.querySelectorAll(".input-panel").forEach(function (pn) { pn.hidden = pn.id !== p; });
+      var g = step === "details" ? GUIDE.details[p] : GUIDE[step];
+      q.textContent = g[0]; lead.textContent = g[1];
+      steps(i);
+      $("g-back").hidden = i === 0; $("g-next").hidden = step === "review"; $("runbtn").hidden = step !== "review";
+      msg.textContent = "";
+      if (step === "review") renderReview();
+      if (!fromHistory && location.hash !== "#" + step) history[focus ? "pushState" : "replaceState"](null, "", "#" + step);
+      if (focus) { window.scrollTo(0, 0); q.focus(); }
+    }
+    function next() {
+      if (cur === "type" && !modePanel()) {
+        msg.textContent = "Choose what you are seeking funding for to continue.";
+        document.querySelector('input[name="mode"]').focus(); return;
+      }
+      if (cur === "details") {
+        clearInvalid();
+        var bad = detailFields().map(function (id) { var m = fieldProblem(id); return m ? markInvalid(id, m) : null; }).filter(Boolean);
+        if (bad.length) { msg.textContent = bad.length === 1 ? "One field needs attention." : bad.length + " fields need attention."; bad[0].focus(); return; }
+      }
+      show(STEPS[STEPS.indexOf(cur) + 1], true);
+    }
+    function advState() {
+      var n = ($("lead").selectedIndex !== 0 ? 1 : 0) + ($("minfit").value !== "All" ? 1 : 0), s = $("adv-state");
+      s.textContent = n ? n + " changed from the defaults" : "defaults in use"; s.classList.toggle("changed", !!n);
+    }
+    function counter() {
+      var n = $("abstract").value.length, c = $("abstract-count");
+      c.textContent = n0(n) + " of 4,000 characters" + (n > 4000 ? ", " + n0(n - 4000) + " over the limit" : "");
+      c.classList.toggle("over", n > 4000);
+    }
+    function summary() {
+      var p = modePanel(), what = p === "p-pi" ? "the research areas you entered for " + $("pi-name").value.trim()
+        : p === "p-project" ? "your project description" : "your topics";
+      return "Checking federal opportunities closing in the " + pick("horizon").replace(/^Next/, "next") + " against " + what + ".";
+    }
+
+    $("g-next").addEventListener("click", next);
+    $("g-back").addEventListener("click", function () { show(STEPS[STEPS.indexOf(cur) - 1], true); });
+    $("g-again").addEventListener("click", function () { main.removeAttribute("data-run"); $("done").hidden = true; show("review", true); });
+    form.addEventListener("input", function () { saveDraft(); advState(); counter(); });
+    form.addEventListener("change", function (e) {
+      saveDraft(); advState();
+      if (e.target.name === "mode") { clearInvalid(); $("runerror").hidden = true; msg.textContent = ""; }   // entries in other modes are kept, never sent
+    });
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      if (cur !== "review") { next(); return; }                                 // Enter in a field means Continue
+      if (!reached("review")) { show(complete("type") ? "details" : "type", true); next(); return; }
+      if (LIVE) liveRun(form); else sampleRun();
+    });
+    window.addEventListener("popstate", function () {
+      var h = location.hash.slice(1);
+      if (main.getAttribute("data-run") === "running") { history.replaceState(null, "", "#" + cur); return; }
+      if (STEPS.indexOf(h) >= 0 && reached(h)) show(h, true, true); else history.replaceState(null, "", "#" + cur);
+    });
+    RUNHOOK = function (state) {
+      if (state === "running") { main.setAttribute("data-run", "running"); q.textContent = "Searching for funding"; lead.textContent = summary(); q.focus(); }   // the button it came from is hidden now
+      else if (state === "done") { main.setAttribute("data-run", "done"); q.textContent = "Your search is finished"; lead.textContent = "Open the results to see each rating and the sentence it rests on. Your entries are still here if you want to refine the search."; }
+      else { main.removeAttribute("data-run"); show("review", false); $("runerror").focus(); }
+    };
+
+    advState(); counter();
+    var h = location.hash.slice(1);
+    show(STEPS.indexOf(h) >= 0 && reached(h) ? h : "type", false);
+  }
+
   function liveRun(form) {
     var btn = $("runbtn"), prog = $("progress"), stop = $("stopwait");
     if (btn.disabled) return;                                             // no duplicate submissions
     var picked = document.querySelector("[data-panel]:checked"), panel = picked ? picked.getAttribute("data-panel") : "p-pi";
-    var horizon = firstNumber($("horizon").value, 3);
+    var horizon = firstNumber(pick("horizon"), 3);
     var body = { options: { horizon_months: horizon, lead_time_days: firstNumber($("lead").value, 14) } };
     var input = { minfit: $("minfit").value, funders: "Federal only", horizon: horizon, name: "", lanes: [], type: "" };
     clearInvalid(); $("runerror").hidden = true; $("done").hidden = true;
@@ -297,7 +459,7 @@
       if (!name) bad.push(markInvalid("pi-name", REQUIRED["pi-name"]));
       if (!lanes.length) bad.push(markInvalid("lanes", REQUIRED.lanes));
       body.input_type = "pi_name"; body.input_text = name;
-      body.profile = { career_stage: $("stage").value, lanes: lanes, positioning_rules: lines("rules") };
+      body.profile = { career_stage: pick("stage") || "Not stated", lanes: lanes, positioning_rules: lines("rules") };
       input.name = name; input.lanes = lanes; input.type = "pi_name";
     } else if (panel === "p-project") {
       var abs = $("abstract").value.trim();
@@ -313,11 +475,12 @@
     bad = bad.filter(Boolean);
     if (bad.length) {
       showError(bad.length === 1 ? "One field needs attention" : bad.length + " fields need attention",
-                "Fix the highlighted " + (bad.length === 1 ? "field" : "fields") + ", then choose Find opportunities again. Nothing was searched.");
+                "Fix the highlighted " + (bad.length === 1 ? "field" : "fields") + ", then choose Find funding again. Nothing was searched.");
       bad[0].focus(); return;
     }
 
     var t0 = Date.now(), ac = window.AbortController ? new AbortController() : null, over = false;
+    if (RUNHOOK) RUNHOOK("running");
     prog.hidden = false; btn.disabled = true; stop.hidden = !ac; reveal(prog);
     var rw0 = $("runwake"), st0 = $("runstill"), rb0 = $("runrecbtn"); if (rw0) rw0.hidden = true; if (st0) { st0.hidden = true; st0.textContent = ""; } if (rb0) rb0.hidden = true;
     say("Search started. This can take a minute or more.");
@@ -367,11 +530,12 @@
         if (e.code === "budget_reached") { showError("Live searches are paused", e.message); offerInError(); }
         else { showError("Service not available", e.message + " Your entries are still here."); offerInError(); }
       } else {
-        showError("The search did not finish", e.network ? "The SIGNAL server could not be reached. Your entries are still here. Check your connection, then choose Find opportunities again." : e.message);
+        showError("The search did not finish", e.network ? "The SIGNAL server could not be reached. Your entries are still here. Check your connection, then choose Find funding again." : e.message);
       }
       reveal($("runerror"));
     }).then(function () {
       clearInterval(iv);
+      if (RUNHOOK) RUNHOOK($("done").hidden ? "error" : "done");
       if (!ACC.required && !(ACC.open && getCode())) { btn.disabled = false; return; }
       btn.disabled = true;                                   // held until the server says what the code can still do
       return checkAccess(null, true, true);                  // after a success or any error: the server's count is the truth
@@ -653,16 +817,16 @@
       if (pi && !pi.checked) { pi.checked = true; pi.dispatchEvent(new Event("change", { bubbles: true })); }
       clearInvalid(); $("runerror").hidden = true;
       $("pi-name").value = EXAMPLE.name; $("lanes").value = EXAMPLE.lanes.join("\n"); $("rules").value = EXAMPLE.rules.join("\n");
-      var st = $("stage"); if (st) st.value = EXAMPLE.stage;
-      var go = $("runbtn"), ready = go && !go.disabled;
-      $("example-note").textContent = "Filled in, with a career stage and two positioning rules. This researcher is fictional." + (ready ? "" : "");
-      if (ready) go.focus();
+      var st = document.querySelector('input[name="stage"][value="' + EXAMPLE.stage + '"]'); if (st) st.checked = true;
+      $("example-note").textContent = "Filled in, with a career stage and two positioning rules. This researcher is fictional.";
+      $("runform").dispatchEvent(new Event("input"));                // keeps the tab draft in step
+      var go = $("g-next"); if (go) go.focus();
     });
   }
 
   function chooseRecorded() { setMode("recorded"); window.location.href = "results.html"; }
   function offerRecorded() {
-    var anchor = $("runstatus"); if (!anchor || $("rec-offer")) return;
+    var anchor = $("runhint") || $("runstatus"); if (!anchor || $("rec-offer")) return;
     var b = el("button", { class: "linkbtn", type: "button" }, ["see the recorded example"]);
     b.addEventListener("click", chooseRecorded);
     anchor.parentNode.insertBefore(el("p", { class: "hint", id: "rec-offer" }, [
@@ -677,8 +841,10 @@
 
   function recordedInputPanel(form) {
     var R = M.recorded_run || {}, inp = R.input_sent || {}, pr = inp.profile || {}, st = M.settings || {};
-    var lead = document.querySelector(".pagehead .lead");
+    var lead = document.querySelector(".pagehead .lead") || $("g-lead"), gq = $("g-q"), gs = document.querySelector(".gshell");
     if (lead) lead.textContent = "This is the input that produced the recorded example. It is shown read-only and cannot be changed or sent.";
+    if (gq) gq.textContent = "The recorded example\u2019s input";
+    if (gs) gs.setAttribute("data-run", "recorded");
     function list(items) { return el("ul", { class: "rule-list" }, (items || []).map(function (t) { return el("li", {}, [t]); })); }
     var kv = el("dl", { class: "kv" });
     [["Researcher", (M.profile || {}).investigator], ["Institution", (M.profile || {}).institution], ["Career stage", pr.career_stage],
@@ -903,7 +1069,7 @@
               : c.judged === 0 ? "No announcements closed inside your deadline window." : "SIGNAL checked " + c.judged + " opportunities. Each was ruled out by a stated restriction, had no supported connection to your entries, or was rated below your setting. Ruled-out items are kept in the run log."])
           ].concat(more).concat([
             el("p", {}, ["You could try a longer deadline window, research areas written in more detail, or a keyword search."]),
-            el("div", { class: "btn-row" }, [el("a", { class: "btn", href: "match.html" }, ["Edit search"])])])));
+            el("div", { class: "btn-row" }, [el("a", { class: "btn", href: "match.html#review" }, ["Edit search"])])])));
           return;
         }
         var shown = all.filter(matches).sort(sorter); shownRows = shown;
@@ -968,7 +1134,7 @@
         document.querySelector(".dl-legend").hidden = true;
         host.appendChild(el("div", { class: "status none" }, [el("h2", {}, ["No deadlines to show"]),
           el("p", {}, ["This search produced no rated opportunities, so there are no dates to plan around."]),
-          el("div", { class: "btn-row" }, [el("a", { class: "btn", href: "match.html" }, ["Edit search"])])]));
+          el("div", { class: "btn-row" }, [el("a", { class: "btn", href: "match.html#review" }, ["Edit search"])])]));
         return;
       }
       var dated = rows.filter(function (r) { return r.close_date; }).sort(function (a, b) { return a.close_date < b.close_date ? -1 : a.close_date > b.close_date ? 1 : 0; });
@@ -1081,15 +1247,9 @@
       if (RMODE) { recordedInputPanel(form); return; }
       if (isLive()) { wakeEngine(); setupAccess(); setupExample(); }
       if (LIVE) ["pi-name", "lanes", "rules"].forEach(function (id) { var f = $(id); if (f) f.value = ""; });   // real searches start empty
-      form.addEventListener("submit", function (e) { e.preventDefault(); if (LIVE) liveRun(form); else sampleRun(); });
+      restoreDraft();
       inlineValidation();
-      document.querySelectorAll("[data-panel]").forEach(function (radio) {
-        radio.addEventListener("change", function () {             // entries in other modes are kept while switching
-          clearInvalid(); $("runerror").hidden = true;
-          document.querySelectorAll(".input-panel").forEach(function (pn) { pn.hidden = true; });
-          var panel = $(radio.getAttribute("data-panel")); if (panel) panel.hidden = false;
-        });
-      });
+      guided(form);
     },
 
     /* /admin: public status checks only (the same GETs any visitor's browser makes); no private setting is read */

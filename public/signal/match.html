@@ -24,9 +24,10 @@
 <div class="wrap pt-main">
 <p class="status wait mb2" id="wakenote" role="status" hidden>The service may be waking up after a quiet period. This can take up to a minute the first time.</p>
 <form id="runform">
-<div class="sidebar-layout">
- <div>
-  <fieldset>
+<div class="find-wrap">
+ <div class="card compact">
+  <div class="rowtop">
+   <fieldset class="startchoice">
    <legend>What are you starting from?</legend>
    <label class="choice"><input type="radio" name="mode" value="pi" data-panel="p-pi" checked>
     <span><strong>A researcher</strong><span class="hint">Find opportunities that fit one person.</span></span></label>
@@ -35,30 +36,33 @@
    <label class="choice"><input type="radio" name="mode" value="keywords" data-panel="p-keywords">
     <span><strong>Keywords</strong><span class="hint">A straightforward topic search.</span></span></label>
   </fieldset>
+   <div class="example-row" id="example-row" hidden><button type="button" class="linkbtn" id="example">Fill in an example researcher</button></div>
+  </div>
+  <p class="hint example-note" id="example-note" role="status"></p>
 
-  <div class="card input-panel" id="p-pi">
-   <h2>Researcher</h2>
-   <div class="example-row" id="example-row" hidden><button type="button" class="btn ghost s" id="example">Use the example researcher</button>
-    <p class="hint" id="example-note" role="status"></p></div>
-   <div class="field mt1"><label for="pi-name">Researcher&rsquo;s name <span class="req" aria-hidden="true">*</span> <span class="hint inl">(required)</span></label>
+  <div class="input-panel" id="p-pi">
+   <h2 class="sr">Researcher</h2>
+   <div class="twocol">
+    <div class="field"><label for="pi-name">Researcher&rsquo;s name <span class="req" aria-hidden="true">*</span> <span class="hint inl">(required)</span></label>
     <input type="text" id="pi-name" value="Dr. R. Alvarez (fictional)" autocomplete="off" aria-describedby="pi-name-hint">
     <p class="hint" id="pi-name-hint">A label for this search and the draft alert. It is kept in the run log with the search.</p></div>
-   <div class="field"><label for="lanes">Established research areas <span class="req" aria-hidden="true">*</span> <span class="hint inl">(required)</span></label>
+    <div class="field"><label for="lanes">Established research areas <span class="req" aria-hidden="true">*</span> <span class="hint inl">(required)</span></label>
     <textarea id="lanes" rows="5" placeholder="For example: Cancer early detection and biomarkers" aria-describedby="lanes-hint">Photochemistry and flavin chemistry
 Structural biology and protein dynamics
 Biological sensing and signal transduction
 Protein engineering and molecular tools</textarea>
     <p class="hint" id="lanes-hint">One research area per line, in the researcher's own words.</p></div>
-</div>
-
-
-  <div class="card input-panel" id="p-project" hidden><h2>Project description</h2>
+   </div>
+  </div>
+  <div class="input-panel" id="p-project" hidden><h2>Project description</h2>
    <div class="field mt1"><label for="abstract">Abstract or summary</label><textarea id="abstract" placeholder="Paste the project description."></textarea></div></div>
-  <div class="card input-panel" id="p-keywords" hidden><h2>Keywords</h2>
+  <div class="input-panel" id="p-keywords" hidden><h2>Keywords</h2>
    <div class="field mt1"><label for="kw">Topics</label><input type="text" id="kw" placeholder="e.g. protein dynamics, biological sensing"></div></div>
-  <div class="card form-end">
-   <details class="evidence opts"><summary>Options: career stage, extra rules, deadlines and more (the defaults suit most searches)</summary><div class="body">
-   <p class="hint mt1">About the researcher (optional)</p>
+
+  <div class="actions" id="actions">
+   <button class="btn" type="submit" id="runbtn">Find opportunities</button>
+   <details class="evidence opts"><summary>Options: career stage, extra rules, deadlines and more</summary><div class="body">
+   <p class="hint mt1">The defaults suit most searches. Everything here is optional.</p>
    <div class="field"><label for="stage">Career stage</label>
     <select id="stage"><option selected>Established investigator</option><option>Early career (within 7 years of the doctorate)</option><option>Not stated</option></select>
     <p class="hint">Programs restricted to a stage the researcher is not in are excluded, and the exclusion is shown with its quote.</p></div>
@@ -76,8 +80,8 @@ Defense only where sensing or biophysics is central</textarea>
    <div class="field"><label for="minfit">Show results rated</label>
     <select id="minfit"><option>High only</option><option>Medium and above</option><option selected>All</option></select></div>
    </div></details>
-   <div class="actions" id="actions"><button class="btn" type="submit" id="runbtn">Find opportunities</button></div>
-   <div id="runstatus" class="mt1">
+  </div>
+  <div id="runstatus" class="mt1">
     <div class="status err" id="runerror" role="alert" tabindex="-1" hidden></div>
     <div class="status wait" id="progress" hidden>
      <h3>Search in progress</h3>
@@ -94,21 +98,15 @@ Defense only where sensing or biophysics is central</textarea>
      <div class="btn-row"><a class="btn" href="results.html" aria-describedby="donehead">See the results</a></div>
     </div>
    </div>
-  </div>
+  <p class="hint mt1" id="runpreview">Results show each rated opportunity with the sentence behind its rating, a deadline calendar and a draft alert for you to review. Some searches find none.</p>
+  <p class="hint mt1" id="runhint">A search reads announcements and checks the best candidates. It can take some time, and longer when several people search at once. Keep this tab open. Nothing is sent or submitted.</p>
  </div>
 
- <aside>
-  <div class="card">
-   <h2>What to expect</h2>
-   <p class="hint mt1" id="runpreview">Results show each rated opportunity with the sentence behind its rating, a deadline calendar and a draft alert for you to review. Some searches find none.</p>
-   <p class="hint mt1" id="runhint">A search reads announcements and checks the best candidates. It can take some time, and longer when several people search at once. Keep this tab open. Nothing is sent or submitted.</p>
-   <details class="evidence mt2"><summary>What happens during a search</summary><div class="body"><ol class="rule-list">
+ <details class="evidence mt2"><summary>What happens during a search</summary><div class="body"><ol class="rule-list">
     <li>Public Grants.gov records are read from a stored copy.</li><li>They are filtered to your deadline window, in code.</li>
     <li>The full text of each candidate is read.</li><li>Each is checked against the research areas you entered.</li>
     <li>Every quote is checked against its source; unsupported quotes are discarded.</li><li>Ratings are calculated from the published rubric.</li></ol></div></details>
-  </div>
-  <div class="mt2"><div class="notice live-only"><strong>Runs are logged.</strong> Runs, inputs and calendars are logged for the pilot report, kept for 90 days, then archived. Only the administrator can see them.</div><div class="notice warn mt1"><strong>Public and private data only.</strong> Do not enter student records, health information, financial account details or anything else your institution classifies as restricted.</div></div>
- </aside>
+ <div class="notes"><div class="mt2"><div class="notice live-only"><strong>Runs are logged.</strong> Runs, inputs and calendars are logged for the pilot report, kept for 90 days, then archived. Only the administrator can see them.</div><div class="notice warn mt1"><strong>Public and private data only.</strong> Do not enter student records, health information, financial account details or anything else your institution classifies as restricted.</div></div></div>
 </div>
 </form>
 

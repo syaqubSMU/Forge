@@ -918,3 +918,12 @@ body[data-page="match"] #runform fieldset.startchoice{display:inline-flex;margin
 .find-wrap details.evidence.mt2{margin-top:var(--s3);background:#fff}
 .notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px;margin-top:var(--s3)}
 .notes>.mt2{display:contents}.notes .notice{margin:0}
+.exlink{background:none;border:0;padding:0;margin:0;font:inherit;font-weight:600;font-size:14px;color:var(--blue);text-decoration:underline;text-underline-offset:3px;cursor:pointer;border-radius:4px;min-height:44px}
+.exlink:hover{color:var(--blue-deep,var(--blue))}
+body[data-page="match"] #runform fieldset.startchoice{display:flex;max-width:100%}
+.startchoice .choice{flex:1 1 auto}
+.startchoice .choice>span{text-align:center}
+@media(max-width:480px){.startchoice .choice>span{padding:9px 8px;font-size:13px}.rowtop{flex-direction:column;align-items:stretch}.example-row{text-align:right}}
+body[data-page="match"] #runform fieldset.startchoice{min-width:0;width:100%}
+@media(min-width:481px){body[data-page="match"] #runform fieldset.startchoice{width:auto}}
+@media(max-width:480px){.card.compact{padding:16px 14px}}

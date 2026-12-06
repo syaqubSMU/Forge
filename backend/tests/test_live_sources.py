@@ -1,4 +1,5 @@
 """Live search: Grants.gov, the funder list and the Texas web search are read for each search, never from the store."""
+import time
 from datetime import date, timedelta
 from types import SimpleNamespace as NS
 
@@ -38,9 +39,9 @@ def test_one_search_reads_all_three_sources_and_labels_where_each_came_from():
     kw, calls = fakes(texas=[{"url": "https://www.twdb.texas.gov/research/", "title": "Water research"}])
     lister, detailer, info = live.sources({"lanes": ["water"]}, adapter=None, **kw)
     listed = lister(("posted",))
-    assert {r["source_system"] for r in listed} == {"Grants.gov", "Funder list", live.TEXAS}
-    short = gg.shortlist(listed, horizon_months=3, limit=None)            # undated funder and Texas pages stay in
-    assert len(short) == 3 and detailer.is_local()
+    assert {r["source_system"] for r in listed} == {"Grants.gov", "Funder list"}  # Texas pages join in the detailer
+    short = gg.shortlist(listed, horizon_months=3, limit=None)            # the undated funder page stays in
+    assert len(short) == 2 and detailer.is_local()
     details, failures = detailer([r["source_record_id"] for r in short])
     assert not failures and calls["grant_details"] == ["1"]
     by = {d.get("found_by"): d for d in details}
@@ -49,12 +50,38 @@ def test_one_search_reads_all_three_sources_and_labels_where_each_came_from():
     assert info["texas_search"] == "1 pages found" and info["mode"] == "live"
 
 
+def test_the_texas_search_runs_while_grants_gov_is_read():
+    kw, _ = fakes()
+    slow = kw["grant_details"]
+
+    def search(adapter, profile):
+        time.sleep(0.6); return [{"url": "https://gov.texas.gov/grants", "title": "Grants"}], "1 pages found"
+
+    def grant_details(ids, **k):
+        time.sleep(0.6); return slow(ids, **k)
+    kw.update(search=search, grant_details=grant_details)
+    lister, detailer, _ = live.sources({"lanes": ["x"]}, adapter=None, **kw)
+    t = time.time()
+    details, _ = detailer([r["source_record_id"] for r in lister(("posted",))])
+    assert time.time() - t < 1.0 and len(details) == 3                      # one wait, not two in a row
+
+
 def test_a_page_that_cannot_be_read_is_a_recorded_failure():
     kw, _ = fakes(texas=[{"url": "https://www.cprit.texas.gov/rfas", "title": "CPRIT"}], fail=("https://www.cprit.texas.gov/rfas",))
     lister, detailer, _ = live.sources({"lanes": ["cancer"]}, adapter=None, **kw)
     details, failures = detailer([r["source_record_id"] for r in lister(("posted",))])
     assert failures == [{"source_record_id": "https://www.cprit.texas.gov/rfas", "error": "https://www.cprit.texas.gov/rfas: HTTP 403"}]
     assert len(details) == 2
+
+
+def test_a_texas_search_that_breaks_never_stops_the_rest():
+    kw, _ = fakes()
+    def search(adapter, profile):
+        raise ValueError("bad")
+    kw["search"] = search
+    lister, detailer, info = live.sources({"lanes": ["x"]}, adapter=None, **kw)
+    details, _ = detailer([r["source_record_id"] for r in lister(("posted",))])
+    assert len(details) == 2 and info["texas_search"] == "failed: ValueError"
 
 
 def test_the_texas_search_is_skipped_without_the_claude_model():

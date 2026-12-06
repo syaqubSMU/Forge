@@ -18,6 +18,7 @@ TEXAS = "Texas web search"
 TEXAS_DOMAINS = ["texas.gov", "txdot.gov"]          # subdomains included: gov.texas.gov, cprit.texas.gov, highered.texas.gov ...
 MAX_TEXAS_PAGES = 8                                  # ponytail: a few pages per search keeps cost and time flat; raise if results are thin
 TEXAS_SEARCHES = 3
+TEXAS_WAIT_S = 150                                   # ponytail: past this the Texas pages are dropped and the search goes on
 
 
 def texas_search(adapter, profile) -> tuple:
@@ -63,39 +64,60 @@ def _list_record(e, system) -> dict:
 
 
 def sources(profile, adapter, funders=None, search=texas_search, fetch=fl.fetch_page, list_grants=None, grant_details=None):
-    """(lister, detailer, info) for one search. info is filled as the sources are read and goes back with the run."""
+    """(lister, detailer, info) for one search. info is filled as the sources are read and goes back with the run.
+
+    The Texas web search is the slowest part, so it starts first, in the background, and runs while Grants.gov is listed
+    and read; its pages join the results at the end of the detailer. They skip the shortlist, which would keep them anyway
+    (they are undated), and so are not counted in the listed and in-window figures; info says how many were found."""
     list_grants = list_grants or gg.list_opportunities
     grant_details = grant_details or gg.fetch_details
     info = {"mode": "live", "grants_gov": None, "funder_list": None, "texas_search": None}
-    pages = {}                                       # record id -> (entry, found_by)
+    pages = {}                                       # funder-list record id -> entry
+    texas = {}
+
+    def read(e, by, timeout):
+        try:
+            return {**fl.detail(e, fetch(e["url"], timeout=timeout)), "found_by": by}, None
+        except gg.SourceError as x:
+            return None, {"source_record_id": e["url"], "error": str(x)[:200]}
+
+    def texas_job(timeout):
+        hits, info["texas_search"] = search(adapter, profile)
+        with ThreadPoolExecutor(max_workers=max(1, len(hits))) as pool:
+            return list(pool.map(lambda h: read(_texas_entry(h), "web search", timeout), hits))
 
     def lister(statuses=("posted",), timeout=30.0, cache_ttl_minutes=15, **_):
+        bg = ThreadPoolExecutor(max_workers=1)
+        texas["job"] = bg.submit(texas_job, timeout)
+        bg.shutdown(wait=False)
         recs = list_grants(statuses, timeout=timeout, cache_ttl_minutes=cache_ttl_minutes)
         info["grants_gov"] = f"{len(recs)} listed"
         entries = fl.load() if funders is None else funders
         info["funder_list"] = f"{len(entries)} funders listed"
-        hits, info["texas_search"] = search(adapter, profile)
-        for e, by in [(e, "funder list") for e in entries] + [(_texas_entry(h), "web search") for h in hits]:
+        for e in entries:
             rid = fl.record_id(e["url"])
             if rid not in pages:
-                pages[rid] = (e, by)
-                recs.append(_list_record(e, fl.SYSTEM if by == "funder list" else TEXAS))
+                pages[rid] = e
+                recs.append(_list_record(e, fl.SYSTEM))
         return recs
 
     def detailer(record_ids, timeout=30.0, concurrency=8, **_):
         ids = [str(i) for i in record_ids]
         details, failures = grant_details([i for i in ids if i not in pages], timeout=timeout, concurrency=concurrency)
-
-        def one(rid):
-            e, by = pages[rid]
-            try:
-                return {**fl.detail(e, fetch(e["url"], timeout=timeout)), "found_by": by}, None
-            except gg.SourceError as x:
-                return None, {"source_record_id": e["url"], "error": str(x)[:200]}
         with ThreadPoolExecutor(max_workers=max(1, concurrency)) as pool:
-            for d, f in pool.map(one, [i for i in ids if i in pages]):
-                (details.append(d) if d else failures.append(f))
+            done = list(pool.map(lambda rid: read(pages[rid], "funder list", timeout), [i for i in ids if i in pages]))
+        job = texas.get("job")
+        if job is not None:
+            try:
+                done += job.result(timeout=TEXAS_WAIT_S)
+            except Exception as e:                   # a slow or broken Texas search never stops the rest of the search
+                info["texas_search"] = f"failed: {type(e).__name__}"
+        seen = set()
+        for d, f in done:
+            if d and d["source_record_id"] not in seen:
+                seen.add(d["source_record_id"]); details.append(d)
+            elif f:
+                failures.append(f)
         return details, failures
     detailer.is_local = lambda: True                 # no cap by nearest deadline: every record in the window is read, then ranked
     return lister, detailer, info
-

@@ -67,16 +67,16 @@ Then one real harness run per mode reached "Your search is finished" with exactl
 | Switch type after typing | Other mode's entries kept, never sent | Pass | `edge.js` (researcher entries back after a project detour); payload test |
 | Back (bar) | Previous step, values intact, focus on the question | Pass | `edge.js` |
 | Browser Back / Forward | Moves between steps | Pass | `edge.js` |
-| Edit from Review | Opens that step with values intact | Pass | `edge.js` |
+| Edit from Review | Opens that step with values intact; "Return to review" goes straight back | Pass | `edge.js`, `g3.js` |
 | Refresh mid-form | Same step, entries restored from this tab's draft | Pass | `edge.js` |
 | Deep link `#review` with no draft | Opens step 1 | Pass | `edge.js` |
 | Draft storage | `sessionStorage["signal.draft"]` only; nothing in localStorage | Pass | `edge.js` |
 | Duplicate submit | One request | Pass | payload test (double click, one POST) |
 | Network failure | "The search did not finish …", entries intact, focus on the message | Pass (after fix) | `edge.js`, flow `err-network` |
-| 502 model unavailable | Engine message | see flows | flow `match-error-502` |
-| 503 daily cap / public cap / budget / source | Engine messages verbatim | see flows | flows `err-503-*` |
-| 429 rate limit | Engine message | see flows | flow `err-429-rate` |
-| 403 access code required | Access panel on Review | see flows | flow `err-403-access` |
+| 502 model unavailable | Engine message | Pass | state `match-error-502` |
+| 503 daily cap / public cap / budget / source | Engine messages verbatim | Pass | flows `err-503-*` (budget and source are fixtures with the engine's wording) |
+| 429 rate limit | Engine message | Pass | flow `err-429-rate` |
+| 403 access code required | Access panel on Review; Find funding disabled with the reason beside it | Pass | flow `err-403-access`, `guided-g2/` |
 | Success | "Your search is finished", focus on Review the results | Pass | harness run per mode |
 | Partial success (`model_failures > 0`), zero candidates, zero rated | Existing done-note wording | **Unverified** | the mock model cannot produce them; the wording is unchanged code |
 | Leave with unsaved input | No prompt: the draft is kept in the tab | By design | owner decision (tab-only draft) |
@@ -90,8 +90,11 @@ Then one real harness run per mode reached "Your search is finished" with exactl
 | Step list: `aria-current="step"`; completed steps are buttons with ", completed" | Verified in markup |
 | Option rows are native radios in a fieldset with a legend; focus ring drawn on the row | Verified |
 | Bar message is a polite live region; field errors use `aria-describedby` and `aria-invalid` | Verified |
-| Sticky bar never covers a focused field (`scroll-margin-bottom`) | Verified at 390 and 320 (see `DESIGN-REVIEW.md` G4) |
-| axe (WCAG 2.0–2.2 A/AA) on every captured state | see `DESIGN-REVIEW.md` |
+| Sticky bar never covers a focused field (`scroll-padding-bottom`, `scroll-margin-bottom`) | Verified at 1440, 390, 320 and short viewports |
+| axe (WCAG 2.0–2.2 A/AA) on the 12 guided states and 32 flows | 0 violations |
+| Short viewports (390×420, 320×400: on-screen keyboard stand-in) and 200% zoom (640×450): focused fields and the first error stay clear of the bar; no overflow | Verified (`g4.js`) |
+| The reason Find funding is disabled is in the bar and on the button (`aria-describedby`) | Verified |
+| Real screen reader (VoiceOver/NVDA) pass | **Not done**: semantics checked in markup and axe only |
 
 ## 5. Modified files
 
@@ -117,4 +120,5 @@ Not touched: `backend/**`, `config.js`, `recorded-run.js`, deployment config, `.
 - **"Show results rated" is a display filter**, not a search criterion.
 - **Partial-success and zero-result states** could not be produced on the mock harness (marked Unverified).
 - **Reference screenshot** (GoFundMe) never arrived; proportions follow the written brief and GoFundMe's public CSS (about 34 / 66).
+- **No real screen-reader test.** Semantics were checked in the markup and with axe; a VoiceOver/NVDA pass is still to do.
 - **Full-page screenshots** lay the sticky bar out in flow so nothing is hidden behind it; on screen it sticks to the bottom of the window.

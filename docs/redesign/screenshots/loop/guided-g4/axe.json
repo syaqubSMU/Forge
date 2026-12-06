@@ -1,0 +1,50 @@
+[
+ {
+  "id": "match-type",
+  "violations": []
+ },
+ {
+  "id": "match-type-error",
+  "violations": []
+ },
+ {
+  "id": "match-researcher",
+  "violations": []
+ },
+ {
+  "id": "match-project",
+  "violations": []
+ },
+ {
+  "id": "match-keywords",
+  "violations": []
+ },
+ {
+  "id": "match-validation",
+  "violations": []
+ },
+ {
+  "id": "match-criteria",
+  "violations": []
+ },
+ {
+  "id": "match-advanced",
+  "violations": []
+ },
+ {
+  "id": "match-review",
+  "violations": []
+ },
+ {
+  "id": "match-processing",
+  "violations": []
+ },
+ {
+  "id": "match-error-502",
+  "violations": []
+ },
+ {
+  "id": "match-recorded-input",
+  "violations": []
+ }
+]

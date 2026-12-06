@@ -677,3 +677,5 @@ html:has(body.guided){scroll-padding-bottom:120px}   /* focus and errors stay cl
 #g-msg:empty{flex:0 0 0}   /* the bar message and the run reason share the space between the buttons */
 #g-next,#runbtn{margin-left:auto}
 @media(max-width:520px){.gbar-in{flex-wrap:wrap;row-gap:var(--s2)}.gbar-msg:not(:empty){order:-1;flex:1 0 100%}}   /* a message gets its own row above the buttons */
+@media(max-width:760px){.guided .mainnav{order:0;flex-basis:auto;margin:0}.guided .site-header .wrap{padding-top:0;flex-wrap:nowrap}}   /* one row: the guided header is minimal */
+@media(max-width:520px){.guided .mainnav{display:none}}   /* Methodology stays in the footer; after a search the done panel links to the results */

@@ -395,6 +395,29 @@ Iteration 1 (foundation):
 
 ---
 
+## Guided search G4: Responsive and accessibility (2026-12-06)
+
+**Starting score:** 82.7 → G3 83.3. **Ending score:** 83.7. **Screenshots:** `guided-g4/` (12 states × 1440/1024/768/390/320, 1440 and 390 committed; flows 1440/390).
+
+**Implemented:**
+- **Header on one row on phones.** The guided header (logo, Methodology, Leave search) no longer wraps under 760 px; under 520 px Methodology hides (it stays in the footer, and after a search the done panel links to the results). Header 65 px at every width, from 87 at 390.
+
+**Verified:**
+- Short viewports (390×420 and 320×400 as an on-screen keyboard stand-in) and 200% zoom (640×450): name, areas and rules focused one by one, and the first error after Continue, all clear of the sticky bar; no overflow.
+- Keyboard-only through all four steps at 1440 / 390 / 320: every stop visible and unobscured.
+- axe 0 on the 12 guided states; flows 32 states with no errors or overflow; no overflow in 60 shots.
+- pytest 304 passed, 5 skipped; recorded-run sha unchanged; guard diff empty; CSP clean; wording counts unchanged.
+
+**Not done:** a real screen-reader pass (VoiceOver/NVDA). Semantics checked in markup and axe only.
+
+| Dimension | Before | After | Evidence |
+|---|---|---|---|
+| Accessibility | 8.5 | 9 | Keyboard, short viewport, zoom and focus all verified; axe 0 |
+| Responsive | 7.5 | 7.5 | The guided form holds 320–1920; B-18 (wide tables at 320/390) is still open, so not raised |
+| | **83.3** | **83.7** | Gates: fail (below 90; responsive 7.5). Guided passes stop here; B-18 and the rest go to iteration 4 |
+
+---
+
 ## Score history
 
 | Iteration | Score | Lowest dimension | Gates |
@@ -407,6 +430,7 @@ Iteration 1 (foundation):
 | Guided G1 | 82.3 | Responsive 7.5 | fail |
 | Guided G2 | 82.7 | Responsive 7.5 | fail |
 | Guided G3 | 83.3 | Responsive 7.5 | fail |
+| Guided G4 | 83.7 | Responsive 7.5 | fail |
 
 ## Recommendations requiring owner approval
 - **B-19: decided by the owner (2026-12-06): "Tier only in calculation."** The fit word and bars appear everywhere; the rubric tier appears only inside "How this fit was calculated". Presentation only: rubric, fit values, API fields and element IDs unchanged. `DESIGN.md` §6 and `BRAND_KIT.md` §6 updated.

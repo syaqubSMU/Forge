@@ -258,7 +258,7 @@
   }
   function showError(head, msg) {
     var err = $("runerror"); clear(err);
-    err.appendChild(el("h3", {}, [head])); err.appendChild(el("p", {}, [msg]));
+    err.appendChild(el("h2", {}, [head])); err.appendChild(el("p", {}, [msg]));
     err.hidden = false; $("progress").hidden = true; $("done").hidden = true;
   }
   function showDone(count, note) {

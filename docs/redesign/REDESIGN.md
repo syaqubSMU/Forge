@@ -51,12 +51,12 @@ Fit is never shown as a percentage, score or probability.
 
 | Role | Size |
 |---|---|
-| Display (home only) | clamp to 60 px |
-| Page title | 32 px |
-| Section | 20–24 px |
-| Body | 15–16 px |
-| Table and labels | 13–14 px |
-| Metadata | 12 px |
+| Display (home only) | `clamp(48px, 7vw, 96px)`, Sora 400 |
+| Page title | 40 px, Sora 400 |
+| Section | 24 px, Sora 500 |
+| Body | 16 px |
+| Table and labels | 15 px |
+| Metadata | 13 px (nothing smaller) |
 
 **Spacing.** A 4 px base: `--s1` … `--s9`.
 
@@ -300,6 +300,35 @@ The only motion responds to something the person does: the detail panel sliding 
 - **Line lengths:** Methodology paragraphs and list items are capped at 72 characters, and the results caveat at 80 (it was 96).
 - **For reviewers page:** removed the "For reviewers" label above the heading "Technical documentation for reviewers", because it repeated the heading.
 - **Search spinner:** it was attached to `h3` and stopped showing after the heading-level fix; it now matches `h2` as well.
+
+## 9c. Distinctiveness pass (branch `design/distinct`)
+
+The owner said the redesign still read as generated. It was reviewed against the brief's product references (Ramp, Linear, Attio, Elicit). Owner choices: no imagery, keep the `#F8F9FA` background, no new colours, a bold front with calm task pages, and a footer sign-off with the logo and tagline.
+
+**What read as generated, and what changed**
+
+| Finding | Change |
+|---|---|
+| Hierarchy carried by weight: every heading Sora 600, sizes crowded between 12 and 30 px | Size carries it: Sora 400 display up to 96 px, titles 40 px, sections 24 px at 500; body 16 px; nothing under 13 px |
+| Home was the default SaaS sequence: split hero, 01/02/03 columns, 2×2 grid | One full-width statement; the 01/02/03 columns became the funnel (the recorded run's own counters 787 → 253 → 15 → 7, stepping down in size); the specimen is set as a results-table row with its quote large beneath |
+| "Big number, small label" stat tiles on Results | One funnel line: four narrowing steps with arrows, then the side counts |
+| Everything in a 10 px bordered box | Tables, the pipeline, the detail panel, facts, next steps, the calculation, empty states and the confirmation use rules instead: a strong top rule and row hairlines |
+| Competing tinted fills (sunk wells, yellow slab, grey nav pills) | The yellow slab is a one-line notice with a glyph; nav and secondary buttons have no grey fills; the brand tint is kept for selection only |
+| Footer tonal wordmark | The shipped stacked on-dark logo (unaltered) beside the tagline in Sora 400 (brand kit open question 5, decided) |
+
+**What each reference contributed:** left-aligned, regular-weight display type (Linear); live figures in tabular type (Ramp); edge-to-edge tables and a rule-separated record panel (Attio); evidence-first presentation (Elicit). No styling was copied.
+
+**Verified:**
+- axe 0 violations in all 23 states at 1440;
+- no horizontal overflow at 320 / 390 / 768 / 1024;
+- keyboard order on home, and the results row → detail → Esc returns focus;
+- footer links reachable with a white focus ring;
+- pytest 304 passed, 5 skipped;
+- `recorded-run.js` sha256 unchanged;
+- no backend, config or `.github` changes;
+- required wording present.
+
+Screenshots: `screenshots/distinct-before/` and `screenshots/distinct-after/` (1920 / 1440 / 1024 / 768 / 390 / 320).
 
 ## 10. Limitations
 

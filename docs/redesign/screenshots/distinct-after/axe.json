@@ -1,0 +1,30 @@
+[
+ {
+  "id": "home",
+  "violations": []
+ },
+ {
+  "id": "match-researcher",
+  "violations": []
+ },
+ {
+  "id": "results-recorded",
+  "violations": []
+ },
+ {
+  "id": "results-detail",
+  "violations": []
+ },
+ {
+  "id": "calendar-recorded",
+  "violations": []
+ },
+ {
+  "id": "review-recorded",
+  "violations": []
+ },
+ {
+  "id": "about",
+  "violations": []
+ }
+]

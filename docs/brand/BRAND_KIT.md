@@ -95,14 +95,17 @@ Rules:
 
 | Role | Face | Size / line height | Weight |
 |---|---|---|---|
-| Display (home hero only) | Sora | `clamp(36px, 4.4vw, 54px)` / 1.08, tracking −0.028em | 600 |
-| Page title (h1) | Sora | 30 px / 1.2, −0.015em | 600 |
-| Home section (h2.big) | Sora | 28 px / 1.2 | 600 |
-| Section (h2) | Sora | 20 px / 1.3, −0.01em | 600 |
-| Sub-section, labels in panels | Inter | 14–16 px / 1.4 | 600 |
-| Body | Inter | 15 px / 1.6 (home lead 17 px / 1.55) | 400 |
-| Table text, controls | Inter | 13–14 px | 400–500 |
-| Metadata, hints | Inter | 12–13 px | 400 |
+| Display (home hero only) | Sora | `clamp(48px, 7vw, 96px)` / 0.98, tracking −0.04em | 400 |
+| Funnel figures (home) | Sora | 104 → 84 → 66 → 50 px, stepping down, tabular | 400 |
+| Page title (h1) | Sora | 40 px / 1.1, −0.025em (32 px under 620 px); Methodology `clamp(44px, 5.4vw, 76px)` | 400 |
+| Home and Methodology section | Sora | 28–40 px / 1.15, −0.025em | 400 |
+| Section (h2) | Sora | 24 px / 1.25, −0.015em | 500 |
+| Sub-section, labels in panels | Inter | 16 px / 1.35 | 600 |
+| Body | Inter | 16 px / 1.6 (leads 17 px / 1.55) | 400 |
+| Table text, controls | Inter | 15 px | 400–500 |
+| Metadata, hints | Inter | 13–14 px | 400 |
+
+Size carries the hierarchy, not weight: Sora stays at 400–500 and gets larger instead of bolder. Nothing in the interface is set below 13 px.
 
 - **Self-hosted fonts.** Both are variable woff2 files in `public/signal/assets/fonts/`, Latin subset, under the SIL Open Font License (`OFL-Inter.txt`, `OFL-Sora.txt`). There are no external font origins.
 - **Sentence case everywhere,** including buttons, labels and table headers. No all-caps labels and no tracked-out eyebrows.

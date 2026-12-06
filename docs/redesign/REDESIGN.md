@@ -207,7 +207,7 @@ All under `public/signal/` unless noted.
 | `app.css` | rewritten: tokens, components, responsive and print rules |
 | `app.js` | rewritten renderers: shell, home specimen, results table and detail panel, agenda, review, /admin status. API calls, access-code system, live-run error branches, recorded-mode loading, wake check and example filler kept |
 | `index.html`, `match.html`, `results.html`, `calendar.html`, `review.html`, `about.html` | new markup on the shared shell |
-| `technical.html` | header and footer replaced; content unchanged |
+| `technical.html` | header and footer replaced, redundant label above the heading removed; content unchanged |
 | `settings.html` | now a redirect to `admin/` |
 | `admin/index.html` | new |
 | `assets/fonts/*` | new: Inter and Sora variable woff2 (Latin) + OFL licences |
@@ -281,6 +281,25 @@ The Find funding form and the alert form were checked against Designlab's "Form 
 | Radios stacked vertically | Not followed for the mode choice: it is a three-option segmented control, as the brief asked. It uses native radios, so it works with the keyboard and announces its state. |
 | Multi-step for long forms | Not needed: one screen, with advanced options collapsed |
 | User testing, A/B testing | Not done (no users or traffic in this local copy) |
+
+## 9b. Design critique pass
+
+A second pass checked every page against a list of common generic-design tells.
+
+**Already clean:**
+- no all-caps labels
+- no middle-dot meta strings, no "→" on links
+- no monospace data labels
+- no gradients, no decorative shadows, no entrance animations
+- numbered markers only on the home steps, which are a real sequence
+
+The only motion responds to something the person does: the detail panel sliding in, the search spinner, and the disclosures.
+
+**Changed:**
+- **Methodology pipeline:** it was six narrow boxes in one row (about 14 characters per line). It is now a vertical list. Each step is one row (who does it, the step, what happens), and on phones each row stacks.
+- **Line lengths:** Methodology paragraphs and list items are capped at 72 characters, and the results caveat at 80 (it was 96).
+- **For reviewers page:** removed the "For reviewers" label above the heading "Technical documentation for reviewers", because it repeated the heading.
+- **Search spinner:** it was attached to `h3` and stopped showing after the heading-level fix; it now matches `h2` as well.
 
 ## 10. Limitations
 

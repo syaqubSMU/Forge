@@ -4,10 +4,6 @@
   "violations": []
  },
  {
-  "id": "results-recorded",
-  "violations": []
- },
- {
   "id": "results-detail",
   "violations": []
  },
@@ -44,19 +40,11 @@
   "violations": []
  },
  {
-  "id": "about",
-  "violations": []
- },
- {
   "id": "admin",
   "violations": []
  },
  {
   "id": "settings",
-  "violations": []
- },
- {
-  "id": "technical",
   "violations": []
  },
  {
@@ -76,11 +64,11 @@
   "violations": []
  },
  {
-  "id": "match-validation",
+  "id": "match-recorded-input",
   "violations": []
  },
  {
-  "id": "match-processing",
+  "id": "match-validation",
   "violations": []
  },
  {
@@ -88,7 +76,19 @@
   "violations": []
  },
  {
-  "id": "match-recorded-input",
+  "id": "results-recorded",
+  "violations": []
+ },
+ {
+  "id": "match-processing",
+  "violations": []
+ },
+ {
+  "id": "about",
+  "violations": []
+ },
+ {
+  "id": "technical",
   "violations": []
  }
 ]

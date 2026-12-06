@@ -60,12 +60,6 @@
   "file": "320/review-fixture-live.png"
  },
  {
-  "id": "about",
-  "viewport": "320",
-  "status": 200,
-  "file": "320/about.png"
- },
- {
   "id": "admin",
   "viewport": "320",
   "status": 200,
@@ -76,12 +70,6 @@
   "viewport": "320",
   "status": 200,
   "file": "320/settings.png"
- },
- {
-  "id": "technical",
-  "viewport": "320",
-  "status": 200,
-  "file": "320/technical.png"
  },
  {
   "id": "home",
@@ -144,12 +132,6 @@
   "file": "390/review-fixture-live.png"
  },
  {
-  "id": "about",
-  "viewport": "390",
-  "status": 200,
-  "file": "390/about.png"
- },
- {
   "id": "admin",
   "viewport": "390",
   "status": 200,
@@ -162,22 +144,10 @@
   "file": "390/settings.png"
  },
  {
-  "id": "technical",
-  "viewport": "390",
-  "status": 200,
-  "file": "390/technical.png"
- },
- {
   "id": "home",
   "viewport": "768",
   "status": 200,
   "file": "768/home.png"
- },
- {
-  "id": "results-recorded",
-  "viewport": "768",
-  "status": 200,
-  "file": "768/results-recorded.png"
  },
  {
   "id": "results-detail",
@@ -234,12 +204,6 @@
   "file": "768/review-fixture-live.png"
  },
  {
-  "id": "about",
-  "viewport": "768",
-  "status": 200,
-  "file": "768/about.png"
- },
- {
   "id": "admin",
   "viewport": "768",
   "status": 200,
@@ -252,22 +216,10 @@
   "file": "768/settings.png"
  },
  {
-  "id": "technical",
-  "viewport": "768",
-  "status": 200,
-  "file": "768/technical.png"
- },
- {
   "id": "home",
   "viewport": "1024",
   "status": 200,
   "file": "1024/home.png"
- },
- {
-  "id": "results-recorded",
-  "viewport": "1024",
-  "status": 200,
-  "file": "1024/results-recorded.png"
  },
  {
   "id": "results-detail",
@@ -324,12 +276,6 @@
   "file": "1024/review-fixture-live.png"
  },
  {
-  "id": "about",
-  "viewport": "1024",
-  "status": 200,
-  "file": "1024/about.png"
- },
- {
   "id": "admin",
   "viewport": "1024",
   "status": 200,
@@ -342,22 +288,10 @@
   "file": "1024/settings.png"
  },
  {
-  "id": "technical",
-  "viewport": "1024",
-  "status": 200,
-  "file": "1024/technical.png"
- },
- {
   "id": "home",
   "viewport": "1280",
   "status": 200,
   "file": "1280/home.png"
- },
- {
-  "id": "results-recorded",
-  "viewport": "1280",
-  "status": 200,
-  "file": "1280/results-recorded.png"
  },
  {
   "id": "results-detail",
@@ -414,12 +348,6 @@
   "file": "1280/review-fixture-live.png"
  },
  {
-  "id": "about",
-  "viewport": "1280",
-  "status": 200,
-  "file": "1280/about.png"
- },
- {
   "id": "admin",
   "viewport": "1280",
   "status": 200,
@@ -432,22 +360,10 @@
   "file": "1280/settings.png"
  },
  {
-  "id": "technical",
-  "viewport": "1280",
-  "status": 200,
-  "file": "1280/technical.png"
- },
- {
   "id": "home",
   "viewport": "1440",
   "status": 200,
   "file": "1440/home.png"
- },
- {
-  "id": "results-recorded",
-  "viewport": "1440",
-  "status": 200,
-  "file": "1440/results-recorded.png"
  },
  {
   "id": "results-detail",
@@ -504,12 +420,6 @@
   "file": "1440/review-fixture-live.png"
  },
  {
-  "id": "about",
-  "viewport": "1440",
-  "status": 200,
-  "file": "1440/about.png"
- },
- {
   "id": "admin",
   "viewport": "1440",
   "status": 200,
@@ -520,12 +430,6 @@
   "viewport": "1440",
   "status": 200,
   "file": "1440/settings.png"
- },
- {
-  "id": "technical",
-  "viewport": "1440",
-  "status": 200,
-  "file": "1440/technical.png"
  },
  {
   "id": "match-researcher",
@@ -550,24 +454,6 @@
   "viewport": "1440",
   "status": 200,
   "file": "1440/match-advanced.png"
- },
- {
-  "id": "match-validation",
-  "viewport": "1440",
-  "status": 200,
-  "file": "1440/match-validation.png"
- },
- {
-  "id": "match-processing",
-  "viewport": "1440",
-  "status": 200,
-  "file": "1440/match-processing.png"
- },
- {
-  "id": "match-error-502",
-  "viewport": "1440",
-  "status": 200,
-  "file": "1440/match-error-502.png"
  },
  {
   "id": "match-recorded-input",
@@ -600,24 +486,6 @@
   "file": "1280/match-advanced.png"
  },
  {
-  "id": "match-validation",
-  "viewport": "1280",
-  "status": 200,
-  "file": "1280/match-validation.png"
- },
- {
-  "id": "match-processing",
-  "viewport": "1280",
-  "status": 200,
-  "file": "1280/match-processing.png"
- },
- {
-  "id": "match-error-502",
-  "viewport": "1280",
-  "status": 200,
-  "file": "1280/match-error-502.png"
- },
- {
   "id": "match-recorded-input",
   "viewport": "1280",
   "status": 200,
@@ -646,24 +514,6 @@
   "viewport": "1024",
   "status": 200,
   "file": "1024/match-advanced.png"
- },
- {
-  "id": "match-validation",
-  "viewport": "1024",
-  "status": 200,
-  "file": "1024/match-validation.png"
- },
- {
-  "id": "match-processing",
-  "viewport": "1024",
-  "status": 200,
-  "file": "1024/match-processing.png"
- },
- {
-  "id": "match-error-502",
-  "viewport": "1024",
-  "status": 200,
-  "file": "1024/match-error-502.png"
  },
  {
   "id": "match-recorded-input",
@@ -696,24 +546,6 @@
   "file": "768/match-advanced.png"
  },
  {
-  "id": "match-validation",
-  "viewport": "768",
-  "status": 200,
-  "file": "768/match-validation.png"
- },
- {
-  "id": "match-processing",
-  "viewport": "768",
-  "status": 200,
-  "file": "768/match-processing.png"
- },
- {
-  "id": "match-error-502",
-  "viewport": "768",
-  "status": 200,
-  "file": "768/match-error-502.png"
- },
- {
   "id": "match-recorded-input",
   "viewport": "768",
   "status": 200,
@@ -730,24 +562,6 @@
   "viewport": "390",
   "status": 200,
   "file": "390/match-keywords.png"
- },
- {
-  "id": "match-validation",
-  "viewport": "390",
-  "status": 200,
-  "file": "390/match-validation.png"
- },
- {
-  "id": "match-processing",
-  "viewport": "390",
-  "status": 200,
-  "file": "390/match-processing.png"
- },
- {
-  "id": "match-error-502",
-  "viewport": "390",
-  "status": 200,
-  "file": "390/match-error-502.png"
  },
  {
   "id": "match-recorded-input",
@@ -768,24 +582,6 @@
   "file": "320/match-keywords.png"
  },
  {
-  "id": "match-validation",
-  "viewport": "320",
-  "status": 200,
-  "file": "320/match-validation.png"
- },
- {
-  "id": "match-processing",
-  "viewport": "320",
-  "status": 200,
-  "file": "320/match-processing.png"
- },
- {
-  "id": "match-error-502",
-  "viewport": "320",
-  "status": 200,
-  "file": "320/match-error-502.png"
- },
- {
   "id": "match-recorded-input",
   "viewport": "320",
   "status": 200,
@@ -804,12 +600,6 @@
   "file": "390/match-advanced.png"
  },
  {
-  "id": "results-recorded",
-  "viewport": "390",
-  "status": 200,
-  "file": "390/results-recorded.png"
- },
- {
   "id": "match-researcher",
   "viewport": "320",
   "status": 200,
@@ -822,9 +612,219 @@
   "file": "320/match-advanced.png"
  },
  {
+  "id": "match-validation",
+  "viewport": "1440",
+  "status": 200,
+  "file": "1440/match-validation.png"
+ },
+ {
+  "id": "match-error-502",
+  "viewport": "1440",
+  "status": 200,
+  "file": "1440/match-error-502.png"
+ },
+ {
+  "id": "results-recorded",
+  "viewport": "1440",
+  "status": 200,
+  "file": "1440/results-recorded.png"
+ },
+ {
+  "id": "match-validation",
+  "viewport": "1280",
+  "status": 200,
+  "file": "1280/match-validation.png"
+ },
+ {
+  "id": "match-error-502",
+  "viewport": "1280",
+  "status": 200,
+  "file": "1280/match-error-502.png"
+ },
+ {
+  "id": "results-recorded",
+  "viewport": "1280",
+  "status": 200,
+  "file": "1280/results-recorded.png"
+ },
+ {
+  "id": "match-validation",
+  "viewport": "1024",
+  "status": 200,
+  "file": "1024/match-validation.png"
+ },
+ {
+  "id": "match-error-502",
+  "viewport": "1024",
+  "status": 200,
+  "file": "1024/match-error-502.png"
+ },
+ {
+  "id": "results-recorded",
+  "viewport": "1024",
+  "status": 200,
+  "file": "1024/results-recorded.png"
+ },
+ {
+  "id": "match-validation",
+  "viewport": "768",
+  "status": 200,
+  "file": "768/match-validation.png"
+ },
+ {
+  "id": "match-error-502",
+  "viewport": "768",
+  "status": 200,
+  "file": "768/match-error-502.png"
+ },
+ {
+  "id": "results-recorded",
+  "viewport": "768",
+  "status": 200,
+  "file": "768/results-recorded.png"
+ },
+ {
+  "id": "match-validation",
+  "viewport": "390",
+  "status": 200,
+  "file": "390/match-validation.png"
+ },
+ {
+  "id": "match-error-502",
+  "viewport": "390",
+  "status": 200,
+  "file": "390/match-error-502.png"
+ },
+ {
+  "id": "results-recorded",
+  "viewport": "390",
+  "status": 200,
+  "file": "390/results-recorded.png"
+ },
+ {
+  "id": "match-validation",
+  "viewport": "320",
+  "status": 200,
+  "file": "320/match-validation.png"
+ },
+ {
+  "id": "match-error-502",
+  "viewport": "320",
+  "status": 200,
+  "file": "320/match-error-502.png"
+ },
+ {
   "id": "results-recorded",
   "viewport": "320",
   "status": 200,
   "file": "320/results-recorded.png"
+ },
+ {
+  "id": "match-processing",
+  "viewport": "1440",
+  "status": 200,
+  "file": "1440/match-processing.png"
+ },
+ {
+  "id": "about",
+  "viewport": "1440",
+  "status": 200,
+  "file": "1440/about.png"
+ },
+ {
+  "id": "technical",
+  "viewport": "1440",
+  "status": 200,
+  "file": "1440/technical.png"
+ },
+ {
+  "id": "match-processing",
+  "viewport": "1280",
+  "status": 200,
+  "file": "1280/match-processing.png"
+ },
+ {
+  "id": "about",
+  "viewport": "1280",
+  "status": 200,
+  "file": "1280/about.png"
+ },
+ {
+  "id": "technical",
+  "viewport": "1280",
+  "status": 200,
+  "file": "1280/technical.png"
+ },
+ {
+  "id": "match-processing",
+  "viewport": "1024",
+  "status": 200,
+  "file": "1024/match-processing.png"
+ },
+ {
+  "id": "about",
+  "viewport": "1024",
+  "status": 200,
+  "file": "1024/about.png"
+ },
+ {
+  "id": "technical",
+  "viewport": "1024",
+  "status": 200,
+  "file": "1024/technical.png"
+ },
+ {
+  "id": "match-processing",
+  "viewport": "768",
+  "status": 200,
+  "file": "768/match-processing.png"
+ },
+ {
+  "id": "about",
+  "viewport": "768",
+  "status": 200,
+  "file": "768/about.png"
+ },
+ {
+  "id": "technical",
+  "viewport": "768",
+  "status": 200,
+  "file": "768/technical.png"
+ },
+ {
+  "id": "match-processing",
+  "viewport": "390",
+  "status": 200,
+  "file": "390/match-processing.png"
+ },
+ {
+  "id": "about",
+  "viewport": "390",
+  "status": 200,
+  "file": "390/about.png"
+ },
+ {
+  "id": "technical",
+  "viewport": "390",
+  "status": 200,
+  "file": "390/technical.png"
+ },
+ {
+  "id": "match-processing",
+  "viewport": "320",
+  "status": 200,
+  "file": "320/match-processing.png"
+ },
+ {
+  "id": "about",
+  "viewport": "320",
+  "status": 200,
+  "file": "320/about.png"
+ },
+ {
+  "id": "technical",
+  "viewport": "320",
+  "status": 200,
+  "file": "320/technical.png"
  }
 ]

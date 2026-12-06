@@ -2,6 +2,8 @@
 
 This kit describes the brand as the interface uses it on branch `redesign/ui`. The logo files and their rules come from `logo-final/LOGO_USAGE.md` and are unchanged. Every colour, size and ratio below is taken from `public/signal/app.css`. Where the kit and the owner's rules still disagree, the item is listed under [Open questions](#open-questions-for-the-owner) and not decided here.
 
+Visual sheet: [`brand-kit.html`](brand-kit.html). It shows the logo versions, construction and clear space, colour, type, indicators and scales, built on the real `app.css` and self-hosted fonts. Open it from disk; it uses no external origins. Its small monospace annotations belong to the sheet only; the interface never uses a monospace face for labels.
+
 Tagline: **Research intelligence. Connecting opportunities. Grounded in evidence.**
 Where the tagline appears in the interface is still to be decided (see open questions).
 
@@ -243,3 +245,8 @@ These are not decided in this kit, because each needs a new colour, new wording 
 3. **Input border contrast.** Input borders (`#C5CDD5`) are 1.61:1 against white. WCAG 2.2 asks for 3:1 for control boundaries. The fix needs a darker border: either an existing token such as `--text-3` (4.84:1, heavier look) or a new grey near `#8A96A3` (about 3:1).
 4. **Logo file names.** The shipped files are exact copies of `logo-final` under shorter names. Rename them in the app to the canonical names, or keep the mapping table above?
 5. **Tagline placement.** Where should "Research intelligence. Connecting opportunities. Grounded in evidence." appear? For example, under the footer logo, or in the page title meta. It is not used in the interface yet.
+6. **Logo direction.** `brand-kit.html` ends with two sketches marked "Not adopted":
+   - A, modular funnel: the current arcs made strictly modular.
+   - B, filter bands: straight narrowing bands.
+
+   Both were prompted by the modular, monochrome reference marks you shared, and both use only the logo's existing navy, white and dot red. The shipped logo is unchanged and still in use. Keep the current mark, or explore one of these further?

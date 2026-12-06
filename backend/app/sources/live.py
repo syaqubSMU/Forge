@@ -34,9 +34,9 @@ def texas_search(adapter, profile) -> tuple:
     try:
         r = client.messages.create(
             model=adapter.model, max_tokens=4000, output_config={"effort": "low"},
-            # ponytail: the basic search. The 20260209 version has Claude write and run filtering code first, which
-            # costs time and tokens for text this module never reads: only the result addresses are used.
-            tools=[{"type": "web_search_20250305", "name": "web_search", "max_uses": TEXAS_SEARCHES,
+            # The filtering version: it keeps raw search results out of the context. Measured 2026-12-06 on the live
+            # app: the basic web_search_20250305 doubled the search's input tokens (44k -> 101k, +$0.27) for no gain in time.
+            tools=[{"type": "web_search_20260209", "name": "web_search", "max_uses": TEXAS_SEARCHES,
                     "allowed_domains": TEXAS_DOMAINS}],
             messages=[{"role": "user", "content": prompt}])
     except Exception as e:                           # never let the extra source break the search; the type only, never a key

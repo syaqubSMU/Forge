@@ -10,7 +10,11 @@
   var MODE_KEY = "signal.mode";        // "recorded" once the visitor chose the recorded example (this tab only)
   var RMODE = false;                   // true while a page shows the recorded run
   function isLive() { return LIVE && !RMODE; }
-  function recordedChosen() { try { return sessionStorage.getItem(MODE_KEY) === "recorded"; } catch (e) { return false; } }
+  function recordedChosen() {
+    /* F11: the recorded example has its own address (results.html?example=recorded), so a new tab, a shared link or an early click still opens it */
+    if (/[?&]example=recorded\b/.test(location.search)) { setMode("recorded"); return true; }
+    try { return sessionStorage.getItem(MODE_KEY) === "recorded"; } catch (e) { return false; }
+  }
   function setMode(v) { try { if (v) sessionStorage.setItem(MODE_KEY, v); else sessionStorage.removeItem(MODE_KEY); } catch (e) { /* not remembered */ } }
 
   function api(path, opts) {
@@ -193,7 +197,7 @@
       el("h2", {}, ["No search in this tab yet"]),
       el("p", {}, [message || "Results, deadlines and the alert draft are built from a search made in this browser tab. Start a search, or look at a recorded example."]),
       el("div", { class: "btn-row" }, [el("a", { class: "btn", href: "match.html" }, ["Find funding"]),
-        (function () { var a = el("a", { class: "btn secondary", href: "results.html" }, ["Explore an example"]); a.addEventListener("click", function () { if (LIVE) setMode("recorded"); }); return a; })()])]));
+        (function () { var a = el("a", { class: "btn secondary", href: "results.html?example=recorded" }, ["Explore an example"]); a.addEventListener("click", function () { if (LIVE) setMode("recorded"); }); return a; })()])]));
   }
 
   var RANKS = { "High only": ["High"], "Medium and above": ["High", "Medium"], "All": ["High", "Medium", "Low"], "Low and above": ["High", "Medium", "Low"] };
@@ -777,33 +781,83 @@
     var ed = $("edit-search"); if (ed) ed.textContent = "See the input used";
   }
 
-  /* Home: one real rated result and the sentence it rests on, always labelled as the recorded example */
+  /* Home: the real Results workspace from the recorded run. The signature moment: the announcements read in full sit together,
+     the ones set aside recede, the rated ones remain, and the best fit opens on the sentence it rests on. Every value comes from the run. */
   function homeSpecimen(data) {
-    /* the funnel band: the recorded run's own counters, never typed-in numbers */
-    var c0 = data.counters || {}, rated = (data.results || []).filter(function (x) { return x.fit; }).length, any = false;
-    document.querySelectorAll(".funnel .fig").forEach(function (f) {
-      var k = f.getAttribute("data-k"), v = k === "rated" ? rated : c0[k];
-      if (v != null) { f.textContent = Number(v).toLocaleString("en-US"); any = true; }
+    var c0 = data.counters || {}, rows = (data.results || []).filter(function (x) { return x.fit; });
+    var figs = { opportunities_listed: c0.opportunities_listed, in_horizon: c0.in_horizon, judged: c0.judged, rated: rows.length };
+    document.querySelectorAll(".narrow li").forEach(function (li) {           /* the narrowing, drawn to scale */
+      var f = li.querySelector(".fig"), v = figs[f.getAttribute("data-k")];
+      if (v == null) { li.hidden = true; return; }
+      f.textContent = Number(v).toLocaleString("en-US");
+      li.style.setProperty("--w", Math.max(v / (figs.opportunities_listed || v), 0.004));
     });
-    if (any && $("funnel-src")) $("funnel-src").hidden = false;
     var fig = $("homecard"); if (!fig) return;
-    var r = (data.results || []).filter(function (x) { return x.fit === "High"; })[0] || (data.results || [])[0];
+    var r = rows.filter(function (x) { return x.fit === "High"; })[0] || rows[0];
     var c = r && (r.citations || []).filter(function (x) { return !isProfile(x); })[0];
     if (!r || !c) { fig.hidden = true; return; }
-    var R = data.recorded_run || {};
-    clear(fig); fig.className = "specimen";
-    fig.appendChild(el("figcaption", { class: "label" }, [el("span", {}, ["Recorded example, " + (dateLong((R.recorded_at || "").slice(0, 10)) || "earlier run")]), el("span", {}, ["Fictional researcher"])]));
-    fig.appendChild(el("div", { class: "spec-row" }, [
-      el("div", { class: "spec-opp" }, [el("p", { class: "opp" }, [r.title]), el("p", { class: "opp-meta" }, [r.sponsor + ", " + r.number])]),
-      el("div", { class: "spec-cell" }, [el("span", { class: "k" }, ["Fit"]), fitLabel(r)]),
-      el("div", { class: "spec-cell" }, [el("span", { class: "k" }, ["Eligibility"]), eligLabel(r.eligibility)]),
-      el("div", { class: "spec-cell" }, [el("span", { class: "k" }, ["Sponsor deadline"]), el("span", { class: "tnum" }, [r.close_date ? dateLong(r.close_date) : "Not specified"])])]));
-    var link = el("a", { href: "results.html" }, ["See all results from this search"]);
+    var R = data.recorded_run || {}, day = (R.recorded_at || "").slice(0, 10);
+    var mix = rows.map(function (x) { return { r: x, kept: true }; }).concat((data.excluded || []).map(function (x) { return { r: x, kept: false }; }))
+      .sort(function (a, b) { return String(a.r.number).localeCompare(String(b.r.number)); });
+    var ol = el("ol", { class: "demo-list", "aria-label": "The " + mix.length + " announcements read in full" });
+    mix.forEach(function (m) {
+      var x = m.r;
+      ol.appendChild(el("li", { class: (m.kept ? "kept" : "aside") + (x === r ? " pick" : "") }, [
+        el("span", { class: "id" }, [x.number || ""]), el("span", { class: "t" }, [x.title]),
+        m.kept ? fitLabel(x) : el("span", { class: "aside-tag" }, ["Set aside"])]));
+    });
+    var tally = el("p", { class: "demo-tally" });
+    [["read", c0.opportunities_listed], ["in window", c0.in_horizon], ["read in full", c0.judged], ["rated", rows.length]].forEach(function (t, i) {
+      if (t[1] == null) return;
+      if (i) tally.appendChild(el("span", { class: "arrow", "aria-hidden": "true" }, ["→"]));
+      tally.appendChild(el("span", {}, [el("b", { class: "tnum" }, [Number(t[1]).toLocaleString("en-US")]), " " + t[0]]));
+    });
+    var link = el("a", { href: "results.html?example=recorded" }, ["Open this search"]);
     link.addEventListener("click", function () { if (LIVE) setMode("recorded"); });
-    fig.appendChild(el("div", { class: "inner" }, [
-      el("div", {}, [el("blockquote", {}, [el("q", {}, [c.quote])]),
-        el("p", { class: "cite" }, ["From the announcement. Found word for word in the source, retrieved " + (dateLong((data.retrieved_at || "").slice(0, 10)) || "earlier") + "."])]),
-      el("p", { class: "todo" }, [el("strong", {}, ["Next: "]), document.createTextNode(yourCheck(r) + " "), link])]));
+    var src = /^https:\/\/www\.grants\.gov\//.test(r.url || "") ? r.url : safeUrl(r.url);
+    var why = r.rationale ? (r.rationale.length > 200 ? r.rationale.slice(0, 200).replace(/\s+\S*$/, "") + "…" : r.rationale) : null;
+    var detail = el("div", { class: "demo-detail" }, [
+      el("p", { class: "dd-id" }, [el("span", { class: "id" }, [r.number]), " · " + (r.sponsor || "")]),
+      el("p", { class: "dd-title" }, [r.title]),
+      el("div", { class: "dd-verdict" }, [fitLabel(r), eligLabel(r.eligibility)]),
+      el("div", { class: "dd-block confirmed" }, [el("p", { class: "dd-k" }, ["From the announcement, word for word"]),
+        el("blockquote", {}, [el("q", {}, [el("mark", {}, [c.quote])])]),
+        src ? el("a", { class: "dd-src", href: src, rel: "noopener noreferrer", target: "_blank" }, ["Original announcement on Grants.gov"]) : null]),
+      why ? el("div", { class: "dd-block inferred" }, [el("p", { class: "dd-k" }, ["SIGNAL’s reading"]), el("p", {}, [why])]) : null,
+      el("div", { class: "dd-block unstated" }, [el("p", { class: "dd-k" }, ["Who may apply"]), el("p", {}, [el("span", { class: "nostate" }, ["Not clearly stated. Check the sponsor page."])])])]);
+    clear(fig); fig.className = "demo";
+    fig.appendChild(el("div", { class: "demo-win" }, [
+      el("div", { class: "demo-bar" }, [el("span", { class: "demo-name" }, ["Results"]), el("span", { class: "demo-who" }, [(data.profile || {}).investigator || "Recorded example"]), tally]),
+      el("div", { class: "demo-body" }, [ol, detail])]));
+    fig.appendChild(el("figcaption", {}, ["The recorded example: a real search made on " + (dateLong(day) || "an earlier date") + " for a fictional researcher, reading Grants.gov only. Not live. ", link]));
+    /* the reveal runs once when the workspace is on screen; with reduced motion it starts finished */
+    var still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (still || !window.IntersectionObserver) { fig.classList.add("is-sifted", "is-open"); return; }
+    var played = false;
+    function play() { if (played) return; played = true; io.disconnect(); fig.classList.add("is-sifted"); setTimeout(function () { fig.classList.add("is-open"); }, 900); }
+    var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) setTimeout(play, 500); }, { threshold: 0.35 });
+    io.observe(fig);
+    setTimeout(play, 4000);   /* never leave the panel empty if the observer does not fire */
+  }
+  /* Home: the search start hands its entries to the guided search as a draft, then opens step 2 */
+  function homeStart() {
+    var form = $("startform"); if (!form) return;
+    var txt = $("start-text"), lab = $("start-label"), hint = $("start-hint");
+    var COPY = { pi: ["Established research areas", "One area per line, in the researcher\u2019s own words. You add the name and check the criteria next.", "For example: Cancer early detection and biomarkers", "lanes", "p-pi"],
+      project: ["Project description", "Paste an abstract or a short summary of aims and methods. You check the criteria next.", "The aims, the methods and the field", "abstract", "p-project"],
+      keywords: ["Topics", "Separate topics with commas. Results show what mentions these topics, not what fits a person.", "For example: molecular biophysics, biological sensing", "kw", "p-keywords"] };
+    function mode() { var r = form.querySelector('input[name="start"]:checked'); return r ? r.value : "pi"; }
+    function sync() { var m = COPY[mode()]; lab.textContent = m[0]; hint.textContent = m[1]; txt.placeholder = m[2]; txt.rows = mode() === "project" ? 5 : 3; }
+    form.addEventListener("change", sync); sync();
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var m = COPY[mode()], d = null;
+      try { d = JSON.parse(sessionStorage.getItem(DRAFT_KEY) || "null"); } catch (er) { d = null; }
+      d = d || {}; d.mode = mode(); if (txt.value.trim()) d[m[3]] = txt.value.trim();
+      try { sessionStorage.setItem(DRAFT_KEY, JSON.stringify(d)); } catch (er) { /* the guided search starts empty */ }
+      setMode(null);
+      window.location.href = "match.html#" + (txt.value.trim() ? "details" : "type");
+    });
   }
 
   /* Wake the engine while the form is filled: one silent, read-only GET to our own origin (no code, no spend). */
@@ -838,7 +892,7 @@
     });
   }
 
-  function chooseRecorded() { setMode("recorded"); window.location.href = "results.html"; }
+  function chooseRecorded() { setMode("recorded"); window.location.href = "results.html?example=recorded"; }
   function offerRecorded() {
     var anchor = $("runhint") || $("runstatus"); if (!anchor || $("rec-offer")) return;
     var b = el("button", { class: "linkbtn", type: "button" }, ["see the recorded example"]);
@@ -1376,7 +1430,7 @@
     function runPage() {
       if (RMODE) recordedChrome();
       shellState();
-      if (p === "home") homeSpecimen(M);
+      if (p === "home") { homeSpecimen(M); homeStart(); }
       if (pages[p]) pages[p]();
     }
     if (!LIVE || recordedChosen()) {
@@ -1386,7 +1440,7 @@
       return;
     }
     shellState();
-    if (p === "home") { loadRecorded().then(homeSpecimen, function () { var f = $("homecard"); if (f) (f.closest(".hero-show") || f).hidden = true; }); return; }
+    if (p === "home") { homeStart(); loadRecorded().then(homeSpecimen, function () { var f = $("homecard"); if (f) f.hidden = true; }); return; }
     if (p === "results" || p === "calendar" || p === "review") {
       loadLive().then(function (m) {
         if (!m) { noRun(); return; }

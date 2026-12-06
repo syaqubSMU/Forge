@@ -43,9 +43,9 @@
  <div class="sec-head"><div>
   <h2 id="how-h">How a search works</h2>
   <p>Retrieval, ranking, validation, rating and dates are ordinary code. The AI model does one job: it reads a shortlisted announcement and reports observations with quotes. People make the decisions.</p>
- </div><img class="sec-art" src="assets/illustrations/user-flow.svg" alt="" width="200" height="130" loading="lazy"></div>
+ </div></div>
  <ol class="pipeline" aria-label="Search pipeline">
-  <li class="code"><span class="who">Code</span><strong>Retrieve</strong>Public Grants.gov records, from a stored copy refreshed by the administrator.</li>
+  <li class="code"><span class="who">Code</span><strong>Retrieve</strong><span data-scope>Live searches read three sources when you search: federal opportunities on Grants.gov, the foundations on the research office&rsquo;s funder list, and Texas state agency pages found by a web search.</span></li>
   <li class="code"><span class="who">Code</span><strong>Shortlist</strong>Narrowed to your deadline window and ranked by terms shared with your entries. This limits cost; it is not a fit judgment.</li>
   <li class="ai"><span class="who">AI model</span><strong>Assess</strong>Reads each shortlisted announcement and reports factor values, an eligibility call and exact quotes.</li>
   <li class="code"><span class="who">Code</span><strong>Validate</strong>Every quote is matched against its source. Quotes that are not found are discarded.</li>
@@ -59,13 +59,13 @@
  <p>The model never picks the rating. It reports observations, each with a quote, and a fixed rubric turns them into a fit word. Every result shows the rule that fired. Fit is never shown as a percentage or a chance of winning.</p>
  <div class="table-wrap mt2" tabindex="0" role="region" aria-label="Rubric tiers"><table>
   <caption class="sr">Rubric tiers</caption>
-  <thead><tr><th scope="col">What the sources show</th><th scope="col">Rubric tier</th><th scope="col">Shown as</th></tr></thead>
+  <thead><tr><th scope="col">Shown as</th><th scope="col">What the sources show</th><th scope="col">Internal tier <span class="hint">(in the run log)</span></th></tr></thead>
   <tbody>
-   <tr><td>The established science is central and nothing needs to change</td><td>Direct</td><td><span class="fit high"><span class="meter" aria-hidden="true"><i></i><i></i><i></i></span>High</span></td></tr>
-   <tr><td>Central, but needs sponsor-specific framing, or the researcher cannot lead</td><td>Very strong</td><td><span class="fit high"><span class="meter" aria-hidden="true"><i></i><i></i><i></i></span>High</span></td></tr>
-   <tr><td>Partial overlap, or depends on a partner or an application bridge</td><td>Strong</td><td><span class="fit medium"><span class="meter" aria-hidden="true"><i></i><i></i><i></i></span>Medium</span></td></tr>
-   <tr><td>Scientifically adjacent, or a positioning rule is not met</td><td>Conditional</td><td><span class="fit low"><span class="meter" aria-hidden="true"><i></i><i></i><i></i></span>Low</span></td></tr>
-   <tr><td>No real overlap, a stretch, or a stated restriction rules it out</td><td>Excluded</td><td><span class="fit excluded">Excluded</span></td></tr>
+   <tr><td><span class="fit high"><span class="meter" aria-hidden="true"><i></i><i></i><i></i></span>High</span></td><td>The established science is central and nothing needs to change</td><td>Direct</td></tr>
+   <tr><td><span class="fit high"><span class="meter" aria-hidden="true"><i></i><i></i><i></i></span>High</span></td><td>Central, but needs sponsor-specific framing, or the researcher cannot lead</td><td>Very strong</td></tr>
+   <tr><td><span class="fit medium"><span class="meter" aria-hidden="true"><i></i><i></i><i></i></span>Medium</span></td><td>Partial overlap, or depends on a partner or an application bridge</td><td>Strong</td></tr>
+   <tr><td><span class="fit low"><span class="meter" aria-hidden="true"><i></i><i></i><i></i></span>Low</span></td><td>Scientifically adjacent, or a positioning rule is not met</td><td>Conditional</td></tr>
+   <tr><td><span class="fit excluded">Excluded</span></td><td>No real overlap, a stretch, or a stated restriction rules it out</td><td>Excluded</td></tr>
   </tbody>
  </table></div>
  <p>An administrator can review and publish a new rubric version. Each search records the version it used.</p>
@@ -75,7 +75,7 @@
  <div class="sec-head"><div>
   <h2 id="trust-h">Evidence and eligibility</h2>
   <p>Every rating has to point at the sponsor&rsquo;s own words.</p>
- </div><img class="sec-art" src="assets/illustrations/detailed-answer.svg" alt="" width="200" height="130" loading="lazy"></div>
+ </div></div>
  <ul class="plain">
   <li><strong>Every claim has a citation.</strong> Each rating carries the quote, the official source link and the date the record was retrieved. With no support, the result says &ldquo;No explicit support found in the provided sources.&rdquo;</li>
   <li><strong>Unsupported quotes cannot raise a rating.</strong> A quote that is not in its source is discarded and the observation falls back to its cautious value.</li>
@@ -89,7 +89,7 @@
  <div class="sec-head"><div>
   <h2 id="people-h">What people decide</h2>
   <p>The model reads and quotes. People judge, decide and send.</p>
- </div><img class="sec-art" src="assets/illustrations/reviewing-design.svg" alt="" width="200" height="130" loading="lazy"></div>
+ </div></div>
  <div class="table-wrap" tabindex="0" role="region" aria-label="Division of work"><table>
   <caption class="sr">Division of work</caption>
   <thead><tr><th scope="col">The AI model</th><th scope="col">People</th></tr></thead>
@@ -104,20 +104,12 @@
 </div>
 </div>
 </main>
-<footer class="site-footer" data-variant="full"><div class="wrap">
-  <div class="sf-top">
-   <div class="sf-brand"><img class="logo" src="assets/forge-signal-logo-on-dark.svg" alt="FORGE SIGNAL" width="140" height="34"><p>FORGE SIGNAL &middot; capstone project, SMU Cox MS in AI in Business. Not an approved or endorsed university service, and not a replacement for university systems.</p></div>
-   <nav class="sf-nav" aria-label="Footer">
-    <div><h2>Explore</h2><ul><li><a href="match.html">Find funding</a></li><li><a href="results.html" data-recorded>Recorded example</a></li></ul></div>
-    <div><h2>Resources</h2><ul><li><a href="how-it-works.html">How it works</a></li><li><a href="how-it-works.html#rating">How fit is rated</a></li><li><a href="about.html#what">Funding sources</a></li><li><a href="technical.html">For reviewers</a></li></ul></div>
-    <div><h2>Information</h2><ul><li><a href="about.html#built">About SIGNAL</a></li><li><a href="about.html#data">Privacy and data</a></li><li><a href="about.html#limits">Pilot limitations</a></li></ul></div>
-   </nav>
-  </div>
-  <div class="sf-sign"><img src="assets/forge-signal-logo-stacked-on-dark.svg" alt="" width="1100" height="640"><p class="sf-tag"><span>Research intelligence.</span> <span>Connecting opportunities.</span> <span>Grounded in evidence.</span></p></div>
-  <div class="sf-util">
-   <p>FORGE SIGNAL &middot; Federal and foundation funding &middot; Pilot release</p>
-   <p>&copy; 2026&ndash;2030 Shazia Yaqub.</p>
-  </div>
+<footer class="site-footer"><div class="wrap">
+ <div class="sf-row">
+  <a href="index.html"><img class="logo" src="assets/forge-signal-logo.svg" alt="FORGE SIGNAL home" width="140" height="34"></a>
+  <nav aria-label="Footer"><ul><li><a href="match.html">Find funding</a></li><li><a href="results.html?example=recorded" data-recorded>Recorded example</a></li><li><a href="how-it-works.html">How it works</a></li><li><a href="about.html">About</a></li><li><a href="about.html#data">Privacy and data</a></li><li><a href="technical.html">For reviewers</a></li></ul></nav>
+ </div>
+ <div class="sf-fine"><p>Capstone project, SMU Cox MS in AI in Business. Not an approved or endorsed university service, and not a replacement for university systems.</p><p>&copy; 2026&ndash;2030 Shazia Yaqub.</p></div>
 </div></footer>
 <script src="config.js"></script>
 <script src="app.js"></script>

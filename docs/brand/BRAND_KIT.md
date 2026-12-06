@@ -96,7 +96,7 @@ Rules:
 | Role | Face | Size / line height | Weight |
 |---|---|---|---|
 | Display (home hero only) | Sora | `clamp(48px, 7vw, 96px)` / 0.98, tracking −0.04em | 400 |
-| Funnel figures (home) | Sora | 104 → 84 → 66 → 50 px, stepping down, tabular | 400 |
+| Funnel figures (home) | Sora | one size, `clamp(46px, 5.6vw, 84px)` / 0.9, tabular, one baseline (owner decision 2026-12-06; was 104 → 84 → 66 → 50 stepping down) | 400 |
 | Page title (h1) | Sora | 40 px / 1.1, −0.025em (32 px under 620 px); Methodology `clamp(44px, 5.4vw, 76px)` | 400 |
 | Home and Methodology section | Sora | 28–40 px / 1.15, −0.025em | 400 |
 | Section (h2) | Sora | 24 px / 1.25, −0.015em | 500 |

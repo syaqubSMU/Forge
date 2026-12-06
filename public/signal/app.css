@@ -312,7 +312,6 @@ th button.sortbtn:hover{color:var(--ink)}
 .runstats dt{order:2;color:var(--text-2)}
 .runstats dd{order:1;margin:0;font:400 24px/1 var(--f-head);letter-spacing:-.02em;color:var(--ink);font-variant-numeric:tabular-nums}
 .runstats .step + .step::before{content:"\2192";order:0;color:var(--text-2);margin-right:var(--s3)}
-.runstats div:not(.step) dd{font:500 16px/1 var(--f-body)}
 @media(max-width:1023px){.runstats{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:var(--s3) var(--s4)}.runstats .step + .step::before{display:none}.runstats .step:nth-child(4){margin:0;padding:0;border:0}}
 .caveat{margin-top:var(--s4);font-size:13px;color:var(--text-2);max-width:80ch}
 .caveat > summary{cursor:pointer;list-style:none}
@@ -459,21 +458,18 @@ td .days{display:block;font-size:13px;color:var(--text-2);font-weight:400}
 .hero-act{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s3) var(--s6)}
 .home-hero .scope{margin-top:var(--s5);font-size:14px;color:var(--text-2)}
 @media(max-width:960px){.home-hero{padding:var(--s10) 0 var(--s8)}.hero-foot{grid-template-columns:1fr;margin-top:var(--s7)}}
-/* the funnel: the recorded run's own counters, stepping down as the search narrows */
+/* the funnel: the recorded run's own counters. One figure size (owner decision 2026-12-06): the narrowing reads from the order and the column rules, not from size */
 .home-funnel{padding:var(--s11) 0 var(--s10);border-bottom:1px solid var(--line)}
 .funnel-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:var(--s2) var(--s6)}
 .funnel-head h2{max-width:22ch;font:400 clamp(28px,3vw,40px)/1.15 var(--f-head);letter-spacing:-.025em}
-.funnel{list-style:none;margin:var(--s9) 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.funnel{--fig:clamp(46px,5.6vw,84px);list-style:none;margin:var(--s9) 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
 .funnel li{display:grid;grid-template-rows:auto auto 1fr;align-content:start;gap:var(--s2);padding:0 var(--s6) 0 var(--s5);border-left:1px solid var(--line)}
 .funnel li:first-child{border-left:0;padding-left:0}
-.funnel .fig{display:flex;align-items:flex-end;height:clamp(64px,7.6vw,112px);font:400 clamp(56px,7vw,104px)/.9 var(--f-head);letter-spacing:-.045em;color:var(--ink);font-variant-numeric:tabular-nums;margin-bottom:var(--s4)}
-.funnel li:nth-child(2) .fig{font-size:clamp(46px,5.6vw,84px)}
-.funnel li:nth-child(3) .fig{font-size:clamp(38px,4.4vw,66px)}
-.funnel li:nth-child(4) .fig{font-size:clamp(32px,3.4vw,50px)}
+.funnel .fig{display:block;font:400 var(--fig)/.9 var(--f-head);letter-spacing:-.045em;color:var(--ink);font-variant-numeric:tabular-nums;margin-bottom:var(--s4)}
 .funnel h3{font:600 16px/1.35 var(--f-body)}
 .funnel p{color:var(--text-2);font-size:15px;max-width:30ch}
 @media(max-width:960px){.funnel{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:var(--s8)}.funnel li:nth-child(3){border-left:0;padding-left:0}}
-@media(max-width:520px){.funnel{grid-template-columns:1fr;row-gap:0}.funnel li,.funnel li:nth-child(3){border-left:0;padding:var(--s5) 0;border-top:1px solid var(--line)}.funnel li:first-child{border-top:0;padding-top:0}.funnel .fig{height:auto}}
+@media(max-width:520px){.funnel{grid-template-columns:1fr;row-gap:0}.funnel li,.funnel li:nth-child(3){border-left:0;padding:var(--s5) 0;border-top:1px solid var(--line)}.funnel li:first-child{border-top:0;padding-top:0}}
 /* the specimen: one real rated result, set as a row of the results table with its evidence beneath */
 .home-section{padding:var(--s11) 0 0}
 .home-section:last-of-type{padding-bottom:var(--s11)}

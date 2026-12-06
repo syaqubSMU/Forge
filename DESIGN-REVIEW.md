@@ -549,6 +549,20 @@ Iteration 1 (foundation):
 
 ---
 
+## D-18: Even funnel figures (owner decision, 2026-12-06)
+
+**Decision:** the Home funnel figures (787 / 253 / 15 / 7) share one size. This reverses the distinctiveness pass, where the figures stepped down in size left to right. The narrowing now reads from the order and the column rules, not from size.
+
+**Change (`app.css`):** one token `--fig: clamp(46px, 5.6vw, 84px)` (the former "253" size), Sora 400, line height 0.9, tabular numerals, one baseline. The three per-figure sizes and the fixed-height wrapper at ≤520 are removed, as is an unused 16 px side-count rule in the Results counters. Labels are one role (Inter 600, 16 px), descriptions one role (15 px). The section heading (Home section role) and the note "Figures from the recorded example search." (metadata, 14 px) already sat on documented roles.
+
+**Other pages:** the Results counters already use one size (24 px) since iteration 7. Methodology has no funnel figures.
+
+**Docs:** `DESIGN.md` (signature idea and type table), `docs/brand/BRAND_KIT.md` (type table). `brand-kit.html` never listed the stepped sizes. `docs/redesign/REDESIGN.md` keeps the earlier pass as history.
+
+**Verified:** Home at 1920 / 1440 / 1024 / 768 / 390 / 320 (`screenshots/loop/funnel-type/`): equal figures on one baseline and labels in one row at 1440; the size holds in the single column at 320. axe 0; no overflow; pytest 304/5, sha unchanged, guard diff empty, CSP clean, wording counts unchanged.
+
+---
+
 ## Score history
 
 | Iteration | Score | Lowest dimension | Gates |

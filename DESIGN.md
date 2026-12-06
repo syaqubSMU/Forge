@@ -23,7 +23,7 @@ This file governs every iteration of the refinement loop (`DESIGN-LOOP.md`). It 
 
 A research funding matcher. It reads Grants.gov announcements, narrows hundreds to a handful, rates research fit in words (High / Medium / Low) and keeps eligibility separate, and shows the sentence each rating rests on. A person reviews before any alert, and alerts are simulated. (PRD §1, §4)
 
-The signature idea is **the funnel**: hundreds of announcements narrowed to a few you can defend. The logo is a funnel; the home page and the results counters show the recorded run's real narrowing (787 → 253 → 15 → 7). (RD §9c)
+The signature idea is **the funnel**: hundreds of announcements narrowed to a few you can defend. The logo is a funnel; the home page and the results counters show the recorded run's real narrowing (787 → 253 → 15 → 7), each set at one figure size so the four read as equals; the order and the rules carry the narrowing. (RD §9c; owner decision 2026-12-06 replaced the stepped sizes)
 
 **Bold front, calm app.** Home, Methodology and the full footer carry the brand expression. Find funding, Results, Deadlines and Review are quiet work surfaces with the same type and palette discipline. (OD, RD §9c)
 
@@ -64,7 +64,7 @@ Sora (display, titles) and Inter (UI, body), self-hosted variable woff2, no exte
 | Role | Spec |
 |---|---|
 | Display (home only) | Sora 400, `clamp(48px, 7vw, 96px)` / 0.98, −0.04em |
-| Funnel figures (home) | Sora 400, 104 → 84 → 66 → 50 px, tabular |
+| Funnel figures (home) | Sora 400, one size `--fig` = `clamp(46px, 5.6vw, 84px)` / 0.9, tabular, one baseline. **Owner decision (2026-12-06):** the figures no longer step down in size; the narrowing reads from the order and the column rules |
 | Page title h1 | Sora 400, 40 / 1.1, −0.025em (32 under 620 px); Methodology `clamp(44px, 5.4vw, 76px)` |
 | Section h2 | Sora 500, 24 / 1.25, −0.015em (21 under 620 px) |
 | Sub-section | Inter 600, 16 / 1.35 |

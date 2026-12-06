@@ -217,7 +217,7 @@ The logo is the on-dark version (`forge-signal-logo-on-dark.svg`, a copy of `log
      - **Resources:** How it works (`about.html#how`); Methodology (`about.html`); Funding sources (`about.html#what`); Technical documentation.
      - **Information:** About SIGNAL (`about.html#built`); Privacy and data (`about.html#data`); Pilot limitations (`about.html#limits`).
 2. **Tonal wordmark:** "FORGE SIGNAL" in Sora 600, white at 12%, sized with container query units to about 95% of the footer width. It is hidden from screen readers. Below 620 px it becomes a two-line FORGE / SIGNAL lockup.
-3. **Utility strip:** "© 2026 FORGE SIGNAL · Federal funding · Pilot release" and "© 2026–2030 Shazia Yaqub."
+3. **Utility strip:** carries both lines, "© 2026 FORGE SIGNAL · Federal funding · Pilot release" and "© 2026–2030 Shazia Yaqub.", by owner decision ("Keep it", December 2026). The second line comes from baseline `86a224f`. Both variants use the same strip.
 
 **Compact variant** (Find funding, Results, Deadlines, Alert review):
 

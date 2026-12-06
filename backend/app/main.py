@@ -288,10 +288,10 @@ def create_app(db_path: str = None, lister=None, detailer=None, openalex_client=
         hour_ago = (datetime.now(timezone.utc) - timedelta(hours=1)).isoformat(timespec="seconds")
         day_start = datetime.now(timezone.utc).strftime("%Y-%m-%dT00:00:00")
         if db.count_runs_since(vh, hour_ago) >= s["rate_limit_per_hour"]: raise HTTPException(429, "Too many searches from this visitor in the last hour. Please try again later, or look at the recorded example.")
-        if db.count_runs_since(None, day_start) >= s["daily_cap"]: raise HTTPException(503, "The pilot's daily search limit has been reached. Please try again tomorrow, or look at the recorded example. For additional searches, please contact Shazia Yaqub through the ITOM 6216 course.")
+        if db.count_runs_since(None, day_start) >= s["daily_cap"]: raise HTTPException(503, "The pilot's daily search limit has been reached. Please try again tomorrow, or look at the recorded example. For additional searches, please contact Shazia Yaqub through the ITOM 6216 course. The count restarts at 18:00 Central.")
         if code_row is None and db.count_runs_since(None, day_start, public_only=True) >= s["public_daily_cap"]:
             # searches without a code have their own, smaller daily cap, so a public rush can never block code holders
-            raise HTTPException(503, {"code": "public_cap_reached", "recorded_example": True, "message": (f"The pilot allows {s['public_daily_cap']} live searches each day without an access code, and today's have all been used. "
+            raise HTTPException(503, {"code": "public_cap_reached", "recorded_example": True, "message": (f"The pilot allows {s['public_daily_cap']} live {'search' if s['public_daily_cap'] == 1 else 'searches'} each day without an access code, and today's {'has' if s['public_daily_cap'] == 1 else 'have'} all been used. "
                        "You can look at the recorded example instead, or use an access code if you have one. "
                        "For additional searches, please contact Shazia Yaqub through the ITOM 6216 course. The count restarts at 18:00 Central.")})
         bs = budget_state(s)

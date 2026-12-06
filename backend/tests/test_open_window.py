@@ -155,8 +155,19 @@ def test_other_limit_messages_have_the_approved_wording(window):
     assert run(window).status_code == 200
     r = run(window)
     assert r.status_code == 503 and r.json()["detail"] == ("The pilot's daily search limit has been reached. Please try again tomorrow, "
-        "or look at the recorded example. For additional searches, please contact Shazia Yaqub through the ITOM 6216 course.")
+        "or look at the recorded example. For additional searches, please contact Shazia Yaqub through the ITOM 6216 course. The count restarts at 18:00 Central.")
     window.db.set_setting("daily_cap", 12); window.db.set_setting("rate_limit_per_hour", 1)
     r = run(window)
     assert r.status_code == 429 and r.json()["detail"] == ("Too many searches from this visitor in the last hour. "
         "Please try again later, or look at the recorded example.")
+
+
+def test_public_cap_message_is_singular_for_one(window):
+    window.db.set_setting("public_daily_cap", 1)
+    assert run(window).status_code == 200
+    m = run(window).json()["detail"]["message"]
+    assert m.startswith("The pilot allows 1 live search each day without an access code, and today's has all been used.")
+    window.db.set_setting("public_daily_cap", 3)
+    for _ in range(2): run(window)
+    m = run(window).json()["detail"]["message"]
+    assert "allows 3 live searches each day" in m and "today's have all been used" in m

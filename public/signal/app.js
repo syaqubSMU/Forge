@@ -601,6 +601,13 @@
 
   /* Home: one real rated result and the sentence it rests on, always labelled as the recorded example */
   function homeSpecimen(data) {
+    /* the funnel band: the recorded run's own counters, never typed-in numbers */
+    var c0 = data.counters || {}, rated = (data.results || []).filter(function (x) { return x.fit; }).length, any = false;
+    document.querySelectorAll(".funnel .fig").forEach(function (f) {
+      var k = f.getAttribute("data-k"), v = k === "rated" ? rated : c0[k];
+      if (v != null) { f.textContent = Number(v).toLocaleString("en-US"); any = true; }
+    });
+    if (any && $("funnel-src")) $("funnel-src").hidden = false;
     var fig = $("homecard"); if (!fig) return;
     var r = (data.results || []).filter(function (x) { return x.fit === "High"; })[0] || (data.results || [])[0];
     var c = r && (r.citations || []).filter(function (x) { return !isProfile(x); })[0];
@@ -608,12 +615,14 @@
     var R = data.recorded_run || {};
     clear(fig); fig.className = "specimen";
     fig.appendChild(el("figcaption", { class: "label" }, [el("span", {}, ["Recorded example, " + (dateLong((R.recorded_at || "").slice(0, 10)) || "earlier run")]), el("span", {}, ["Fictional researcher"])]));
+    fig.appendChild(el("div", { class: "spec-row" }, [
+      el("div", { class: "spec-opp" }, [el("p", { class: "opp" }, [r.title]), el("p", { class: "opp-meta" }, [r.sponsor + ", " + r.number])]),
+      el("div", { class: "spec-cell" }, [el("span", { class: "k" }, ["Fit"]), fitLabel(r, true)]),
+      el("div", { class: "spec-cell" }, [el("span", { class: "k" }, ["Eligibility"]), eligLabel(r.eligibility)]),
+      el("div", { class: "spec-cell" }, [el("span", { class: "k" }, ["Sponsor deadline"]), el("span", { class: "tnum" }, [r.close_date ? dateLong(r.close_date) : "Not specified"])])]));
     var link = el("a", { href: "results.html" }, ["See all results from this search"]);
     link.addEventListener("click", function () { if (LIVE) setMode("recorded"); });
     fig.appendChild(el("div", { class: "inner" }, [
-      el("div", {}, [el("p", { class: "opp" }, [r.title]),
-        el("p", { class: "opp-meta" }, [r.sponsor + ", " + r.number + (r.close_date ? ". Closes " + dateLong(r.close_date) : "")])]),
-      el("div", { class: "verdict" }, [fitLabel(r, true), eligLabel(r.eligibility)]),
       el("div", {}, [el("blockquote", {}, [el("q", {}, [c.quote])]),
         el("p", { class: "cite" }, ["From the announcement. Found word for word in the source, retrieved " + (dateLong((data.retrieved_at || "").slice(0, 10)) || "earlier") + "."])]),
       el("p", { class: "todo" }, [el("strong", {}, ["Next: "]), document.createTextNode(yourCheck(r) + " "), link])]));

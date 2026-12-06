@@ -225,7 +225,8 @@ def shortlist(records, horizon_months=3, include_undated=False, limit=250, today
     for r in records:
         d = days_until(r.get("close_date"), today)
         if d is None:
-            if include_undated:
+            # funder-list pages are chosen by a person and usually state no single date: kept, shown as Not stated
+            if include_undated or r.get("source_system") == "Funder list":
                 keep.append((10 ** 6, r))
             continue
         if 0 <= d <= horizon_days:

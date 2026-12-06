@@ -168,6 +168,7 @@ def run_match(db, run_id, adapter, settings, profile, question, lister=None, det
             "title": d["title"], "sponsor": d["sponsor"], "number": d["number"], "url": d["url"],
             "close_date": d["close_date"].isoformat() if d.get("close_date") else None,
             "source_status": d.get("source_status"),
+            "funder_type": d.get("funder_type", "federal"), "deadline_checked": d.get("deadline_checked"),
             "cost_sharing": d.get("cost_sharing"),
             "days_to_deadline": gg.days_until(d.get("close_date")),
             "award_floor": d.get("award_floor"), "award_ceiling": d.get("award_ceiling"),

@@ -988,3 +988,5 @@ body.guided .ask{bottom:96px}
 .ask-form input:focus-visible,.ask-chip:focus-visible,.ask-close:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
 @media(max-width:620px){.ask{right:var(--s3);bottom:var(--s3)}.ask-panel{max-height:calc(100vh - 90px)}}
 @media print{.ask{display:none}}
+.ask-short{display:none}
+@media(max-width:620px){.ask-open{padding:8px 14px;min-height:40px;font-size:14px}.ask-long{display:none}.ask-short{display:inline}body.guided .ask{bottom:88px}}

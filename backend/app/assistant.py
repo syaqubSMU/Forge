@@ -89,8 +89,9 @@ def sections(static_dir) -> list:
 def _stem(w: str) -> str:
     for suf in ("ings", "ing", "ies", "ied", "ed", "es", "s"):
         if len(w) > len(suf) + 3 and w.endswith(suf):
-            return w[: -len(suf)] + ("y" if suf in ("ies", "ied") else "")
-    return w
+            w = w[: -len(suf)] + ("y" if suf in ("ies", "ied") else "")
+            break
+    return w[:6]                                          # accurate / accuracy, eligible / eligibility meet here
 
 
 def _tokens(s: str) -> list:

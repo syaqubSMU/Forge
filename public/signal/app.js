@@ -1503,7 +1503,8 @@
 
   var root = el("div", "ask");
   var btn = el("button", "ask-open btn"); btn.type = "button"; btn.setAttribute("aria-expanded", "false"); btn.setAttribute("aria-controls", "ask-panel");
-  btn.appendChild(el("span", "ask-dot")); btn.appendChild(document.createTextNode("Ask SIGNAL"));
+  btn.appendChild(el("span", "ask-dot")); btn.appendChild(el("span", "ask-long", "Ask SIGNAL")); btn.appendChild(el("span", "ask-short", "Ask"));
+  btn.setAttribute("aria-label", "Ask SIGNAL a question");
   var panel = el("section", "ask-panel"); panel.id = "ask-panel"; panel.hidden = true; panel.setAttribute("aria-labelledby", "ask-h");
   var head = el("div", "ask-head");
   var h = el("h2", null, "Ask SIGNAL"); h.id = "ask-h";

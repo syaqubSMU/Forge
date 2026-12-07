@@ -1,4 +1,4 @@
-"""Owner, 7 Dec 2026: no search limits until the end of 15 Dec Central; the budget stop still applies."""
+"""Owner, 7 Dec 2026: no search limits and no budget stop until the end of 15 Dec Central; both return after it."""
 from datetime import datetime, timedelta, timezone
 from app import main
 from tests.test_access_codes import run
@@ -38,7 +38,7 @@ def test_budget_raised_once_to_11_and_admin_can_lower_it_after(monkeypatch):
     assert d.settings()["pilot_budget_usd"] == 8.0
 
 
-def test_code_holder_reserve_not_held_back_while_paused_but_budget_stop_applies(window, monkeypatch):
+def test_reserve_and_budget_stop_off_while_paused_and_back_after(window, monkeypatch):
     from tests.test_open_window import make, err
     for i in range(6): make(window, f"tester {i + 1}", 3)
     make(window, "owner", 2)                                  # the whole budget reserved to code holders
@@ -46,7 +46,9 @@ def test_code_holder_reserve_not_held_back_while_paused_but_budget_stop_applies(
     window.db.set_setting("pilot_budget_usd", 1.0)
     window.db.set_setting("price_per_mtok_input", 1000.0); window.db.set_setting("price_per_mtok_output", 1000.0)
     assert run(window).status_code == 200                     # demo window: a public search runs despite the reserve
+    assert run(window).status_code == 200                     # spend is past the budget, but the stop is off during the pause
+    monkeypatch.setenv("FORGE_LIMITS_OFF_UNTIL", "")
     r = run(window)
-    assert r.status_code == 503 and err(r)["code"] == "budget_reached" and "used up" in err(r)["message"]   # spend reached: everyone stopped
-    monkeypatch.setenv("FORGE_LIMITS_OFF_UNTIL", ""); window.db.set_setting("pilot_budget_usd", window.db.spent_usd() + 1.0)   # spend fits, the reserve does not
+    assert r.status_code == 503 and "used up" in err(r)["message"]   # after the pause the budget stop applies again
+    window.db.set_setting("pilot_budget_usd", window.db.spent_usd() + 1.0)   # spend fits, the reserve does not
     assert "reserved for approved testers" in err(run(window))["message"]    # after the pause the reserve applies again

@@ -80,3 +80,10 @@ def test_ask_stops_at_the_budget(client):
     client.post("/api/ask", json={"question": "How is fit rated?"})          # spends past the tiny budget
     r = client.post("/api/ask", json={"question": "How is fit rated?"})
     assert r.status_code == 503 and "budget" in r.text
+
+
+def test_ask_has_no_limit_or_budget_stop_while_paused(client, monkeypatch):
+    from datetime import datetime, timedelta, timezone
+    client.db.set_setting("assistant_per_hour", 1); client.db.set_setting("pilot_budget_usd", 0.0001)
+    monkeypatch.setenv("FORGE_LIMITS_OFF_UNTIL", (datetime.now(timezone.utc) + timedelta(days=1)).isoformat())
+    assert [client.post("/api/ask", json={"question": "How is fit rated?"}).status_code for _ in range(3)] == [200, 200, 200]

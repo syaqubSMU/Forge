@@ -323,10 +323,10 @@ def create_app(db_path: str = None, lister=None, detailer=None, openalex_client=
                        "You can look at the recorded example instead, or use an access code if you have one. "
                        "For additional searches, please contact Shazia Yaqub through the ITOM 6216 course. The count restarts at 18:00 Central.")})
         bs = budget_state(s)
-        if bs["state"] == "reached":
+        if not paused and bs["state"] == "reached":          # owner, 7 Dec: the budget stop is also off until the end of 15 Dec Central
             raise HTTPException(503, {"code": "budget_reached", "message": "The pilot's AI budget has been used up, so live searches are paused. You can look at the recorded example instead. For additional searches, please contact Shazia Yaqub through the ITOM 6216 course."})
         if not paused and code_row is None and bs["state"] == "active":
-            # while limits are paused (demo window) the code-holder reserve is not held back; the budget stop above still applies
+            # while limits are paused (demo window) the code-holder reserve is not held back either
             # a public run must not eat the budget reserved to code holders: recorded spend + runs still reserved + this run must fit
             if reservation(s)["total_usd"] + estimated_run_cost(s) > s["pilot_budget_usd"] + 1e-9:
                 raise HTTPException(503, {"code": "budget_reached", "recorded_example": True, "message": "The rest of the pilot's AI budget is reserved for approved testers, so live searches without an access code are paused. You can look at the recorded example instead; access codes still work. For additional searches, please contact Shazia Yaqub through the ITOM 6216 course."})
@@ -506,11 +506,12 @@ def create_app(db_path: str = None, lister=None, detailer=None, openalex_client=
         if ask_day["date"] != today: ask_day.update(date=today, n=0)
         for k in [k for k, v in ask_hits.items() if not v or t - v[-1] >= 3600]: del ask_hits[k]
         recent = [x for x in ask_hits.get(vh, []) if t - x < 3600]
-        if len(recent) >= st["assistant_per_hour"]:
+        paused = limits_paused()                  # owner, 7 Dec: no limits and no budget stop until the end of 15 Dec Central
+        if not paused and len(recent) >= st["assistant_per_hour"]:
             raise HTTPException(429, "That's the most questions for one hour. The About and How it works pages cover most of what the assistant knows.")
-        if ask_day["n"] >= st["assistant_per_day"]:
+        if not paused and ask_day["n"] >= st["assistant_per_day"]:
             raise HTTPException(503, "The assistant has answered its maximum for today. The About and How it works pages cover most of what it knows.")
-        if budget_state(st)["state"] == "reached":
+        if not paused and budget_state(st)["state"] == "reached":
             raise HTTPException(503, "The pilot's AI budget has been used up, so the assistant is paused. The About and How it works pages cover most of what it knows.")
         ask_hits[vh] = recent + [t]; ask_day["n"] += 1
         try:

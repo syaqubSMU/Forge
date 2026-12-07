@@ -14,6 +14,7 @@ from pydantic import BaseModel, Field, StringConstraints, field_validator
 
 from . import rubric as R
 from . import access
+from . import assistant
 from . import store
 from .adapters.registry import available, get_adapter
 from .db import DEFAULT_SETTINGS, NOTICE, Database, now, run_cost
@@ -476,6 +477,49 @@ def create_app(db_path: str = None, lister=None, detailer=None, openalex_client=
             return lookup.expertise(author_id)
         except openalex.OpenAlexError as e:
             raise pi_error(e)
+
+    # ---------------------------------------------------------------- Ask SIGNAL (answers from the website's own pages)
+    ask_hits, ask_day = {}, {"date": None, "n": 0}               # per process, like the researcher lookup
+    site_index = assistant.Index(pathlib.Path(os.environ.get("FORGE_STATIC") or pathlib.Path(__file__).resolve().parents[2] / "public" / "signal"))
+
+    class AskIn(BaseModel):
+        question: str = Field(max_length=2000)
+
+    @app.post("/api/ask")                                         # POST so a question never appears in a URL or access log
+    def ask(body: AskIn, request: Request):
+        q = body.question.strip()
+        if len(q) < 3: raise HTTPException(422, "Type a question about FORGE SIGNAL.")
+        if len(q) > assistant.MAX_QUESTION: raise HTTPException(422, f"Keep the question under {assistant.MAX_QUESTION} characters.")
+        st, vh, t = db.settings(), visitor(request), time.time()
+        today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+        if ask_day["date"] != today: ask_day.update(date=today, n=0)
+        for k in [k for k, v in ask_hits.items() if not v or t - v[-1] >= 3600]: del ask_hits[k]
+        recent = [x for x in ask_hits.get(vh, []) if t - x < 3600]
+        if len(recent) >= st["assistant_per_hour"]:
+            raise HTTPException(429, "That's the most questions for one hour. The About and How it works pages cover most of what the assistant knows.")
+        if ask_day["n"] >= st["assistant_per_day"]:
+            raise HTTPException(503, "The assistant has answered its maximum for today. The About and How it works pages cover most of what it knows.")
+        if budget_state(st)["state"] == "reached":
+            raise HTTPException(503, "The pilot's AI budget has been used up, so the assistant is paused. The About and How it works pages cover most of what it knows.")
+        ask_hits[vh] = recent + [t]; ask_day["n"] += 1
+        try:
+            adapter = get_adapter(st)
+        except Exception:
+            raise HTTPException(503, "The assistant is not available right now.")
+        t0 = time.time()
+        try:
+            out = assistant.answer(adapter, site_index, q)
+        except Exception as e:
+            db.q("INSERT INTO api_calls(at,source,endpoint,params,ok,http_status,latency_ms,error,ingest_id) VALUES(?,?,?,?,?,?,?,?,?)",
+                 (now(), "Assistant", "/api/ask", "{}", 0, None, int((time.time() - t0) * 1000), type(e).__name__, None), write=True)
+            raise HTTPException(503, "The assistant could not answer right now. Please try again in a minute.")
+        if out.pop("model_called"):
+            u = adapter.total_usage
+            cost = cost_of(adapter, st, u.get("input_tokens", 0), u.get("output_tokens", 0)) or 0
+            db.q("INSERT INTO api_calls(at,source,endpoint,params,ok,http_status,latency_ms,error,ingest_id) VALUES(?,?,?,?,?,?,?,?,?)",
+                 (now(), "Assistant", "/api/ask", json.dumps({"input_tokens": u.get("input_tokens", 0), "output_tokens": u.get("output_tokens", 0),
+                  "cost_usd": cost}), 1, 200, int((time.time() - t0) * 1000), None, None), write=True)
+        return JSONResponse(out, headers={"Cache-Control": "no-store"})
 
     @app.post("/api/runs/{rid}/email")
     def send_email(rid: str, body: EmailIn, request: Request):

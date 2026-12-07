@@ -1490,3 +1490,69 @@
   if (!still) { var p = v.play(); if (p && p.catch) p.catch(function () { label(); }); }
   label();
 })();
+
+/* Ask SIGNAL (7 Dec 2026): a small assistant on every page that answers questions about FORGE SIGNAL from this
+   website's own pages (engine: POST /api/ask). Answers are text only; links point to the page sections used. */
+(function () {
+  var CFG = window.SIGNAL || {};
+  if (!CFG.live || !document.body || document.querySelector(".ask")) return;
+  var me = document.currentScript || document.querySelector('script[src$="app.js"]');
+  var BASE = me ? me.src.replace(/app\.js(\?.*)?$/, "") : "";
+  var SUGGEST = ["What sources does SIGNAL read?", "How is fit rated?", "What happens to what I type?"];
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+
+  var root = el("div", "ask");
+  var btn = el("button", "ask-open btn"); btn.type = "button"; btn.setAttribute("aria-expanded", "false"); btn.setAttribute("aria-controls", "ask-panel");
+  btn.appendChild(el("span", "ask-dot")); btn.appendChild(document.createTextNode("Ask SIGNAL"));
+  var panel = el("section", "ask-panel"); panel.id = "ask-panel"; panel.hidden = true; panel.setAttribute("aria-labelledby", "ask-h");
+  var head = el("div", "ask-head");
+  var h = el("h2", null, "Ask SIGNAL"); h.id = "ask-h";
+  var close = el("button", "ask-close", "Close"); close.type = "button";
+  head.appendChild(h); head.appendChild(close);
+  var intro = el("p", "ask-intro", "Answers questions about FORGE SIGNAL from this website's pages, written by an AI model (Claude). It can be wrong: check the linked page. Do not type personal or confidential information.");
+  var log = el("div", "ask-log"); log.setAttribute("role", "log"); log.setAttribute("aria-live", "polite"); log.setAttribute("aria-label", "Conversation");
+  var chips = el("div", "ask-chips");
+  SUGGEST.forEach(function (q) { var c = el("button", "ask-chip", q); c.type = "button"; c.addEventListener("click", function () { send(q); }); chips.appendChild(c); });
+  var form = el("form", "ask-form");
+  var lab = el("label", "sr", "Your question about FORGE SIGNAL"); lab.setAttribute("for", "ask-q");
+  var input = el("input"); input.id = "ask-q"; input.type = "text"; input.maxLength = 400; input.autocomplete = "off"; input.placeholder = "Ask about SIGNAL";
+  var go = el("button", "btn s", "Send"); go.type = "submit";
+  form.appendChild(lab); form.appendChild(input); form.appendChild(go);
+  panel.appendChild(head); panel.appendChild(intro); panel.appendChild(log); panel.appendChild(chips); panel.appendChild(form);
+  root.appendChild(panel); root.appendChild(btn);
+  document.body.appendChild(root);
+
+  function open(on) {
+    panel.hidden = !on; btn.setAttribute("aria-expanded", on ? "true" : "false"); root.classList.toggle("is-open", on);
+    if (on) input.focus(); else btn.focus();
+  }
+  btn.addEventListener("click", function () { open(panel.hidden); });
+  close.addEventListener("click", function () { open(false); });
+  panel.addEventListener("keydown", function (e) { if (e.key === "Escape") { e.stopPropagation(); open(false); } });
+
+  function bubble(who, text) { var b = el("div", "ask-msg " + who); b.appendChild(el("p", null, text)); log.appendChild(b); log.scrollTop = log.scrollHeight; return b; }
+  var busy = false;
+  function send(q) {
+    q = (q || "").trim(); if (!q || busy) return;
+    busy = true; go.disabled = true; chips.hidden = true; input.value = "";
+    bubble("me", q);
+    var wait = bubble("bot wait", "Looking through the website…");
+    fetch((CFG.api || "") + "/api/ask", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ question: q }) })
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok) { var d = j && j.detail; throw new Error(typeof d === "string" ? d : (d && d.message) || "The assistant could not answer right now."); } return j; }); })
+      .then(function (j) {
+        wait.remove();
+        var b = bubble("bot", j.answer || "No answer came back.");
+        if (j.sources && j.sources.length) {
+          var ul = el("ol", "ask-src");
+          j.sources.forEach(function (s) {
+            var li = el("li"), a = el("a", null, s.title + (s.heading && s.heading !== s.title ? ": " + s.heading : ""));
+            a.href = /^[a-z0-9-]+\.html(#[\w-]+)?$/.test(s.href) ? BASE + s.href : BASE + "about.html";
+            li.appendChild(a); ul.appendChild(li);
+          });
+          var lbl = el("p", "ask-src-h", "From the website:"); b.appendChild(lbl); b.appendChild(ul);
+        }
+      }, function (e) { wait.remove(); bubble("bot err", e.message || "The assistant could not answer right now."); })
+      .then(function () { busy = false; go.disabled = false; input.focus(); log.scrollTop = log.scrollHeight; });
+  }
+  form.addEventListener("submit", function (e) { e.preventDefault(); send(input.value); });
+})();

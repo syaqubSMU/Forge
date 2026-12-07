@@ -19,7 +19,7 @@ DEFAULT_SETTINGS = {
     "cache_ttl_minutes": 15, "include_undated_deadlines": False,
     "require_access_code": True, "access_code_default_expiry": "2026-12-08", "access_failures_per_hour": 20, "estimated_cost_per_judgment_usd": 0.03,
     "price_per_mtok_input": 4.0, "price_per_mtok_output": 20.0, "pilot_budget_usd": 9.0,
-    "rate_limit_per_hour": PILOT_DEFAULTS["rate_limit_per_hour"], "pi_lookups_per_hour": 20, "pi_lookups_per_day": 200, "daily_cap": PILOT_DEFAULTS["daily_cap"], "public_daily_cap": PILOT_DEFAULTS["public_daily_cap"], "retention_days": 90,
+    "rate_limit_per_hour": PILOT_DEFAULTS["rate_limit_per_hour"], "pi_lookups_per_hour": 20, "pi_lookups_per_day": 200, "assistant_per_hour": 20, "assistant_per_day": 150, "daily_cap": PILOT_DEFAULTS["daily_cap"], "public_daily_cap": PILOT_DEFAULTS["public_daily_cap"], "retention_days": 90,
     "email_mode": "dummy", "test_mailbox": "", "sender_label": "Forge Signal (pilot)", "active_model": "mock",
 }
 NOTICE = ("Runs, inputs and calendars are logged for the pilot report, kept for 90 days, then archived. "
@@ -257,7 +257,16 @@ class Database:
     def spent_usd(self) -> float:
         """Sum of the recorded cost estimates of all runs. Read from the database, so it survives restarts. Spend made
         outside this database (engineering tests, other databases) and failed or abandoned calls are not in it."""
-        return float(self.q("SELECT COALESCE(SUM(cost_usd), 0) t FROM runs", one=True)["t"] or 0)
+        runs = float(self.q("SELECT COALESCE(SUM(cost_usd), 0) t FROM runs", one=True)["t"] or 0)
+        return runs + self.assistant_spent_usd()
+
+    def assistant_spent_usd(self) -> float:
+        """Ask SIGNAL's model calls: logged in api_calls (source 'Assistant') with tokens and cost only, never the question."""
+        total = 0.0
+        for r in self.q("SELECT params FROM api_calls WHERE source='Assistant'"):
+            try: total += float(json.loads(r["params"] or "{}").get("cost_usd") or 0)
+            except (ValueError, TypeError): pass
+        return total
 
     def archive_older_than(self, days) -> int:
         cutoff = (datetime.now(timezone.utc) - timedelta(days=days)).isoformat(timespec="seconds")

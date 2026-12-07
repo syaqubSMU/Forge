@@ -20,18 +20,18 @@ colors:
   trust-blue-tint: "#EAF0F6"
   trust-blue-tint-deep: "#D6E2EE"
   coral: "#E98262"
-  coral-ink: "#9A4A22"
+  coral-ink: "#B23B2A"
   coral-tint: "#FCEFEA"
   coral-hover: "#F09A7E"
   logo-navy: "#213159"
   sky: "#DCEBF8"
   sky-deep: "#A9CDEE"
-  success: "#1F6B4A"
-  success-bg: "#E8F3EE"
-  success-line: "#B5D7C6"
-  warning: "#7A5200"
-  warning-bg: "#FBF2DE"
-  warning-line: "#E8CF98"
+  success: "#244B70"
+  success-bg: "#EAF0F6"
+  success-line: "#C3D3E3"
+  warning: "#B23B2A"
+  warning-bg: "#FCEFEA"
+  warning-line: "#F3C3B4"
   error: "#A3261F"
   error-bg: "#FBEAE8"
   error-line: "#EDB9B4"
@@ -217,7 +217,7 @@ Three colours play together: dark blue (logo navy and Trust Blue), light blue (t
 
 ### Secondary
 - **Evidence Coral** (coral): marks only. The 3 px left rule on a quote, the 2 px underline on `<mark>`, the dot of a "Quoted from the source" kind label.
-- **Evidence Ink** (coral-ink): the only coral used as text, for evidence labels (5.3:1 on white).
+- **Evidence Ink** (coral-ink): the only coral used as text, for evidence labels and "check this" status (5.9:1 on white).
 - **Home Call To Action** (coral, coral-hover): the home hero's "Find funding" is the one coral button in the product: coral fill, ink text (5.95:1), hover coral-hover (7.3:1), navy focus ring.
 
 ### Home accents
@@ -234,7 +234,7 @@ Three colours play together: dark blue (logo navy and Trust Blue), light blue (t
 - **Borders**: hairline for row and section rules; firm for tags and option rows; strong for link underlines and arrows; control for input and segmented outlines (3:1 boundary).
 
 ### Status
-Success, warning and error each come as text / background / line triples. Uncertainty ("check this") is warning amber, never error red.
+No green, brown or amber anywhere (owner, 7 Dec). Positive status (Eligible, a completed check) is Trust Blue on the blue tint; "check this" (Needs verification) is coral-ink on the coral tint; errors alone are red. Each status still carries a word and an icon.
 
 ### Named Rules
 **The Evidence Only Rule.** Coral appears beside text quoted from a source, as the underline under the promise on the home headline, and on the one home call to action. Never on other buttons, charts, the guided search, or as body text; as text, only coral-ink on an evidence label.
@@ -358,7 +358,7 @@ Durations 120 ms (controls), 180 ms (default), 240 ms (panels), 420 ms (the reve
 - **Do** use trust-blue for one primary action per view and for selection; use trust-blue-tint for selected rows, chips and options.
 - **Do** stack wide tables into labelled raised cards under 1024 px rather than scrolling them sideways.
 - **Do** build icons from Lucide files drawn as CSS masks so they take the text colour.
-- **Do** keep type restrained: work-surface titles at 24 px, marketing titles at 40 px, the home headline at most 42 px (600 weight, second sentence 400), the home lead at 17 px.
+- **Do** keep type restrained: work-surface titles at 24 px, marketing titles at 38 px, the home headline and page titles at most 38 px (600 weight, second sentence 400), page titles in ink, the home lead at 17 px.
 
 ### Don't:
 - **Don't** use coral for anything other than an evidence mark, the home headline underline or the home call to action, or as text in any colour but coral-ink.

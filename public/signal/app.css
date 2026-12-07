@@ -19,10 +19,10 @@
   /* action: Trust Blue, the one primary action per view (white on it 9.07:1). --navy is the logo navy, logo only */
   --navy:#213159; --action:#244B70; --action-hover:#1B3A58; --action-press:#152E46; --action-tint:#EAF0F6; --action-tint-2:#D6E2EE;
   /* evidence: coral marks quoted source text (a rule, underline or dot, never a fill behind text); coral-ink is its only text colour */
-  --coral:#E98262; --coral-ink:#9A4A22; --coral-tint:#FCEFEA;
+  --coral:#E98262; --coral-ink:#B23B2A; --coral-tint:#FCEFEA;
   /* status */
-  --success:#1F6B4A; --success-bg:#E8F3EE; --success-line:#B5D7C6;
-  --warning:#7A5200; --warning-bg:#FBF2DE; --warning-line:#E8CF98;
+  --success:#244B70; --success-bg:#EAF0F6; --success-line:#C3D3E3;   /* no green (owner, 7 Dec): positive status is Trust Blue */
+  --warning:#B23B2A; --warning-bg:#FCEFEA; --warning-line:#F3C3B4;   /* no brown or amber (owner, 7 Dec): "check this" is coral */
   --error:#A3261F; --error-bg:#FBEAE8; --error-line:#EDB9B4;
   --info:#244B70; --info-bg:#EAF0F6; --info-line:#C3D3E3;
   --on-action:#FFFFFF; --header-bg:rgba(255,255,255,.97); --scrim:rgba(24,35,45,.35);
@@ -52,7 +52,7 @@ html{-webkit-text-size-adjust:100%;scroll-padding-top:calc(var(--hdr) + 16px);sc
 body{margin:0;display:flex;flex-direction:column;min-height:100vh;min-height:100dvh;background:var(--bg);color:var(--fg-2);font:400 16px/1.55 var(--f-body);-webkit-font-smoothing:antialiased;font-feature-settings:"ss01"}
 h1,h2,h3,h4{color:var(--fg);margin:0;line-height:1.2;text-wrap:balance}
 p,li,dd,figcaption,blockquote,.hint{text-wrap:pretty}
-h1{font:560 40px/1.08 var(--f-head);letter-spacing:-.03em}
+h1{font:560 38px/1.1 var(--f-head);letter-spacing:-.03em}
 h2{font:560 26px/1.2 var(--f-head);letter-spacing:-.02em}
 @media(max-width:620px){h1{font-size:32px}h2{font-size:22px}}
 h3{font-size:16px;font-weight:600;letter-spacing:-.005em}
@@ -469,7 +469,7 @@ td .days{display:block;font-size:13px;color:var(--text-2);font-weight:400}
 /* first viewport (Category Standard): headline and a working search start; the real Results workspace beside it */
 .home-hero{padding:var(--s10) 0 var(--s11);border-bottom:1px solid var(--border)}
 .hero-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:var(--s9);align-items:start}
-.home-hero h1.display{font:580 clamp(38px,3.6vw,52px)/1.04 var(--f-head);letter-spacing:-.035em;max-width:17ch}
+.home-hero h1.display{font:580 clamp(30px,2.8vw,38px)/1.1 var(--f-head);letter-spacing:-.035em;max-width:17ch}
 .home-hero h1.display span{color:var(--fg-3)}
 .home-hero .lead{margin-top:var(--s5);max-width:44ch;color:var(--fg-2);font-size:17px;line-height:1.55}
 .hero-act{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s3) var(--s6);margin-top:var(--s7)}
@@ -759,7 +759,7 @@ button.textlink{background:none;border:0;padding:0;font-family:inherit;cursor:po
 #step-review .privacy h3{font:600 16px/1.35 var(--f-body);color:var(--ink);margin:0 0 var(--s2)}
 #step-review .privacy ul{margin:0;padding-left:20px;display:grid;gap:var(--s2)}
 #step-review .privacy li,#step-review .privacy li.hint{font-size:13px;color:var(--text-2);margin:0}
-@media(max-width:619px){.funnel{--fig:40px}.home-hero h1.display{font-size:40px}.funnel-head h2,.home-section > .wrap > h2,.split > header h2{font-size:22px}.site-footer .sf-tag{font-size:22px}}
+@media(max-width:619px){.funnel{--fig:40px}.home-hero h1.display{font-size:30px}.funnel-head h2,.home-section > .wrap > h2,.split > header h2{font-size:22px}.site-footer .sf-tag{font-size:22px}}
 @media(max-width:760px){.mainnav a,.sf-mini a{min-width:44px;justify-content:center}.doclist a{min-height:44px}}
 
 /* kinds of information (Institutional Intelligence): quoted, SIGNAL's reading, Not stated */
@@ -821,7 +821,7 @@ textarea.draft{background:var(--surface);box-shadow:var(--e1);border-color:var(-
 body[data-page="home"] .site-header .site-cta{display:none}
 .home-hero{padding:var(--s8) 0 var(--s9)}
 .home-hero .hero-grid{display:grid;align-items:start;gap:var(--s9);grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}
-.home-hero h1.display{font:600 clamp(32px,2.9vw,42px)/1.12 var(--f-head);letter-spacing:-.03em;max-width:none;color:var(--fg)}
+.home-hero h1.display{font:600 clamp(30px,2.8vw,38px)/1.12 var(--f-head);letter-spacing:-.03em;max-width:none;color:var(--fg)}
 .home-hero h1.display span{color:inherit;font-weight:400}
 .home-hero .lead{margin-top:var(--s4);max-width:44ch}
 .home-hero .hero-act{margin-top:var(--s6)}
@@ -876,7 +876,7 @@ body[data-page="home"] .site-header .site-cta{display:none}
 .hero-orb{position:absolute;z-index:-1;width:min(64vw,880px);height:auto;right:-14vw;top:-8%;pointer-events:none}
 .orb-arc{fill:none;stroke-width:10;stroke-linecap:round}
 .arc-navy{stroke:var(--navy)} .arc-coral{stroke:var(--coral)} .arc-blue{stroke:var(--surface);opacity:.9}
-.home-hero h1.display{font:700 clamp(38px,4.4vw,60px)/1.06 var(--f-head);letter-spacing:-.035em;color:var(--navy)}
+.home-hero h1.display{font:600 clamp(30px,2.8vw,38px)/1.12 var(--f-head);letter-spacing:-.035em;color:var(--navy)}
 .home-hero h1.display span{display:block;margin-top:var(--s2);color:var(--action);font-weight:500;background:none;padding:0}
 .home-hero h1.display em{font-style:normal;background:linear-gradient(var(--coral),var(--coral)) left 92% / 100% 6px no-repeat}
 .home-hero .lead{font-size:19px;max-width:40ch;color:var(--fg-2)}
@@ -887,7 +887,6 @@ body[data-page="home"] .site-header .site-cta{display:none}
 .home-hero .hero-media{box-shadow:0 30px 60px -30px var(--navy)}
 @media(max-width:1100px){.hero-orb{width:110vw;right:-55vw;top:auto;bottom:-10%}}
 @media(max-width:620px){.hero-orb{width:150vw;right:-75vw;bottom:-6%;opacity:.8}}
-.home-hero h1.display{font-size:clamp(36px,3.7vw,52px)}
 @media(min-width:1101px){.home-hero .hero-grid{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)}}
 @media(max-width:620px){.hero-orb{width:120vw;right:-50vw;top:-40px;bottom:auto;opacity:.55}}
 @media(max-width:620px){.orb-arc{display:none}}
@@ -901,7 +900,15 @@ body[data-page="home"] .site-header .site-cta{display:none}
 .hero-orb{top:-4%}
 .arc-blue{stroke:var(--surface);opacity:.6}
 /* restrained type (owner, 7 Dec): headline back to the earlier scale, lead at body-plus */
-.home-hero h1.display{font:600 clamp(32px,2.9vw,42px)/1.12 var(--f-head);letter-spacing:-.03em}
+.home-hero h1.display{font:600 clamp(30px,2.8vw,38px)/1.12 var(--f-head);letter-spacing:-.03em}
 .home-hero h1.display span{margin-top:0;font-weight:400}
 .home-hero h1.display em{background-size:100% 3px;background-position:left 94%}
 .home-hero .lead{font-size:17px;max-width:44ch}
+
+/* Inner pages: the home hero's light-blue wash behind each page head; titles in ink, 38 px at most */
+.page-head,.pagehead{background:linear-gradient(115deg,var(--surface) 0%,var(--surface) 40%,var(--sky) 85%,var(--sky-2) 135%);border:1px solid var(--line);border-radius:16px;padding:var(--s7) var(--s7) var(--s6)}
+.page-head h1,.pagehead h1{color:var(--fg)}
+.doc-head{border-bottom:1px solid var(--line);margin-top:var(--s6)}
+.pagehead.tech-head{padding:var(--s7) var(--s7) var(--s6)}
+.work .page-head,.work .pagehead{padding:var(--s5) var(--s6)}
+@media(max-width:620px){.page-head,.pagehead,.pagehead.tech-head{padding:var(--s5) var(--s4);border-radius:12px}}

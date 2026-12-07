@@ -51,12 +51,12 @@ One palette, written once in `:root` of `app.css`. It is the brand-kit system (`
 | --sky / --sky-2 | #DCEBF8 / #A9CDEE | Home hero only: a soft diagonal wash, page colour to sky. No circles | background only |
 | --coral-hover | #F09A7E | Hover of the one coral button (home hero Find funding, ink text) | ink 7.3 on it; ink on --coral 5.95 |
 | --coral | #E98262 | Evidence marks (the rule beside a quoted sentence, the underline under matched words, the evidence dot), the underline under "sentence" in the home headline, and the one home call to action (coral fill, ink text). Never text, never any other button | 2.68 against white: a decorative mark, always paired with a text label in coral-ink |
-| --coral-ink | #9A4A22 | The only coral that may be text (the "Confirmed" evidence label) | 5.9 on --bg; 6.2 on white; 5.5 on --coral-tint |
+| --coral-ink | #B23B2A | The only coral that may be text (the "Confirmed" evidence label) | 5.4 on --bg; 5.9 on white; 5.3 on --coral-tint |
 | --coral-tint | #FCEFEA | Quiet background behind coral-ink text | see --coral-ink |
-| --success / --warning / --error | #1F6B4A / #7A5200 / #A3261F | Status words, always with an icon and never a button | 6.4 / 6.9 / 7.4 on white (each with its own tint) |
+| --success / --warning / --error | #244B70 / #B23B2A / #A3261F | No green, brown or amber: positive status is Trust Blue, "check this" is coral-ink, errors red. Always a word plus an icon, never a button | 9.1 / 5.9 / 7.4 on white |
 | --info | #244B70 | Information notes (with --info-bg #EAF0F6) | 9.07 on white |
 | Neutrals | --bg #F2F5F9, --surface #FFFFFF, --sunk #E9EEF4, --fg #18232D, --fg-2 #2E3A45, --fg-3 #56616D, borders #DDE4EC to #7A8696 | Page (a cool blue-grey tinted from Trust Blue), cards, text, rules | --fg 14.6, --fg-2 10.6, --fg-3 5.8 on --bg; control border 3.4 on --bg, 3.7 on white |
 
 Type: Sora (headings) and Inter (body), both self-hosted variable woff2 under the SIL Open Font License (`assets/fonts/OFL-*.txt`); identifiers use the system monospace.
 
-Rules: the primary action is Trust Blue, one per view; the home hero's Find funding is the one coral button. Coral is otherwise evidence only. Type stays restrained: the home headline is at most 42 px. Green appears only in status words (Eligible, Responding, a completed check), never on anything that can be pressed. The logo files keep their own colours. Print blocks (`@media print` in `app.css` and `technical.css`) use plain black and white for paper: that is the one documented exception to "no colour outside `:root`", and `backend/tests/test_pages_consistency.py` checks both.
+Rules: the primary action is Trust Blue, one per view; the home hero's Find funding is the one coral button. Coral is otherwise evidence only. Type stays restrained: no text is larger than 38 px; page titles are ink. There is no green, brown or amber anywhere. The logo files keep their own colours. Print blocks (`@media print` in `app.css` and `technical.css`) use plain black and white for paper: that is the one documented exception to "no colour outside `:root`", and `backend/tests/test_pages_consistency.py` checks both.

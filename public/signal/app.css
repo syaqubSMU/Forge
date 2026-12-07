@@ -790,3 +790,10 @@ textarea.draft{background:var(--surface);box-shadow:var(--e1);border-color:var(-
 .sources-read dd{margin:0;max-width:72ch}
 @media (max-width:640px){.sources-read div{grid-template-columns:1fr;gap:2px}}
 .retrieval .body h2{font-size:15px;line-height:1.4;margin:var(--s3) 0 var(--s1);letter-spacing:0}
+
+/* Results: the caveat and the retrieval status are a quiet note under the results */
+.run-notes{margin:var(--s7) 0 var(--s5);padding-top:var(--s4);border-top:1px solid var(--line-2);max-width:110ch}
+.run-notes>h2{font-size:15px;font-weight:600;margin:0 0 var(--s2);color:var(--fg-3)}
+.run-notes .caveat{margin-top:var(--s2);font-size:14px}
+.run-notes .caveat.warn{font-size:14px}
+.run-notes .runid{margin:var(--s3) 0 0;font-size:13px;color:var(--fg-3)}

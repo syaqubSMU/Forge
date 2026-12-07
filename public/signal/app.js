@@ -959,7 +959,7 @@
       $("sidecounts").textContent = side.join(" ");
       provenance(); retrievalStatus();
       var rid = M.run_id;   // the search's time is the server's, in Data retrieval status (E5.4)
-      if (rid) $("runid").textContent = "Run ID " + rid + " (quote it when asking the administrator about this search).";
+      if (rid) { $("runid").textContent = "Run ID " + rid + " (quote it when asking the administrator about this search)."; $("runid-note").textContent = $("runid").textContent; }   // also shown under the results, outside the collapsed panel
       $("exports-note").textContent = "These results last only while this tab is open. Download the CSV to keep them. " + (rid ? "Run ID " + rid + "." : "");
       if (c.no_term_overlap) $("sidecounts").appendChild(document.createTextNode(" " + c.no_term_overlap + " announcements in the window share no words with your entries and were not checked."));
       var fails = M.source_failures || [];
@@ -1065,7 +1065,7 @@
           return;
         }
         var cols = [["Opportunity", "col-title"], ["Fit", ""]];     // the sponsor sits under the title, as on Deadlines
-        if (!needAll) cols.push(["Eligibility", "col-elig"]);    // when every row needs verification, the note above says it once
+        cols.push(["Eligibility", "col-elig"]);    // always shown: every row keeps its own eligibility word, even when the note under the results says it once
         if (hasAward) cols.push(["Award", "num col-award"]);
         cols.push(["Sponsor deadline", "num"], ["Status", "col-status"]);
         var t = el("table", { class: "results" }, [el("caption", { class: "sr" }, ["Rated opportunities. Select a title to see its evidence."]),
@@ -1076,7 +1076,7 @@
           b.addEventListener("click", function (e) { e.stopPropagation(); open(r, !WIDE(), true); if (WIDE()) $("detail-title").focus(); });
           var cells = [el("td", { class: "col-title" }, [b, el("span", { class: "row-sub" }, [(r.sponsor ? r.sponsor + ", " : "") + (r.number || "")])]),
             el("td", { "data-label": "Fit" }, [fitLabel(r)])];
-          if (!needAll) cells.push(el("td", { class: "col-elig", "data-label": "Eligibility" }, [eligLabel(r.eligibility)]));
+          cells.push(el("td", { class: "col-elig", "data-label": "Eligibility" }, [eligLabel(r.eligibility)]));
           if (hasAward) cells.push(el("td", { class: "num col-award", "data-label": "Award" }, [orNot(awardText(r), "Not stated")]));
           var dd = el("td", { class: "num", "data-label": "Sponsor deadline" }, [orNot(dateLong(r.close_date), "Not stated")]);
           var dt = daysText(r); if (dt) dd.appendChild(el("span", { class: "days" + (dt === "Passed" ? " passed" : "") }, [dt]));

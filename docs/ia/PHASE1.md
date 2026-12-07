@@ -1,6 +1,6 @@
 # FORGE SIGNAL: product architecture and UX reset (Phase 1)
 
-**Revision 2, live data (6 Dec 2026): awaiting approval.** This revision rewrites the architecture around the verified live-data system ([PHASE0-LIVE-DATA.md](PHASE0-LIVE-DATA.md)), not the simulated experience. New decisions L1–L5 need your answer. Nothing beyond these documents changes until you approve.
+**Revision 2, live data: approved 6 Dec 2026, with L1–L5 as recommended.** This revision rewrites the architecture around the verified live-data system ([PHASE0-LIVE-DATA.md](PHASE0-LIVE-DATA.md)), not the simulated experience. Implementation follows plan I (R1–R8).
 
 **Revision 1:** approved 6 Dec 2026, with D1–D7 as recommended. Implemented in Phase 2 (`0166c8d` to `afafd68`) and checked in Phase 3 ([PHASE3.md](PHASE3.md)).
 
@@ -19,7 +19,7 @@ Every statement below carries one of four labels:
 
 ## Decisions for you
 
-### Revision 2: live-data decisions (need your answer)
+### Revision 2: live-data decisions (approved 6 Dec 2026, all as recommended)
 
 | # | Decision | Recommendation | Why |
 |---|---|---|---|

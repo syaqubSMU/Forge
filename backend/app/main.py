@@ -325,7 +325,8 @@ def create_app(db_path: str = None, lister=None, detailer=None, openalex_client=
         bs = budget_state(s)
         if bs["state"] == "reached":
             raise HTTPException(503, {"code": "budget_reached", "message": "The pilot's AI budget has been used up, so live searches are paused. You can look at the recorded example instead. For additional searches, please contact Shazia Yaqub through the ITOM 6216 course."})
-        if code_row is None and bs["state"] == "active":
+        if not paused and code_row is None and bs["state"] == "active":
+            # while limits are paused (demo window) the code-holder reserve is not held back; the budget stop above still applies
             # a public run must not eat the budget reserved to code holders: recorded spend + runs still reserved + this run must fit
             if reservation(s)["total_usd"] + estimated_run_cost(s) > s["pilot_budget_usd"] + 1e-9:
                 raise HTTPException(503, {"code": "budget_reached", "recorded_example": True, "message": "The rest of the pilot's AI budget is reserved for approved testers, so live searches without an access code are paused. You can look at the recorded example instead; access codes still work. For additional searches, please contact Shazia Yaqub through the ITOM 6216 course."})

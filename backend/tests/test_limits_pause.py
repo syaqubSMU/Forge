@@ -36,3 +36,17 @@ def test_budget_raised_once_to_11_and_admin_can_lower_it_after(monkeypatch):
     d.set_setting("pilot_budget_usd", 8.0)
     main.create_app(path)                                   # a restart does not raise it again
     assert d.settings()["pilot_budget_usd"] == 8.0
+
+
+def test_code_holder_reserve_not_held_back_while_paused_but_budget_stop_applies(window, monkeypatch):
+    from tests.test_open_window import make, err
+    for i in range(6): make(window, f"tester {i + 1}", 3)
+    make(window, "owner", 2)                                  # the whole budget reserved to code holders
+    monkeypatch.setenv("FORGE_LIMITS_OFF_UNTIL", (datetime.now(timezone.utc) + timedelta(days=1)).isoformat())
+    window.db.set_setting("pilot_budget_usd", 1.0)
+    window.db.set_setting("price_per_mtok_input", 1000.0); window.db.set_setting("price_per_mtok_output", 1000.0)
+    assert run(window).status_code == 200                     # demo window: a public search runs despite the reserve
+    r = run(window)
+    assert r.status_code == 503 and err(r)["code"] == "budget_reached" and "used up" in err(r)["message"]   # spend reached: everyone stopped
+    monkeypatch.setenv("FORGE_LIMITS_OFF_UNTIL", ""); window.db.set_setting("pilot_budget_usd", window.db.spent_usd() + 1.0)   # spend fits, the reserve does not
+    assert "reserved for approved testers" in err(run(window))["message"]    # after the pause the reserve applies again

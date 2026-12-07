@@ -84,7 +84,11 @@ def test_marketing_and_search_headers():
         assert '<a class="btn btn-coral site-cta" href="match.html">Find funding</a>' in header, name
         assert '<li data-run-link hidden><a href="results.html">Results</a></li>' in header, name
     header = _block(PUBLIC["match.html"], r'<header class="site-header".*?</header>')
-    assert "Exit search" in header and "about.html" not in header and "how-it-works.html" not in header
+    assert "Exit search" in header                       # owner, 7 Dec: the main menu is on every page, Find funding included
+    for name in ("match.html", "results.html", "calendar.html", "review.html"):
+        header = _block(PUBLIC[name] if name in PUBLIC else (PAGES / name).read_text(), r'<header class="site-header".*?</header>')
+        for href in ("index.html\">Home", "how-it-works.html\">How it works", "about.html\">About"):
+            assert href in header, (name, href)
 
 
 def test_retired_labels_are_gone():

@@ -1004,3 +1004,8 @@ body.guided .ask{bottom:96px}
 .btn:not(.secondary):not(.ghost):not(.quiet):not(:disabled):not([aria-disabled=true]):active{background:var(--coral);color:var(--fg)}
 .btn:not(.secondary):not(.ghost):not(.quiet):focus-visible{outline:2px solid var(--navy);outline-offset:3px}
 .ask-open .ask-dot{background:var(--navy);border-color:var(--coral)}
+/* Signal arcs (owner, 7 Dec): rings spreading from the hero's top-right corner toward the middle, like the logo */
+.home-hero .hero-orb,.page-hero .hero-orb{top:0;right:0;bottom:auto;width:min(62vw,860px)}
+.orb-arc{stroke-width:3}
+@media(max-width:1100px){.home-hero .hero-orb,.page-hero .hero-orb{top:0;right:0;bottom:auto;width:80vw}}
+@media(max-width:620px){.home-hero .hero-orb,.page-hero .hero-orb{width:100vw;opacity:.7}}

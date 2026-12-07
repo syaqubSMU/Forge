@@ -808,9 +808,12 @@ textarea.draft{background:var(--surface);box-shadow:var(--e1);border-color:var(-
 .sources-read{grid-template-columns:minmax(0,1fr)}.caveat .body>*{min-width:0}
 #failures li,.caveat .body p{overflow-wrap:anywhere}
 /* home hero video (30 s, silent, owner-approved 7 Dec) */
-.hero-media{margin:0;position:relative}
-.hero-media video{display:block;width:100%;height:auto;aspect-ratio:16/9;border:1px solid var(--border);border-radius:var(--r-3,12px);background:var(--surface);box-shadow:var(--e2)}
-.hero-media .video-toggle{display:flex;margin:var(--s3) 0 0 auto;min-height:44px}
+/* the video sits in a dark Trust Blue frame so it reads as a screen on the cool page */
+.hero-media{margin:0;position:relative;background:var(--action-press);border-radius:16px;padding:var(--s3) var(--s3) var(--s3);box-shadow:var(--e2)}
+.hero-media video{display:block;width:100%;height:auto;aspect-ratio:16/9;border:0;border-radius:var(--r-2);background:var(--surface)}
+.hero-media .video-toggle{display:flex;margin:var(--s3) 0 0 auto;min-height:44px;background:transparent;color:var(--on-action);border-color:var(--border-3)}
+.hero-media .video-toggle:hover{background:var(--action-hover);color:var(--on-action);border-color:var(--on-action)}
+.hero-media .video-toggle:focus-visible{outline:2px solid var(--on-action);outline-offset:2px}
 
 /* Home above the fold: one screen at 1366x768. Two aligned columns (headline, lead and the one action; the video), then a row of three equal start cards. */
 body[data-page="home"] .site-header .site-cta{display:none}

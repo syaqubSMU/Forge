@@ -284,7 +284,7 @@
       return { run_id: resp.run_id, profile: { investigator: inp.name || "", lanes: inp.lanes || [], type: inp.type },
                settings: { lead_time_days: cal.lead_days, horizon_months: inp.horizon || null }, retrieved_at: resp.retrieved_at, counters: resp.counters,
                results: results, excluded_count: resp.results.filter(function (r) { return !r.fit; }).length,
-               source_failures: [], source: resp.source, hidden_by_filter: resp.results.filter(function (r) { return r.fit && keep.indexOf(r.fit) < 0; }).length,
+               source_failures: resp.source_failures || [], source: resp.source, hidden_by_filter: resp.results.filter(function (r) { return r.fit && keep.indexOf(r.fit) < 0; }).length,
                screened_at: saved.savedAt };
     });
   }
@@ -646,7 +646,8 @@
       var keep = RANKS[input.minfit] || RANKS["All"];
       var n = resp.results.filter(function (r) { return keep.indexOf(r.fit) >= 0; }).length;
       var note = n === 0 ? " Nothing was rated at or above your setting; the results page explains why." : "";
-      note += " Federal opportunities from Grants.gov, the funders on the office\u2019s list and Texas state agency pages were searched.";
+      var gaps = coverageGaps(resp.source, resp.counters);
+      note += " Read for this search: Grants.gov, the office\u2019s funder list and a Texas state web search." + (gaps ? " " + gaps : "");
       if (resp.access && typeof resp.access.remaining === "number") {
         ACC.remaining = resp.access.remaining;
         note += " " + plural(ACC.remaining, "live search", "live searches") + " left on this code.";
@@ -1161,7 +1162,8 @@
       $("exports-note").textContent = (RMODE ? "" : "These results last only while this tab is open. Download the CSV to keep them. ") + (rid ? "Run ID " + rid + "." : "");
       if (c.no_term_overlap) $("sidecounts").appendChild(document.createTextNode(" " + c.no_term_overlap + " announcements in the window share no words with your entries and were not checked."));
       var fails = M.source_failures || [];
-      if (fails.length) { $("failwrap").hidden = false; fails.forEach(function (x) { $("failures").appendChild(el("li", {}, [x.source_id + ": " + x.error])); }); $("failcount").textContent = fails.length; }
+      /* a source error already starts with its address, so it is not printed twice */
+      if (fails.length) { $("failwrap").hidden = false; fails.forEach(function (x) { var e = String(x.error || ""); $("failures").appendChild(el("li", {}, [e.indexOf(x.source_id) === 0 ? e : x.source_id + ": " + e])); }); $("failcount").textContent = fails.length; }
 
       /* one note instead of the same caveat on every row */
       var needAll = all.length > 1 && all.every(function (r) { return r.eligibility === "Needs verification"; });
@@ -1508,6 +1510,15 @@
     return "Dear Dr. " + (parts[parts.length - 1] || "") + ",";
   }
 
+  /* what a live search could not read, from the server's own report: never "all sources searched" unless they were */
+  function coverageGaps(src, c) {
+    var gaps = [], tx = String((src || {}).texas_search || ""), n = (c || {}).source_failures || 0;
+    if (/^(failed|skipped)/.test(tx)) gaps.push("the Texas web search did not complete");
+    if (n) gaps.push(n + (n === 1 ? " page or announcement" : " pages or announcements") + " could not be read");
+    return gaps.length ? "Coverage may be incomplete: " + gaps.join(" and ") + "." : "";
+  }
+  function stamp(t) { return new Date(t).toLocaleString("en-US", { dateStyle: "medium", timeStyle: "short" }); }
+
   function provenance() {
     var n = $("provenance"); if (!n) return;
     var s = M.source || (M.recorded_run && M.recorded_run.source);
@@ -1515,10 +1526,11 @@
     var when = s.retrieved_at ? (RMODE ? recStamp(s.retrieved_at) : new Date(s.retrieved_at).toLocaleString("en-US", { dateStyle: "medium", timeStyle: "short" })) : null;
     /* a live search (backend sources/live.py) reports what it read from each of the three sources, not one system */
     if (s.mode === "live" && !s.system) {
-      var t = M.screened_at || M.retrieved_at, tx = String(s.texas_search || "");
-      n.textContent = "Sources: Grants.gov, the office\u2019s funder list and a Texas state web search, read live for this search" +
-        (t ? " on " + new Date(t).toLocaleString("en-US", { dateStyle: "medium", timeStyle: "short" }) : "") + "." +
-        (/^(failed|skipped)/.test(tx) ? " The Texas web search did not complete this time." : "");
+      var t = M.retrieved_at || M.screened_at;
+      /* the server keeps the Grants.gov list in memory for up to 15 minutes; each announcement's full text is read during the search */
+      n.textContent = "Sources read for this search: Grants.gov (list read " + (s.grants_gov_listed_at ? stamp(s.grants_gov_listed_at) : "in the 15 minutes before the search") +
+        "; each announcement\u2019s full text read during the search), the office\u2019s funder list and a Texas state web search." +
+        (t ? " Search finished " + stamp(t) + "." : "") + (coverageGaps(s, M.counters) ? " " + coverageGaps(s, M.counters) : "");
       return;
     }
     n.textContent = "Source: " + s.system + " public API. " +

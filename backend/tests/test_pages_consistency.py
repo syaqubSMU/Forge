@@ -243,3 +243,23 @@ def test_phase3_journey_fixes():
     assert '{ project: "your project description", keywords: "these topics" }' in APP_JS   # the draft names what was searched
     css = (PAGES / "app.css").read_text()
     assert re.search(r"\.site-header \.site-cta\{[^}]*background:var\(--surface\)", css)   # one filled button per page
+
+
+# Phase 0: a live search says what it read and what it could not
+def test_phase0_live_search_provenance():
+    assert "source_failures: resp.source_failures || []" in APP_JS            # the server's list of unread pages is kept
+    assert "were searched" not in APP_JS                                       # never claims every source was read
+    assert "function coverageGaps" in APP_JS and "Coverage may be incomplete" in APP_JS
+    assert "grants_gov_listed_at" in APP_JS                                    # the list's own read time, when the server sends it
+    assert re.search(r"DEMO_RUN = DEMO && ", APP_JS)                           # demo results only on a copy without an engine
+    assert "if (DEMO) { demoRun(" in APP_JS                                    # a live copy never reaches the simulated search
+
+
+def test_app_js_parses():
+    import shutil, subprocess
+    node = shutil.which("node")
+    if not node:
+        import pytest; pytest.skip("node not installed")
+    r = subprocess.run([node, "-e", "new Function(require('fs').readFileSync(process.argv[1],'utf8'))", str(PAGES / "app.js")],
+                       capture_output=True, text=True)
+    assert r.returncode == 0, r.stderr[-400:]

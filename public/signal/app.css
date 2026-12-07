@@ -797,3 +797,4 @@ textarea.draft{background:var(--surface);box-shadow:var(--e1);border-color:var(-
 .run-notes .caveat{margin-top:var(--s2);font-size:14px}
 .run-notes .caveat.warn{font-size:14px}
 .run-notes .runid{margin:var(--s3) 0 0;font-size:13px;color:var(--fg-3)}
+.elig-line{margin:0 0 var(--s3);font-size:13px;color:var(--fg-3)}

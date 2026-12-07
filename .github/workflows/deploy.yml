@@ -1,8 +1,5 @@
 name: Deploy to GitHub Pages
-# Two versions are served from one Pages site:
-#   /         -> main (redesign, merged 6 Dec 2026)
-#   /latest/  -> branch latest/main-2026-11-29 (newest work)
-# To refresh /latest/ after that branch changes, run this workflow manually (Actions > Run workflow).
+# The Pages site now only redirects: / and /latest/ send each page to the same page on https://forge-signal.vercel.app.
 on:
   push:
     branches: [main, redesign]
@@ -18,18 +15,26 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-        with: { path: main-src }
-      - uses: actions/checkout@v4
-        with:
-          ref: latest/main-2026-11-29
-          path: latest-src
       - uses: actions/configure-pages@v5
-      - name: Assemble site
+      # FORGE SIGNAL lives at https://forge-signal.vercel.app (live searches through the Render server). This Pages site
+      # only sends visitors there, keeping the page, query and hash, so old links still land on the right view.
+      - name: Assemble redirect pages
         run: |
-          mkdir -p _site/latest
-          cp -r main-src/public/signal/. _site/
-          cp -r latest-src/public/signal/. _site/latest/
+          TARGET=https://forge-signal.vercel.app
+          for dir in _site _site/latest; do
+            mkdir -p "$dir"
+            for page in index match results calendar review how-it-works about technical 404; do
+              path="/$page.html"; [ "$page" = index ] && path="/"; [ "$page" = 404 ] && path="/"
+              cat > "$dir/$page.html" <<HTML
+          <!DOCTYPE html>
+          <html lang="en"><head><meta charset="utf-8"><title>FORGE SIGNAL has moved</title>
+          <meta name="robots" content="noindex"><meta http-equiv="refresh" content="0; url=$TARGET$path">
+          <link rel="canonical" href="$TARGET$path">
+          <script>location.replace("$TARGET$path" + location.search + location.hash);</script></head>
+          <body><p>FORGE SIGNAL has moved to <a href="$TARGET$path">forge-signal.vercel.app</a>.</p></body></html>
+          HTML
+            done
+          done
       - uses: actions/upload-pages-artifact@v3
         with: { path: _site }
   deploy:

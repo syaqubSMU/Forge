@@ -384,7 +384,10 @@ def create_app(db_path: str = None, lister=None, detailer=None, openalex_client=
             return {"run_id": rid, "results": out["results"], "counters": c, **({"access": access_info()} if code_row is not None else {}),
                     "retrieved_at": (store.as_of(db) if injected and store.status(db)["with_full_text"]
                                      else datetime.now(timezone.utc).isoformat(timespec="seconds")),
-                    "source": src, "notice": NOTICE}
+                    "source": src, "notice": NOTICE,
+                    # what this search could not read, so the pages can say coverage may be incomplete. The stored errors
+                    # are already plain ("<url>: HTTP 403", "model call failed: <type>"), never exception text with secrets.
+                    "source_failures": [dict(x) for x in db.q("SELECT source_id,error FROM run_source_failures WHERE run_id=? LIMIT 50", (rid,))]}
 
         for sid, text in body.sources.items():
             db.add_source(rid, sid, sid if sid.startswith("http") else "", hashlib.sha256(text.encode()).hexdigest()[:16])

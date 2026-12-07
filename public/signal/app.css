@@ -96,7 +96,8 @@ main{display:block;flex:1 0 auto;padding:var(--s7) 0 var(--s10)}
 .mainnav a[aria-current=page]{color:var(--ink);box-shadow:inset 0 -2px 0 var(--ink);border-radius:0}
 .status-chip{display:inline-flex;align-items:center;gap:var(--s2);flex:none;font-size:13px;color:var(--text-2);padding:5px 0;white-space:nowrap}
 /* three shells (docs/ia/PHASE1.md D): marketing = one primary action; search = focused, Exit search; workspace = which search, Edit search, Start new search */
-.site-header .site-cta{flex:none}
+.site-header .site-cta{flex:none;background:var(--surface);color:var(--action);border:2px solid var(--action);font-weight:600}   /* outlined: the page's own filled button is its one primary action (wireframes .b.hp) */
+.site-header .site-cta:hover{background:var(--surface);color:var(--action-hover);border-color:var(--action-hover)}
 .site-link{flex:none;font-size:15px;font-weight:500;color:var(--ink);text-decoration:underline;text-decoration-color:var(--line-3);text-underline-offset:4px;white-space:nowrap}
 .site-link:hover{color:var(--brand);text-decoration-color:currentColor}
 @media(max-width:760px){
@@ -586,7 +587,7 @@ table.agenda td.title a:hover,table.agenda td.title a:focus-visible{color:var(--
   table.agenda,table.agenda tbody,table.agenda tr,table.agenda td,table.agenda th{display:block}
   table.agenda tr{padding:var(--s3) var(--s4);border-bottom:1px solid var(--line)}
   table.agenda tr.group{padding:0}
-  table.agenda td{border:0;padding:2px 0}
+  table.agenda td,.table-wrap table.agenda td{border:0;padding:2px 0}   /* outranks the boxed tables' first-cell inset */
   table.agenda td[data-label]::before{content:attr(data-label) ": ";color:var(--text-2);font-size:13px}
   table.agenda td.title::before{display:none}
 }

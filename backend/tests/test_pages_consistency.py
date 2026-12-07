@@ -233,3 +233,13 @@ def test_workspace_phone_menu():
     css = (PAGES / "app.css").read_text()
     assert ".site-header .shell-menu{display:none}" in css     # .btn sets display too; this must outrank it
     assert '"Escape"' in APP_JS[APP_JS.index("function wireShellMenu"):APP_JS.index("function wireNewSearch")]
+
+
+# Phase 3: fixes found by running the four journeys
+def test_phase3_journey_fixes():
+    assert "see the recorded example" not in APP_JS                     # the offer is a link to the example's own address
+    assert 'el("a", { href: "results.html?example=recorded" }, ["explore an example"])' in APP_JS
+    assert 's.mode === "live" && !s.system' in APP_JS                    # real live searches carry no source.system
+    assert '{ project: "your project description", keywords: "these topics" }' in APP_JS   # the draft names what was searched
+    css = (PAGES / "app.css").read_text()
+    assert re.search(r"\.site-header \.site-cta\{[^}]*background:var\(--surface\)", css)   # one filled button per page

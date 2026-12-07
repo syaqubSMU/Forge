@@ -1012,8 +1012,7 @@
   function chooseRecorded() { window.location.href = "results.html?example=recorded"; }
   function offerRecorded() {
     var anchor = $("runhint") || $("runstatus"); if (!anchor || $("rec-offer")) return;
-    var b = el("button", { class: "linkbtn", type: "button" }, ["see the recorded example"]);
-    b.addEventListener("click", chooseRecorded);
+    var b = el("a", { href: "results.html?example=recorded" }, ["explore an example"]);   // a link: it goes somewhere (glossary F19)
     anchor.parentNode.insertBefore(el(anchor.tagName === "LI" ? "li" : "p", { class: "hint", id: "rec-offer" }, [
       document.createTextNode("Live searches are limited in this pilot. If one is not available, you can "), b, document.createTextNode(" instead.")]), anchor);
   }
@@ -1419,7 +1418,8 @@
         "DRAFT. Review and edit before sending.\n\n" +
         "Subject: [DRAFT] Funding opportunities for your consideration (" + surfaced.length + " to review)\n\n" +
         greeting() + "\n\n" +
-        (RMODE ? "I checked current federal funding opportunities against your research areas. " : "I checked current federal funding opportunities, the funders on the office\u2019s list and Texas state agency pages against your research areas. ") +
+        (RMODE ? "I checked current federal funding opportunities against your research areas. " : "I checked current federal funding opportunities, the funders on the office\u2019s list and Texas state agency pages against " +
+          ({ project: "your project description", keywords: "these topics" }[(M.profile || {}).type] || "your research areas") + ". ") +
         surfaced.length + " may be worth a look:\n\n" +
         surfaced.map(function (r) {
           return "• " + r.title + " (" + r.sponsor + ", " + r.number + ")\n" +
@@ -1513,6 +1513,14 @@
     var s = M.source || (M.recorded_run && M.recorded_run.source);
     if (!s) { n.textContent = ""; return; }
     var when = s.retrieved_at ? (RMODE ? recStamp(s.retrieved_at) : new Date(s.retrieved_at).toLocaleString("en-US", { dateStyle: "medium", timeStyle: "short" })) : null;
+    /* a live search (backend sources/live.py) reports what it read from each of the three sources, not one system */
+    if (s.mode === "live" && !s.system) {
+      var t = M.screened_at || M.retrieved_at, tx = String(s.texas_search || "");
+      n.textContent = "Sources: Grants.gov, the office\u2019s funder list and a Texas state web search, read live for this search" +
+        (t ? " on " + new Date(t).toLocaleString("en-US", { dateStyle: "medium", timeStyle: "short" }) : "") + "." +
+        (/^(failed|skipped)/.test(tx) ? " The Texas web search did not complete this time." : "");
+      return;
+    }
     n.textContent = "Source: " + s.system + " public API. " +
       (s.mode === "stored copy"
         ? "Read from a stored copy retrieved " + when + (s.records ? " (" + s.records.toLocaleString("en-US") + " records)" : "") + ". " +

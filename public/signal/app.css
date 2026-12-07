@@ -810,4 +810,19 @@ textarea.draft{background:var(--surface);box-shadow:var(--e1);border-color:var(-
 /* home hero video (30 s, silent, owner-approved 7 Dec) */
 .hero-media{margin:0;position:relative}
 .hero-media video{display:block;width:100%;height:auto;aspect-ratio:16/9;border:1px solid var(--border);border-radius:var(--r-3,12px);background:var(--surface);box-shadow:var(--e2)}
-.hero-media .video-toggle{margin-top:var(--s3)}
+.hero-media .video-toggle{display:flex;margin:var(--s3) 0 0 auto;min-height:44px}
+
+/* Home above the fold: one screen at 1366x768. Two aligned columns (headline, lead and the one action; the video), then a row of three equal start cards. */
+body[data-page="home"] .site-header .site-cta{display:none}
+.home-hero{padding:var(--s8) 0 var(--s9)}
+.home-hero .hero-grid{display:grid;align-items:start;gap:var(--s9);grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}
+.home-hero h1.display{font:600 clamp(32px,2.9vw,42px)/1.12 var(--f-head);letter-spacing:-.03em;max-width:none;color:var(--fg)}
+.home-hero h1.display span{color:inherit;font-weight:400}
+.home-hero .lead{margin-top:var(--s4);max-width:44ch}
+.home-hero .hero-act{margin-top:var(--s6)}
+.home-hero .start-row{margin-top:var(--s8)}
+.home-hero .start-h{margin:0 0 var(--s3);font-size:14px}
+.home-hero .start-from{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s4);max-width:none;margin:0;padding:0;list-style:none}
+.home-hero .start-from>li{display:flex}.home-hero .start-from a.option{flex:1}
+.home-hero .scope{max-width:none;margin-top:var(--s5)}
+@media(max-width:1100px){.home-hero .hero-grid{grid-template-columns:minmax(0,1fr);gap:var(--s6)}.home-hero h1.display{max-width:22ch}.home-hero .start-from{grid-template-columns:minmax(0,1fr)}.home-hero .start-row{margin-top:var(--s7)}}

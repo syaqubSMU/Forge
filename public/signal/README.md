@@ -34,15 +34,13 @@ every control labelled, no dead links.
 
 The earlier prototype (Workbench, Prompt Builder, Explorer) was removed per decision D2 in the PRD.
 
-## V1 design system (25 Nov 2026)
-Direction and rationale: `docs/BRAND_UX_DIAGNOSIS_AND_DIRECTION.md`; page-by-page findings and test script: `docs/UX_IMPROVEMENT_PLAN.md`.
-- The supplied FORGE SIGNAL logo (orange signal arcs) is used as supplied: `assets/forge-signal-logo-white.svg` in the header and `-navy.svg` for light grounds; `-dark-bg` and `-light-bg` are the original files with backgrounds; `forge-signal-icon.svg` is the arcs only, used as the favicon. Transparent versions only have their empty margin cropped.
-- Colour roles (superseded by the palette table at the end of this file, 7 Dec 2026): Trust Blue for action and focus; coral for one accent button (the logo keeps its own orange, #F28C28; the two oranges should be unified later); plum (`--human`) only where a person decides; brown (`--stop`) for errors. No red.
-- Task pages use `.pagehead` and a four-step indicator; only Home and About use `.hero`.
-- Shared components: `.status` (wait, error, none), `details.evidence`, `.yourcheck`, `.steps4`, spacing scale `--s1`..`--s8` and `.mt1`..`.mb3` utilities instead of inline styles.
-- Settings is a small gear icon in the header (admin preview).
-- The Home explainer video is a placeholder; a new one will replace it.
-
+## Design system (current, 7 Dec 2026)
+Earlier direction and findings, kept for history (the 25 Nov build): `docs/BRAND_UX_DIAGNOSIS_AND_DIRECTION.md`, `docs/UX_IMPROVEMENT_PLAN.md`. Where they disagree with this section, this section is right.
+- Logo: `assets/forge-signal-logo.svg` (navy wordmark, blue arcs, coral dot) in the header and footer; `forge-signal-icon.svg` is the favicon.
+- Colour: one palette in `:root` of `app.css`, from the logo. The table at the end of this file lists every token, its hex and its contrast. Primary action = logo blue; secondary buttons = blue outline; the coral button (`.btn.accent`) is for downloads and the recorded walkthrough; status words only are green, amber or red, never on a button.
+- Pages: Home (marketing shell), Find funding (a four-step wizard), Results, Deadlines and Funding brief (the workspace shell, for the search made in this tab), How it works, About, Technical documentation, Admin. One saved real walkthrough (see Live data only).
+- Shared components: `.status` (wait, error, none), `details.evidence`, `.btn` (`.secondary`, `.accent`), spacing scale `--s1`..`--s12` and `.mt1`..`.mb3` utilities instead of inline styles. No inline style or script anywhere (CSP).
+- Home: the 30-second silent explainer video sits beside the headline; it starts only if the visitor has not asked for reduced motion, and a pause button stays on the video (WCAG 2.2.2).
 
 ## Live data only
 
@@ -61,7 +59,7 @@ One palette, written once in `:root` of `app.css`, derived from the logo (navy #
 | --action-tint | #E8EDF5 | Selected or hovered backgrounds; navy text on it | 10.8 for navy text; 5.4 for blue text |
 | --action-tint-2 | #D3DDEE | Stronger tint (borders of selected items, hover on tints) | 9.3 for navy text; 4.6 for blue text |
 | --coral | #F04B4C | Logo coral. Marks only: an evidence rule, underline or dot beside quoted source text, a focus ring, an active marker. Never a fill behind text, never text | 3.6 against white (graphics need 3.0); white text on it fails (3.6), navy text on it fails (3.5) |
-| --coral-action | #D63A3F | Deeper logo coral. The second kind of button: coral fill (`.btn.accent`, white text) for downloads; coral outline (`.btn.outline-coral`, coral-ink text on white, tint on hover) for "See a recorded walkthrough" | 4.6 with white text; 6.2 for coral-ink on white |
+| --coral-action | #D63A3F | Deeper logo coral. The second kind of button: coral fill (`.btn.accent`, white text) for downloads; coral fill for "See a recorded walkthrough" too | 4.6 with white text; 6.2 for coral-ink on white |
 | --coral-action-hover / --coral-action-press | #B8282B / #9A2026 | Coral button hover and press | 6.2 / 8.1 with white text |
 | --coral-ink | #B8282B | The only coral that may be text | 5.9 on --bg; 6.2 on white; 5.5 on --coral-tint |
 | --coral-tint | #FDEDED | Quiet background behind coral-ink text | see --coral-ink |

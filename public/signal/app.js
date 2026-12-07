@@ -1378,7 +1378,7 @@
   function wireHomeVideo() {
     var v = $("hv"), b = $("vb"); if (!v || !b) return;
     var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    function label() { b.textContent = v.paused ? "Play video" : "Pause video"; b.setAttribute("aria-pressed", String(v.paused)); }
+    function label() { b.setAttribute("aria-label", v.paused ? "Play video" : "Pause video"); b.setAttribute("aria-pressed", String(v.paused)); }
     b.hidden = false;
     b.addEventListener("click", function () { if (v.paused) { var p = v.play(); if (p && p.catch) p.catch(function () { label(); }); } else v.pause(); label(); });
     v.addEventListener("play", label); v.addEventListener("pause", label);

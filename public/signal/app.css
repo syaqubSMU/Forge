@@ -897,3 +897,7 @@ body[data-page="home"] .site-header .site-cta{display:none}
 .arc-navy{stroke:var(--navy);opacity:.14}
 .arc-coral{stroke:var(--coral);opacity:.22}
 .arc-blue{stroke:var(--surface);opacity:.45}
+/* no circle (owner, 7 Dec): the light blue is a soft wash across the hero; the signal lines stay as a faint hint */
+.home-hero{background:linear-gradient(115deg,var(--bg) 0%,var(--bg) 35%,var(--sky) 75%,var(--sky-2) 130%)}
+.hero-orb{top:-4%}
+.arc-blue{stroke:var(--surface);opacity:.6}

@@ -249,7 +249,7 @@
     host.appendChild(el("div", { class: "status none" }, [el("h1", { class: "sr" }, [document.title.split(" | ")[0]]),
       el("h2", {}, ["No search in this tab"]),
       el("p", {}, [message || "Results last only while the tab they were made in is open; files you downloaded still work. Start a search to see results."]),
-      el("div", { class: "btn-row" }, [el("a", { class: "btn", href: "match.html" }, ["Find funding"])])]));
+      el("div", { class: "btn-row" }, [el("a", { class: "btn btn-coral", href: "match.html" }, ["Find funding"])])]));
   }
 
   var RANKS = { "High only": ["High"], "Medium and above": ["High", "Medium"], "All": ["High", "Medium", "Low"], "Low and above": ["High", "Medium", "Low"] };
@@ -309,7 +309,7 @@
     host.appendChild(el("div", { class: "status none" }, [el("h1", { class: "sr" }, [document.title.split(" | ")[0]]),
       el("h2", {}, ["Not part of the recorded walkthrough"]),
       el("p", {}, ["The deadline calendar and the funding brief are made by the live engine from a search of your own, so this recorded walkthrough shows the results only. Deadlines in the results are as read on 7 Dec 2026."]),
-      el("div", { class: "btn-row" }, [el("a", { class: "btn", href: "results.html?example=recorded" }, ["Back to the recorded results"]), el("a", { class: "btn secondary", href: "match.html" }, ["Find funding"])])]));
+      el("div", { class: "btn-row" }, [el("a", { class: "btn", href: "results.html?example=recorded" }, ["Back to the recorded results"]), el("a", { class: "btn btn-coral", href: "match.html" }, ["Find funding"])])]));
   }
 
   function lines(id) { return ($(id).value || "").split("\n").map(function (x) { return x.trim(); }).filter(Boolean); }

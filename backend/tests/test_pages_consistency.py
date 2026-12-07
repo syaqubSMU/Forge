@@ -80,7 +80,7 @@ def test_workspace_views_have_one_active_state():
 def test_marketing_and_search_headers():
     for name in ("index.html", "about.html", "how-it-works.html", "technical.html"):
         header = _block(PUBLIC[name], r'<header class="site-header".*?</header>')
-        assert '<a class="btn site-cta" href="match.html">Find funding</a>' in header, name
+        assert '<a class="btn btn-coral site-cta" href="match.html">Find funding</a>' in header, name
         assert '<li data-run-link hidden><a href="results.html">Results</a></li>' in header, name
     header = _block(PUBLIC["match.html"], r'<header class="site-header".*?</header>')
     assert "Exit search" in header and "about.html" not in header and "how-it-works.html" not in header

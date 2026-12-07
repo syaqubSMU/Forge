@@ -22,13 +22,21 @@
 </div></header>
 <main id="main">
 
-<section class="home-hero" aria-labelledby="home-h"><div class="wrap">
+<section class="home-hero" aria-labelledby="home-h">
+<svg class="hero-orb" viewBox="0 0 800 800" aria-hidden="true" focusable="false">
+ <defs><radialGradient id="orb-fill" cx="35%" cy="35%" r="75%"><stop offset="0" class="orb-a"/><stop offset="1" class="orb-b"/></radialGradient></defs>
+ <circle cx="400" cy="400" r="400" fill="url(#orb-fill)"/>
+ <path class="orb-arc arc-navy" d="M70 470 A340 340 0 0 1 730 470"/>
+ <path class="orb-arc arc-coral" d="M150 520 A260 260 0 0 1 650 520"/>
+ <path class="orb-arc arc-blue" d="M230 570 A180 180 0 0 1 570 570"/>
+</svg>
+<div class="wrap">
 <div class="hero-grid">
  <div class="hero-text">
-  <h1 class="display" id="home-h">Find funding that fits your research. <span>With the sentence behind every rating.</span></h1>
+  <h1 class="display" id="home-h">Find funding that fits your research. <span>With the <em>sentence</em> behind every rating.</span></h1>
   <p class="lead">SIGNAL reads current announcements for a researcher, a project or a topic, rates how well each one fits, and quotes the source so you can check it before you act.</p>
   <div class="hero-act">
-   <a class="btn lg" href="match.html">Find funding</a>
+   <a class="btn lg btn-coral" href="match.html">Find funding</a>
    <a class="textlink" href="how-it-works.html">How it works</a>
   </div>
  </div>

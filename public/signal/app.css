@@ -997,3 +997,10 @@ body.guided .ask{bottom:96px}
 @media(max-width:620px){.ask-open{width:48px;height:48px;padding:0}}
 /* keep the round Ask button clear of wide tables on the working pages */
 @media(min-width:1101px){body[data-page="results"] main > .wrap,body[data-page="calendar"] main > .wrap,body[data-page="review"] main > .wrap{padding-right:calc(var(--s6) + 64px)}}
+
+/* Owner, 7 Dec 2026: every filled (main-action) button is coral, like Find funding; outlined and text buttons are unchanged */
+.btn:not(.secondary):not(.ghost):not(.quiet):not(:disabled):not([aria-disabled=true]){background:var(--coral);border-color:var(--coral);color:var(--fg)}
+.btn:not(.secondary):not(.ghost):not(.quiet):not(:disabled):not([aria-disabled=true]):hover{background:var(--coral-hover);border-color:var(--coral-hover);color:var(--fg)}
+.btn:not(.secondary):not(.ghost):not(.quiet):not(:disabled):not([aria-disabled=true]):active{background:var(--coral);color:var(--fg)}
+.btn:not(.secondary):not(.ghost):not(.quiet):focus-visible{outline:2px solid var(--navy);outline-offset:3px}
+.ask-open .ask-dot{background:var(--navy);border-color:var(--coral)}

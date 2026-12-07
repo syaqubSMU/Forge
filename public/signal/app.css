@@ -790,3 +790,13 @@ textarea.draft{background:var(--surface);box-shadow:var(--e1);border-color:var(-
 .sources-read dd{margin:0;max-width:72ch}
 @media (max-width:640px){.sources-read div{grid-template-columns:1fr;gap:2px}}
 .retrieval .body h2{font-size:15px;line-height:1.4;margin:var(--s3) 0 var(--s1);letter-spacing:0}
+
+/* Recorded walkthrough: the label on every page of the view, and the link on Find funding */
+.rec-bar{margin:0;padding:var(--s3) var(--s5);background:var(--warning-bg);border-bottom:1px solid var(--warning-line);color:var(--warning);font-size:14px;font-weight:500;text-align:center}
+.gwalk{padding-bottom:var(--s5)}.gwalk a{font-weight:600;color:var(--fg-2)}
+.gshell[data-run] .gwalk{display:none}
+.sources-read{min-width:0}.sources-read div{grid-template-columns:minmax(10rem,14rem) minmax(0,1fr)}
+.sources-read dd,.sources-read dt{overflow-wrap:anywhere}
+@media (max-width:640px){.sources-read div{grid-template-columns:minmax(0,1fr)}}
+.sources-read{grid-template-columns:minmax(0,1fr)}.caveat .body>*{min-width:0}
+#failures li,.caveat .body p{overflow-wrap:anywhere}

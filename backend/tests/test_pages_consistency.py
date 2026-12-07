@@ -20,12 +20,20 @@ def test_scope_sentence_is_identical_on_every_page():
 
 
 def test_only_live_data_is_shown():
-    # no recorded, sample or simulated results anywhere: every result on a page comes from the live search in that tab
-    assert not (PAGES / "recorded-run.js").exists()
+    # no sample or simulated results anywhere. The one exception, decided by the owner on 7 Dec 2026: a single saved real run
+    # (recorded-walkthrough.json), shown read-only at ?example=recorded with a label on every page of that view.
+    assert not (PAGES / "recorded-run.js").exists() and not (PAGES / "mock-data.js").exists()
     for p in list(HTML) + [PAGES / "app.js"]:
         text = p.read_text()
-        for gone in ("example=recorded", "data-recorded", "Explore an example", "recorded-run.js", "homecard", "RMODE"):
+        for gone in ("data-recorded", "Explore an example", "recorded-run.js", "homecard", "RMODE"):
             assert gone not in text, (p.name, gone)
+    # the walkthrough is one static file, linked only from Find funding, and its code path makes no engine call
+    assert (PAGES / "recorded-walkthrough.json").exists()
+    linkers = [p.name for p in HTML if "example=recorded" in p.read_text()]
+    assert linkers == ["match.html"], linkers
+    app = (PAGES / "app.js").read_text()
+    start = app.index("function loadRecorded()")
+    assert "api(" not in app[start:app.index("function lines(id)")]
 
 
 def test_admin_page_keeps_its_base_path():

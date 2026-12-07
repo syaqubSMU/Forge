@@ -130,6 +130,16 @@ def create_app(db_path: str = None, lister=None, detailer=None, openalex_client=
                            allow_headers=["Content-Type", "X-Admin-Token", "X-Access-Code"])
     db = Database(db_path or os.environ.get("FORGE_DB", "forge.db"))
     app.state.db = db
+    # Owner, 7 Dec 2026: raise the pilot budget to $11 once (about $7 was spent outside this database, so the overall stop
+    # stays near the owner's $18). Applied once, recorded in settings, so an administrator can still change it afterwards.
+    raise_to = os.environ.get("FORGE_PILOT_BUDGET_RAISE", "11.0").strip()
+    if raise_to and not db.settings().get("budget_raise_2026_12_07"):
+        try:
+            if db.settings()["pilot_budget_usd"] < float(raise_to):
+                db.set_setting("pilot_budget_usd", float(raise_to))
+            db.set_setting("budget_raise_2026_12_07", True)
+        except ValueError:
+            pass
     admin_token = os.environ.get("ADMIN_TOKEN", "")
     if admin_token and len(admin_token) < 32:
         import logging

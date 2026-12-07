@@ -25,3 +25,14 @@ def test_daily_public_and_hourly_caps_skipped_while_paused(window, monkeypatch):
     assert [run(window).status_code for _ in range(3)] == [200, 200, 200]
     monkeypatch.setenv("FORGE_LIMITS_OFF_UNTIL", "")                 # after the pause the caps apply again
     assert run(window).status_code in (429, 503)
+
+
+def test_budget_raised_once_to_11_and_admin_can_lower_it_after(monkeypatch):
+    monkeypatch.setenv("FORGE_PILOT_BUDGET_RAISE", "11.0")
+    import tempfile, os
+    path = os.path.join(tempfile.mkdtemp(), "b.db")
+    app = main.create_app(path); d = app.state.db
+    assert d.settings()["pilot_budget_usd"] == 11.0
+    d.set_setting("pilot_budget_usd", 8.0)
+    main.create_app(path)                                   # a restart does not raise it again
+    assert d.settings()["pilot_budget_usd"] == 8.0

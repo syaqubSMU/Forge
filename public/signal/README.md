@@ -47,8 +47,10 @@ One palette, written once in `:root` of `app.css`. It is the brand-kit system (`
 | --action | #244B70 | Trust Blue. Every filled button, links, selected controls, focus ring | 9.07 with white text; 8.3 on --bg |
 | --action-hover / --action-press | #1B3A58 / #152E46 | Button hover and pressed | 11.7 / 13.9 with white text |
 | --action-tint / --action-tint-2 | #EAF0F6 / #D6E2EE | Selected or hovered backgrounds, borders of selected items | 7.9 / 6.9 for Trust Blue text |
-| --navy | #213159 | Logo navy. Used by the logo files only | n/a |
-| --coral | #E98262 | Evidence marks only: the rule beside a quoted sentence, the underline under the matched words, the dot on the evidence label. Never a fill behind text, never text, never a button | 2.68 against white: a decorative mark, always paired with a text label in coral-ink |
+| --navy | #213159 | Logo navy. The logo and the home headline's first sentence | 11.7 on --bg |
+| --sky / --sky-2 | #DCEBF8 / #A9CDEE | Home hero only: a soft diagonal wash, page colour to sky. No circles | background only |
+| --coral-hover | #F09A7E | Hover of the one coral button (home hero Find funding, ink text) | ink 7.3 on it; ink on --coral 5.95 |
+| --coral | #E98262 | Evidence marks (the rule beside a quoted sentence, the underline under matched words, the evidence dot), the underline under "sentence" in the home headline, and the one home call to action (coral fill, ink text). Never text, never any other button | 2.68 against white: a decorative mark, always paired with a text label in coral-ink |
 | --coral-ink | #9A4A22 | The only coral that may be text (the "Confirmed" evidence label) | 5.9 on --bg; 6.2 on white; 5.5 on --coral-tint |
 | --coral-tint | #FCEFEA | Quiet background behind coral-ink text | see --coral-ink |
 | --success / --warning / --error | #1F6B4A / #7A5200 / #A3261F | Status words, always with an icon and never a button | 6.4 / 6.9 / 7.4 on white (each with its own tint) |
@@ -57,4 +59,4 @@ One palette, written once in `:root` of `app.css`. It is the brand-kit system (`
 
 Type: Sora (headings) and Inter (body), both self-hosted variable woff2 under the SIL Open Font License (`assets/fonts/OFL-*.txt`); identifiers use the system monospace.
 
-Rules: the primary action is Trust Blue, one per view. Coral is evidence and nothing else. Green appears only in status words (Eligible, Responding, a completed check), never on anything that can be pressed. The logo files keep their own colours. Print blocks (`@media print` in `app.css` and `technical.css`) use plain black and white for paper: that is the one documented exception to "no colour outside `:root`", and `backend/tests/test_pages_consistency.py` checks both.
+Rules: the primary action is Trust Blue, one per view; the home hero's Find funding is the one coral button. Coral is otherwise evidence only. Type stays restrained: the home headline is at most 42 px. Green appears only in status words (Eligible, Responding, a completed check), never on anything that can be pressed. The logo files keep their own colours. Print blocks (`@media print` in `app.css` and `technical.css`) use plain black and white for paper: that is the one documented exception to "no colour outside `:root`", and `backend/tests/test_pages_consistency.py` checks both.

@@ -22,6 +22,10 @@ colors:
   coral: "#E98262"
   coral-ink: "#9A4A22"
   coral-tint: "#FCEFEA"
+  coral-hover: "#F09A7E"
+  logo-navy: "#213159"
+  sky: "#DCEBF8"
+  sky-deep: "#A9CDEE"
   success: "#1F6B4A"
   success-bg: "#E8F3EE"
   success-line: "#B5D7C6"
@@ -205,7 +209,7 @@ The system keeps three kinds of information visibly apart everywhere they appear
 
 ## Colors
 
-Cool paper-white neutrals, ink text, a single Trust Blue action colour, and a coral evidence mark held in strict reserve.
+Three colours play together: dark blue (logo navy and Trust Blue), light blue (the cool page and a sky wash on the home hero) and coral. Trust Blue is the action colour across the product; coral marks evidence and carries one call to action, on the home page only.
 
 ### Primary
 - **Trust Blue** (trust-blue): the one primary button per view, current step in the guided search, selected option rows and table rows (as trust-blue-tint), the final bar of the home funnel, focus rings (`--focus`). Hover and press darken to trust-blue-hover and trust-blue-press.
@@ -214,6 +218,12 @@ Cool paper-white neutrals, ink text, a single Trust Blue action colour, and a co
 ### Secondary
 - **Evidence Coral** (coral): marks only. The 3 px left rule on a quote, the 2 px underline on `<mark>`, the dot of a "Quoted from the source" kind label.
 - **Evidence Ink** (coral-ink): the only coral used as text, for evidence labels (5.3:1 on white).
+- **Home Call To Action** (coral, coral-hover): the home hero's "Find funding" is the one coral button in the product: coral fill, ink text (5.95:1), hover coral-hover (7.3:1), navy focus ring.
+
+### Home accents
+- **Logo Navy** (logo-navy): the home headline's first sentence (11.7:1 on the page) and the logo. The second sentence is Trust Blue, with a 3 px coral underline under "sentence".
+- **Sky** (sky, sky-deep): a soft diagonal wash across the home hero only, page colour on the left fading to sky on the right. No circles or orbs.
+- **Signal lines:** the logo's three arcs (navy, coral, white) drawn thin (3 px) and faint (14 to 60% opacity) behind the home video; hidden on phones.
 
 ### Neutral
 - **Page** (page): the canvas behind everything; also the hover tint on result rows and the demo title bar.
@@ -227,9 +237,9 @@ Cool paper-white neutrals, ink text, a single Trust Blue action colour, and a co
 Success, warning and error each come as text / background / line triples. Uncertainty ("check this") is warning amber, never error red.
 
 ### Named Rules
-**The Evidence Only Rule.** Coral appears only beside text quoted from a source. Never on buttons, headings, charts, the guided search, or as body text; as text, only coral-ink on an evidence label.
+**The Evidence Only Rule.** Coral appears beside text quoted from a source, as the underline under the promise on the home headline, and on the one home call to action. Never on other buttons, charts, the guided search, or as body text; as text, only coral-ink on an evidence label.
 
-**The One Action Rule.** Each view has one trust-blue primary button. Everything else is secondary (white with a firm border), quiet (text link) or a link.
+**The One Action Rule.** Each view has one primary button: trust-blue everywhere, coral on the home hero only. Everything else is secondary (white with a firm border), quiet (text link) or a link.
 
 **The Word And Shape Rule.** Every status carries a word and a shape: fit is a word plus a three-step meter, eligibility a word plus a Lucide icon, deadlines a filled dot (sponsor) or hollow diamond (internal).
 
@@ -291,6 +301,7 @@ Gently squared corners: 4 px for tags, chips, kind slots, inline code and focus 
 ### Buttons
 - **Shape:** 8 px radius, 40 px tall (48 px for `.lg` and the guided action bar; 44 px under 760 px), 500 weight, 15 px.
 - **Primary:** trust-blue fill, white text, trust-blue border. Hover trust-blue-hover, press trust-blue-press.
+- **Home primary (`.btn-coral`):** coral fill, ink text, hover coral-hover. Home hero only.
 - **Secondary / ghost:** white, graphite text, firm border; hover turns the border graphite.
 - **Quiet:** text-only, no padding, underlines on hover. Used for inline actions.
 - **Disabled:** sunken fill, hairline border, graphite-quiet text (5.6:1), always beside a reason.
@@ -347,11 +358,11 @@ Durations 120 ms (controls), 180 ms (default), 240 ms (panels), 420 ms (the reve
 - **Do** use trust-blue for one primary action per view and for selection; use trust-blue-tint for selected rows, chips and options.
 - **Do** stack wide tables into labelled raised cards under 1024 px rather than scrolling them sideways.
 - **Do** build icons from Lucide files drawn as CSS masks so they take the text colour.
-- **Do** keep work-surface titles at 24 px and marketing titles at 40 px or the home display clamp.
+- **Do** keep type restrained: work-surface titles at 24 px, marketing titles at 40 px, the home headline at most 42 px (600 weight, second sentence 400), the home lead at 17 px.
 
 ### Don't:
-- **Don't** use coral for anything other than an evidence mark, or as text in any colour but coral-ink.
-- **Don't** add a third shadow level, glassmorphism, AI gradients or orbs.
+- **Don't** use coral for anything other than an evidence mark, the home headline underline or the home call to action, or as text in any colour but coral-ink.
+- **Don't** add a third shadow level, glassmorphism, circles or orbs; the only gradient is the home hero's sky wash.
 - **Don't** use retro, printout, tractor-feed, handwritten or highlighter metaphors; the coral mark is an underline or rule, never a highlighter fill.
 - **Don't** use radial charts, bento grids or gamification; quantities are figures and to-scale bars.
 - **Don't** set monospace on prose, headings or quantities.

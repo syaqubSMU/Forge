@@ -27,7 +27,7 @@
   --info:#244B70; --info-bg:#EAF0F6; --info-line:#C3D3E3;
   --on-action:#FFFFFF; --header-bg:rgba(255,255,255,.97); --scrim:rgba(24,35,45,.35);
   --focus:var(--action);
-  /* home hero: a light-blue orb (logo arcs in navy, coral and blue) and one coral call to action with ink text (5.95:1; hover 7.3:1) */
+  /* home hero: a light-blue wash (--sky, --sky-2) and one coral call to action with ink text (5.95:1; hover 7.3:1) */
   --sky:#DCEBF8; --sky-2:#A9CDEE; --coral-hover:#F09A7E;
   /* type */
   --f-body:"Inter",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif; --f-head:"Sora",ui-sans-serif,system-ui,sans-serif;
@@ -870,11 +870,10 @@ body[data-page="home"] .site-header .site-cta{display:none}
 @media(max-width:620px){.pi-terms{grid-template-columns:1fr}}
 
 /* home hero, sky and coral: navy headline, Trust Blue second line with a coral underline under "sentence",
-   a large light-blue orb bleeding off the right edge with the logo's three arcs, the framed video over it,
+   a light-blue wash across the hero with the logo's three signal arcs as a faint hint behind the framed video,
    and one coral Find funding button with ink text */
 .home-hero{position:relative;overflow:hidden;isolation:isolate}
 .hero-orb{position:absolute;z-index:-1;width:min(64vw,880px);height:auto;right:-14vw;top:-8%;pointer-events:none}
-.hero-orb .orb-a{stop-color:var(--sky)} .hero-orb .orb-b{stop-color:var(--sky-2)}
 .orb-arc{fill:none;stroke-width:10;stroke-linecap:round}
 .arc-navy{stroke:var(--navy)} .arc-coral{stroke:var(--coral)} .arc-blue{stroke:var(--surface);opacity:.9}
 .home-hero h1.display{font:700 clamp(38px,4.4vw,60px)/1.06 var(--f-head);letter-spacing:-.035em;color:var(--navy)}
@@ -901,3 +900,8 @@ body[data-page="home"] .site-header .site-cta{display:none}
 .home-hero{background:linear-gradient(115deg,var(--bg) 0%,var(--bg) 35%,var(--sky) 75%,var(--sky-2) 130%)}
 .hero-orb{top:-4%}
 .arc-blue{stroke:var(--surface);opacity:.6}
+/* restrained type (owner, 7 Dec): headline back to the earlier scale, lead at body-plus */
+.home-hero h1.display{font:600 clamp(32px,2.9vw,42px)/1.12 var(--f-head);letter-spacing:-.03em}
+.home-hero h1.display span{margin-top:0;font-weight:400}
+.home-hero h1.display em{background-size:100% 3px;background-position:left 94%}
+.home-hero .lead{font-size:17px;max-width:44ch}

@@ -1,46 +1,48 @@
 # Technical documentation for reviewers
 
-Source text for the public page `technical.html` (heading "Technical documentation for reviewers"; link label in the footers and on About: "Technical documentation"; in the marketing header since 6 Dec 2026: "For reviewers"; names decided by the owner, 5 Dec 2026). Written for an IT reviewer (for example OIT) who is not a developer. Prepared 5 Dec 2026 for reviewers; checked against the release branch `latest/main-2026-11-29` at commit `451be7f`. Every statement below points to a file or a document in the repository, or is dated and attributed to the owner or the project team. Anything that could not be confirmed is marked **Unknown** or **Not decided**. Nothing here is an accuracy claim.
+Source text for the public page `technical.html` (heading "Technical documentation for reviewers"; link label in the footers and on About: "Technical documentation"; in the marketing header since 6 Dec 2026: "For reviewers"; names decided by the owner, 5 Dec 2026). Written for an IT reviewer (for example OIT) who is not a developer. Prepared 5 Dec 2026 for reviewers and revised 7 Dec 2026 for the version that reads its sources at search time with the Texas web search switched on; checked against `main` at commit `2d8fdba`. Every statement below points to a file or a document in the repository, or is dated and attributed to the owner or the project team. Anything that could not be confirmed is marked **Unknown** or **Not decided**. Nothing here is an accuracy claim.
 
 > **Prompt and rubric are public.** The exact prompt (section 4) and the fit rubric (section 5) are published here with the written permission of the customer whose method they are (given by the owner in chat, 5 Dec 2026). The repository is public, so both files, `backend/app/adapters/base.py` and `backend/rubrics/default.json`, were already readable there.
 
 ## 1. Summary and data flow
 
-FORGE SIGNAL helps a university research office screen public funding opportunities against a researcher's stated research areas. It reads the public Grants.gov listings, shortlists them with plain word matching, asks an AI model (Claude) to report a few factual factors from the notice text with exact quotes, checks every quote against the source text in code, and then a fixed rubric in code turns the checked factors into a rating and a calendar. The AI proposes. Code computes the rating and the dates. A person reviews and decides. Nothing is sent to anyone and nothing is submitted anywhere.
+FORGE SIGNAL helps a university research office screen public funding opportunities against a researcher's stated research areas. At the moment of each search it reads the public Grants.gov listings, a short list of funder pages chosen by the research office, and pages found by a web search of Texas state sites (the AI finds the pages, code reads them), shortlists the records with plain word matching, asks an AI model (Claude) to report a few factual factors from the notice text with exact quotes, checks every quote against the source text in code, and then a fixed rubric in code turns the checked factors into a rating and a calendar. The AI proposes. Code computes the rating and the dates. A person reviews and decides. Nothing is sent to anyone and nothing is submitted anywhere.
 
 ```
-Grants.gov (public)                                  Researcher (browser)
-      |  list + notice text, refreshed on demand            |  types research areas
-      v                                                      v
- Stored copy in the database  --->  Engine (Render)  <--- Static pages (GitHub Pages)
- (Neon Postgres)                      |
-                                      | 1. keep notices that close inside the window      [code]
-                                      | 2. rank by word matching (BM25), keep top 15      [code]
-                                      | 3. for each: ask Claude for factor values + quotes [AI]
-                                      | 4. check each quote exists in the source text      [code]
-                                      | 5. rubric turns checked factors into a tier         [code]
-                                      | 6. dates, calendar, exports; write the run log      [code]
-                                      v
-                          Rated list with quotes, "Needs verification" where unknown
-                                      v
-                          A person (the research development officer) reviews
+Grants.gov (public)   Funder pages (10, chosen by   Texas web search (AI finds pages on
+                      the research office)           texas.gov and txdot.gov, code reads them)
+      \                     |                        /
+       \   read at the moment of each search        /
+        v                    v                       v
+ Researcher (browser) ---> Engine (Render) <--- Static pages (Vercel)
+ types research areas        |
+                             | 1. keep records that close inside the window; pages without a date stay "Not stated"  [code]
+                             | 2. rank by word matching (BM25), keep top 15                                          [code]
+                             | 3. for each: ask Claude for factor values + quotes                                    [AI]
+                             | 4. check each quote exists in the source text                                         [code]
+                             | 5. rubric turns checked factors into a tier                                           [code]
+                             | 6. dates, calendar, exports; write the run log (Neon Postgres)                        [code]
+                             v
+                  Rated list with quotes, "Needs verification" where unknown
+                             v
+                  A person (the research development officer) reviews
 ```
 
 ## 2. Components, where they run, what data they hold
 
 | Component | Where it runs | What it holds | Source |
 |---|---|---|---|
-| Static pages (HTML, CSS, JavaScript) | GitHub Pages: `/` is built from `main` and `/latest/` from `latest/main-2026-11-29`; both serve the redesign since the merge of 6 Dec 2026 (D-23) | No user data and no stored results: every result comes from a live search. `config.js` holds the engine address | `public/signal/`, `docs/BRANCH_FLOW.md` |
-| Engine (FastAPI, Python) | Render service (free plan, Python 3.14), deployed by the owner from branch `latest/main-2026-11-29`; it runs the version last deployed, which can be older than the release branch described here until the owner redeploys (as of 5 Dec 2026) | Nothing on disk that matters; settings and the log are in the database. The model key is a server environment variable | `backend/app/`, `docs/DEV_SETUP_CHECKLIST.md` |
-| Database | Neon Postgres, free plan, schema version 3 (as of 5 Dec 2026); SQLite file when run locally | Run log, stored Grants.gov copy, access-code hashes, settings, audit trail | `backend/app/migrations.py` |
+| Static pages (HTML, CSS, JavaScript) | Vercel (`https://forge-signal.vercel.app`, project `forge-signal-preview`, as stated by the project manager, 7 Dec 2026); the GitHub Pages addresses only redirect there (`.github/workflows/deploy.yml`, `README.md`) | No user data. Every result comes from a live search, except one saved real run (the recorded walkthrough, section 9). `config.js` holds the engine address | `public/signal/`, `README.md` |
+| Engine (FastAPI, Python) | Render service (free plan, Python 3.14), deployed by the owner; it runs the version last deployed, which can be older than the code on `main` described here until the owner redeploys (as of 7 Dec 2026) | Nothing on disk that matters; settings and the log are in the database. The model key is a server environment variable | `backend/app/`, `docs/DEV_SETUP_CHECKLIST.md` |
+| Database | Neon Postgres, free plan, schema version 3 (as of 5 Dec 2026); SQLite file when run locally | Run log, access-code hashes, settings, audit trail. An earlier stored copy of Grants.gov (1,356 records, ingested 4 Dec 2026) is still in the database but searches no longer read it | `backend/app/migrations.py` |
 | AI model | Anthropic API (Claude), called by the engine with the owner's key | Receives the notice text and the researcher's typed research areas for each judgment (see section 6) | `backend/app/adapters/claude.py` |
 | OpenAlex (researcher lookup, optional) | Public API called by the engine | Receives a researcher's name only when a client calls the lookup API (`POST /api/pi/search`); no page uses the lookup | `backend/app/sources/openalex.py` |
 
 **Software the engine uses** (`backend/requirements.txt`, minimum versions only, nothing pinned): FastAPI (web framework), Uvicorn (server), openpyxl (Excel files), httpx (calls to Grants.gov and OpenAlex), the Anthropic Python SDK (model calls), psycopg (Postgres), pytest (tests). Versions resolved where the tests ran on 5 Dec 2026: FastAPI 0.165.0, Uvicorn 0.54.0, openpyxl 3.1.5, httpx 0.28.1, Anthropic SDK 2.14.0, psycopg 3.3.9, on Python 3.13.18. The hosted engine builds the newest versions at deploy time (Python 3.14 reported), so its exact versions are **Unknown** until read from the host.
 
-**Data classes (SMU Policy 8.6).** The pages tell users not to enter Restricted data. The stored opportunity text is Public. The research areas a user types are Private at most. The notice shown to users says: "Runs, inputs and calendars are logged for the pilot report, kept for 90 days, then archived. Only the administrator can see them. Do not enter restricted data." (`NOTICE` in `backend/app/db.py`).
+**Data classes (SMU Policy 8.6).** The pages tell users not to enter Restricted data. The opportunity and funder-page text is Public. The research areas a user types are Private at most. The notice shown to users says: "Runs, inputs and calendars are logged for the pilot report, kept for 90 days, then archived. Only the administrator can see them. Do not enter restricted data." (`NOTICE` in `backend/app/db.py`).
 
-**What leaves SMU systems.** SMU does not host this system. The engine, database and pages are on third-party services (Render, Neon, GitHub). For each search, the notice text and the user's typed research areas go to Anthropic's API. The researcher lookup is an API only (`POST /api/pi/search`, which sends a name to OpenAlex); no page calls it. Nothing else is sent to third parties. The pages load no third-party scripts, fonts or images; their only external references are links to grants.gov and the configured engine address (checked by searching `public/signal/` on 5 Dec).
+**What leaves SMU systems.** SMU does not host this system. The engine, database and pages are on third-party services (Render, Neon, GitHub). For each search, the notice or page text and the user's typed research areas go to Anthropic's API, and the research areas also go to Anthropic's web-search tool in the Texas search, which queries the web. The engine reads Grants.gov and the funder and Texas pages from Render; the pages are served by Vercel. The researcher lookup is an API only (`POST /api/pi/search`, which sends a name to OpenAlex); no page calls it. Nothing else is sent to third parties. The pages load no third-party scripts, fonts or images; their only external references are links to grants.gov and the configured engine address (checked by searching `public/signal/` on 5 Dec; not re-checked after the 6 Dec redesign).
 
 ## 3. Live data pipeline: how a search works, step by step
 
@@ -50,7 +52,7 @@ Grants.gov (public)                                  Researcher (browser)
 
 | Step | What happens | Code or AI | Why | Source |
 |---|---|---|---|---|
-| 0 Ingestion | The engine lists every posted and forecasted opportunity from the public Grants.gov API (`search2`, 500 rows per page) and reads the full notice text for records that have none yet or close within 12 months (`fetchOpportunity`). Every request is written to `api_calls`. The stored copy is refreshed by running `scripts/ingest.py` or the admin button `POST /api/admin/ingest`. Measured on a local database on 24 and 25 Nov 2026: 1,376 records listed, 1,376 details stored, 0 failures, 68 to 72 seconds. Records that disappear from Grants.gov are not deleted from the copy. Ingest stores both posted and forecasted records, but a search reads only the posted ones **Confirmed 5 Dec 2026:** there is no scheduled refresh. The hosted copy was ingested once on 4 Dec through the admin endpoint and holds 1,356 opportunities with full text | Code | Grants.gov keyword search was measured as too weak for narrow research terms, so the whole list is fetched and filtered in code | `backend/app/store.py`, `sources/grants_gov.py`, `backend/README.md` |
+| 0 Sources, read at search time | **Grants.gov:** the engine lists the posted opportunities from the public Grants.gov API (`search2`, 500 rows per page; the list is kept in memory for 15 minutes) and reads the full notice text (`fetchOpportunity`) of the records that close inside the window, nearest deadline first, up to 250 records (`max_detail_fetches`). **Funder pages:** the text of each page on the research office's list (`backend/funders.json`: 10 foundation pages, text cut at 30,000 characters; only 1 has a deadline a person entered, otherwise the deadline stays "Not stated"). **Texas web search (on in the current version):** a separate Claude call with the provider's web-search tool, limited to texas.gov and txdot.gov and to 3 searches, finds up to 8 pages and the code reads them; it starts first and runs while the other sources are read, and the engine waits at most 150 seconds for it before dropping its pages. A page or record that cannot be read is a recorded failure; a Grants.gov outage fails the search and refunds the tester's allowance. The earlier stored copy (`scripts/ingest.py`, `POST /api/admin/ingest`) is no longer read by searches | Code; the Texas search uses AI to find pages | Grants.gov keyword search was measured as too weak for narrow research terms, so the whole list is read and filtered in code; there is no free feed of foundation or Texas opportunities, so a person chooses the funder pages and an AI web search finds Texas pages | `backend/app/sources/live.py`, `grants_gov.py`, `funder_list.py` |
 | 1 Window filter | Keeps records whose closing date falls inside the horizon (default 3 months, which the code turns into 91 days); undated records are excluded by default. Dates and "days to deadline" are computed here, never by the AI | Code | Dates must be exact. The 14-day lead time is not a filter: it only sets internal deadlines and the "decide now" list in the calendar | `grants_gov.shortlist`, setting `horizon_months` |
 | 2 Retrieval | BM25 ranking (K1 1.5, B 0.75). It indexes each notice's title (counted 3 times) and its description plus eligibility text. The query is only the researcher's research areas. Words are lower-cased and lightly stemmed (a fixed suffix list, not a standard stemmer); common words and funding boilerplate are dropped; two-letter field names such as AI and ML count only when typed in capitals. Records that share no word with the research areas are never sent to the model and are counted in the result (`no_term_overlap`). Each distinct query term counts once. The top 15 go forward (`max_judgments`). Ties go to the nearer deadline | Code | A cost control: the model is paid per call, so calls go to the most plausible records. It is not a judgment of fit. Known limit: synonym-only matches are missed by design | `backend/app/retrieval.py`, `pipeline.rank_candidates` |
 | 3 Judging | For each shortlisted notice the engine sends the prompt in section 4. Calls run in parallel (default 8 workers, at most 16; at most 16 model calls at once in the whole server). A judging deadline of 90 seconds applies; calls not finished are recorded as failed and not waited for. A bad answer is retried once. If every call fails the run is reported as failed and the user's allowance is refunded when nothing was spent | AI | Reading free text and finding the supporting sentence is what the model is for | `pipeline.run_match`, `adapters/base.py` |
@@ -164,24 +166,24 @@ All figures are **estimates by the engine's own run log**, from the token usage 
 
 | Measure | Value (5 Dec 2026) |
 |---|---|
-| Full searches (15 judgments each) | 6 runs, USD 0.446 to 0.506 each, mean about USD 0.47 |
+| Full searches (15 judgments each) | 6 runs measured 5 Dec 2026 without the Texas search: USD 0.446 to 0.506 each, mean about USD 0.47. One search measured 7 Dec 2026 with the Texas search on: USD 0.599 (40,919 tokens in, 21,770 out) |
 | Tokens per full search | about 19,000 to 27,000 in, 17,500 to 21,000 out |
 | Share of cost that is output | about 80 to 85 percent |
 | One small run | USD 0.044 (3,870 in, 1,431 out), because fewer candidates were judged |
 | Highest cost per judgment observed | about USD 0.034 |
-| Engine time per search | 19 to 29 seconds; about 42 seconds round trip including the data fetch |
+| Engine time per search | 19 to 29 seconds without the Texas search (5 Dec 2026; about 42 seconds round trip). With the Texas search on, one search measured 7 Dec 2026 took 114 seconds: the Texas search 70 seconds, judging 15 seconds. The repository README gives about 2 minutes |
 | Price list used | USD 4 per million input tokens and USD 20 per million output tokens for `claude-opus-5-5` (list prices cached 3 Nov 2026; the owner confirms them in the console) |
 | Variation between runs | one run varies by about 10 percent |
 
-**What scaling looks like. Illustration only, not a price quote.** The figures multiply one measured average (about USD 0.47 per full search, rounded up to 0.50) and assume the provider's prices and the answer length stay the same. Prices and token use can change, so treat them as a rough scale:
+**What scaling looks like. Illustration only, not a price quote.** The figures multiply one measured value (about USD 0.60 per search with the Texas search on, as measured once on 7 Dec 2026; about USD 0.47 without it) and assume the provider's prices and the answer length stay the same. Prices and token use can change, so treat them as a rough scale:
 
 | Searches | Estimated cost |
 |---|---|
-| 1 | about USD 0.50 |
-| 10 | about USD 5 |
-| 100 | about USD 50 |
+| 1 | about USD 0.60 |
+| 10 | about USD 6 |
+| 100 | about USD 60 |
 
-**What drives cost:** the number of judgments per search (up to 15, setting `max_judgments`) and the length of each answer (output is the larger part of the price). **What does not:** finding and ranking opportunities (steps 0 to 2 in section 3) is plain code with no model call and no per-search charge.
+**What drives cost:** the number of judgments per search (up to 15, setting `max_judgments`) and the length of each answer (output is the larger part of the price). **What does not:** reading Grants.gov and the funder pages and ranking the records (steps 0 to 2 in section 3) is plain code with no model call. **The Texas web search is the exception:** it is an extra paid model call with the provider's web-search tool. **Ledger gap (7 Dec 2026):** the engine's own ledger counts a Texas call only when it finishes, by its tokens; a call that fails or is dropped is not counted although the provider may still bill it, and the provider's per-search fee for the web-search tool is never counted. With the Texas search on, the engine's recorded spend and its budget stop therefore understate the real spend; the provider's monthly limit is the true guard, and the provider's usage page is the authoritative figure.
 
 **How the engine measures spend.** Each run's cost is the reported input and output tokens times the two configured prices. It excludes calls that were abandoned or failed, so it can slightly understate. It counts only runs in this database. For planning, the engine reserves an estimate of USD 0.035 per judgment (setting `estimated_cost_per_judgment_usd`, raised from the code default of 0.03 on 5 Dec 2026, so reservations cannot undercount; highest observed is about 0.034).
 
@@ -207,7 +209,7 @@ All figures are **estimates by the engine's own run log**, from the token usage 
 | Risk | Mitigation | Residual |
 |---|---|---|
 | The model invents a fact or a quote | Quote validator discards quotes not in the source; unsupported factors fall back to conservative values; the model never sets the tier | A real quote can still be misread. The reviewer sees the quote and the source link |
-| Prompt injection from notice text (a notice containing instructions) | The model only returns structured values; the engine never executes anything from model output; the rubric rules and the tier are not visible to or set by the model; output is validated against a fixed schema; results are rendered as text | The model could still be nudged into a wrong factor value. The reviewer checks the quote. Not tested with an adversarial notice: **Unknown** |
+| Prompt injection from notice or page text (a notice, funder page or Texas page containing instructions) | The model only returns structured values; the engine never executes anything from model output; the rubric rules and the tier are not visible to or set by the model; output is validated against a fixed schema; results are rendered as text. Funder pages are chosen by the research office; Texas search results are limited to texas.gov and txdot.gov addresses | The model could still be nudged into a wrong factor value. The reviewer checks the quote. The engine follows redirects when it reads a page and does not check where they lead. Not tested with an adversarial notice or page: **Unknown** |
 | Prompt injection from the user's own typed text | The typed text is treated as the researcher's evidence and quoted back from; it cannot change the rubric or limits | Same as above |
 | Over-reliance on the rating | The rating is a screening result, labelled; a person confirms every High and Medium; eligibility is never assumed ("Needs verification"); fit is never a percentage; nothing is sent by the system | Depends on users following the process |
 | Missed opportunities (retrieval) | Records with no shared word are skipped by design and counted; synonyms are not matched | Not measured beyond one small check (section 9) |
@@ -230,10 +232,11 @@ Numbers below are exact, with the date and the source. Anything not listed was n
 
 | Evidence | Result | Date and source |
 |---|---|---|
-| Automated tests (no network, no live model) | On `main` (861bb40, 6 Dec 2026): 304 passed and 5 skipped on SQLite (the 5 are Postgres-only), in 20 test files, fakes only. They do not cover the live model's accuracy, the pages in a browser, accessibility, load, or the hosted services | 5 Dec 2026 |
+| Automated tests (no network, no live model) | On `main` (`2d8fdba`): 352 passed and 5 skipped on SQLite (the 5 are Postgres-only; run by the project team, 7 Dec 2026); Postgres not run for this revision. Fakes only. They do not cover the live model's accuracy, the pages in a browser, accessibility, load, or the hosted services | 7 Dec 2026 |
 | Retrieval check (no model) | On a frozen snapshot of 787 posted records and 6 labelled research-area queries (labels by one rater): mean recall@10 0.26 (old word overlap) to 0.75 (BM25); MRR 0.51 to 1.00. This shows BM25 ranks the rater's relevant records higher on those 6 queries. It does not show the model's ratings are right | 25 Nov 2026, `scripts/retrieval_check.py`, `backend/README.md` |
 | Repeatability (live, small) | One profile, 4 runs x 8 items at default effort: 7 of 8 items got the same tier every run; tiers that moved were adjacent, except one record at low effort that swung between Excluded, Conditional and Strong. The visible list changes between runs | 25 Nov 2026, `scripts/repeatability.py`. One profile and 4 runs is too small to be significant |
-| Recorded run | One real run, 15 judgments, 21,479 input and 19,799 output tokens, estimated cost USD 0.4819 | `docs/recorded-run/` |
+| Earlier recorded run | One real run on 25 Nov 2026, before the funder pages and the Texas search: 15 judgments, 21,479 input and 19,799 output tokens, estimated cost USD 0.4819 | `docs/recorded-run/` |
+| Recorded walkthrough (on the pages) | One saved real search of 7 Dec 2026 for a fictional example researcher, recorded with the Texas search on: 8 results, 14 sources that could not be read, 114 seconds, estimated USD 0.599. It is a static file shown read-only, linked once from Find funding and labelled on every page; its deadlines are as of 7 Dec 2026 and it is not evidence of accuracy | `public/signal/recorded-walkthrough.json` |
 | Parallel judging speed | 5 judgments sequential 46.2 s versus 11.7 s on 5 workers (one measurement) | 25 Nov 2026, `backend/README.md` |
 
 **Honest limits.** There is **no accuracy figure**. The gold set's expected labels (`backend/evals/gold_set.json`) are blank, so the model's agreement with a human has never been scored. Ratings vary between runs of the same input. The retrieval check used one rater and 6 queries. The quote validator checks that a quote exists, not that it is relevant. No test used an adversarial notice. The quote pass rate is recorded per run in the log but no aggregate was computed for this document. Learning Mode is a planned roadmap item and is not built. (Design: `docs/LEARNING_MODE.md`.)
@@ -246,13 +249,13 @@ The redesigned pages were scanned with axe-core 4.10.2 and Playwright by the pro
 
 | Item | Status |
 |---|---|
-| Hosting | Pages on GitHub Pages; engine on Render and database on Neon, deployed by the owner from branch `latest/main-2026-11-29` (the hosted engine can lag the release branch until the owner redeploys); `main` is the release line for the pages, and a push to it deploys them (`docs/BRANCH_FLOW.md`) |
-| Cold start | The engine runs on Render's free plan, which spins down after idle; Render's own notice says the first request can be delayed by 50 seconds or more (as of 5 Dec 2026). Neon's free plan suspends idle connections; the engine reconnects (fix `2d6b311`) |
+| Hosting | Pages on Vercel; engine on Render and database on Neon, deployed by the owner (the hosted engine can lag the code on `main` until the owner redeploys); the GitHub Pages addresses redirect to Vercel (`README.md`) |
+| Cold start | The engine runs on Render's free plan, which spins down after idle; Render's own notice says the first request can be delayed by 50 seconds or more (as of 5 Dec 2026), on top of a search that took 114 seconds in the one 7 Dec 2026 measurement with the Texas search on. Neon's free plan suspends idle connections; the engine reconnects (fix `2d6b311`) |
 | Backups | None are configured by this project. Whatever Neon's free plan provides applies; **Unknown** what that is. Do not rely on it |
 | Spend ceiling | USD 20 for the whole pilot (owner decision); the model is fixed for the pilot |
 | Teardown after grading | Planned for after grades are posted; the owner decides the plan and the steps are not yet written (5 Dec 2026). Proposed: revoke access codes, remove the model key, export then delete the run log, suspend the Render service and the Neon project |
 | Owner and contact | The project owner (customer, administrator, system owner). Reviewers reach the owner through the ITOM 6216 course; no email address or link is published. The footer of each page shows only the copyright line ("© 2026–2030 Shazia Yaqub."). The Render, Neon and GitHub accounts are under the owner's SMU login; the AI provider key is under the owner's personal account (as of 5 Dec 2026) |
-| Refresh of Grants.gov data | Manual only: one ingest on 4 Dec 2026 through the admin endpoint; no schedule exists (section 3, step 0) |
+| Refresh of Grants.gov data | Not needed by searches: they read Grants.gov at search time. The 1,356-record stored copy ingested on 4 Dec 2026 is unused |
 
 ## 12. Links
 
@@ -274,3 +277,4 @@ The documents and code named on this page are in the project's public repository
 5. **Retention wording:** "kept for 90 days, then archived": archived is not deleted and the archiving step is manual. The page must not say "deleted after 90 days".
 6. **Two prompts:** the pasted-sources path uses an older prompt (section 4).
 7. **No email address, no link and no secret appears in this document.** The only contact route is the course.
+8. **Current mode (owner decision, 7 Dec 2026):** live sources (Grants.gov, funder pages) with the Texas search ON, speed branch `660ae74` NOT merged or deployed. **If the speed branch is merged and deployed, change:** section 3 step 0 (Texas wait 150 s becomes a 15 s budget plus 2 s grace and an optional switch `FORGE_TEXAS_SEARCH=off`; page timeout 30 s becomes 10 s; detail reads use a shared connection and 24 workers; funder pages are read at the same time as details), the engine-time and cost rows in section 7, the "Ledger gap" sentence (an abandoned Texas call becomes common), the scaling table, the diagram if Texas is switched off, and `source_concurrency` and `source_timeout_s` in the limits row. If Texas is switched off, restore the "no model call" wording in section 7.

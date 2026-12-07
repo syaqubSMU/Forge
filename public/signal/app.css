@@ -1,47 +1,47 @@
-/* FORGE SIGNAL design system: Institutional Intelligence (Dec 2026). One file, no framework.
-   Light-first. Warm neutral surfaces, graphite type, deep forest for the one primary action and quiet accents.
+/* FORGE SIGNAL design system: Trust Blue + coral (BRAND_KIT, restored 7 Dec 2026). One file, no framework.
+   Light-first. Cool neutral surfaces, ink type, Trust Blue for the one primary action and quiet accents.
    Coral is evidence and nothing else: a mark (underline, rule, dot) beside quoted source text; as text only in --coral-ink.
    Three kinds of information stay visibly apart: confirmed (quoted, coral), inferred (SIGNAL's reading, labelled) and Not stated.
    Status is always a word plus a shape, never colour alone. Elevation is purposeful: e1 for controls, e2 for raised work surfaces.
-   Grid 4 px. Spacing 4 8 12 16 20 24 32 40 48 64 80 96. Radii 4 / 8 / 12. Type: Geist for words, Geist Mono for identifiers only;
+   Grid 4 px. Spacing 4 8 12 16 20 24 32 40 48 64 80 96. Radii 4 / 8 / 12. Type: Sora for headings, Inter for body, system monospace for identifiers only;
    tabular numerals for every quantity. Motion: shared durations and easings; one expressive moment (evidence emerging). */
 
-@font-face{font-family:"Geist";src:url("assets/fonts/geist-latin.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
-@font-face{font-family:"Geist Mono";src:url("assets/fonts/geist-mono-latin.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
+@font-face{font-family:"Inter";src:url("assets/fonts/inter-latin-var.woff2") format("woff2");font-weight:400 700;font-style:normal;font-display:swap}
+@font-face{font-family:"Sora";src:url("assets/fonts/sora-latin-var.woff2") format("woff2");font-weight:400 800;font-style:normal;font-display:swap}
 
 :root{
-  /* surfaces */
-  --bg:#FAF9F6; --surface:#FFFFFF; --sunk:#F3F1EC; --sunk-2:#ECE9E2;
+  /* surfaces: cool neutrals (BRAND_KIT, Trust Blue system) */
+  --bg:#F8F9FA; --surface:#FFFFFF; --sunk:#F1F4F6; --sunk-2:#E5E9ED;
   /* foreground */
-  --fg:#1C2321; --fg-2:#373D3A; --fg-3:#5C605A;
+  --fg:#18232D; --fg-2:#2E3A45; --fg-3:#56616D;
   /* borders */
-  --border:#E7E3DB; --border-2:#D3CDC2; --border-3:#A69F93; --border-control:#8A8378;
-  /* action: deep forest, the one primary action per view */
-  --action:#1F4D3A; --action-hover:#173D2D; --action-press:#112F22; --action-tint:#E9F1EC; --action-tint-2:#D3E4D9;
-  /* evidence: coral marks quoted source text; coral-ink is its only text colour (5.3:1) */
-  --coral:#E98262; --coral-ink:#9A4A22; --coral-tint:#FCF0EB;
+  --border:#E5E9ED; --border-2:#C5CDD5; --border-3:#9DA9B5; --border-control:#85919E;
+  /* action: Trust Blue, the one primary action per view (white on it 9.07:1). --navy is the logo navy, logo only */
+  --navy:#213159; --action:#244B70; --action-hover:#1B3A58; --action-press:#152E46; --action-tint:#EAF0F6; --action-tint-2:#D6E2EE;
+  /* evidence: coral marks quoted source text (a rule, underline or dot, never a fill behind text); coral-ink is its only text colour */
+  --coral:#E98262; --coral-ink:#9A4A22; --coral-tint:#FCEFEA;
   /* status */
-  --success:#1F6B4A; --success-bg:#EAF3EE; --success-line:#B5D7C6;
-  --warning:#7A5200; --warning-bg:#FBF3E1; --warning-line:#E8CF98;
-  --error:#A3261F; --error-bg:#FBECEA; --error-line:#EDB9B4;
-  --info:var(--fg); --info-bg:var(--sunk); --info-line:var(--border-2);
-  --on-action:#FFFFFF; --header-bg:rgba(255,255,255,.97); --scrim:rgba(28,35,33,.35);
+  --success:#1F6B4A; --success-bg:#E8F3EE; --success-line:#B5D7C6;
+  --warning:#7A5200; --warning-bg:#FBF2DE; --warning-line:#E8CF98;
+  --error:#A3261F; --error-bg:#FBEAE8; --error-line:#EDB9B4;
+  --info:#244B70; --info-bg:#EAF0F6; --info-line:#C3D3E3;
+  --on-action:#FFFFFF; --header-bg:rgba(255,255,255,.97); --scrim:rgba(24,35,45,.35);
   --focus:var(--action);
   /* type */
-  --f-body:"Geist",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif; --f-head:var(--f-body);
-  --f-mono:"Geist Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --f-body:"Inter",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif; --f-head:"Sora",ui-sans-serif,system-ui,sans-serif;
+  --f-mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
   /* geometry */
   --r-1:4px; --r-2:8px; --r-3:12px;
   --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:20px; --s6:24px; --s7:32px; --s8:40px; --s9:48px; --s10:64px; --s11:80px; --s12:96px;
-  --e1:0 0 0 1px rgba(28,35,33,.07),0 1px 2px rgba(28,35,33,.05);
-  --e2:0 0 0 1px rgba(28,35,33,.07),0 2px 4px rgba(28,35,33,.03),0 18px 40px -22px rgba(28,35,33,.28);
+  --e1:0 0 0 1px rgba(24,35,45,.07),0 1px 2px rgba(24,35,45,.05);
+  --e2:0 0 0 1px rgba(24,35,45,.07),0 2px 4px rgba(24,35,45,.03),0 18px 40px -22px rgba(24,35,45,.28);
   --hdr:64px;
   /* motion */
   --t-fast:120ms; --t:180ms; --t-panel:240ms; --t-slow:420ms; --ease:cubic-bezier(.2,.7,.2,1); --ease-out:cubic-bezier(.16,1,.3,1);
   /* aliases for older rules and technical.css: everything resolves to the tokens above */
   --ink:var(--fg); --text:var(--fg-2); --text-2:var(--fg-3); --text-3:var(--fg-3); --canvas:var(--bg); --paper:var(--surface);
   --line:var(--border); --line-2:var(--border-2); --line-3:var(--border-3);
-  --brand:var(--fg); --brand-hover:#000; --brand-tint:var(--action-tint); --brand-tint-2:var(--action-tint-2);
+  --brand:var(--action); --brand-hover:var(--action-hover); --brand-tint:var(--action-tint); --brand-tint-2:var(--action-tint-2);
   --muted:var(--fg-3);
 }
 
@@ -195,7 +195,7 @@ input:disabled,select:disabled,textarea:disabled{background:var(--sunk);color:va
 .field-err{display:flex;gap:6px;align-items:flex-start;color:var(--error);font-size:13px;font-weight:500;margin:0}
 .field-err::before{content:"!";flex:none;display:inline-grid;place-items:center;width:16px;height:16px;margin-top:1px;border-radius:50%;background:var(--error);color:var(--on-action);font-size:11px;font-weight:700}
 .choice{display:flex;gap:var(--s3);align-items:flex-start;cursor:pointer;font-size:14px}
-.choice input{width:18px;height:18px;margin:2px 0 0;accent-color:var(--brand);flex:none}
+.choice input{width:18px;height:18px;margin:2px 0 0;accent-color:var(--action);flex:none}
 .choice > span{display:grid;gap:2px}
 .w-s{max-width:260px} .w-m{max-width:440px}
 .row2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 var(--s5);align-items:start}
@@ -546,7 +546,7 @@ textarea.draft{min-height:440px;font:400 14px/1.65 var(--f-body)}
 
 .doc-head{padding:var(--s9) 0 var(--s7);margin-bottom:var(--s9);border-bottom:1px solid var(--line)}
 /* methodology ------------------------------------------------------------------- */
-.doc article p,.doc article li,.doc article dd{max-width:35em}   /* F28: about 72 characters; ch runs wide in Geist (68ch was ~95 characters) */
+.doc article p,.doc article li,.doc article dd{max-width:35em}   /* F28: about 72 characters; ch runs wide in the body face (68ch was ~95 characters) */
 .doc{display:grid;grid-template-columns:200px minmax(0,1fr);gap:var(--s10);align-items:start}
 .doc > nav{position:sticky;top:calc(var(--hdr) + var(--s6));font-size:15px}
 .doc > nav ol{list-style:none;padding:0;margin:0;display:grid;border-left:1px solid var(--line)}
@@ -586,7 +586,7 @@ pre code{background:none;padding:0;border-radius:0;font-size:inherit}
 
 /* motion ------------------------------------------------------------------------ */
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
-@media print{.site-header,.site-footer,.runnav,.toolbar{display:none}body{background:#fff}}
+@media print{.site-header,.site-footer,.runnav,.toolbar{display:none}body{background:var(--surface)}}
 
 /* guided search (Find funding) -------------------------------------------------------
    One decision per step. Guidance on the canvas at left (34%), the form on white at right, a sticky action bar.
@@ -643,7 +643,7 @@ html:has(body.guided){scroll-padding-bottom:120px}   /* focus and errors stay cl
 .option:hover{border-color:var(--border-3)}
 .option:has(input:checked){background:var(--action-tint);border-color:var(--action);box-shadow:0 0 0 1px var(--action)}
 .option:has(input:focus-visible){outline:2px solid var(--focus);outline-offset:2px}
-.option input{grid-column:3;grid-row:1;width:20px;height:20px;margin:0;accent-color:var(--brand);cursor:pointer}
+.option input{grid-column:3;grid-row:1;width:20px;height:20px;margin:0;accent-color:var(--action);cursor:pointer}
 .option input:focus-visible{outline:none;box-shadow:none}   /* the row carries the ring */
 .option .o-icon{grid-column:1;grid-row:1;width:24px;height:24px;color:var(--text-2)}
 .option:has(input:checked) .o-icon{color:var(--action)}
@@ -790,3 +790,39 @@ textarea.draft{background:var(--surface);box-shadow:var(--e1);border-color:var(-
 .sources-read dd{margin:0;max-width:72ch}
 @media (max-width:640px){.sources-read div{grid-template-columns:1fr;gap:2px}}
 .retrieval .body h2{font-size:15px;line-height:1.4;margin:var(--s3) 0 var(--s1);letter-spacing:0}
+
+/* Results: the caveat and the retrieval status are a quiet note under the results */
+.run-notes{margin:var(--s7) 0 var(--s5);padding-top:var(--s4);border-top:1px solid var(--line-2);max-width:110ch}
+.run-notes>h2{font-size:15px;font-weight:600;margin:0 0 var(--s2);color:var(--fg-3)}
+.run-notes .caveat{margin-top:var(--s2);font-size:14px}
+.run-notes .caveat.warn{font-size:14px}
+.run-notes .runid{margin:var(--s3) 0 0;font-size:13px;color:var(--fg-3)}
+.elig-line{margin:0 0 var(--s3);font-size:13px;color:var(--fg-3)}
+/* Recorded walkthrough: the label on every page of the view, and the link on Find funding */
+.rec-bar{margin:0;padding:var(--s3) var(--s5);background:var(--warning-bg);border-bottom:1px solid var(--warning-line);color:var(--warning);font-size:14px;font-weight:500;text-align:center}
+.gwalk{padding-bottom:var(--s5)}.gwalk a{font-weight:600;color:var(--fg-2)}
+.gshell[data-run] .gwalk{display:none}
+.sources-read{min-width:0}.sources-read div{grid-template-columns:minmax(10rem,14rem) minmax(0,1fr)}
+.sources-read dd,.sources-read dt{overflow-wrap:anywhere}
+@media (max-width:640px){.sources-read div{grid-template-columns:minmax(0,1fr)}}
+.sources-read{grid-template-columns:minmax(0,1fr)}.caveat .body>*{min-width:0}
+#failures li,.caveat .body p{overflow-wrap:anywhere}
+/* home hero video (30 s, silent, owner-approved 7 Dec) */
+.hero-media{margin:0;position:relative}
+.hero-media video{display:block;width:100%;height:auto;aspect-ratio:16/9;border:1px solid var(--border);border-radius:var(--r-3,12px);background:var(--surface);box-shadow:var(--e2)}
+.hero-media .video-toggle{display:flex;margin:var(--s3) 0 0 auto;min-height:44px}
+
+/* Home above the fold: one screen at 1366x768. Two aligned columns (headline, lead and the one action; the video), then a row of three equal start cards. */
+body[data-page="home"] .site-header .site-cta{display:none}
+.home-hero{padding:var(--s8) 0 var(--s9)}
+.home-hero .hero-grid{display:grid;align-items:start;gap:var(--s9);grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}
+.home-hero h1.display{font:600 clamp(32px,2.9vw,42px)/1.12 var(--f-head);letter-spacing:-.03em;max-width:none;color:var(--fg)}
+.home-hero h1.display span{color:inherit;font-weight:400}
+.home-hero .lead{margin-top:var(--s4);max-width:44ch}
+.home-hero .hero-act{margin-top:var(--s6)}
+.home-hero .start-row{margin-top:var(--s8)}
+.home-hero .start-h{margin:0 0 var(--s3);font-size:14px}
+.home-hero .start-from{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s4);max-width:none;margin:0;padding:0;list-style:none}
+.home-hero .start-from>li{display:flex}.home-hero .start-from a.option{flex:1}
+.home-hero .scope{max-width:none;margin-top:var(--s5)}
+@media(max-width:1100px){.home-hero .hero-grid{grid-template-columns:minmax(0,1fr);gap:var(--s6)}.home-hero h1.display{max-width:22ch}.home-hero .start-from{grid-template-columns:minmax(0,1fr)}.home-hero .start-row{margin-top:var(--s7)}}

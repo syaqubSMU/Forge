@@ -34,16 +34,27 @@ every control labelled, no dead links.
 
 The earlier prototype (Workbench, Prompt Builder, Explorer) was removed per decision D2 in the PRD.
 
-## V1 design system (25 Nov 2026)
-Direction and rationale: `docs/BRAND_UX_DIAGNOSIS_AND_DIRECTION.md`; page-by-page findings and test script: `docs/UX_IMPROVEMENT_PLAN.md`.
-- The supplied FORGE SIGNAL logo (orange signal arcs) is used as supplied: `assets/forge-signal-logo-white.svg` in the header and `-navy.svg` for light grounds; `-dark-bg` and `-light-bg` are the original files with backgrounds; `forge-signal-icon.svg` is the arcs only, used as the favicon. Transparent versions only have their empty margin cropped.
-- Colour roles: Trust Blue for action and focus; coral for one accent button (the logo keeps its own orange, #F28C28; the two oranges should be unified later); plum (`--human`) only where a person decides; brown (`--stop`) for errors. No red.
-- Task pages use `.pagehead` and a four-step indicator; only Home and About use `.hero`.
-- Shared components: `.status` (wait, error, none), `details.evidence`, `.yourcheck`, `.steps4`, spacing scale `--s1`..`--s8` and `.mt1`..`.mb3` utilities instead of inline styles.
-- Settings is a small gear icon in the header (admin preview).
-- The Home explainer video is a placeholder; a new one will replace it.
+## Recorded walkthrough
 
+Live results come from a search made in the same tab. One recorded real run (7 Dec 2026, fictional example researcher) is linked from Find funding as `results.html?example=recorded` and is labelled as recorded on every view; its source is `recorded-walkthrough.json`.
 
-## Live data only
+## Colour palette (Trust Blue + coral, restored 7 Dec 2026)
 
-The pages show results only from a live search made in the same tab. There is no recorded, sample or simulated data: with `config.js` at `live:false` (no engine), Find funding says live search is not connected. The recorded run used for evaluation stays in `docs/recorded-run/`; no page loads it.
+One palette, written once in `:root` of `app.css`. It is the brand-kit system (`docs/brand/BRAND_KIT.md`, `DESIGN.md`): Trust Blue for action, coral for evidence only, cool neutrals, Sora headings and Inter body text. Nothing outside `:root` and the print blocks names a colour. Contrast is WCAG 2.x, measured.
+
+| Token | Hex | Use | Contrast |
+|---|---|---|---|
+| --action | #244B70 | Trust Blue. Every filled button, links, selected controls, focus ring | 9.07 with white text; 8.6 on --bg |
+| --action-hover / --action-press | #1B3A58 / #152E46 | Button hover and pressed | 11.7 / 13.9 with white text |
+| --action-tint / --action-tint-2 | #EAF0F6 / #D6E2EE | Selected or hovered backgrounds, borders of selected items | 7.9 / 6.9 for Trust Blue text |
+| --navy | #213159 | Logo navy. Used by the logo files only | n/a |
+| --coral | #E98262 | Evidence marks only: the rule beside a quoted sentence, the underline under the matched words, the dot on the evidence label. Never a fill behind text, never text, never a button | 2.68 against white: a decorative mark, always paired with a text label in coral-ink |
+| --coral-ink | #9A4A22 | The only coral that may be text (the "Confirmed" evidence label) | 5.9 on --bg; 6.2 on white; 5.5 on --coral-tint |
+| --coral-tint | #FCEFEA | Quiet background behind coral-ink text | see --coral-ink |
+| --success / --warning / --error | #1F6B4A / #7A5200 / #A3261F | Status words, always with an icon and never a button | 6.4 / 6.9 / 7.4 on white (each with its own tint) |
+| --info | #244B70 | Information notes (with --info-bg #EAF0F6) | 9.07 on white |
+| Neutrals | --bg #F8F9FA, --surface #FFFFFF, --sunk #F1F4F6, --fg #18232D, --fg-2 #2E3A45, --fg-3 #56616D, borders #E5E9ED to #85919E | Page, cards, text, rules | --fg 15.1, --fg-2 11.0, --fg-3 6.0 on --bg |
+
+Type: Sora (headings) and Inter (body), both self-hosted variable woff2 under the SIL Open Font License (`assets/fonts/OFL-*.txt`); identifiers use the system monospace.
+
+Rules: the primary action is Trust Blue, one per view. Coral is evidence and nothing else. Green appears only in status words (Eligible, Responding, a completed check), never on anything that can be pressed. The logo files keep their own colours. Print blocks (`@media print` in `app.css` and `technical.css`) use plain black and white for paper: that is the one documented exception to "no colour outside `:root`", and `backend/tests/test_pages_consistency.py` checks both.

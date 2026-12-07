@@ -1,38 +1,40 @@
 <!doctype html>
 <html><head><meta charset="utf-8">
 <style>
-@font-face{font-family:Geist;src:url(geist-latin.woff2) format("woff2");font-weight:100 900}
+@font-face{font-family:Sora;src:url(sora-latin-var.woff2) format("woff2");font-weight:100 800}
+@font-face{font-family:Inter;src:url(inter-latin-var.woff2) format("woff2");font-weight:100 900}
 *{box-sizing:border-box;margin:0;padding:0}
-html,body{width:1280px;height:720px;overflow:hidden;background:#FAF9F6;font-family:Geist,Inter,system-ui,sans-serif;color:#1C2321}
+html,body{width:1280px;height:720px;overflow:hidden;background:#F8F9FA;font-family:Inter,ui-sans-serif,system-ui,sans-serif;color:#18232D}
 .scene{position:absolute;inset:0;opacity:0}
-.cap{position:absolute;left:72px;right:72px;bottom:64px;font-weight:650;font-size:50px;line-height:1.12;letter-spacing:-.02em;color:#213159}
-.cap em{font-style:normal;color:#3D6098}
+.cap{position:absolute;left:72px;right:72px;bottom:64px;font-family:Sora,ui-sans-serif,system-ui,sans-serif;font-weight:600;font-size:50px;line-height:1.12;letter-spacing:-.02em;color:#18232D}
+.cap em{font-style:normal;color:#244B70}
 /* S1 list */
 .feed{position:absolute;left:72px;right:72px;top:40px;height:430px;overflow:hidden;
   -webkit-mask-image:linear-gradient(#000 70%,transparent)}
-.feed .row{height:58px;margin-bottom:10px;border:1px solid #E7E3DB;background:#fff;border-radius:10px;padding:0 20px;display:flex;align-items:center;gap:16px;font-size:20px;color:#373D3A;white-space:nowrap;overflow:hidden}
-.feed .row b{font-weight:600;color:#5C605A;font-size:15px;min-width:70px}
-.row.hit{border:2px solid #F04B4C;background:#FFF6F5}
+.feed .row{height:58px;margin-bottom:10px;border:1px solid #E5E9ED;background:#FFFFFF;border-radius:10px;padding:0 20px;display:flex;align-items:center;gap:16px;font-size:20px;color:#2E3A45;white-space:nowrap;overflow:hidden}
+.feed .row b{font-weight:600;color:#56616D;font-size:15px;min-width:70px}
+.row.hit{border:2px solid #244B70;background:#EAF0F6}
 /* form */
-.card{position:absolute;background:#fff;border:1px solid #E7E3DB;border-radius:14px;box-shadow:0 10px 30px rgba(33,49,89,.08)}
-.lbl{font-size:16px;font-weight:600;color:#5C605A;margin-bottom:8px}
-.field{border:1.5px solid #D3CDC2;border-radius:8px;padding:12px 14px;font-size:20px;color:#1C2321;min-height:50px}
-.btn{display:inline-flex;align-items:center;justify-content:center;background:#3D6098;color:#fff;font-weight:600;font-size:20px;border-radius:8px;height:52px;padding:0 26px}
-.btn.press{background:#213159}
+.card{position:absolute;background:#FFFFFF;border:1px solid #E5E9ED;border-radius:14px;box-shadow:0 10px 30px rgba(24,35,45,.08)}
+.lbl{font-size:16px;font-weight:600;color:#56616D;margin-bottom:8px}
+.field{border:1.5px solid #C5CDD5;border-radius:8px;padding:12px 14px;font-size:20px;color:#18232D;min-height:50px}
+.btn{display:inline-flex;align-items:center;justify-content:center;background:#244B70;color:#FFFFFF;font-weight:600;font-size:20px;border-radius:8px;height:52px;padding:0 26px}
+.btn.press{background:#1B3A58}
 /* results */
-.res{position:absolute;left:72px;right:72px;height:96px;background:#fff;border:1px solid #E7E3DB;border-radius:12px;padding:16px 22px;display:flex;flex-direction:column;justify-content:center;gap:10px}
-.res .t{font-size:21px;font-weight:600;color:#1C2321;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.res{position:absolute;left:72px;right:72px;height:96px;background:#FFFFFF;border:1px solid #E5E9ED;border-radius:12px;padding:16px 22px;display:flex;flex-direction:column;justify-content:center;gap:10px}
+.res .t{font-family:Sora,ui-sans-serif,system-ui,sans-serif;font-size:21px;line-height:1.25;flex:none;font-weight:560;color:#18232D;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .chips{display:flex;gap:10px;font-size:16px;font-weight:600}
 .chip{padding:5px 12px;border-radius:999px;border:1px solid}
-.fitH{color:#213159;border-color:#3D6098;background:#EEF2F8}
-.fitM{color:#373D3A;border-color:#A69F93;background:#F3F1EC}
-.ver{color:#7A5200;border-color:#E8CF98;background:#FBF3E1}
-.dl{color:#373D3A;border-color:#E7E3DB}
+.fitH{color:#1B3A58;border-color:#244B70;background:#EAF0F6}
+.fitM{color:#2E3A45;border-color:#C5CDD5;background:#F1F4F6}
+.ver{color:#7A5200;border-color:#E8CF98;background:#FBF2DE}
+.dl{color:#2E3A45;border-color:#E5E9ED}
 /* quote */
-.quote{position:absolute;left:110px;right:110px;top:70px;font-size:31px;line-height:1.45;color:#373D3A;font-weight:450}
-.quote mark{background:linear-gradient(#FCE3E0,#FCE3E0) no-repeat 0 85%/var(--w,0%) 40%;color:#1C2321;padding:0 2px}
-.src{position:absolute;left:110px;top:330px;font-size:17px;color:#5C605A}
-.bar{position:absolute;left:78px;top:76px;width:6px;height:230px;background:#3D6098;border-radius:3px}
+.quote{position:absolute;left:110px;right:110px;top:70px;font-size:31px;line-height:1.45;color:#2E3A45;font-weight:450}
+/* evidence: coral is an underline beside the quoted words, swept in; never a fill behind text */
+.quote mark{background:linear-gradient(#E98262,#E98262) no-repeat 0 100%/var(--w,0%) 3px;color:#18232D;padding:0 2px 3px}
+.src{position:absolute;left:110px;top:330px;font-size:17px;color:#56616D}
+.bar{position:absolute;left:78px;top:76px;width:6px;height:230px;background:#E98262;border-radius:3px}
 .cursor{position:absolute;width:26px;height:26px}
 .logo{position:absolute;left:50%;transform:translateX(-50%)}
 </style></head><body>
@@ -55,7 +57,7 @@ html,body{width:1280px;height:720px;overflow:hidden;background:#FAF9F6;font-fami
   <div style="margin-top:18px"><span class="btn" id="find">Find opportunities</span></div>
  </div>
  <div class="cap" style="bottom:40px;font-size:44px">FORGE SIGNAL reads every call for you.</div>
- <svg class="cursor" id="cur3" viewBox="0 0 24 24"><path d="M3 2l7 19 2.6-7.4L20 11z" fill="#1C2321" stroke="#fff" stroke-width="1.5"/></svg>
+ <svg class="cursor" id="cur3" viewBox="0 0 24 24"><path d="M3 2l7 19 2.6-7.4L20 11z" fill="#18232D" stroke="#FFFFFF" stroke-width="1.5"/></svg>
 </div>
 
 <!-- S4 14-19: first pass -->
@@ -84,14 +86,14 @@ html,body{width:1280px;height:720px;overflow:hidden;background:#FAF9F6;font-fami
   <div class="chips"><span class="chip fitH">High fit</span><span class="chip ver">Eligibility: needs verification</span></div>
   <div><span class="btn" id="chk" style="height:44px;font-size:18px">Check the sponsor page</span></div>
  </div>
- <svg class="cursor" id="cur6" viewBox="0 0 24 24"><path d="M3 2l7 19 2.6-7.4L20 11z" fill="#1C2321" stroke="#fff" stroke-width="1.5"/></svg>
+ <svg class="cursor" id="cur6" viewBox="0 0 24 24"><path d="M3 2l7 19 2.6-7.4L20 11z" fill="#18232D" stroke="#FFFFFF" stroke-width="1.5"/></svg>
  <div class="cap">People make the decisions.</div>
 </div>
 
 <!-- S7 28-30: close -->
 <div class="scene" id="s7">
  <img class="logo" src="logo.svg" style="top:200px;width:560px">
- <div class="cap" style="text-align:center;bottom:200px;font-size:40px;color:#3D6098;font-weight:600">Find funding that fits.</div>
+ <div class="cap" style="text-align:center;bottom:200px;font-size:40px;color:#244B70;font-weight:600">Find funding that fits.</div>
 </div>
 
 <script>

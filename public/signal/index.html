@@ -6,7 +6,7 @@
 <title>FORGE SIGNAL | Find funding that fits your research</title>
 <meta name="description" content="FORGE SIGNAL finds funding opportunities that fit a researcher or project, and shows the sentence in each announcement that every rating rests on.">
 <link rel="icon" href="assets/forge-signal-icon.svg" type="image/svg+xml">
-<link rel="preload" href="assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="app.css">
 </head>
 <body data-page="home" class="home">
@@ -23,6 +23,7 @@
 <main id="main">
 
 <section class="home-hero" aria-labelledby="home-h"><div class="wrap">
+<div class="hero-grid">
  <div class="hero-text">
   <h1 class="display" id="home-h">Find funding that fits your research. <span>With the sentence behind every rating.</span></h1>
   <p class="lead">SIGNAL reads current announcements for a researcher, a project or a topic, rates how well each one fits, and quotes the source so you can check it before you act.</p>
@@ -30,20 +31,30 @@
    <a class="btn lg" href="match.html">Find funding</a>
    <a class="textlink" href="how-it-works.html">How it works</a>
   </div>
-  <p class="start-h" id="start-h">Or start from</p>
-  <ul class="options start-from" aria-labelledby="start-h">
-   <li><a class="option" href="match.html?for=pi#details">
-    <svg class="o-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-    <span class="o-text"><span class="o-t">A researcher</span><span class="o-d">Opportunities that fit one investigator&rsquo;s established research areas, as you describe them.</span></span><svg class="o-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a></li>
-   <li><a class="option" href="match.html?for=project#details">
-    <svg class="o-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>
-    <span class="o-text"><span class="o-t">A research project</span><span class="o-d">Funding for a specific proposal, read from its description or abstract.</span></span><svg class="o-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a></li>
-   <li><a class="option" href="match.html?for=keywords#details">
-    <svg class="o-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
-    <span class="o-text"><span class="o-t">Research topics</span><span class="o-d">An exploratory search on topics or keywords, not tied to a person.</span></span><svg class="o-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a></li>
-  </ul>
-  <p class="scope" data-scope>Live searches read three sources when you search: federal opportunities on Grants.gov, the foundations on the research office&rsquo;s funder list, and Texas state agency pages found by a web search.</p>
  </div>
+ <figure class="hero-media">
+  <video id="hero-video" muted loop playsinline preload="metadata" poster="assets/forge-signal-30s-poster.jpg" aria-describedby="hero-video-desc">
+   <source src="assets/forge-signal-30s.mp4" type="video/mp4">
+  </video>
+  <figcaption id="hero-video-desc" class="sr">30-second silent explainer: what FORGE SIGNAL is, the problem it solves and why AI helps. Many funding calls appear every week and the one that fits is easy to miss; SIGNAL reads them, AI rates fit, eligibility and deadline, every rating shows the quoted sentence behind it, and people make the decisions.</figcaption>
+  <button type="button" class="btn secondary video-toggle" id="hero-video-toggle" aria-controls="hero-video" aria-pressed="false" hidden>Pause video</button>
+ </figure>
+</div>
+<div class="start-row">
+ <p class="start-h" id="start-h">Or start from</p>
+ <ul class="options start-from" aria-labelledby="start-h">
+  <li><a class="option" href="match.html?for=pi#details">
+   <svg class="o-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+   <span class="o-text"><span class="o-t">A researcher</span><span class="o-d">Opportunities that fit one investigator&rsquo;s established research areas, as you describe them.</span></span><svg class="o-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a></li>
+  <li><a class="option" href="match.html?for=project#details">
+   <svg class="o-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>
+   <span class="o-text"><span class="o-t">A research project</span><span class="o-d">Funding for a specific proposal, read from its description or abstract.</span></span><svg class="o-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a></li>
+  <li><a class="option" href="match.html?for=keywords#details">
+   <svg class="o-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+   <span class="o-text"><span class="o-t">Research topics</span><span class="o-d">An exploratory search on topics or keywords, not tied to a person.</span></span><svg class="o-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a></li>
+ </ul>
+ <p class="scope" data-scope>Live searches read three sources when you search: federal opportunities on Grants.gov, the foundations on the research office&rsquo;s funder list, and Texas state agency pages found by a web search.</p>
+</div>
 </div></section>
 
 <section class="home-funnel" aria-labelledby="how-h"><div class="wrap">

@@ -1,0 +1,843 @@
+{
+ "run_id": "b7c00a03cefd413f8321a6454dbbc9f1",
+ "results": [
+  {
+   "title": "Academic-Industrial Partnerships (AIP) to Translate and Validate In Vivo Imaging Systems (R01 Clinical Trial Optional)",
+   "sponsor": "National Institutes of Health",
+   "number": "PAR-25-079",
+   "url": "https://www.grants.gov/search-results-detail/357018",
+   "close_date": "2027-01-07",
+   "source_status": "posted",
+   "funder_type": "federal",
+   "found_by": null,
+   "deadline_checked": null,
+   "cost_sharing": false,
+   "days_to_deadline": 31,
+   "award_floor": null,
+   "award_ceiling": 500000,
+   "currency_flags": [],
+   "related_opportunity_ids": [],
+   "tier": "Direct",
+   "fit": "High",
+   "eligibility": "Needs verification",
+   "rationale": "The investigator's established cancer imaging and AI-for-imaging work is the core of this NCI program, which aims to translate imaging and data science technologies into cancer tools, and no positioning rule is triggered. The sources list eligible applicant types but do not identify the researcher's institution, so institutional eligibility needs verification.",
+   "how_calculated": {
+    "factors": {
+     "centrality": "central",
+     "repositioning": "none",
+     "pi_can_lead": "yes",
+     "career_stage_excluded": "no",
+     "positioning_violation": "no"
+    },
+    "rules_fired": [
+     "R5"
+    ],
+    "reasons": [
+     "Central science, no repositioning, investigator can lead: Direct."
+    ],
+    "adjustments": []
+   },
+   "citations": [
+    {
+     "source_id": "https://www.grants.gov/search-results-detail/357018",
+     "quote": "the National Cancer Institute (NCI) intends to stimulate translation of scientific discoveries and engineering developments in imaging, data science and/or spectroscopic technologies into methods or tools that address contemporary problems in understanding the fundamental biology, potential risk of development, diagnosis, treatment, and/or disease status for cancer or other disease",
+     "for": "centrality"
+    },
+    {
+     "source_id": "researcher-profile",
+     "quote": "Established research areas: Cancer early detection and biomarkers; Tumor imaging and image-guided therapy; Artificial intelligence for cancer imaging and pathology.",
+     "for": "centrality"
+    },
+    {
+     "source_id": "researcher-profile",
+     "quote": "Tumor imaging and image-guided therapy; Artificial intelligence for cancer imaging and pathology.",
+     "for": "repositioning"
+    },
+    {
+     "source_id": "researcher-profile",
+     "quote": "Career stage: Established investigator.",
+     "for": "pi_can_lead"
+    },
+    {
+     "source_id": "researcher-profile",
+     "quote": "Career stage: Established investigator.",
+     "for": "career_stage_excluded"
+    },
+    {
+     "source_id": "researcher-profile",
+     "quote": "Positioning rule: Clinical trials only where a named clinical collaborator is in place",
+     "for": "positioning_violation"
+    },
+    {
+     "source_id": "researcher-profile",
+     "quote": "Positioning rule: Population-science programs only where an imaging or biomarker component is central",
+     "for": "positioning_violation"
+    },
+    {
+     "source_id": "https://www.grants.gov/search-results-detail/357018",
+     "quote": "Other Eligible Applicants include the following:",
+     "for": "eligibility"
+    }
+   ],
+   "failed_citation_count": 0,
+   "prefilter_shared_terms": [
+    "cancer",
+    "imag"
+   ]
+  },
+  {
+   "title": "National Cancer Institute's Investigator-Initiated Early Phase Clinical Trials for Cancer Treatment and Diagnosis (R01 Clinical Trial Required)",
+   "sponsor": "National Institutes of Health",
+   "number": "PAR-25-081",
+   "url": "https://www.grants.gov/search-results-detail/357075",
+   "close_date": "2027-01-07",
+   "source_status": "posted",
+   "funder_type": "federal",
+   "found_by": null,
+   "deadline_checked": null,
+   "cost_sharing": false,
+   "days_to_deadline": 31,
+   "award_floor": null,
+   "award_ceiling": 499999,
+   "currency_flags": [],
+   "related_opportunity_ids": [],
+   "tier": "Strong",
+   "fit": "Medium",
+   "eligibility": "Needs verification",
+   "rationale": "The investigator's cancer imaging and diagnostic biomarker work overlaps the Cancer Imaging and Cancer Diagnosis Program interests. Because the opportunity requires a clinical trial, the profile rule means a named clinical collaborator must be in place, and the sources do not show one yet. The positioning-violation value of \"no\" holds only if that collaborator is secured. Institutional eligibility needs verification because the sources list eligible applicant types but do not name the researcher's institution.",
+   "how_calculated": {
+    "factors": {
+     "centrality": "partial",
+     "repositioning": "partner",
+     "pi_can_lead": "yes",
+     "career_stage_excluded": "no",
+     "positioning_violation": "no"
+    },
+    "rules_fired": [
+     "R9"
+    ],
+    "reasons": [
+     "Partial overlap that depends on a topic, partner or bridge: Strong."
+    ],
+    "adjustments": []
+   },
+   "citations": [
+    {
+     "source_id": "https://www.grants.gov/search-results-detail/357075",
+     "quote": "The proposed project must involve at least 1 clinical trial related to the scientific interests of one or more of the following research programs: Cancer Therapy Evaluation Program, Cancer Imaging Program, Cancer Diagnosis Program, Radiation Research Program, Complementary and Alternative Medicine Program and/or the HIV and AIDS Malignancies Research Programs.",
+     "for": "centrality"
+    },
+    {
+     "source_id": "researcher-profile",
+     "quote": "Established research areas: Cancer early detection and biomarkers; Tumor imaging and image-guided therapy; Artificial intelligence for cancer imaging and pathology.",
+     "for": "centrality"
+    },
+    {
+     "source_id": "researcher-profile",
+     "quote": "Positioning rule: Clinical trials only where a named clinical collaborator is in place",
+     "for": "repositioning"
+    },
+    {
+     "source_id": "https://www.grants.gov/search-results-detail/357075",
+     "quote": "the National Cancer Institute (NCI) seeks research projects that implement early phase (Phase 0, I, and II) investigator-initiated clinical trials focused on cancer-targeted diagnostic and therapeutic interventions",
+     "for": "repositioning"
+    },
+    {
+     "source_id": "researcher-profile",
+     "quote": "Career stage: Established investigator.",
+     "for": "pi_can_lead"
+    },
+    {
+     "source_id": "https://www.grants.gov/search-results-detail/357075",
+     "quote": "investigator-initiated clinical trials",
+     "for": "pi_can_lead"
+    },
+    {
+     "source_id": "researcher-profile",
+     "quote": "Career stage: Established investigator.",
+     "for": "career_stage_excluded"
+    },
+    {
+     "source_id": "researcher-profile",
+     "quote": "Positioning rule: Clinical trials only where a named clinical collaborator is in place",
+     "for": "positioning_violation"
+    },
+    {
+     "source_id": "https://www.grants.gov/search-results-detail/357075",
+     "quote": "Other Eligible Applicants include the following:",
+     "for": "eligibility"
+    }
+   ],
+   "failed_citation_count": 0,
+   "prefilter_shared_terms": [
+    "cancer",
+    "earli",
+    "imag",
+    "therapi"
+   ]
+  },
+  {
+   "title": "Cancer Prevention and Control Clinical Trials Grant Program (R01 Clinical Trial Required)",
+   "sponsor": "National Institutes of Health",
+   "number": "PAR-25-167",
+   "url": "https://www.grants.gov/search-results-detail/357074",
+   "close_date": "2027-01-07",
+   "source_status": "posted",
+   "funder_type": "federal",
+   "found_by": null,
+   "deadline_checked": null,
+   "cost_sharing": false,
+   "days_to_deadline": 31,
+   "award_floor": null,
+   "award_ceiling": null,
+   "currency_flags": [],
+   "related_opportunity_ids": [],
+   "tier": "Strong",
+   "fit": "Medium",
+   "eligibility": "Needs verification",
+   "rationale": "The investigator's cancer early detection and biomarker work overlaps the NOFO's early-detection and screening scope. The NOFO excludes trials of cancer diagnosis and oncologic therapy, so the image-guided therapy work is out of scope. Because the NOFO requires a clinical trial, the profile's rule means a named clinical collaborator must be in place, and the sources do not show one. The sources do not identify the investigator's institution type, so institutional eligibility needs verification.",
+   "how_calculated": {
+    "factors": {
+     "centrality": "partial",
+     "repositioning": "partner",
+     "pi_can_lead": "yes",
+     "career_stage_excluded": "no",
+     "positioning_violation": "no"
+    },
+    "rules_fired": [
+     "R9"
+    ],
+    "reasons": [
+     "Partial overlap that depends on a topic, partner or bridge: Strong."
+    ],
+    "adjustments": []
+   },
+   "citations": [
+    {
+     "source_id": "https://www.grants.gov/search-results-detail/357074",
+     "quote": "invites applications for support of investigator-initiated clinical trials that have the potential to reduce the burden of cancer through improvements in early detection, screening, prevention and interception",
+     "for": "centrality"
+    },
+    {
+     "source_id": "https://www.grants.gov/search-results-detail/357074",
+     "quote": "This NOFO does not and will not support clinical trials for studies of cancer diagnosis and/or oncologic therapy in patients.",
+     "for": "centrality"
+    },
+    {
+     "source_id": "researcher-profile",
+     "quote": "Established research areas: Cancer early detection and biomarkers; Tumor imaging and image-guided therapy; Artificial intelligence for cancer imaging and pathology.",
+     "for": "centrality"
+    },
+    {
+     "source_id": "https://www.grants.gov/search-results-detail/357074",
+     "quote": "Applications submitted to this NOFO must include studies that meet the National Institutes of Health (NIH) definition of a clinical trial",
+     "for": "repositioning"
+    },
+    {
+     "source_id": "researcher-profile",
+     "quote": "Positioning rule: Clinical trials only where a named clinical collaborator is in place",
+     "for": "repositioning"
+    },
+    {
+     "source_id": "researcher-profile",
+     "quote": "Career stage: Established investigator.",
+     "for": "pi_can_lead"
+    },
+    {
+     "source_id": "https://www.grants.gov/search-results-detail/357074",
+     "quote": "The proposed investigator-initiated projects should be related to the programmatic interests of the NCI Division of Cancer Prevention and/or the NCI Division of Cancer Control and Population Sciences.",
+     "for": "pi_can_lead"
+    },
+    {
+     "source_id": "researcher-profile",
+     "quote": "Career stage: Established investigator.",
+     "for": "career_stage_excluded"
+    },
+    {
+     "source_id": "researcher-profile",
+     "quote": "Positioning rule: Clinical trials only where a named clinical collaborator is in place",
+     "for": "positioning_violation"
+    },
+    {
+     "source_id": "researcher-profile",
+     "quote": "Positioning rule: Population-science programs only where an imaging or biomarker component is central",
+     "for": "positioning_violation"
+    },
+    {
+     "source_id": "https://www.grants.gov/search-results-detail/357074",
+     "quote": "Other Eligible Applicants include the following:",
+     "for": "eligibility"
+    }
+   ],
+   "failed_citation_count": 0,
+   "prefilter_shared_terms": [
+    "cancer",
+    "detection",
+    "earli",
+    "therapi"
+   ]
+  },
+  {
+   "title": "Cancer Advancement through Partnerships in Research and Infrastructure (CAPRI) (U54 Clinical Trial Optional)",
+   "sponsor": "National Institutes of Health",
+   "number": "PAR-28-062",
+   "url": "https://www.grants.gov/search-results-detail/360393",
+   "close_date": "2027-01-25",
+   "source_status": "posted",
+   "funder_type": "federal",
+   "found_by": null,
+   "deadline_checked": null,
+   "cost_sharing": false,
+   "days_to_deadline": 49,
+   "award_floor": null,
+   "award_ceiling": null,
+   "currency_flags": [],
+   "related_opportunity_ids": [],
+   "tier": "Strong",
+   "fit": "Medium",
+   "eligibility": "Needs verification",
+   "rationale": "The researcher's cancer detection, imaging and AI work overlaps part of CAPRI's broad cancer-research scope. However, the program is built around partnerships between Resource Limited Institutions and NCI-designated Cancer Centers, so a partnership bridge would be needed. Eligibility cannot be confirmed for two reasons: this is a limited competition whose Section III criteria are not included in the sources, and the researcher's institution is not identified.",
+   "how_calculated": {
+    "factors": {
+     "centrality": "partial",
+     "repositioning": "partner",
+     "pi_can_lead": "yes",
+     "career_stage_excluded": "no",
+     "positioning_violation": "no"
+    },
+    "rules_fired": [
+     "R9"
+    ],
+    "reasons": [
+     "Partial overlap that depends on a topic, partner or bridge: Strong."
+    ],
+    "adjustments": []
+   },
+   "citations": [
+    {
+     "source_id": "https://www.grants.gov/search-results-detail/360393",
+     "quote": "The CAPRI Program establishes and strengthens comprehensive, mutually beneficial and meaningful partnerships between Resource Limited Institutions (RLIs) and NCI-designated Cancer Centers (CCs) to accelerate collaborative and innovative cancer.",
+     "for": "centrality"
+    },
+    {
+     "source_id": "researcher-profile",
+     "quote": "Established research areas: Cancer early detection and biomarkers; Tumor imaging and image-guided therapy; Artificial intelligence for cancer imaging and pathology.",
+     "for": "centrality"
+    },
+    {
+     "source_id": "https://www.grants.gov/search-results-detail/360393",
+     "quote": "The Program achieves this by strategically building institutional capacity, advancing research capabilities, enhancing the impact of innovative cancer research, cultivating the next generation of Early-Stage Investigators and trainees, and implementing coordinated outreach and education initiatives that extend the benefits of research to all populations nationwide.",
+     "for": "repositioning"
+    },
+    {
+     "source_id": "researcher-profile",
+     "quote": "Career stage: Established investigator.",
+     "for": "pi_can_lead"
+    },
+    {
+     "source_id": "researcher-profile",
+     "quote": "Career stage: Established investigator.",
+     "for": "career_stage_excluded"
+    },
+    {
+     "source_id": "researcher-profile",
+     "quote": "Positioning rule: Clinical trials only where a named clinical collaborator is in place",
+     "for": "positioning_violation"
+    },
+    {
+     "source_id": "researcher-profile",
+     "quote": "Positioning rule: Population-science programs only where an imaging or biomarker component is central",
+     "for": "positioning_violation"
+    },
+    {
+     "source_id": "https://www.grants.gov/search-results-detail/360393",
+     "quote": "This is a Notice of Funding Opportunity (NOFO) for a Limited Competition that invites applications from eligible organizations to apply.",
+     "for": "eligibility"
+    },
+    {
+     "source_id": "https://www.grants.gov/search-results-detail/360393",
+     "quote": "Refer to Section III. Eligibility Information in the NOFO for additional information on eligibility.",
+     "for": "eligibility"
+    }
+   ],
+   "failed_citation_count": 0,
+   "prefilter_shared_terms": [
+    "cancer",
+    "earli"
+   ]
+  },
+  {
+   "title": "NLM Institutional Grants for Research Training in Biomedical Informatics, Data Science, and AI (T15 Independent Clinical Trial Not Allowed)",
+   "sponsor": "National Institutes of Health",
+   "number": "RFA-LM-28-001",
+   "url": "https://www.grants.gov/search-results-detail/361318",
+   "close_date": "2027-02-11",
+   "source_status": "posted",
+   "funder_type": "federal",
+   "found_by": null,
+   "deadline_checked": null,
+   "cost_sharing": false,
+   "days_to_deadline": 66,
+   "award_floor": 500000,
+   "award_ceiling": 775000,
+   "currency_flags": [],
+   "related_opportunity_ids": [],
+   "tier": "Strong",
+   "fit": "Medium",
+   "eligibility": "Needs verification",
+   "rationale": "The researcher's AI work in cancer imaging and pathology overlaps the AI/ML part of this NLM training-program scope, but it would need to be framed as an interdisciplinary training program in biomedical informatics and data science. The sources only exclude non-U.S. organizations and do not state the researcher's institution or its location, so eligibility needs verification.",
+   "how_calculated": {
+    "factors": {
+     "centrality": "partial",
+     "repositioning": "framing",
+     "pi_can_lead": "yes",
+     "career_stage_excluded": "no",
+     "positioning_violation": "no"
+    },
+    "rules_fired": [
+     "R9"
+    ],
+    "reasons": [
+     "Partial overlap that depends on a topic, partner or bridge: Strong."
+    ],
+    "adjustments": []
+   },
+   "citations": [
+    {
+     "source_id": "https://www.grants.gov/search-results-detail/361318",
+     "quote": "prepare the next generation of researchers in biomedical informatics, data science, and artificial intelligence/machine learning (AI/ML)",
+     "for": "centrality"
+    },
+    {
+     "source_id": "researcher-profile",
+     "quote": "Artificial intelligence for cancer imaging and pathology.",
+     "for": "centrality"
+    },
+    {
+     "source_id": "https://www.grants.gov/search-results-detail/361318",
+     "quote": "The National Library of Medicine (NLM) invites applications for innovative predoctoral and postdoctoral training programs",
+     "for": "repositioning"
+    },
+    {
+     "source_id": "https://www.grants.gov/search-results-detail/361318",
+     "quote": "NLM seeks programs that integrate methods and perspectives across disciplines to advance biomedical informatics, data science, and AI/ML.",
+     "for": "repositioning"
+    },
+    {
+     "source_id": "researcher-profile",
+     "quote": "Career stage: Established investigator.",
+     "for": "pi_can_lead"
+    },
+    {
+     "source_id": "researcher-profile",
+     "quote": "Career stage: Established investigator.",
+     "for": "career_stage_excluded"
+    },
+    {
+     "source_id": "researcher-profile",
+     "quote": "Positioning rule: Clinical trials only where a named clinical collaborator is in place",
+     "for": "positioning_violation"
+    },
+    {
+     "source_id": "researcher-profile",
+     "quote": "Positioning rule: Population-science programs only where an imaging or biomarker component is central",
+     "for": "positioning_violation"
+    },
+    {
+     "source_id": "https://www.grants.gov/search-results-detail/361318",
+     "quote": "Non-domestic (non-U.S.) Entities (Foreign Institutions) are not eligible to apply.",
+     "for": "eligibility"
+    },
+    {
+     "source_id": "https://www.grants.gov/search-results-detail/361318",
+     "quote": "Non-domestic (non-U.S.) components of U.S. Organizations are not eligible to apply.",
+     "for": "eligibility"
+    }
+   ],
+   "failed_citation_count": 0,
+   "prefilter_shared_terms": [
+    "artifici",
+    "intelligence"
+   ]
+  },
+  {
+   "title": "Accelerating Discovery through Partnered Research with All of Us to Analyze Participant Biospecimens (X01 Clinical Trial Not Allowed)",
+   "sponsor": "National Institutes of Health",
+   "number": "PAR-27-069",
+   "url": "https://www.grants.gov/search-results-detail/361104",
+   "close_date": "2027-03-01",
+   "source_status": "posted",
+   "funder_type": "federal",
+   "found_by": null,
+   "deadline_checked": null,
+   "cost_sharing": false,
+   "days_to_deadline": 84,
+   "award_floor": null,
+   "award_ceiling": null,
+   "currency_flags": [],
+   "related_opportunity_ids": [],
+   "tier": "Strong",
+   "fit": "Medium",
+   "eligibility": "Needs verification",
+   "rationale": "The investigator's cancer early detection and biomarker work overlaps the announcement's high-priority areas of early disease detection and biomarker discovery, so the population-science biomarker rule is met. The investigator would need to frame the work as an All of Us partnered biospecimen study. The sources do not state the eligibility of the investigator's institution, and they point to Section III of the NOFO, so eligibility needs verification.",
+   "how_calculated": {
+    "factors": {
+     "centrality": "partial",
+     "repositioning": "framing",
+     "pi_can_lead": "yes",
+     "career_stage_excluded": "no",
+     "positioning_violation": "no"
+    },
+    "rules_fired": [
+     "R9"
+    ],
+    "reasons": [
+     "Partial overlap that depends on a topic, partner or bridge: Strong."
+    ],
+    "adjustments": []
+   },
+   "citations": [
+    {
+     "source_id": "https://www.grants.gov/search-results-detail/361104",
+     "quote": "High-priority areas for biospecimen analyses may include, but are not limited to, large scale projects that propose integrated multiomics analyses, early disease detection, biomarker discovery or validation",
+     "for": "centrality"
+    },
+    {
+     "source_id": "researcher-profile",
+     "quote": "Established research areas: Cancer early detection and biomarkers",
+     "for": "centrality"
+    },
+    {
+     "source_id": "https://www.grants.gov/search-results-detail/361104",
+     "quote": "All of Us partnered research studies are collaborative initiatives funded by a study sponsor external to All of Us to collect and add new data to the All of Us Researcher Workbench in accordance with All of Us\" best practices.",
+     "for": "repositioning"
+    },
+    {
+     "source_id": "https://www.grants.gov/search-results-detail/361104",
+     "quote": "This opportunity will enable researchers to conduct assays to evaluate associations between newly collected and existing All of Us data and add new data to the All of Us dataset for broad use by the research community.",
+     "for": "repositioning"
+    },
+    {
+     "source_id": "https://www.grants.gov/search-results-detail/361104",
+     "quote": "All of Us partnered research studies are open to the broad scientific community and require investigators to apply for and receive an X01 award under this announcement.",
+     "for": "pi_can_lead"
+    },
+    {
+     "source_id": "researcher-profile",
+     "quote": "Career stage: Established investigator.",
+     "for": "pi_can_lead"
+    },
+    {
+     "source_id": "researcher-profile",
+     "quote": "Career stage: Established investigator.",
+     "for": "career_stage_excluded"
+    },
+    {
+     "source_id": "researcher-profile",
+     "quote": "Positioning rule: Population-science programs only where an imaging or biomarker component is central",
+     "for": "positioning_violation"
+    },
+    {
+     "source_id": "https://www.grants.gov/search-results-detail/361104",
+     "quote": "High-priority areas for biospecimen analyses may include, but are not limited to, large scale projects that propose integrated multiomics analyses, early disease detection, biomarker discovery or validation",
+     "for": "positioning_violation"
+    },
+    {
+     "source_id": "https://www.grants.gov/search-results-detail/361104",
+     "quote": "Refer to Section III. Eligibility Information in the NOFO for additional information on eligibility.",
+     "for": "eligibility"
+    }
+   ],
+   "failed_citation_count": 0,
+   "prefilter_shared_terms": [
+    "biomarker",
+    "detection",
+    "earli"
+   ]
+  },
+  {
+   "title": "Discovery of the Genetic Basis of Childhood Cancers and of Congenital Anomalies: Gabriella Miller Kids First Pediatric Research Program (X01 Clinical Trial Not Allowed)",
+   "sponsor": "National Institutes of Health",
+   "number": "PAR-27-071",
+   "url": "https://www.grants.gov/search-results-detail/361164",
+   "close_date": "2027-01-11",
+   "source_status": "posted",
+   "funder_type": "federal",
+   "found_by": null,
+   "deadline_checked": null,
+   "cost_sharing": false,
+   "days_to_deadline": 35,
+   "award_floor": null,
+   "award_ceiling": null,
+   "currency_flags": [],
+   "related_opportunity_ids": [],
+   "tier": "Conditional",
+   "fit": "Low",
+   "eligibility": "Needs verification",
+   "rationale": "The program focuses on genomic sequencing of existing pediatric cancer and congenital anomaly cohorts. The investigator's cancer biomarker, imaging, and AI work sits next to that scope, so competing would likely require a partner who holds a pediatric cohort. The sources exclude only foreign organizations and do not state the researcher's institution, so eligibility needs verification against Section III of the NOFO.",
+   "how_calculated": {
+    "factors": {
+     "centrality": "adjacent",
+     "repositioning": "partner",
+     "pi_can_lead": "no",
+     "career_stage_excluded": "no",
+     "positioning_violation": "no"
+    },
+    "rules_fired": [
+     "R4"
+    ],
+    "reasons": [
+     "Scientifically adjacent: Conditional, only with a clear topic or partner bridge."
+    ],
+    "adjustments": []
+   },
+   "citations": [
+    {
+     "source_id": "https://www.grants.gov/search-results-detail/361164",
+     "quote": "Applicants are encouraged to propose sequencing of existing pediatric cancer or congenital anomaly cohorts to elucidate the genetic contribution (somatic and/or germline) to childhood cancers",
+     "for": "centrality"
+    },
+    {
+     "source_id": "researcher-profile",
+     "quote": "Established research areas: Cancer early detection and biomarkers; Tumor imaging and image-guided therapy; Artificial intelligence for cancer imaging and pathology.",
+     "for": "centrality"
+    },
+    {
+     "source_id": "https://www.grants.gov/search-results-detail/361164",
+     "quote": "the NIH invites applications to submit samples from pediatric cohorts for whole genome sequencing at a Kids First Program supported genomic data generating centers.",
+     "for": "repositioning"
+    },
+    {
+     "source_id": "https://www.grants.gov/search-results-detail/361164",
+     "quote": "The program will accept applications that propose whole genome, exome, and transcriptome sequencing, as well as clinical-grade sequencing, long-read sequencing, proteomics, and epigenomic assays of tumor or affected tissue, when justified.",
+     "for": "repositioning"
+    },
+    {
+     "source_id": "https://www.grants.gov/search-results-detail/361164",
+     "quote": "Applicants are encouraged to propose sequencing of existing pediatric cancer or congenital anomaly cohorts",
+     "for": "pi_can_lead"
+    },
+    {
+     "source_id": "researcher-profile",
+     "quote": "Career stage: Established investigator.",
+     "for": "career_stage_excluded"
+    },
+    {
+     "source_id": "researcher-profile",
+     "quote": "Positioning rule: Clinical trials only where a named clinical collaborator is in place",
+     "for": "positioning_violation"
+    },
+    {
+     "source_id": "researcher-profile",
+     "quote": "Positioning rule: Population-science programs only where an imaging or biomarker component is central",
+     "for": "positioning_violation"
+    },
+    {
+     "source_id": "https://www.grants.gov/search-results-detail/361164",
+     "quote": "Refer to Section III. Eligibility Information in the NOFO for additional information on eligibility.",
+     "for": "eligibility"
+    },
+    {
+     "source_id": "https://www.grants.gov/search-results-detail/361164",
+     "quote": "Non-domestic (non-U.S.) Entities (Foreign Organizations) are not eligible to apply.",
+     "for": "eligibility"
+    }
+   ],
+   "failed_citation_count": 0,
+   "prefilter_shared_terms": [
+    "cancer",
+    "tumor"
+   ]
+  },
+  {
+   "title": "Systems Biology of Infection and Inflammation in Chronic Diseases (U19 Clinical Trial Not Allowed)",
+   "sponsor": "National Institutes of Health",
+   "number": "RFA-AI-28-014",
+   "url": "https://www.grants.gov/search-results-detail/362952",
+   "close_date": "2027-02-18",
+   "source_status": "posted",
+   "funder_type": "federal",
+   "found_by": null,
+   "deadline_checked": null,
+   "cost_sharing": false,
+   "days_to_deadline": 73,
+   "award_floor": null,
+   "award_ceiling": 2500000,
+   "currency_flags": [],
+   "related_opportunity_ids": [],
+   "tier": "Conditional",
+   "fit": "Low",
+   "eligibility": "Needs verification",
+   "rationale": "The investigator's AI expertise matches the opportunity's call for AI and computational modeling, but their established science is cancer imaging and biomarkers rather than infection-inflammation-chronic disease links, so competing would likely need a partner who supplies the infection and inflammation science. The sources list only some 'other' eligible applicant types and do not state the investigator's institution, so eligibility must be verified.",
+   "how_calculated": {
+    "factors": {
+     "centrality": "adjacent",
+     "repositioning": "partner",
+     "pi_can_lead": "yes",
+     "career_stage_excluded": "no",
+     "positioning_violation": "no"
+    },
+    "rules_fired": [
+     "R4"
+    ],
+    "reasons": [
+     "Scientifically adjacent: Conditional, only with a clear topic or partner bridge."
+    ],
+    "adjustments": []
+   },
+   "citations": [
+    {
+     "source_id": "https://www.grants.gov/search-results-detail/362952",
+     "quote": "The NOFO will stimulate integration of clinical and patient data, large-scale omics datasets, advanced Artificial Intelligence (AI) and computational modeling to prevent, treat, and mitigate the combined impact of chronic diseases, inflammation, and infections.",
+     "for": "centrality"
+    },
+    {
+     "source_id": "researcher-profile",
+     "quote": "Established research areas: Cancer early detection and biomarkers; Tumor imaging and image-guided therapy; Artificial intelligence for cancer imaging and pathology.",
+     "for": "centrality"
+    },
+    {
+     "source_id": "https://www.grants.gov/search-results-detail/362952",
+     "quote": "The purpose of this notice of funding opportunity (NOFO) is to support the advancement of systems-level understanding of the link between infectious pathogens and inflammatory pathways that result in predisposition, onset and progression of chronic diseases.",
+     "for": "repositioning"
+    },
+    {
+     "source_id": "researcher-profile",
+     "quote": "Career stage: Established investigator.",
+     "for": "pi_can_lead"
+    },
+    {
+     "source_id": "researcher-profile",
+     "quote": "Positioning rule: Clinical trials only where a named clinical collaborator is in place",
+     "for": "positioning_violation"
+    },
+    {
+     "source_id": "researcher-profile",
+     "quote": "Positioning rule: Population-science programs only where an imaging or biomarker component is central",
+     "for": "positioning_violation"
+    },
+    {
+     "source_id": "https://www.grants.gov/search-results-detail/362952",
+     "quote": "Other Eligible Applicants",
+     "for": "eligibility"
+    }
+   ],
+   "failed_citation_count": 0,
+   "prefilter_shared_terms": [
+    "artifici",
+    "intelligence"
+   ]
+  }
+ ],
+ "counters": {
+  "opportunities_listed": 804,
+  "in_horizon": 274,
+  "details_fetched": 252,
+  "judged": 15,
+  "model_failures": 0,
+  "model_call_failures": 0,
+  "not_judged_due_to_cap": 56,
+  "no_term_overlap": 181,
+  "source_failures": 14,
+  "latency_ms": 114247,
+  "judging_ms": 15195,
+  "judge_concurrency": 15,
+  "input_tokens": 40919,
+  "output_tokens": 21770,
+  "cost_usd": 0.599076,
+  "cost_basis": "estimate from reported token usage; needs both prices set; excludes calls abandoned or failed"
+ },
+ "retrieved_at": "2026-12-07T04:20:13+00:00",
+ "source": {
+  "mode": "live",
+  "grants_gov": "794 listed",
+  "funder_list": "10 funders listed",
+  "texas_search": "8 pages found",
+  "grants_gov_listed_at": "2026-12-07T04:03:56+00:00",
+  "texas_s": 70.4
+ },
+ "notice": "Runs, inputs and calendars are logged for the pilot report, kept for 90 days, then archived. Only the administrator can see them. Do not enter restricted data.",
+ "source_failures": [
+  {
+   "source_id": "https://www.wmkeck.org/research-overview/",
+   "error": "https://www.wmkeck.org/research-overview/: HTTP 403"
+  },
+  {
+   "source_id": "https://www.wmkeck.org/research-overview/",
+   "error": "https://www.wmkeck.org/research-overview/: HTTP 403"
+  },
+  {
+   "source_id": "https://www.wmkeck.org/research-overview/",
+   "error": "https://www.wmkeck.org/research-overview/: HTTP 403"
+  },
+  {
+   "source_id": "https://www.templeton.org/grants/apply-for-grant",
+   "error": "https://www.templeton.org/grants/apply-for-grant: HTTP 403"
+  },
+  {
+   "source_id": "https://www.templeton.org/grants/apply-for-grant",
+   "error": "https://www.templeton.org/grants/apply-for-grant: HTTP 403"
+  },
+  {
+   "source_id": "https://www.templeton.org/grants/apply-for-grant",
+   "error": "https://www.templeton.org/grants/apply-for-grant: HTTP 403"
+  },
+  {
+   "source_id": "https://cprit.texas.gov/media/25waudea/oc_packet_05202026_v2.pdf",
+   "error": "https://cprit.texas.gov/media/25waudea/oc_packet_05202026_v2.pdf: not a web page (application/pdf)"
+  },
+  {
+   "source_id": "https://cprit.texas.gov/media/4c4btjzj/proposed_grant_award_book_02182026.pdf",
+   "error": "https://cprit.texas.gov/media/4c4btjzj/proposed_grant_award_book_02182026.pdf: not a web page (application/pdf)"
+  },
+  {
+   "source_id": "https://cprit.texas.gov/funding-opportunities",
+   "error": "https://cprit.texas.gov/funding-opportunities: HTTP 403"
+  },
+  {
+   "source_id": "https://cprit.texas.gov/media/m52piz3f/ifa-r-261_rei-rft-rrs_updated-11-21-2025.pdf",
+   "error": "https://cprit.texas.gov/media/m52piz3f/ifa-r-261_rei-rft-rrs_updated-11-21-2025.pdf: not a web page (application/pdf)"
+  },
+  {
+   "source_id": "https://cprit.texas.gov/media/fiulfi2z/oc_packet_05202026_v3.pdf",
+   "error": "https://cprit.texas.gov/media/fiulfi2z/oc_packet_05202026_v3.pdf: not a web page (application/pdf)"
+  },
+  {
+   "source_id": "https://cprit.texas.gov/media/n5lm3o4f/rfa-r-261-rei_rev_11-21-25.pdf",
+   "error": "https://cprit.texas.gov/media/n5lm3o4f/rfa-r-261-rei_rev_11-21-25.pdf: not a web page (application/pdf)"
+  },
+  {
+   "source_id": "https://cprit.texas.gov/media/hq2dwxq2/oc_packet_11192025.pdf",
+   "error": "https://cprit.texas.gov/media/hq2dwxq2/oc_packet_11192025.pdf: not a web page (application/pdf)"
+  },
+  {
+   "source_id": "https://cprit.texas.gov/media/wbvhnu4c/rfa-r-271-iiracsbc_final.pdf",
+   "error": "https://cprit.texas.gov/media/wbvhnu4c/rfa-r-271-iiracsbc_final.pdf: not a web page (application/pdf)"
+  }
+ ],
+ "_recording": {
+  "label": "Recorded run: real live search on 7 Dec 2026 (Grants.gov, the office's funder list and a Texas state web search) for the fictional example researcher. Deadlines and eligibility as read that day; check the sponsor page before acting.",
+  "recorded_at": "2026-12-07T04:20:13+00:00",
+  "engine": "https://forge-signal.onrender.com",
+  "profile": {
+   "input_type": "pi_name",
+   "input_text": "Dr. Sample Researcher (fictional)",
+   "profile": {
+    "career_stage": "Established investigator",
+    "lanes": [
+     "Cancer early detection and biomarkers",
+     "Tumor imaging and image-guided therapy",
+     "Artificial intelligence for cancer imaging and pathology"
+    ],
+    "positioning_rules": [
+     "Clinical trials only where a named clinical collaborator is in place",
+     "Population-science programs only where an imaging or biomarker component is central"
+    ]
+   },
+   "options": {
+    "horizon_months": 3,
+    "lead_time_days": 14
+   }
+  }
+ }
+}

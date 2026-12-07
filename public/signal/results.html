@@ -10,18 +10,17 @@
 </head>
 <body data-page="results" class="work">
 <a class="skip" href="#main">Skip to main content</a>
-<header class="site-header" data-shell="product"><div class="wrap wide">
+<header class="site-header" data-shell="workspace"><div class="wrap wide">
  <a class="brand" href="index.html"><img src="assets/forge-signal-logo.svg" alt="FORGE SIGNAL home" width="140" height="34"></a>
- <nav class="mainnav" aria-label="Main"><ul>
-  <li><a href="match.html">Find funding</a></li>
-  <li data-run-link hidden><a href="results.html" aria-current="page">Results</a></li>
- </ul></nav>
- <span class="status-chip" id="sys-status">Pilot</span>
- <a class="site-link" href="about.html">About SIGNAL</a>
+ <p class="shell-context" id="shell-context" hidden></p>
+ <div class="shell-actions">
+  <a href="match.html#review" id="edit-search">Edit search</a>
+  <a href="match.html#type" id="new-search">Start new search</a>
+  <a class="help" href="how-it-works.html" target="_blank" rel="noopener">How it works<span class="sr"> (opens in a new tab)</span></a>
+ </div>
 </div></header>
 <nav class="runnav" aria-label="This search"><div class="wrap wide">
- <ul><li><a href="results.html" aria-current="page">Opportunities</a></li><li><a href="calendar.html">Deadlines</a></li><li><a href="review.html">Alert draft</a></li></ul>
- <a class="edit" href="match.html#review" id="edit-search">Edit search</a>
+ <ul><li><a href="results.html" aria-current="page">Results</a></li><li><a href="calendar.html">Deadlines</a></li><li><a href="review.html">Alert draft</a></li></ul>
 </div></nav>
 <main id="main">
 <div class="wrap wide" id="run-main">
@@ -47,7 +46,7 @@
 </div>
 
 <section data-run-content aria-labelledby="opp-h">
- <h2 class="sr" id="opp-h">Opportunities</h2>
+ <h2 class="sr" id="opp-h">Rated funding opportunities</h2>
  <div class="toolbar" role="search" aria-label="Filter results">
   <div class="field q"><label for="q">Search results</label><input id="q" type="search" placeholder="Title, sponsor or ID" aria-keyshortcuts="/"></div>
   <button class="btn secondary filt-toggle" type="button" id="filt" aria-expanded="false">Filter</button>
@@ -77,7 +76,7 @@
 <footer class="site-footer"><div class="wrap wide">
  <div class="sf-row">
   <a href="index.html"><img class="logo" src="assets/forge-signal-logo.svg" alt="FORGE SIGNAL home" width="140" height="34"></a>
-  <nav aria-label="Footer"><ul><li><a href="match.html">Find funding</a></li><li><a href="results.html?example=recorded" data-recorded>Recorded example</a></li><li><a href="how-it-works.html">How it works</a></li><li><a href="about.html">About</a></li><li><a href="about.html#data">Privacy and data</a></li><li><a href="technical.html">For reviewers</a></li></ul></nav>
+  <nav aria-label="Footer"><ul><li><a href="match.html">Find funding</a></li><li><a href="results.html?example=recorded" data-recorded>Explore an example</a></li><li><a href="how-it-works.html">How it works</a></li><li><a href="about.html">About</a></li><li><a href="about.html#data">Privacy and data</a></li><li><a href="technical.html">Technical documentation</a></li></ul></nav>
  </div>
  <div class="sf-fine"><p>Capstone project, SMU Cox MS in AI in Business. Not an approved or endorsed university service, and not a replacement for university systems.</p><p>&copy; 2026&ndash;2030 Shazia Yaqub.</p></div>
 </div></footer>

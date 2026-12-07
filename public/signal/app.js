@@ -201,9 +201,55 @@
     });
   }
 
+  /* the search's name: a researcher, the start of a project description, or the topics */
+  function searchName() {
+    var p = M.profile || {}, lanes = p.lanes || ((((M.recorded_run || {}).input_sent || {}).profile || {}).lanes) || [];
+    if (p.type !== "project" && p.type !== "keywords") return p.investigator || "";
+    var s = lanes[0] || ""; if (!s) return "";
+    s = "\u201c" + (s.length > 60 ? s.slice(0, 60) + "\u2026" : s) + "\u201d";
+    return p.type === "project" ? "the project " + s : s;
+  }
+  /* workspace header: which search these views belong to (live, demonstration or the recorded example) */
+  function shellContext() {
+    var c = $("shell-context"); if (!c || !M) return;
+    var parts;
+    if (DEMO_RUN) { var d = readDemo(); parts = ["Demonstration", d && d.label]; }
+    else if (RMODE) parts = ["Recorded example", (M.profile || {}).investigator, dateLong(((M.recorded_run || {}).recorded_at || "").slice(0, 10))];
+    else {
+      var hz = (M.settings || {}).horizon_months;
+      parts = [searchName() || "Your search", hz && "next " + hz + " months", M.retrieved_at && "read " + dateLong(String(M.retrieved_at).slice(0, 10))];
+    }
+    parts = parts.filter(Boolean);
+    c.textContent = "";
+    c.appendChild(el("b", {}, [parts[0]]));
+    if (parts.length > 1) c.appendChild(document.createTextNode(" \u00b7 " + parts.slice(1).join(" \u00b7 ")));
+    c.hidden = false;
+  }
+  /* Start new search: one search per tab, so ask before its results are replaced (decision D2) */
+  function clearSearch() { [DRAFT_KEY, RUN_KEY, DEMO_KEY].forEach(function (k) { try { sessionStorage.removeItem(k); } catch (e) { /* nothing kept */ } }); }
+  function wireNewSearch() {
+    var a = $("new-search"); if (!a) return;
+    a.addEventListener("click", function (e) {
+      var held = (readRun() && readRun().response) || readDemo();
+      if (!held || !window.HTMLDialogElement) { clearSearch(); return; }
+      e.preventDefault();
+      var keep = el("button", { class: "btn secondary", value: "keep", autofocus: "" }, ["Keep these results"]);
+      var dlg = el("dialog", { class: "confirm", "aria-labelledby": "ns-h", "aria-describedby": "ns-p" }, [
+        el("h2", { id: "ns-h" }, ["Start a new search?"]),
+        el("p", { id: "ns-p" }, ["This replaces the results in this tab. Download the CSV first if you need them."]),
+        el("form", { method: "dialog", class: "btn-row" }, [el("button", { class: "btn", value: "new" }, ["Start new search"]), keep])]);
+      dlg.addEventListener("close", function () {
+        var go = dlg.returnValue === "new"; dlg.parentNode.removeChild(dlg);
+        if (go) { clearSearch(); location.href = a.getAttribute("href"); } else a.focus();
+      });
+      document.body.appendChild(dlg); dlg.showModal(); keep.focus();
+    });
+  }
+
   function noRun(message) {
     document.querySelectorAll("[data-run-content]").forEach(function (w) { w.hidden = true; });
     var nav = document.querySelector(".runnav"); if (nav) nav.hidden = true;
+    ["edit-search", "new-search"].forEach(function (id) { var n = $(id); if (n) n.hidden = true; });
     var host = $("run-main") || document.querySelector("main");
     host.appendChild(el("div", { class: "status none" }, [el("h1", { class: "sr" }, [document.title.split(" | ")[0]]),
       el("h2", {}, ["No search in this tab yet"]),
@@ -302,7 +348,7 @@
     document.addEventListener("click", function (e) {
       var a = e.target.closest && e.target.closest("a[href]"); if (!a) return;
       var h = a.getAttribute("href"); if (!pagesRe.test(h) || h.indexOf(param) >= 0) return;
-      if (/^match\.html/.test(h) && a.closest(".site-header, .site-footer, .rec-strip")) return;   // Find funding always opens a blank search
+      if (/^match\.html/.test(h) && a.id !== "edit-search" && a.closest(".site-header, .site-footer, .rec-strip")) return;   // Find funding and Start new search open a blank search
       var parts = h.split("#"), base = parts[0].split("?")[0];
       a.setAttribute("href", base + "?" + param + (parts[1] ? "#" + parts[1] : ""));
     }, true);
@@ -692,7 +738,7 @@
         host.appendChild(el("div", { class: "btn-row" }, [use, show]));
       }
       var row = el("div", { class: "btn-row" });
-      var rec = el("button", { class: "btn quiet s", type: "button" }, ["See the recorded example"]);
+      var rec = el("button", { class: "btn quiet s", type: "button" }, ["Explore an example"]);
       rec.addEventListener("click", chooseRecorded);
       if (ACC.open) {
         var pub = el("button", { class: "btn quiet s", type: "button" }, [kind === "entry" ? "I don’t have a code" : "Search without a code"]);
@@ -831,8 +877,7 @@
       a.addEventListener("click", function () { setMode(null); });
       w.appendChild(a);
     }
-    if (DEMO) w.appendChild(DEMO_RUN ? el("a", { class: "leave", href: "match.html#review" }, ["Back to your search"])
-                                     : el("a", { class: "leave", href: "match.html" }, ["Try the search"]));
+    if (DEMO && !DEMO_RUN) w.appendChild(el("a", { class: "leave", href: "match.html" }, ["Try the search"]));
     var strip = el("div", { class: "rec-strip", role: "region", "aria-label": DEMO_RUN ? "Demonstration notice" : "Recorded example notice" }, [w]);
     if (hdr) hdr.parentNode.insertBefore(strip, hdr.nextSibling); else document.body.insertBefore(strip, document.body.firstChild);
   }
@@ -844,6 +889,7 @@
     document.querySelectorAll(".rec-only").forEach(function (n) { n.hidden = false; });
     document.querySelectorAll("[data-rec]").forEach(function (n) { n.textContent = n.getAttribute("data-rec"); });
     var ed = $("edit-search"); if (ed && !DEMO_RUN) ed.textContent = "See the input used";
+    var ns = $("new-search"); if (ns && !DEMO_RUN) ns.hidden = true;
   }
 
   /* Home: the real Results workspace from the recorded run. The signature moment: the announcements read in full sit together,
@@ -967,7 +1013,7 @@
   }
   function offerInError() {
     var dup = $("rec-offer"); if (dup) dup.hidden = true;      // the message already offers the recorded example
-    var b = el("button", { class: "btn secondary s", type: "button" }, ["See the recorded example"]);
+    var b = el("button", { class: "btn secondary s", type: "button" }, ["Explore an example"]);
     b.addEventListener("click", chooseRecorded);
     $("runerror").appendChild(el("div", { class: "btn-row" }, [b]));
   }
@@ -1039,7 +1085,7 @@
       el("div", { class: "verdict" }, [el("span", {}, [el("span", { class: "sr" }, ["Fit: "]), fitLabel(r)]), el("span", {}, [el("span", { class: "sr" }, ["Eligibility: "]), eligLabel(r.eligibility)])])]));
 
     /* three kinds of information, kept visibly apart: quoted (confirmed), SIGNAL's reading (inferred), Not stated */
-    var why = el("section", { class: "kind-inferred", "aria-labelledby": "why-h" }, [el("h3", { id: "why-h" }, ["Why it matches ", el("span", { class: "kind" }, ["SIGNAL\u2019s reading"])]),
+    var why = el("section", { class: "kind-inferred", "aria-labelledby": "why-h" }, [el("h3", { id: "why-h" }, ["Why it fits ", el("span", { class: "kind" }, ["SIGNAL\u2019s reading"])]),
       el("p", {}, [r.rationale || "No explanation was returned."]), el("p", { class: "hint" }, ["A summary written by the model from the quotes above. It is not a quote, and it does not set the rating."])]);
 
     var cites = r.citations || [], src = cites.filter(function (c) { return !isProfile(c); }), mine = cites.filter(isProfile);
@@ -1096,8 +1142,8 @@
       var p = M.profile || {}, ctxN = $("context"), lanes = p.lanes || ((M.recorded_run || {}).input_sent || {}).profile && M.recorded_run.input_sent.profile.lanes || [];
       function ctxItem(label, value) { if (value) ctxN.appendChild(el("span", {}, [label + ": ", el("b", {}, [value])])); }
       var type = p.type === "project" ? "Project" : p.type === "keywords" ? "Keywords" : "Researcher";
-      var what = p.type === "project" || p.type === "keywords" ? (lanes[0] || "").slice(0, 60) + ((lanes[0] || "").length > 60 ? "\u2026" : "") : p.investigator;
-      if (what) $("run-h").textContent = (p.type === "project" ? "Results for the project \u201c" + what + "\u201d" : p.type === "keywords" ? "Results for \u201c" + what + "\u201d" : "Results for " + what);   /* the title names the search (F24) */
+      var what = searchName();
+      if (what) $("run-h").textContent = "Results for " + what;   /* the title names the search (F24) */
       if (type === "Researcher" && lanes.length) ctxItem("Research areas", lanes.slice(0, 3).join("; ") + (lanes.length > 3 ? " and " + (lanes.length - 3) + " more" : ""));
       var hz = (M.settings || {}).horizon_months; ctxItem("Deadline window", hz ? "next " + hz + " months" : null);
       ctxItem("Sources", RMODE ? "federal (Grants.gov)" : "federal (Grants.gov), the funder list and a Texas state web search");   /* the recorded search (Nov 25) read Grants.gov only */
@@ -1519,9 +1565,11 @@
     if (window.ResizeObserver) new ResizeObserver(queueHints).observe(document.body);   // also catches tables drawn later
     var p = document.body.getAttribute("data-page");
     wireRecordedLinks();
+    wireNewSearch();
     function runPage() {
       if (RMODE) recordedChrome();
       shellState();
+      shellContext();
       if (p === "home") { homeSpecimen(M); homeStart(); }
       if (pages[p]) pages[p]();
     }
@@ -1537,7 +1585,7 @@
     if (p === "results" || p === "calendar" || p === "review") {
       loadLive().then(function (m) {
         if (!m) { noRun(); return; }
-        M = m; pages[p]();
+        M = m; shellContext(); pages[p]();
       }, function (e) { noRun("This search could not be loaded (" + e.message + "). The server may have restarted; start a new search."); });
       return;
     }

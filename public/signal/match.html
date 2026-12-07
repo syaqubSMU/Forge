@@ -10,13 +10,12 @@
 </head>
 <body data-page="match" class="guided">
 <a class="skip" href="#main">Skip to main content</a>
-<header class="site-header" data-shell="product"><div class="wrap wide">
+<header class="site-header" data-shell="search"><div class="wrap wide">
  <a class="brand" href="index.html"><img src="assets/forge-signal-logo.svg" alt="FORGE SIGNAL home" width="140" height="34"></a>
  <nav class="mainnav" aria-label="Main"><ul>
-  <li data-run-link hidden><a href="results.html">Results</a></li>
-  <li><a href="about.html">About</a></li>
+  <li data-run-link hidden><a href="results.html">Your results</a></li>
  </ul></nav>
- <a class="leave-search" href="index.html">Leave search</a>
+ <a class="exit-search" href="index.html">Exit search</a>
 </div></header>
 <main id="main" class="gshell" data-step="type">
 <h1 class="sr">Find funding</h1>
@@ -27,7 +26,7 @@
   <li data-for="type"><span class="gs-n" aria-hidden="true">1</span><span class="gs-l">Search type</span></li>
   <li data-for="details"><span class="gs-n" aria-hidden="true">2</span><span class="gs-l">Research details</span></li>
   <li data-for="criteria"><span class="gs-n" aria-hidden="true">3</span><span class="gs-l">Search criteria</span></li>
-  <li data-for="review"><span class="gs-n" aria-hidden="true">4</span><span class="gs-l">Review</span></li>
+  <li data-for="review"><span class="gs-n" aria-hidden="true">4</span><span class="gs-l">Review search</span></li>
  </ol>
  <div class="gfoot">
   <p data-scope>Live searches read three sources when you search: federal opportunities on Grants.gov, the foundations on the research office&rsquo;s funder list, and Texas state agency pages found by a web search.</p>
@@ -51,13 +50,13 @@
    <p>Reading announcements in your deadline window, then checking the closest candidates against your entries. The server does not report each step, so there is no progress bar.</p>
    <p id="runwake" hidden>The service may be waking up after a quiet period. This can add up to a minute.</p>
    <p id="runstill" hidden></p>
-   <div class="btn-row"><button class="btn secondary s" type="button" id="stopwait">Stop waiting</button><button class="btn secondary s" type="button" id="runrecbtn" hidden>See the recorded example</button></div>
+   <div class="btn-row"><button class="btn secondary s" type="button" id="stopwait">Stop waiting</button><button class="btn secondary s" type="button" id="runrecbtn" hidden>Explore an example</button></div>
   </div>
   <p class="sr" id="runsay" role="status"></p>
   <div class="status ok" id="done" tabindex="-1" hidden>
    <h2 id="donehead">Search finished</h2>
    <p><span id="donecount" class="tnum">0</span> opportunities rated.<span id="donenote"></span></p>
-   <div class="btn-row"><a class="btn" href="results.html" aria-describedby="donehead">Review the results</a><button class="btn secondary" type="button" id="g-again">Edit this search</button></div>
+   <div class="btn-row"><a class="btn" href="results.html" aria-describedby="donehead">See results</a><button class="btn secondary" type="button" id="g-again">Edit search</button></div>
   </div>
  </div>
 
@@ -153,7 +152,7 @@ Defense only where sensing or biophysics is central</textarea>
   <div class="privacy" role="group" aria-labelledby="before-h">
    <h3 id="before-h">Before you search</h3>
    <ul>
-    <li class="live-only"><strong>This search is logged.</strong> What you enter, the results and the calendar are kept in the run log for 90 days for the pilot report, then archived. Only the administrator can see them.</li>
+    <li class="live-only"><strong>This search is logged.</strong> What you enter, the results and the deadlines are kept in the run log for 90 days for the pilot report, then archived. Only the administrator can see them.</li>
     <li><strong>Public information only.</strong> Do not enter student records, health information, financial account details or anything else your institution treats as restricted.</li>
     <li class="hint" id="runhint">A search can take a minute or more. Keep this tab open. Nothing is sent or submitted.</li>
    </ul>
@@ -175,7 +174,7 @@ Defense only where sensing or biophysics is central</textarea>
 <footer class="site-footer"><div class="wrap wide">
  <div class="sf-row">
   <a href="index.html"><img class="logo" src="assets/forge-signal-logo.svg" alt="FORGE SIGNAL home" width="140" height="34"></a>
-  <nav aria-label="Footer"><ul><li><a href="match.html">Find funding</a></li><li><a href="results.html?example=recorded" data-recorded>Recorded example</a></li><li><a href="how-it-works.html">How it works</a></li><li><a href="about.html">About</a></li><li><a href="about.html#data">Privacy and data</a></li><li><a href="technical.html">For reviewers</a></li></ul></nav>
+  <nav aria-label="Footer"><ul><li><a href="match.html">Find funding</a></li><li><a href="results.html?example=recorded" data-recorded>Explore an example</a></li><li><a href="how-it-works.html">How it works</a></li><li><a href="about.html">About</a></li><li><a href="about.html#data">Privacy and data</a></li><li><a href="technical.html">Technical documentation</a></li></ul></nav>
  </div>
  <div class="sf-fine"><p>Capstone project, SMU Cox MS in AI in Business. Not an approved or endorsed university service, and not a replacement for university systems.</p><p>&copy; 2026&ndash;2030 Shazia Yaqub.</p></div>
 </div></footer>

@@ -30,3 +30,58 @@ def test_recorded_links_use_their_own_address():
 
 def test_admin_page_keeps_its_base_path():
     assert '<base href="../">' in (PAGES / "admin" / "index.html").read_text()
+
+
+# The three shells and one set of names (docs/ia/PHASE1.md, sections D and the glossary)
+PUBLIC = {p.name: p.read_text() for p in sorted(PAGES.glob("*.html")) if p.name != "settings.html"}
+SHELL = {"index.html": "marketing", "about.html": "marketing", "how-it-works.html": "marketing", "technical.html": "marketing",
+         "match.html": "search", "results.html": "workspace", "calendar.html": "workspace", "review.html": "workspace"}
+FOOTER = ["Find funding", "Explore an example", "How it works", "About", "Privacy and data", "Technical documentation"]
+RETIRED = ["Open SIGNAL", "Leave search", "For reviewers", "Review the results", "Edit this search", "Why it matches",
+           "Review and confirm simulated alert", "Open the recorded example", "See the recorded example", "Data and privacy"]
+
+
+def _block(html: str, pattern: str) -> str:
+    m = re.search(pattern, html, re.S)
+    return m.group(0) if m else ""
+
+
+def test_every_page_uses_its_shell():
+    assert set(PUBLIC) == set(SHELL)
+    for name, html in PUBLIC.items():
+        assert f'data-shell="{SHELL[name]}"' in html, name
+
+
+def test_footer_is_the_same_everywhere():
+    for name, html in PUBLIC.items():
+        nav = _block(html, r'<nav aria-label="Footer">.*?</nav>')
+        assert [_text(a) for a in re.findall(r"<a\b[^>]*>(.*?)</a>", nav)] == FOOTER, name
+
+
+def test_workspace_views_have_one_active_state():
+    for name in ("results.html", "calendar.html", "review.html"):
+        html = PUBLIC[name]
+        header = _block(html, r'<header class="site-header".*?</header>')
+        tabs = _block(html, r'<nav class="runnav".*?</nav>')
+        assert [_text(a) for a in re.findall(r"<a\b[^>]*>(.*?)</a>", tabs)] == ["Results", "Deadlines", "Alert draft"], name
+        assert "aria-current" not in header, name
+        assert tabs.count('aria-current="page"') == 1 and f'href="{name}" aria-current="page"' in tabs, name
+        assert 'id="edit-search"' in header and 'id="new-search"' in header, name
+
+
+def test_marketing_and_search_headers():
+    for name in ("index.html", "about.html", "how-it-works.html", "technical.html"):
+        header = _block(PUBLIC[name], r'<header class="site-header".*?</header>')
+        assert '<a class="btn site-cta" href="match.html">Find funding</a>' in header, name
+        assert '<li data-run-link hidden><a href="results.html">Results</a></li>' in header, name
+    header = _block(PUBLIC["match.html"], r'<header class="site-header".*?</header>')
+    assert "Exit search" in header and "about.html" not in header and "how-it-works.html" not in header
+
+
+def test_retired_labels_are_gone():
+    texts = dict(PUBLIC, **{"app.js": (PAGES / "app.js").read_text()})
+    found = [(n, label) for n, t in texts.items() for label in RETIRED if label in t]
+    assert not found, found
+    for name, html in PUBLIC.items():                   # "Opportunities" never names a destination or a heading
+        for tag in re.findall(r"<(?:h[1-3]|a|li)\b[^>]*>(.*?)</(?:h[1-3]|a|li)>", html, re.S):
+            assert _text(tag) != "Opportunities", name

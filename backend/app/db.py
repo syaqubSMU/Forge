@@ -268,6 +268,17 @@ class Database:
             except (ValueError, TypeError): pass
         return total
 
+    def usage_counters(self) -> dict:
+        """Totals for the public counters on the technical page: counts only, never inputs, visitors or results."""
+        r = self.q("SELECT COUNT(*) n, SUM(CASE WHEN status='ok' THEN 1 ELSE 0 END) ok, COALESCE(SUM(opportunities_listed),0) listed,"
+                   " COALESCE(SUM(details_fetched),0) fetched, MIN(created_at) first, MAX(created_at) last FROM runs", one=True)
+        judged = self.q("SELECT COUNT(*) c FROM run_matches", one=True)["c"]
+        asks = self.q("SELECT COUNT(*) c FROM api_calls WHERE source='Assistant' AND ok=1", one=True)["c"]
+        return {"searches": int(r["n"] or 0), "searches_completed": int(r["ok"] or 0),
+                "announcements_listed": int(r["listed"] or 0), "announcements_read": int(r["fetched"] or 0),
+                "announcements_rated": int(judged or 0), "assistant_answers": int(asks or 0),
+                "ai_calls": int(judged or 0) + int(asks or 0), "first_search_at": r["first"], "last_search_at": r["last"]}
+
     def archive_older_than(self, days) -> int:
         cutoff = (datetime.now(timezone.utc) - timedelta(days=days)).isoformat(timespec="seconds")
         n = self.q("SELECT COUNT(*) c FROM runs WHERE created_at<? AND archived=0", (cutoff,), one=True)["c"]

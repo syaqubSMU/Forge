@@ -69,3 +69,13 @@
 @media(max-width:760px){.tech-toc a,.tech-toc summary{display:flex;align-items:center;min-height:44px;padding-top:0;padding-bottom:0}}   /* touch targets, iteration 4 */
 .tech-build{font-size:14px;color:var(--text-2);margin-top:var(--s3)}
 .tech-build [data-build]{font-weight:600;color:var(--fg)}
+.tech-counters{margin-top:var(--s5);background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:var(--s4) var(--s5)}
+.tech-counters h2{font:600 13px/1.2 var(--f-body);letter-spacing:.06em;text-transform:uppercase;color:var(--text-2);margin:0 0 var(--s3)}
+.tech-counters dl{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:var(--s4);margin:0}
+.tech-counters dl div{margin:0}
+.tech-counters dt{font-size:13px;color:var(--text-2);line-height:1.35}
+.tech-counters dd{margin:4px 0 0;font:700 26px/1.1 var(--f-head);color:var(--navy);font-variant-numeric:tabular-nums}
+.counters-note{font-size:13px;color:var(--text-2);margin:var(--s3) 0 0}
+@media(max-width:900px){.tech-counters dl{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:560px){.tech-counters dl{grid-template-columns:1fr 1fr}}
+@media print{.tech-counters dd{color:inherit}}

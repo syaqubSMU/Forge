@@ -211,6 +211,13 @@ def create_app(db_path: str = None, lister=None, detailer=None, openalex_client=
     def health():
         return {"status": "ok", "time": datetime.now(timezone.utc).isoformat(timespec="seconds")}
 
+    @app.get("/api/counters")
+    def counters(response: Response):
+        """Public usage counters for the technical page (owner, 7 Dec 2026): totals since the log began, no personal data."""
+        response.headers["Cache-Control"] = "no-store"
+        return {**db.usage_counters(), "as_of": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+                "basis": "Counted from the engine's run log. AI calls = announcements rated by the model plus Ask SIGNAL answers."}
+
     @app.get("/api/notice")
     def notice():
         return {"notice": NOTICE}

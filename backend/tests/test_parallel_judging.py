@@ -54,6 +54,7 @@ def test_parallel_is_faster_and_bounded():
     assert t4 < t1 / 2.5
     assert 1 < a4.peak <= 4 and a1.peak == 1
     assert len(out["results"]) == N and out["counters"]["judged"] == N
+    assert set(out["counters"]["timings_ms"]) == {"sources", "rank_and_prepare", "judging", "save"}
 
 
 def test_results_and_log_order_do_not_depend_on_concurrency():
@@ -159,3 +160,26 @@ def test_tokens_of_calls_finishing_after_the_deadline_are_not_counted():
                     detailer=lambda ids, **k: ([dict(o) for o in corpus if o["source_record_id"] in ids], []))
     time.sleep(1.0)                                   # the four slow calls finish after the run returned
     assert a.total_usage["output_tokens"] == 20 and out["counters"]["output_tokens"] == 0
+
+
+def test_run_writes_are_batched_and_a_run_reports_each_stage_time():
+    """A run's inserts go out together (one commit per table), in order, and counters carry per-stage timings."""
+    from app.db import Database
+    db = Database(":memory:")
+    commits = []
+    real = db.conn
+    class Spy:
+        def __getattr__(self, n): return getattr(real, n)
+        def commit(self): commits.append(1); return real.commit()
+    db.conn = Spy() if not db.pg else db.conn
+    w = db.buffer()
+    rid = db.create_run("v", "pi_name", "x", db.settings(), "r", "mock")
+    commits.clear()
+    for i in range(20):
+        w.add_citation(rid, "s", f"q{i}", True, "factor:a")
+    w.add_source(rid, "s", "u", "h"); w.add_match(rid, {"a": 1}); w.add_source_failure(rid, "s", "e")
+    w.flush()
+    assert db.q("SELECT COUNT(*) c FROM run_citations WHERE run_id=?", (rid,), one=True)["c"] == 20
+    assert [r["quote"] for r in db.q("SELECT quote FROM run_citations WHERE run_id=? ORDER BY id", (rid,))] == [f"q{i}" for i in range(20)]
+    if not db.pg:
+        assert len(commits) <= 4                                              # not 23

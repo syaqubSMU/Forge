@@ -15,7 +15,7 @@ PILOT_DEFAULTS = {"daily_cap": 12, "public_daily_cap": 4, "rate_limit_per_hour":
 DEFAULT_SETTINGS = {
     "scope_level": "A named organization", "units": [], "funder_types": ["federal"],
     "horizon_months": 3, "lead_time_days": 14, "min_fit": "Low", "faculty_per_run": 25,
-    "max_detail_fetches": 250, "max_judgments": PILOT_DEFAULTS["max_judgments"], "judge_concurrency": 8, "judge_deadline_s": 90, "source_timeout_s": 30, "source_concurrency": 8,
+    "max_detail_fetches": 250, "max_judgments": PILOT_DEFAULTS["max_judgments"], "judge_concurrency": 8, "judge_deadline_s": 90, "source_timeout_s": 30, "source_concurrency": 24,
     "cache_ttl_minutes": 15, "include_undated_deadlines": False,
     "require_access_code": True, "access_code_default_expiry": "2026-12-08", "access_failures_per_hour": 20, "estimated_cost_per_judgment_usd": 0.03,
     "price_per_mtok_input": 4.0, "price_per_mtok_output": 20.0, "pilot_budget_usd": 9.0,
@@ -180,6 +180,32 @@ class Database:
                     raise
         return (rows[0] if rows else None) if one else rows
 
+    def write_many(self, sql, rows):
+        """Many rows of one INSERT in a single transaction and one commit (psycopg pipelines them). On a hosted database every
+        separate commit is a network round trip, so a run's ~100 small inserts were a visible part of its time."""
+        rows = list(rows)
+        if not rows:
+            return
+        with self.lock:
+            for attempt in (1, 2):
+                try:
+                    if self.pg:
+                        with self.conn.cursor() as cur:
+                            cur.executemany(sql.replace("?", "%s"), [tuple(_clean(a) for a in r) for r in rows])
+                    else:
+                        self.conn.executemany(sql, rows)
+                    self.conn.commit()
+                    return
+                except Exception as e:
+                    if not self.pg: raise
+                    self._safe_rollback()
+                    if attempt == 1 and isinstance(e, self._psycopg.OperationalError):
+                        self._reconnect(); continue
+                    raise
+
+    def buffer(self):
+        return RunWriter(self)
+
     # settings -------------------------------------------------------------
     def settings(self) -> dict:
         s = dict(DEFAULT_SETTINGS)
@@ -279,3 +305,32 @@ class Database:
 
     def rubric_versions(self):
         return [dict(r) for r in self.q("SELECT version,status,created_at,published_at,note FROM rubric_versions ORDER BY created_at DESC")]
+
+
+class RunWriter:
+    """The add_* calls of one run, held in memory and written together by flush(). Order is kept, so the rows get the
+    same ids in the same order as when each was written on its own."""
+    SQL = {"failure": "INSERT INTO run_source_failures(run_id,source_id,error) VALUES(?,?,?)",
+           "source": "INSERT INTO run_sources(run_id,source_id,url,retrieved_at,text_hash) VALUES(?,?,?,?,?)",
+           "match": "INSERT INTO run_matches(run_id,data) VALUES(?,?)",
+           "citation": "INSERT INTO run_citations(run_id,source_id,quote,validated,reason) VALUES(?,?,?,?,?)"}
+
+    def __init__(self, db):
+        self.db, self.rows = db, {k: [] for k in self.SQL}
+
+    def add_source_failure(self, rid, source_id, error):
+        self.rows["failure"].append((rid, source_id, str(error)[:300]))
+
+    def add_source(self, rid, source_id, url, text_hash):
+        self.rows["source"].append((rid, source_id, url, now(), text_hash))
+
+    def add_match(self, rid, data: dict):
+        self.rows["match"].append((rid, json.dumps(data)))
+
+    def add_citation(self, rid, source_id, quote, validated, reason=""):
+        self.rows["citation"].append((rid, source_id, quote, int(validated), reason))
+
+    def flush(self):
+        for k, sql in self.SQL.items():
+            rows, self.rows[k] = self.rows[k], []
+            self.db.write_many(sql, rows)

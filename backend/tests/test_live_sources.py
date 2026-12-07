@@ -118,3 +118,59 @@ def test_info_carries_the_grants_gov_list_time_key():
     lister, _, info = live.sources({"lanes": ["water"]}, adapter=None, **kw)
     lister(("posted",))
     assert "grants_gov_listed_at" in info                    # None here: the injected lister is not the real Grants.gov one
+
+
+def test_a_slow_texas_search_is_dropped_after_its_budget_and_the_run_says_so(monkeypatch):
+    monkeypatch.setattr(live, "TEXAS_BUDGET_S", 0.5); monkeypatch.setattr(live, "TEXAS_GRACE_S", 0.1)
+    kw, _ = fakes()
+
+    def search(adapter, profile):
+        time.sleep(3); return [{"url": "https://gov.texas.gov/grants", "title": "Grants"}], "1 pages found"
+    kw.update(search=search)
+    lister, detailer, info = live.sources({"lanes": ["x"]}, adapter=None, **kw)
+    t = time.time()
+    details, failures = detailer([r["source_record_id"] for r in lister(("posted",))])
+    assert time.time() - t < 1.5                                              # did not wait the 3 s
+    assert {d["source_record_id"] for d in details if d.get("found_by") == "web search"} == set()
+    assert "did not finish in time" in info["texas_search"]
+    assert any(f["source_record_id"] == "texas web search" and "did not finish in time" in f["error"] for f in failures)  # recorded, not silent
+    assert len(details) == 2                                                  # Grants.gov and the funder page are kept
+
+
+def test_a_texas_search_that_finishes_inside_the_budget_is_kept(monkeypatch):
+    monkeypatch.setattr(live, "TEXAS_BUDGET_S", 5.0); monkeypatch.setattr(live, "TEXAS_GRACE_S", 2.0)
+    kw, _ = fakes(texas=[{"url": "https://gov.texas.gov/grants", "title": "Grants"}])
+    lister, detailer, info = live.sources({"lanes": ["x"]}, adapter=None, **kw)
+    details, failures = detailer([r["source_record_id"] for r in lister(("posted",))])
+    assert len(details) == 3 and not failures and info["texas_search"] == "1 pages found"
+
+
+def test_funder_pages_and_grants_details_are_read_at_the_same_time_and_each_stage_is_timed(monkeypatch):
+    kw, _ = fakes()
+    slow_details, slow_fetch = kw["grant_details"], kw["fetch"]
+    kw.update(grant_details=lambda ids, **k: (time.sleep(0.5), slow_details(ids, **k))[1],
+              fetch=lambda url, timeout=30: (time.sleep(0.5), slow_fetch(url, timeout))[1])
+    lister, detailer, info = live.sources({"lanes": ["x"]}, adapter=None, **kw)
+    t = time.time()
+    details, _ = detailer([r["source_record_id"] for r in lister(("posted",))])
+    assert time.time() - t < 0.9 and len(details) == 2                       # 0.5 + 0.5 in sequence would be 1.0 s
+    assert set(info["timings_ms"]) >= {"list_ms", "grants_details_ms", "funder_pages_ms", "texas_wait_ms"}
+
+
+def test_page_reads_use_the_shorter_page_timeout(monkeypatch):
+    seen = []
+    kw, _ = fakes()
+    kw.update(fetch=lambda url, timeout=30: (seen.append(timeout), PAGE)[1])
+    lister, detailer, _ = live.sources({"lanes": ["x"]}, adapter=None, **kw)
+    detailer([r["source_record_id"] for r in lister(("posted",))], timeout=30.0)
+    assert seen == [live.PAGE_TIMEOUT_S] and live.PAGE_TIMEOUT_S <= 10
+
+
+def test_texas_search_can_be_switched_off_and_is_then_never_started(monkeypatch):
+    monkeypatch.setattr(live, "TEXAS_ON", False)
+    kw, _ = fakes()
+    started = []
+    kw.update(search=lambda a, p: started.append(1) or ([], ""))
+    lister, detailer, info = live.sources({"lanes": ["x"]}, adapter=None, **kw)
+    details, failures = detailer([r["source_record_id"] for r in lister(("posted",))])
+    assert not started and info["texas_search"].startswith("off") and len(details) == 2 and not failures

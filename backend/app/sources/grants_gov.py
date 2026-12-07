@@ -109,8 +109,9 @@ def _post(client: httpx.Client, endpoint: str, body: dict) -> dict:
     raise last or SourceError(f"{endpoint}: failed")
 
 
-def _client(timeout: float) -> httpx.Client:
-    return httpx.Client(timeout=timeout, headers={"User-Agent": USER_AGENT, "Content-Type": "application/json"})
+def _client(timeout: float, pool: int = None) -> httpx.Client:
+    kw = {"limits": httpx.Limits(max_connections=pool, max_keepalive_connections=pool)} if pool else {}
+    return httpx.Client(timeout=timeout, headers={"User-Agent": USER_AGENT, "Content-Type": "application/json"}, **kw)
 
 
 # ---------------------------------------------------------------- list
@@ -201,9 +202,11 @@ def _normalize_detail(d: dict, record_id: str) -> dict:
     }
 
 
-def fetch_detail(record_id, timeout=30.0) -> dict:
-    with _client(timeout) as client:
-        data = _post(client, "fetchOpportunity", {"opportunityId": int(record_id)})
+def fetch_detail(record_id, timeout=30.0, client=None) -> dict:
+    if client is not None:                        # a shared client reuses connections instead of a new handshake per record
+        return _normalize_detail(_post(client, "fetchOpportunity", {"opportunityId": int(record_id)}), str(record_id))
+    with _client(timeout) as own:
+        data = _post(own, "fetchOpportunity", {"opportunityId": int(record_id)})
     return _normalize_detail(data, str(record_id))
 
 
@@ -212,15 +215,20 @@ def fetch_details(record_ids, timeout=30.0, concurrency=8) -> tuple:
     from concurrent.futures import ThreadPoolExecutor
     details, failures = [], []
 
+    shared = _client(timeout, pool=max(1, concurrency))
+
     def one(rid):
         try:
-            return ("ok", fetch_detail(rid, timeout))
+            return ("ok", fetch_detail(rid, timeout, client=shared))
         except (SourceError, ValueError, TypeError) as e:
             return ("err", {"source_record_id": str(rid), "error": str(e)})
 
-    with ThreadPoolExecutor(max_workers=max(1, concurrency)) as pool:
-        for kind, value in pool.map(one, list(record_ids)):
-            (details if kind == "ok" else failures).append(value)
+    try:
+        with ThreadPoolExecutor(max_workers=max(1, concurrency)) as pool:
+            for kind, value in pool.map(one, list(record_ids)):
+                (details if kind == "ok" else failures).append(value)
+    finally:
+        shared.close()
     return details, failures
 
 

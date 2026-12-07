@@ -102,9 +102,11 @@ def run_match(db, run_id, adapter, settings, profile, question, lister=None, det
         # The search list names the agency. The detail record's agency field is sometimes a contact person's
         # name or empty, so the list's name wins and the detail's is only the fallback.
         d["sponsor"] = list_sponsor.get(d.get("source_record_id")) or d.get("sponsor", "")
+    w = db.buffer()                                  # this run's small inserts go out together, not one commit each
     for f in failures:
-        db.add_source_failure(run_id, f.get("source_record_id", ""), f.get("error", ""))
+        w.add_source_failure(run_id, f.get("source_record_id", ""), f.get("error", ""))
 
+    t_sources = time.time()
     ranked, skipped, no_overlap = rank_candidates(details, profile, settings["max_judgments"])
     prof_text = profile_text(profile)
     results = []
@@ -114,9 +116,11 @@ def run_match(db, run_id, adapter, settings, profile, question, lister=None, det
         opp_id = d["url"]
         sources = {opp_id: "\n\n".join(x for x in (d.get("description"), d.get("eligibility_text")) if x),
                    "researcher-profile": prof_text}
-        db.add_source(run_id, opp_id, d["url"], R.version({"t": sources[opp_id]}))
+        w.add_source(run_id, opp_id, d["url"], R.version({"t": sources[opp_id]}))
         prepared.append((d, shared, opp_id, sources))
 
+    w.flush()
+    t_prepared = time.time()
     # Model calls run in a bounded thread pool; the database is only touched from this thread, in ranked order,
     # so the log and the result order do not depend on which call finishes first.
     cancelled = threading.Event()                    # set at the judging deadline: queued calls must not start a paid call
@@ -153,17 +157,17 @@ def run_match(db, run_id, adapter, settings, profile, question, lister=None, det
         if err:
             model_failures += 1
             call_failures += was_call
-            db.add_source_failure(run_id, opp_id, err)
+            w.add_source_failure(run_id, opp_id, err)
             continue
         checked = validate_factors(fj, sources, rubric)
         tier = R.evaluate(rubric, checked["factors"])
         for name, cites in checked["factor_citations"].items():
             for c in cites:
-                db.add_citation(run_id, c.source_id, c.quote, True, f"factor:{name}")
+                w.add_citation(run_id, c.source_id, c.quote, True, f"factor:{name}")
         for c in checked["eligibility_citations"]:
-            db.add_citation(run_id, c.source_id, c.quote, True, "eligibility")
+            w.add_citation(run_id, c.source_id, c.quote, True, "eligibility")
         for f in checked["failed_citations"]:
-            db.add_citation(run_id, f["source_id"], f["quote"], False, "quote not found in source")
+            w.add_citation(run_id, f["source_id"], f["quote"], False, "quote not found in source")
         row = {
             "title": d["title"], "sponsor": d["sponsor"], "number": d["number"], "url": d["url"],
             "close_date": d["close_date"].isoformat() if d.get("close_date") else None,
@@ -187,7 +191,9 @@ def run_match(db, run_id, adapter, settings, profile, question, lister=None, det
         }
         if tier.word is not None:                      # Excluded stays in the log, not in results
             results.append(row)
-        db.add_match(run_id, row)
+        w.add_match(run_id, row)
+    w.flush()
+    t_saved = time.time()
     results.sort(key=lambda r: ({"High": 0, "Medium": 1, "Low": 2}.get(r["fit"], 3),
                                 r["days_to_deadline"] if r["days_to_deadline"] is not None else 10 ** 6))
     return {"results": results, "counters": {
@@ -195,5 +201,6 @@ def run_match(db, run_id, adapter, settings, profile, question, lister=None, det
         "judged": len(ranked) - model_failures, "model_failures": model_failures, "model_call_failures": call_failures, "not_judged_due_to_cap": skipped, "no_term_overlap": no_overlap, "source_failures": len(failures),
         "latency_ms": int((time.time() - t0) * 1000),
         "judging_ms": int((t_judged - t_start_judging) * 1000), "judge_concurrency": workers,
+        "timings_ms": {"sources": int((t_sources - t0) * 1000), "rank_and_prepare": int((t_prepared - t_sources) * 1000), "judging": int((t_judged - t_start_judging) * 1000), "save": int((t_saved - t_judged) * 1000)},
         "input_tokens": usage_at_deadline.get("input_tokens", 0),
         "output_tokens": usage_at_deadline.get("output_tokens", 0)}}

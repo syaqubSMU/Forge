@@ -59,7 +59,7 @@ def api(monkeypatch):
         return httpx.Response(200, json={"errorcode": 0, "data": detail(oid)})
 
     real = g._client
-    monkeypatch.setattr(g, "_client", lambda timeout: httpx.Client(transport=mock_transport(handler), timeout=timeout))
+    monkeypatch.setattr(g, "_client", lambda timeout, pool=None: httpx.Client(transport=mock_transport(handler), timeout=timeout))
     monkeypatch.setattr(g.time, "sleep", lambda *_: None)
     return state
 

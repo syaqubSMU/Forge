@@ -892,3 +892,8 @@ body[data-page="home"] .site-header .site-cta{display:none}
 @media(min-width:1101px){.home-hero .hero-grid{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)}}
 @media(max-width:620px){.hero-orb{width:120vw;right:-50vw;top:-40px;bottom:auto;opacity:.55}}
 @media(max-width:620px){.orb-arc{display:none}}
+/* signal lines: a faint hint only (owner, 7 Dec) */
+.orb-arc{stroke-width:3}
+.arc-navy{stroke:var(--navy);opacity:.14}
+.arc-coral{stroke:var(--coral);opacity:.22}
+.arc-blue{stroke:var(--surface);opacity:.45}

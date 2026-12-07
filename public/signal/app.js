@@ -5,24 +5,20 @@
   "use strict";
   var CFG = window.SIGNAL || { live: false, api: "" };
   var LIVE = !!CFG.live;               // true: talk to the API; false: show the recorded run only
-  /* demo:true (design-review preview only; the repo's config.js leaves it off): no engine, a blank guided search that runs a
-     simulated search, then the recorded run shown as clearly labelled demonstration results. The address alone decides what a
-     page shows (?example=recorded or ?demo=1), so the recorded example never takes over the tab. */
-  var DEMO = !LIVE && !!CFG.demo;
+  /* Any copy without an engine (GitHub Pages, the design-review preview) is a demonstration (decision D7): a blank guided search
+     runs a simulated search, then the recorded run is shown as clearly labelled demonstration results. */
+  var DEMO = !LIVE;
   var DEMO_KEY = "signal.demo";        // the last simulated search's label, this tab only
   function urlFlag(re) { return re.test(location.search); }
   var M = window.MOCK || {};
   var RUN_KEY = "signal.run";          // the latest run, kept in this browser tab only
-  var MODE_KEY = "signal.mode";        // "recorded" once the visitor chose the recorded example (this tab only)
   var RMODE = false;                   // true while a page shows the recorded run
   function isLive() { return LIVE && !RMODE; }
-  function recordedChosen() {
-    /* F11: the recorded example has its own address (results.html?example=recorded), so a new tab, a shared link or an early click still opens it */
-    if (DEMO) return urlFlag(/[?&]example=recorded\b/);
-    if (/[?&]example=recorded\b/.test(location.search)) { setMode("recorded"); return true; }
-    try { return sessionStorage.getItem(MODE_KEY) === "recorded"; } catch (e) { return false; }
-  }
-  function setMode(v) { try { if (v) sessionStorage.setItem(MODE_KEY, v); else sessionStorage.removeItem(MODE_KEY); } catch (e) { /* not remembered */ } }
+  /* The recorded example is an address, never a mode (F1): results, deadlines and the alert draft show it only with
+     ?example=recorded. It never reads or writes your draft or your search, and nothing about it is kept in the tab. */
+  var WORKSPACE = /^(results|calendar|review)$/.test(document.body.getAttribute("data-page") || "");
+  var ON_EXAMPLE = WORKSPACE && urlFlag(/[?&]example=recorded\b/);
+  try { sessionStorage.removeItem("signal.mode"); } catch (e) { /* older copies remembered the example in the tab */ }
 
   function api(path, opts) {
     opts = opts || {};
@@ -195,11 +191,6 @@
     }
     document.querySelectorAll("[data-run-link]").forEach(function (n) { n.hidden = !hasRun; });
   }
-  function wireRecordedLinks() {
-    document.querySelectorAll("[data-recorded]").forEach(function (a) {
-      a.addEventListener("click", function () { if (LIVE) setMode("recorded"); });
-    });
-  }
 
   /* the search's name: a researcher, the start of a project description, or the topics */
   function searchName() {
@@ -255,7 +246,7 @@
       el("h2", {}, ["No search in this tab yet"]),
       el("p", {}, [message || "Results, deadlines and the alert draft are built from a search made in this browser tab. Start a search, or look at a recorded example."]),
       el("div", { class: "btn-row" }, [el("a", { class: "btn", href: "match.html" }, ["Find funding"]),
-        (function () { var a = el("a", { class: "btn secondary", href: "results.html?example=recorded" }, ["Explore an example"]); a.addEventListener("click", function () { if (LIVE) setMode("recorded"); }); return a; })()])]));
+        el("a", { class: "btn secondary", href: "results.html?example=recorded" }, ["Explore an example"])])]));
   }
 
   var RANKS = { "High only": ["High"], "Medium and above": ["High", "Medium"], "All": ["High", "Medium", "Low"], "Low and above": ["High", "Medium", "Low"] };
@@ -344,11 +335,10 @@
   function readDemo() { try { return JSON.parse(sessionStorage.getItem(DEMO_KEY) || "null"); } catch (e) { return null; } }
   /* demo: links between a run's pages keep ?demo=1 or ?example=recorded, including links drawn later (detail panel) */
   function carryState(param) {
-    var pagesRe = param === "demo=1" ? /^(results|calendar|review)\.html/ : /^(results|calendar|review|match)\.html/;
+    var pagesRe = /^(results|calendar|review)\.html/;
     document.addEventListener("click", function (e) {
       var a = e.target.closest && e.target.closest("a[href]"); if (!a) return;
       var h = a.getAttribute("href"); if (!pagesRe.test(h) || h.indexOf(param) >= 0) return;
-      if (/^match\.html/.test(h) && a.id !== "edit-search" && a.closest(".site-header, .site-footer, .rec-strip")) return;   // Find funding and Start new search open a blank search
       var parts = h.split("#"), base = parts[0].split("?")[0];
       a.setAttribute("href", base + "?" + param + (parts[1] ? "#" + parts[1] : ""));
     }, true);
@@ -383,14 +373,6 @@
     })();
   }
 
-  function sampleRun() {
-    clearInvalid(); $("runerror").hidden = true; $("done").hidden = true;
-    var prog = $("progress"), btn = $("runbtn");
-    prog.hidden = false; btn.disabled = true; $("stopwait").hidden = true;
-    $("runtimer").textContent = "Sample search: nothing is really being checked.";
-    say("Sample run started."); reveal(prog);
-    setTimeout(function () { btn.disabled = false; showDone(7); }, 1400);
-  }
 
   /* ---------------------------------------------------------------- guided search: one decision at a time
      The steps only show, hide and check the fields liveRun() reads; the request it sends is unchanged. */
@@ -545,7 +527,7 @@
       e.preventDefault();
       if (cur !== "review") { next(); return; }                                 // Enter in a field means Continue
       if (!reached("review")) { show(complete("type") ? "details" : "type", true); next(); return; }
-      if (LIVE || DEMO) liveRun(form); else sampleRun();
+      liveRun(form);
     });
     window.addEventListener("popstate", function () {
       var h = location.hash.slice(1);
@@ -857,39 +839,42 @@
   function recordedBar() {
     var R = M.recorded_run || {}, hdr = document.querySelector(".site-header");
     var wide = hdr && hdr.querySelector(".wrap.wide");
-    var retrieved = (R.source && R.source.retrieved_at) || M.retrieved_at;
     var w = el("div", { class: "wrap" + (wide ? " wide" : "") });
-    var d = DEMO_RUN ? readDemo() : null;
-    if (DEMO_RUN) w.appendChild(el("p", {}, [el("strong", {}, ["Demonstration results."]),
-      document.createTextNode(" Your search" + (d && d.label ? " for " + d.label : "") + " was simulated. Below is a real search recorded on " +
-        dateLong((R.recorded_at || "").slice(0, 10)) + " for a fictional researcher, shown so you can explore the workspace. It was not generated from what you entered.")]));
-    else w.appendChild(el("p", {}, [el("strong", {}, ["Recorded example."]),
-      document.createTextNode(" A real search made on " + dateLong((R.recorded_at || "").slice(0, 10)) + " for a fictional researcher. Not live, and not your input.")]));
-    var kv = el("dl", {});
-    [["Recorded", recStamp(R.recorded_at)], ["Researcher", (M.profile || {}).investigator], ["Model", R.model],
-     ["Opportunities retrieved", dateLong((retrieved || "").slice(0, 10))], ["Rubric version", R.rubric_version], ["Run ID", R.run_id],
-     ["Day counts", asOfLine()]].forEach(function (p) {
-      if (!p[1]) return; kv.appendChild(el("dt", {}, [p[0]])); kv.appendChild(el("dd", {}, [String(p[1])]));
-    });
-    w.appendChild(el("details", {}, [el("summary", {}, ["Recording details"]), kv]));
-    if (LIVE) {
-      var a = el("a", { class: "leave", href: "match.html" }, ["Leave the example"]);
-      a.addEventListener("click", function () { setMode(null); });
-      w.appendChild(a);
-    }
-    if (DEMO && !DEMO_RUN) w.appendChild(el("a", { class: "leave", href: "match.html" }, ["Try the search"]));
+    var d = DEMO_RUN ? readDemo() : null, day = dateLong((R.recorded_at || "").slice(0, 10));
+    w.appendChild(DEMO_RUN
+      ? el("p", {}, [el("strong", {}, ["Demonstration results."]), document.createTextNode(" Your search" + (d && d.label ? " for " + d.label : "") +
+          " was simulated. These are a recorded example\u2019s results, not generated from what you entered.")])
+      : el("p", {}, [el("strong", {}, ["Recorded example, not your search."]), document.createTextNode(" A real search on " + day + " for a fictional researcher, Grants.gov only.")]));
+    w.appendChild(exampleInputs());
+    if (!DEMO_RUN) w.appendChild(el("a", { class: "btn s", href: "match.html" }, ["Start your own search"]));
     var strip = el("div", { class: "rec-strip", role: "region", "aria-label": DEMO_RUN ? "Demonstration notice" : "Recorded example notice" }, [w]);
     if (hdr) hdr.parentNode.insertBefore(strip, hdr.nextSibling); else document.body.insertBefore(strip, document.body.firstChild);
+  }
+  /* the recorded search's own inputs, read-only, inside the example (never on the search page, which is always yours) */
+  function exampleInputs() {
+    var R = M.recorded_run || {}, inp = R.input_sent || {}, pr = inp.profile || {}, st = M.settings || {};
+    var retrieved = (R.source && R.source.retrieved_at) || M.retrieved_at;
+    function dl(rows) {
+      var kv = el("dl", {});
+      rows.forEach(function (p) { if (p[1] == null || p[1] === "") return; kv.appendChild(el("dt", {}, [p[0]])); kv.appendChild(el("dd", {}, [String(p[1])])); });
+      return kv;
+    }
+    function list(h, items) { return items && items.length ? el("div", {}, [el("h3", {}, [h]), el("ul", {}, items.map(function (t) { return el("li", {}, [t]); }))]) : null; }
+    return el("details", { class: "rec-inputs" }, [el("summary", {}, ["View original search inputs"]),
+      dl([["Search type", "A researcher"], ["Researcher", (M.profile || {}).investigator], ["Career stage", pr.career_stage || "Not stated"],
+          ["Deadline window", st.horizon_months ? "Next " + st.horizon_months + " months" : null], ["Funding sources", "Federal (Grants.gov)"],
+          ["Question put to the model", inp.question], ["Opportunities checked at most", inp.max_judgments]]),
+      list("Research areas", pr.lanes), list("Positioning rules", pr.positioning_rules),
+      el("h3", {}, ["Recording details"]),
+      dl([["Recorded", recStamp(R.recorded_at)], ["Model", R.model], ["Announcements retrieved", dateLong((retrieved || "").slice(0, 10))],
+          ["Rubric version", R.rubric_version], ["Run ID", R.run_id], ["Day counts", asOfLine()]])].filter(Boolean));
   }
 
   function recordedChrome() {
     recordedBar();
-    if (DEMO) carryState(DEMO_RUN ? "demo=1" : "example=recorded");
+    carryState(DEMO_RUN ? "demo=1" : "example=recorded");
     document.querySelectorAll(".live-only").forEach(function (n) { n.parentNode.removeChild(n); });
-    document.querySelectorAll(".rec-only").forEach(function (n) { n.hidden = false; });
-    document.querySelectorAll("[data-rec]").forEach(function (n) { n.textContent = n.getAttribute("data-rec"); });
-    var ed = $("edit-search"); if (ed && !DEMO_RUN) ed.textContent = "See the input used";
-    var ns = $("new-search"); if (ns && !DEMO_RUN) ns.hidden = true;
+    if (!DEMO_RUN) ["edit-search", "new-search"].forEach(function (id) { var n = $(id); if (n) n.hidden = true; });   // the example is not your search
   }
 
   /* Home: the real Results workspace from the recorded run. The signature moment: the announcements read in full sit together,
@@ -924,7 +909,6 @@
       tally.appendChild(el("span", {}, [el("b", { class: "tnum" }, [Number(t[1]).toLocaleString("en-US")]), " " + t[0]]));
     });
     var link = el("a", { href: "results.html?example=recorded" }, ["Open this search"]);
-    link.addEventListener("click", function () { if (LIVE) setMode("recorded"); });
     var src = /^https:\/\/www\.grants\.gov\//.test(r.url || "") ? r.url : safeUrl(r.url);
     var why = r.rationale ? (r.rationale.length > 200 ? r.rationale.slice(0, 200).replace(/\s+\S*$/, "") + "…" : r.rationale) : null;
     var detail = el("div", { class: "demo-detail" }, [
@@ -966,7 +950,6 @@
       try { d = JSON.parse(sessionStorage.getItem(DRAFT_KEY) || "null"); } catch (er) { d = null; }
       d = d || {}; d.mode = mode(); if (txt.value.trim()) d[m[3]] = txt.value.trim();
       try { sessionStorage.setItem(DRAFT_KEY, JSON.stringify(d)); } catch (er) { /* the guided search starts empty */ }
-      setMode(null);
       window.location.href = "match.html#" + (txt.value.trim() ? "details" : "type");
     });
   }
@@ -1003,7 +986,7 @@
     });
   }
 
-  function chooseRecorded() { setMode("recorded"); window.location.href = "results.html?example=recorded"; }
+  function chooseRecorded() { window.location.href = "results.html?example=recorded"; }
   function offerRecorded() {
     var anchor = $("runhint") || $("runstatus"); if (!anchor || $("rec-offer")) return;
     var b = el("button", { class: "linkbtn", type: "button" }, ["see the recorded example"]);
@@ -1018,34 +1001,6 @@
     $("runerror").appendChild(el("div", { class: "btn-row" }, [b]));
   }
 
-  function recordedInputPanel(form) {
-    var R = M.recorded_run || {}, inp = R.input_sent || {}, pr = inp.profile || {}, st = M.settings || {};
-    var lead = document.querySelector(".pagehead .lead") || $("g-lead"), gq = $("g-q"), gs = document.querySelector(".gshell");
-    if (lead) lead.textContent = "This is the input that produced the recorded example. It is shown read-only and cannot be changed or sent.";
-    if (gq) gq.textContent = "The recorded example\u2019s input";
-    if (gs) gs.setAttribute("data-run", "recorded");
-    function list(items) { return el("ul", { class: "rule-list" }, (items || []).map(function (t) { return el("li", {}, [t]); })); }
-    var kv = el("dl", { class: "rv-dl" });
-    [["Researcher", (M.profile || {}).investigator], ["Institution", (M.profile || {}).institution], ["Career stage", pr.career_stage],
-     ["Question put to the model", inp.question], ["Deadline window", st.horizon_months ? "Next " + st.horizon_months + " months" : null],
-     ["Funding sources", "Federal (Grants.gov)"], ["Opportunities checked at most", inp.max_judgments]].forEach(function (p) {
-      if (p[1] == null || p[1] === "") return;
-      kv.appendChild(el("dt", {}, [p[0]])); kv.appendChild(el("dd", {}, [String(p[1])]));
-    });
-    function group(h, body) { return el("section", { class: "rv" }, [el("div", { class: "rv-h" }, [h]), body]); }
-    var panel = el("div", {}, [group(el("h2", {}, ["Input used for this recording"]), kv),
-      group(el("h3", {}, ["Research areas"]), list(pr.lanes)), group(el("h3", {}, ["Positioning rules"]), list(pr.positioning_rules))]);
-    var btns = el("div", { class: "btn-row mt2" }, [el("a", { class: "btn", href: "results.html" }, ["See the recorded results"])]);
-    if (LIVE) {
-      var out = el("a", { class: "btn secondary", href: "match.html" }, ["Leave the example and search live"]);
-      out.addEventListener("click", function () { setMode(null); });
-      btns.appendChild(out);
-    }
-    panel.appendChild(btns);
-    panel.appendChild(el("p", { class: "hint mt2" }, [LIVE ? "Live searches are limited in this pilot. This example was made earlier by the same engine." : "Live searches are not available on this site. This example was made earlier by the same engine."]));
-    form.parentNode.insertBefore(panel, form); form.parentNode.removeChild(form);   // the live form is removed, not just hidden
-    var wn = $("wakenote"); if (wn) wn.hidden = true;
-  }
 
   /* ---------------------------------------------------------------- results: table + detail panel */
   var ICON = {
@@ -1480,10 +1435,9 @@
 
     match: function () {
       var form = $("runform");
-      if (RMODE) { recordedInputPanel(form); return; }
-      if (isLive()) { wakeEngine(); setupAccess(); setupExample(); }
-      if (LIVE || DEMO) ["pi-name", "lanes", "rules"].forEach(function (id) { var f = $(id); if (f) f.value = ""; });   // real searches start empty
-      if (DEMO) { setupExample(); demoNotice(); }
+      if (LIVE) { wakeEngine(); setupAccess(); }
+      setupExample();
+      if (DEMO) demoNotice();
       restoreDraft();
       inlineValidation();
       guided(form);
@@ -1564,7 +1518,6 @@
     if (document.body.getAttribute("data-page") === "about" && /^#(how|rating|trust|people)$/.test(location.hash)) { location.replace("how-it-works.html" + location.hash); return; }
     if (window.ResizeObserver) new ResizeObserver(queueHints).observe(document.body);   // also catches tables drawn later
     var p = document.body.getAttribute("data-page");
-    wireRecordedLinks();
     wireNewSearch();
     function runPage() {
       if (RMODE) recordedChrome();
@@ -1573,8 +1526,8 @@
       if (p === "home") { homeSpecimen(M); homeStart(); }
       if (pages[p]) pages[p]();
     }
-    DEMO_RUN = DEMO && urlFlag(/[?&]demo=1\b/) && (p === "results" || p === "calendar" || p === "review");
-    if ((!LIVE && !DEMO) || recordedChosen() || DEMO_RUN) {
+    DEMO_RUN = DEMO && WORKSPACE && !ON_EXAMPLE && (urlFlag(/[?&]demo=1\b/) || !!readDemo());
+    if (ON_EXAMPLE || DEMO_RUN) {
       /* a deploy without a backend, or a visitor who chose the recorded example: no search request to /api/ is made */
       loadRecorded().then(function (m) { M = m; RMODE = true; prepRecorded(); runPage(); },
         function (e) { shellState(); noRun(e.message + " Reload the page to try again."); });

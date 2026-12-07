@@ -82,13 +82,10 @@
    <div class="example-row" id="example-row" hidden><button type="button" class="btn secondary s" id="example">Fill in the example researcher</button>
     <p class="hint" id="example-note" role="status"></p></div>
    <div class="field"><label for="pi-name">Researcher name</label>
-    <input type="text" id="pi-name" value="Dr. R. Alvarez (fictional)" autocomplete="off" aria-describedby="pi-name-hint">
+    <input type="text" id="pi-name" autocomplete="off" aria-describedby="pi-name-hint">
     <p class="hint" id="pi-name-hint">Labels this search and the draft alert. SIGNAL does not look the name up. Stored with the search in the run log.</p></div>
    <div class="field"><label for="lanes">Established research areas</label>
-    <textarea id="lanes" rows="5" placeholder="For example: Cancer early detection and biomarkers" aria-describedby="lanes-hint">Photochemistry and flavin chemistry
-Structural biology and protein dynamics
-Biological sensing and signal transduction
-Protein engineering and molecular tools</textarea>
+    <textarea id="lanes" rows="5" placeholder="For example: Cancer early detection and biomarkers" aria-describedby="lanes-hint"></textarea>
     <p class="hint" id="lanes-hint">One area per line, in the researcher&rsquo;s own words. These are the only areas the search checks against.</p></div>
    <fieldset class="field" aria-describedby="stage-hint">
     <legend class="label">Career stage</legend>
@@ -100,8 +97,7 @@ Protein engineering and molecular tools</textarea>
     <p class="hint" id="stage-hint">Early career means within 7 years of the doctorate. Programs limited to another stage are excluded, with the quote that says so. SIGNAL never guesses a stage.</p>
    </fieldset>
    <div class="field"><label for="rules">Positioning rules <span class="opt">(optional)</span></label>
-    <textarea id="rules" rows="3" aria-describedby="rules-hint">Cancer only where a real mechanism or collaborator bridge exists
-Defense only where sensing or biophysics is central</textarea>
+    <textarea id="rules" rows="3" aria-describedby="rules-hint"></textarea>
     <p class="hint" id="rules-hint">One rule per line, for example &ldquo;Clinical trials only where a named clinical collaborator is in place&rdquo;. A rule that is not met caps the rating, and the result says which rule did it.</p></div>
   </div>
 

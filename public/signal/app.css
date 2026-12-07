@@ -137,7 +137,9 @@ dialog.confirm p{margin:0 0 var(--s5);color:var(--text-2)}
 .rec-strip details[open]{flex-basis:100%;order:3}
 .rec-strip dl{display:grid;grid-template-columns:max-content 1fr;gap:2px var(--s4);margin-top:var(--s2)}
 .rec-strip dt{color:var(--text-2)} .rec-strip dd{margin:0;color:var(--text);overflow-wrap:anywhere}
-.rec-strip .leave{margin-left:auto}
+.rec-strip .btn.s{margin-left:auto;align-self:center}
+.rec-strip h3{margin:var(--s3) 0 0;font-size:13px;font-weight:600;color:var(--ink)}
+.rec-strip ul{margin:var(--s1) 0 0;padding-left:1.2em;color:var(--text)}
 @media(max-width:1279px){.rec-strip .wrap > p{flex-basis:100%}}
 
 /* run navigation: the three views of one search ------------------------------ */
@@ -760,7 +762,7 @@ html:has(body.guided){scroll-padding-bottom:120px}   /* focus and errors stay cl
 .scroll-hint + .table-wrap,.scroll-hint + .table-scroll{margin-top:0}
 /* iteration 4: touch targets at phone widths. 44 px is the aim (DESIGN-LOOP), WCAG 2.5.8's 24 px the floor. Desktop unchanged. */
 @media(max-width:760px){
-  .site-footer a,.rec-strip summary,.rec-strip .leave,.textlink,.exit-search,.site-header .brand,.doc > nav a,main header p > a:only-child{display:inline-flex;align-items:center;min-height:44px}
+  .site-footer a,.rec-strip summary,.textlink,.exit-search,.site-header .brand,.doc > nav a,main header p > a:only-child{display:inline-flex;align-items:center;min-height:44px}
   .doc > nav a{display:flex}
   .sf-nav ul{gap:0}   /* the 44 px link boxes space the list */
   input[type=checkbox]{width:24px;height:24px}

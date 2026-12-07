@@ -85,3 +85,25 @@ def test_retired_labels_are_gone():
     for name, html in PUBLIC.items():                   # "Opportunities" never names a destination or a heading
         for tag in re.findall(r"<(?:h[1-3]|a|li)\b[^>]*>(.*?)</(?:h[1-3]|a|li)>", html, re.S):
             assert _text(tag) != "Opportunities", name
+
+
+# Step 2: the recorded example is an address, never a mode (F1, F22; decision D7)
+APP_JS = (PAGES / "app.js").read_text()
+
+
+def test_example_is_never_remembered_in_the_tab():
+    assert "MODE_KEY" not in APP_JS
+    assert not re.search(r"setItem\([^)]*signal\.mode", APP_JS)
+    for gone in ("recordedChosen", "recordedInputPanel", "sampleRun", "setMode("):
+        assert gone not in APP_JS, gone
+
+
+def test_search_form_starts_empty():
+    html = PUBLIC["match.html"]
+    assert re.search(r'<input[^>]*id="pi-name"', html) and not re.search(r'<input[^>]*id="pi-name"[^>]*\bvalue=', html)
+    for tid in ("lanes", "rules"):
+        assert re.search(rf'<textarea[^>]*id="{tid}"[^>]*></textarea>', html), tid
+
+
+def test_copies_without_an_engine_are_the_demo():
+    assert re.search(r"var DEMO = !LIVE;", APP_JS)

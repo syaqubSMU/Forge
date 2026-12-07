@@ -1365,13 +1365,25 @@
   function downloads() {
     var h = $("dl-hint");
     if (!isLive() || !M.run_id) return;
-    [["dl-xlsx", "calendar.xlsx", "Download spreadsheet (.xlsx)", "btn"],
+    [["dl-xlsx", "calendar.xlsx", "Download spreadsheet (.xlsx)", "btn accent"],
      ["dl-ics", "calendar.ics", "Add to calendar (.ics)", "btn secondary"]].forEach(function (p) {
       var old = $(p[0]); if (!old) return;
       var a = el("a", { class: p[3], id: p[0], href: (CFG.api || "") + "/api/runs/" + encodeURIComponent(M.run_id) + "/" + p[1], download: "" }, [p[2]]);
       old.parentNode.replaceChild(a, old);
     });
     if (h) h.textContent = "The spreadsheet and calendar file are built by the engine from this search. If a download does not start, refresh the page and try again.";
+  }
+
+  /* Home video: silent, loops, starts only when the person has not asked for reduced motion; the Pause button is always reachable (WCAG 2.2.2) */
+  function wireHomeVideo() {
+    var v = $("hv"), b = $("vb"); if (!v || !b) return;
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    function label() { b.textContent = v.paused ? "Play video" : "Pause video"; b.setAttribute("aria-pressed", String(v.paused)); }
+    b.hidden = false;
+    b.addEventListener("click", function () { if (v.paused) { var p = v.play(); if (p && p.catch) p.catch(function () { label(); }); } else v.pause(); label(); });
+    v.addEventListener("play", label); v.addEventListener("pause", label);
+    if (!reduce) { var p0 = v.play(); if (p0 && p0.catch) p0.catch(function () { label(); }); }
+    label();
   }
 
   /* press / to jump to the results search */
@@ -1398,7 +1410,7 @@
     if (document.body.getAttribute("data-page") === "about" && /^#(how|rating|trust|people)$/.test(location.hash)) { location.replace("how-it-works.html" + location.hash); return; }
     if (window.ResizeObserver) new ResizeObserver(queueHints).observe(document.body);   // also catches tables drawn later
     var p = document.body.getAttribute("data-page");
-    wireNewSearch(); wireShellMenu();
+    wireNewSearch(); wireShellMenu(); wireHomeVideo();
     shellState();
     if (ON_EXAMPLE && (p === "results" || p === "calendar" || p === "review")) {
       recordedChrome();
@@ -1415,17 +1427,4 @@
     }
     if (pages[p]) pages[p]();
   });
-})();
-
-/* Home hero video: silent, autoplays and loops; a visible Pause button (WCAG 2.2.2); still poster when the visitor asks for reduced motion. */
-(function () {
-  var v = document.getElementById("hero-video"), b = document.getElementById("hero-video-toggle");
-  if (!v || !b) return;
-  var still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  function label() { var on = !v.paused; b.textContent = on ? "Pause video" : "Play video"; b.setAttribute("aria-pressed", on ? "false" : "true"); }
-  b.hidden = false;
-  b.addEventListener("click", function () { if (v.paused) { v.play(); } else { v.pause(); } });
-  v.addEventListener("play", label); v.addEventListener("pause", label);
-  if (!still) { var p = v.play(); if (p && p.catch) p.catch(function () { label(); }); }
-  label();
 })();

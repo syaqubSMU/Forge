@@ -22,7 +22,7 @@ Static pages served at the site root by `.github/workflows/deploy.yml`. Scope: `
 Design carries forward the earlier SIGNAL build (git `55cca27`): navy hero with the explainer
 video, alternating bands, the numbered flow that marks **human-decision steps** in `--human`, the
 two-column comparison, the navy pull quote, and the Explorer's search-filter-chip interaction, now
-on Results. Palette stays the PRD brand; contrast on the navy ground was measured, not assumed
+on Results. Palette (as of 25 Nov; the current one is the table at the end of this file): contrast on the navy ground was measured, not assumed
 (coral 6.01:1, body text 12.85:1, muted 8.82:1 — all pass AA; coral is 2.68:1 on white, so on light
 grounds it is only ever coral-ink).
 
@@ -37,7 +37,7 @@ The earlier prototype (Workbench, Prompt Builder, Explorer) was removed per deci
 ## V1 design system (25 Nov 2026)
 Direction and rationale: `docs/BRAND_UX_DIAGNOSIS_AND_DIRECTION.md`; page-by-page findings and test script: `docs/UX_IMPROVEMENT_PLAN.md`.
 - The supplied FORGE SIGNAL logo (orange signal arcs) is used as supplied: `assets/forge-signal-logo-white.svg` in the header and `-navy.svg` for light grounds; `-dark-bg` and `-light-bg` are the original files with backgrounds; `forge-signal-icon.svg` is the arcs only, used as the favicon. Transparent versions only have their empty margin cropped.
-- Colour roles: Trust Blue for action and focus; coral for one accent button (the logo keeps its own orange, #F28C28; the two oranges should be unified later); plum (`--human`) only where a person decides; brown (`--stop`) for errors. No red.
+- Colour roles (superseded by the palette table at the end of this file, 7 Dec 2026): Trust Blue for action and focus; coral for one accent button (the logo keeps its own orange, #F28C28; the two oranges should be unified later); plum (`--human`) only where a person decides; brown (`--stop`) for errors. No red.
 - Task pages use `.pagehead` and a four-step indicator; only Home and About use `.hero`.
 - Shared components: `.status` (wait, error, none), `details.evidence`, `.yourcheck`, `.steps4`, spacing scale `--s1`..`--s8` and `.mt1`..`.mb3` utilities instead of inline styles.
 - Settings is a small gear icon in the header (admin preview).
@@ -60,10 +60,12 @@ One palette, written once in `:root` of `app.css`, derived from the logo (navy #
 | --action-press | #182444 | Button pressed (a darker navy) | 15.3 with white text |
 | --action-tint | #E8EDF5 | Selected or hovered backgrounds; navy text on it | 10.8 for navy text; 5.4 for blue text |
 | --action-tint-2 | #D3DDEE | Stronger tint (borders of selected items, hover on tints) | 9.3 for navy text; 4.6 for blue text |
-| --coral | #F04B4C | Logo coral. Evidence marks only: a rule, an underline or a dot beside quoted source text. Never a fill behind text, never text | 3.6 against white (graphics need 3.0); white text on it fails (3.6), navy text on it fails (3.5) |
+| --coral | #F04B4C | Logo coral. Marks only: an evidence rule, underline or dot beside quoted source text, a focus ring, an active marker. Never a fill behind text, never text | 3.6 against white (graphics need 3.0); white text on it fails (3.6), navy text on it fails (3.5) |
+| --coral-action | #D63A3F | Deeper logo coral. The second kind of button (coral fill): downloads and other actions that move the person on. White text | 4.6 with white text |
+| --coral-action-hover / --coral-action-press | #B8292F / #9A2026 | Coral button hover and press | 6.2 / 8.1 with white text |
 | --coral-ink | #B8282B | The only coral that may be text | 5.9 on --bg; 6.2 on white; 5.5 on --coral-tint |
 | --coral-tint | #FDEDED | Quiet background behind coral-ink text | see --coral-ink |
 | --success / --warning / --error | #1F6B4A / #7A5200 / #A3261F | Status words, always with an icon and never a button | 6.4 / 6.9 / 7.4 on white (each with its own tint) |
 | Neutrals | --bg #FAF9F6, --surface #FFFFFF, --fg #1C2321, --fg-2 #373D3A, --fg-3 #5C605A, borders #E7E3DB to #8A8378 | Page, cards, text, rules. Unchanged | --fg 15.2 on --bg; --fg-3 6.1 on --bg |
 
-Rules: the primary action is the logo blue, one per view. Coral is evidence and nothing else. Green appears only in status words (Eligible, Responding, a completed check), never on anything that can be pressed. Print blocks (`@media print` in `app.css` and `technical.css`) use plain black and white for paper: that is the one documented exception to "no colour outside `:root`", and `backend/tests/test_pages_consistency.py` checks both.
+Rules: the primary action is the logo blue, one per view (Find funding, Find opportunities, Continue). Secondary buttons are a blue outline. Downloads and other actions that move the person on are the coral button (`.btn.accent`, the deeper coral with white text). The pure logo coral is for marks, never behind text. Green appears only in status words (Eligible, Responding, a completed check), never on anything that can be pressed. Print blocks (`@media print` in `app.css` and `technical.css`) use plain black and white for paper: that is the one documented exception to "no colour outside `:root`", and `backend/tests/test_pages_consistency.py` checks both.

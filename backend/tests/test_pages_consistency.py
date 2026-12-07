@@ -168,3 +168,19 @@ def test_detail_labels_the_four_kinds_of_information():
     assert -1 not in shown and shown == sorted(shown), shown   # quotes, reading, not stated, check: the order the panel shows them
     assert detail.count("Fit is not eligibility") == 2   # one sentence per case, shown once
     assert '"#r=" + encodeURIComponent(rowKey(r))' in APP_JS
+
+
+# Step 7: Deadlines and Alert draft (F12, F13, F14)
+def test_deadline_titles_open_the_result_in_results():
+    cal = APP_JS[APP_JS.index("    calendar: function"):APP_JS.index("    review: function")]
+    assert '"results.html#r=" + encodeURIComponent(rowKey(r))' in cal
+    assert "No spreadsheet or calendar file here" in APP_JS    # example and demo say why there are no downloads
+
+
+def test_alert_draft_names_and_share_list():
+    html = PUBLIC["review.html"]
+    assert "Simulated sending: nothing leaves SIGNAL" in html
+    assert re.search(r'<button[^>]*id="send"[^>]*aria-describedby="send-why"', html)   # the disabled reason is read with the button
+    assert ">Confirm simulated alert<" in html and 'id="send-why"' in html
+    share = _block(html, r"<section><h2>Ways to share this list</h2>.*?</section>")
+    assert 'id="share"' in share

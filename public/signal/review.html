@@ -25,7 +25,7 @@
 <main id="main">
 <div class="wrap wide" id="run-main">
 <div class="page-head pagehead" data-run-content>
- <h1>Alert draft <span class="sim-tag">Simulated sending</span></h1>
+ <h1>Alert draft <span class="sim-tag">Simulated sending: nothing leaves SIGNAL</span></h1>
  <p class="lead">A draft alert built from the High and Medium results. Edit it, check it against the sponsor pages, and confirm. In this pilot the alert is recorded in the run log and no email is sent.</p>
 </div>
 
@@ -44,7 +44,7 @@
     <label class="choice"><input type="checkbox" id="confirm">
      <span><strong>I have reviewed this draft</strong><span class="hint">I checked the deadlines and eligibility statements against the sponsor pages, and I take responsibility for what it says.</span></span></label>
    </div>
-   <div class="btn-row"><button class="btn" type="submit" id="send" disabled>Confirm simulated alert</button>
+   <div class="btn-row"><button class="btn" type="submit" id="send" aria-describedby="send-why" disabled>Confirm simulated alert</button>
     <p class="hint" id="send-why">Add a valid recipient and tick the confirmation to continue.</p></div>
    <div class="alert success mt2" id="sent" role="status" tabindex="-1" hidden></div>
   </form>
@@ -54,6 +54,7 @@
   <section><h2>In this alert</h2><p class="hint">Rated High or Medium.</p><ul id="surfaced"></ul></section>
   <section><h2>Left out</h2><p class="hint">Rated Low. Listed so that leaving them out is your choice.</p><ul id="held"></ul></section>
   <section><h2>Set aside</h2><p class="hint" id="excluded-note">Ruled out by a stated restriction or no real overlap. The reasons are on the Results page.</p><ul id="excluded"></ul></section>
+  <section><h2>Ways to share this list</h2><p class="hint">Nothing is sent from here. Take a file and share it yourself.</p><ul id="share"></ul></section>
   <section><h2>Before you confirm</h2><p class="hint">A search only sees what the sources say. Consider whether anyone who should hear about these opportunities is missing.</p></section>
  </aside>
 </div>

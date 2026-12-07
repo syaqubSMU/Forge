@@ -201,6 +201,8 @@
     s = "\u201c" + (s.length > 60 ? s.slice(0, 60) + "\u2026" : s) + "\u201d";
     return p.type === "project" ? "the project " + s : s;
   }
+  /* a result's address in Results (#r=<key>); _rank is its place among the rated results */
+  function rowKey(r) { return String(r.number || "n" + r._rank); }
   /* workspace header: which search these views belong to (live, demonstration or the recorded example) */
   function shellContext() {
     var c = $("shell-context"); if (!c || !M) return;
@@ -1203,7 +1205,6 @@
         b.onclick = function () { reset(); render(); controls.q.focus(); };
         cN.appendChild(b); chips.appendChild(cN);
       }
-      function rowKey(r) { return String(r.number || "n" + r._rank); }
       function keepInHash(r) { history.replaceState(null, "", location.pathname + location.search + (r ? "#r=" + encodeURIComponent(rowKey(r)) : "")); }
       function closeDetail() {
         var host = $("detail"); host.hidden = true; clear(host); selected = null; keepInHash(null);
@@ -1335,6 +1336,7 @@
       var lead = (M.settings && M.settings.lead_time_days) || 14;
       $("cal-lead").textContent = "Every rated opportunity in date order. Internal deadlines fall " + lead + " days before each sponsor deadline and are calculated in code. A missing sponsor date stays “Not stated” and is never guessed.";
       var rows = M.results.filter(function (r) { return r.fit; });
+      rows.forEach(function (r, i) { r._rank = i; });
       var host = $("tables");
       if (!rows.length) {
         document.querySelector(".dl-legend").hidden = true;
@@ -1360,7 +1362,7 @@
         var dt = daysText(r); if (dt) sd.appendChild(el("span", { class: "row-sub" + (dt === "Passed" ? " passed" : "") }, [dt]));
         var id = el("td", { class: "date", "data-label": "Internal deadline" }, [idl ? el("span", { class: "dl internal" }, [idl]) : el("span", { class: "nostate" }, ["No sponsor date"])]);
         if (passed) id.appendChild(el("span", { class: "row-sub passed" }, ["Passed"]));
-        var title = el("td", { class: "title" }, [safeUrl(r.url) ? el("a", { href: r.url, rel: "noopener noreferrer", target: "_blank" }, [r.title, el("span", { class: "sr" }, [" (opens in a new tab)"])]) : r.title,
+        var title = el("td", { class: "title" }, [el("a", { href: "results.html#r=" + encodeURIComponent(rowKey(r)) }, [r.title]),
           el("span", { class: "row-sub" }, [r.sponsor + ", " + r.number])]);
         var stc = el("td", { "data-label": "Status" }, [orNot(statusText(r), "Not stated")]);
         (r.flags || []).concat(r.currency_flags || []).forEach(function (f) { stc.appendChild(document.createTextNode(" ")); stc.appendChild(el("span", { class: "tag" }, [f])); });
@@ -1400,6 +1402,12 @@
       fill("held", held, "Nothing left out.");
       var exN = RMODE ? (M.excluded || []).length : (M.excluded_count || 0);
       $("excluded").appendChild(el("li", {}, [exN ? plural(exN, "opportunity", "opportunities") + " set aside." : "Nothing set aside."]));
+      var share = $("share");                                        // F14: one place that says how to pass the list on
+      share.appendChild(el("li", {}, [el("a", { href: "results.html" }, ["Download the CSV from Results"])]));
+      if (isLive() && M.run_id) [["calendar.xlsx", "Download spreadsheet (.xlsx)"], ["calendar.ics", "Add to calendar (.ics)"]].forEach(function (f) {
+        share.appendChild(el("li", {}, [el("a", { href: (CFG.api || "") + "/api/runs/" + encodeURIComponent(M.run_id) + "/" + f[0], download: "" }, [f[1]])]));
+      });
+      else share.appendChild(el("li", { class: "nostate" }, ["The spreadsheet and calendar file are made after a live search."]));
       $("draft").value = !surfaced.length ? "" :
         "DRAFT. Review and edit before sending.\n\n" +
         "Subject: [DRAFT] Funding opportunities for your consideration (" + surfaced.length + " to review)\n\n" +
@@ -1512,7 +1520,8 @@
     var h = $("dl-hint");
     if (RMODE) {
       ["dl-xlsx", "dl-ics"].forEach(function (id) { var b = $(id); if (b) b.parentNode.removeChild(b); });
-      if (h) h.textContent = "Downloads are not offered on the recorded example. They work after a live search.";
+      if (h) h.textContent = DEMO_RUN ? "No spreadsheet or calendar file here: this demonstration did not run a search. They are made after a live search."
+        : "No spreadsheet or calendar file here: the recorded example is not your search. They are made after a live search.";
     }
     if (!isLive() || !M.run_id) return;
     [["dl-xlsx", "calendar.xlsx", "Download spreadsheet (.xlsx)", "btn"],

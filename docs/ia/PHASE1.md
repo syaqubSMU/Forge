@@ -865,13 +865,13 @@ Totals: **19 structural · 7 targeted · 2 visual** (F26 counted as structural).
 | LF1 | The pages could not run a live search: the preview was the demo build, and Render had no CORS allow-list | Done in Phase 0 (`8d67f13`, `FORGE_CORS_ORIGINS`) |
 | LF2 | The Finished panel claimed all sources "were searched" even when Texas failed | Done (`02a07bc`, `coverageGaps`) |
 | LF3 | `retrieved_at` read as the Grants.gov list time, but the list can be up to 15 minutes older | Done in the pages (`02a07bc`); the server field is in PR #27 |
-| LF4 | Unread pages are counted but not named (10 in each live search) | PR #27 + F10a (L3) |
-| LF5 | Deadlines and Alert draft don't print the Run ID | F12, F13 |
-| LF6 | "Search started" stays visible under the connection error | F9 |
-| LF7 | 56 in-window candidates were not checked because of the 15-judgment cap, and this is visible only in the funnel | F10a (L4) |
+| LF4 | Unread pages are counted but not named (10 in each live search) | Pages done (R3): named and grouped by source when the server sends them. Real names need PR #27 (R1). |
+| LF5 | Deadlines and Alert draft don't print the Run ID | Done (R4) |
+| LF6 | "Search started" stays in the screen-reader status under the connection error. It was never visible on screen; Phase 0 described it wrongly. | Done (R4): an error clears the status, so only the error is announced |
+| LF7 | 56 in-window candidates were not checked because of the 15-judgment cap, and this is visible only in the funnel | Done (R3): the panel says how many were not checked because of the per-search limit |
 | LF8 | 47 Grants.gov listings with no closing date are excluded without a mention | F10a: one line, "N listings with no closing date were not included" (needs a counter from the server, or is left unstated) |
-| LF9 | forge-signal.vercel.app is one commit behind: a Vercel Hobby commit-author block | L1; owner action |
-| LF10 | GitHub Pages still serves the simulated build | PR #27 (redirect) |
+| LF9 | forge-signal.vercel.app is one commit behind: a Vercel Hobby commit-author block | L1; owner action (R2, open) |
+| LF10 | GitHub Pages still serves the simulated build | PR #27 (redirect; R1, open) |
 | LF11 | Render's log records only access lines, not which sources were read | Not addressed (operations); noted in Technical limitations |
 
 ### Glossary: one name per thing
@@ -932,6 +932,11 @@ Revision 1's ten steps are done (`0166c8d` to `afafd68`, checked in [PHASE3.md](
 | R7 | Documentation: How it works renames and "Live funding sources"; Technical "Live data pipeline" and "Technical limitations" | none | `how-it-works.html`, `technical.html`, `test_pages_consistency.py` | Headings as in B2. Three sources named with when each is read. Limitations name the judgment cap, undated listings, unread pages and tab-only results. | Existing consistency tests + a heading test | M |
 | R8 | Phase 3 loop on the revision | R3–R7 | all | Screenshots at 1440, 1024, 768, 390 and 320; at most three refinement passes; the J criteria rechecked | Fixtures and stored runs only | M |
 
+
+**Progress (6 Dec 2026).** R3 to R8 are done on `ux/phase2-architecture` and checked against the local fake server, with a real stored run and three injected unread pages; no paid search was run. R8 found one problem and fixed it: at 390 px the Rerun cost note sat below "Before you search", under the fold, so it now comes first on Step 4. R1 and R2 wait on you: merging PR #27, and the commit-author fix on Vercel. Not checked: VoiceOver on the new panel, and the panel with a real `source_failures` list from Render (needs R1).
+
+`docs/TECHNICAL_DOCUMENTATION.md` holds R7's text, but `docs/ux/tools/build_technical_page.py` was already behind the hand edits from Phase 2 (title, eyebrow, §1 sources). Running it reverts them, so `technical.html` was edited by hand. The generator needs updating before it is run again.
+
 ---
 
 ## J. Acceptance criteria (the brief's definition of done)
@@ -944,9 +949,9 @@ Revision 1's ten steps are done (`0166c8d` to `afafd68`, checked in [PHASE3.md](
 | Opportunities are authentic and traceable | `verify_run.py`: number, title and deadline match the source | **Met:** 9 of 9 |
 | Supporting evidence can be verified | Every quote is found in the announcement text | **Met:** 9 of 9, none rejected |
 | Recorded examples never override live searches | Storage before and after opening `?example=recorded` | **Met** |
-| Failures never produce fabricated results | Blocked request → "could not be reached", nothing stored | **Met** (one cosmetic fix, R4) |
+| Failures never produce fabricated results | Blocked request → "could not be reached", nothing stored | **Met.** R4 clears the stale screen-reader status. |
 | Retrieval timestamps are accurate | Server times only; the list time when reported | **Partly met:** the finish time is from the server; the list time needs R1 |
 | API credentials remain secure | Grep of the served files; config holds only the address | **Met** |
 | Search limits remain enforced | No limit, cap or code rule changed; limits are checked on the server | **Met** (unchanged; not load-tested) |
-| The researcher journey works on desktop and mobile | Phase 3 journeys at 390, 1024 and 1440 | **Met** for revision 1. Revision 2 at five widths in R8. |
-| Marketing and product feel like one experience | Shells, glossary and footer (D1–D5) | **Met** for revision 1 (Phase 3). R7 aligns the documentation headings with the brief. |
+| The researcher journey works on desktop and mobile | Phase 3 journeys at 390, 1024 and 1440 | **Met.** Revision 2 screens checked at 1440, 1024, 768, 390 and 320 (R8): no horizontal overflow. VoiceOver not checked. |
+| Marketing and product feel like one experience | Shells, glossary and footer (D1–D5) | **Met.** R7 aligned the How it works and Technical headings with the brief. |

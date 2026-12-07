@@ -16,6 +16,7 @@
  <button class="shell-menu btn ghost s" type="button" id="shell-menu" aria-expanded="false" aria-controls="shell-actions">Menu</button>
  <div class="shell-actions" id="shell-actions">
   <a href="match.html#review" id="edit-search">Edit search</a>
+  <a href="match.html?rerun=1#review" id="rerun-search">Rerun search</a>
   <a href="match.html#type" id="new-search">Start new search</a>
   <a class="help" href="how-it-works.html" target="_blank" rel="noopener">How it works<span class="sr"> (opens in a new tab)</span></a>
  </div>
@@ -28,6 +29,7 @@
 <div class="page-head pagehead" data-run-content>
  <h1>Alert draft <span class="sim-tag">Simulated sending: nothing leaves SIGNAL</span></h1>
  <p class="lead">A draft alert built from the High and Medium results. Edit it, check it against the sponsor pages, and confirm. In this pilot the alert is recorded in the run log and no email is sent.</p>
+ <p class="hint" id="runid-line" hidden></p>
 </div>
 
 <div class="review-layout" data-run-content>
@@ -35,7 +37,8 @@
   <div class="status none mb2" id="noalert" hidden><h2>Nothing to include in an alert</h2><p>This search has no High or Medium results, so there is nothing to draft. You can edit the search, or write your own message outside SIGNAL.</p><div class="btn-row"><a class="btn" href="match.html#review">Edit search</a></div></div>
   <div class="field"><label for="draft">Draft alert</label>
    <textarea id="draft" class="draft" aria-describedby="draft-hint"></textarea>
-   <p class="hint" id="draft-hint">Edit freely. Every deadline and eligibility statement should be checked against the sponsor page before you confirm.</p></div>
+   <p class="hint" id="draft-hint">Edit freely. Every deadline and eligibility statement should be checked against the sponsor page before you confirm.</p>
+   <div class="btn-row"><button class="btn secondary s" type="button" id="copy-draft">Copy draft text</button><p class="hint" id="copy-status" role="status"></p></div></div>
 
   <form id="sendform" novalidate>
    <div class="field w-m"><label for="to">Recipient email</label>

@@ -16,6 +16,7 @@
  <button class="shell-menu btn ghost s" type="button" id="shell-menu" aria-expanded="false" aria-controls="shell-actions">Menu</button>
  <div class="shell-actions" id="shell-actions">
   <a href="match.html#review" id="edit-search">Edit search</a>
+  <a href="match.html?rerun=1#review" id="rerun-search">Rerun search</a>
   <a href="match.html#type" id="new-search">Start new search</a>
   <a class="help" href="how-it-works.html" target="_blank" rel="noopener">How it works<span class="sr"> (opens in a new tab)</span></a>
  </div>
@@ -28,6 +29,7 @@
 <div class="page-head pagehead" data-run-content>
  <h1>Deadlines</h1>
  <p class="prov" id="provenance"></p>
+ <p class="hint" id="runid-line" hidden></p>
  <p class="lead" id="cal-lead">Every rated opportunity in date order. Internal deadlines are counted back from each sponsor deadline in code; a missing sponsor date stays &ldquo;Not stated&rdquo; and is never guessed.</p>
  <div class="actions">
   <button class="btn" type="button" id="dl-xlsx" disabled>Download spreadsheet (.xlsx)</button>

@@ -16,6 +16,7 @@
  <button class="shell-menu btn ghost s" type="button" id="shell-menu" aria-expanded="false" aria-controls="shell-actions">Menu</button>
  <div class="shell-actions" id="shell-actions">
   <a href="match.html#review" id="edit-search">Edit search</a>
+  <a href="match.html?rerun=1#review" id="rerun-search">Rerun search</a>
   <a href="match.html#type" id="new-search">Start new search</a>
   <a class="help" href="how-it-works.html" target="_blank" rel="noopener">How it works<span class="sr"> (opens in a new tab)</span></a>
  </div>
@@ -34,14 +35,26 @@
  <details class="caveat" id="caveat">
   <summary>These are screening results, not decisions. Confirm deadlines and eligibility on the sponsor page before acting. <span class="more">About these results</span></summary>
   <div class="body">
-   <dl class="runstats" id="counters" aria-label="How this search narrowed"></dl>
-   <p id="sidecounts"></p>
    <p>A High rating means the established science is central to the program. It does not mean an award is likely, and it says nothing about eligibility, which is shown separately.</p>
    <p><strong>Needs verification</strong> means the announcement does not clearly say who may apply. Read the eligibility section on the sponsor page or ask the program officer.</p>
    <p>Ratings can differ between searches on the same entries. Treat them as a screening aid.</p>
+  </div>
+ </details>
+ <details class="caveat retrieval" id="retrieval">
+  <summary><span id="retrieval-line">What this search read</span> <span class="more">Data retrieval status</span></summary>
+  <div class="body">
+   <dl class="sources-read" id="sources-read" aria-label="What this search read from each source"></dl>
    <p class="prov" id="provenance"></p>
+   <dl class="runstats" id="counters" aria-label="How this search narrowed"></dl>
+   <p id="sidecounts"></p>
+   <div id="failwrap" hidden>
+    <h2>Could not be read (<span id="failcount">0</span>)</h2>
+    <p class="hint">Listed by source, so nothing disappears silently.</p>
+    <ul id="failures" class="rule-list mt1"></ul>
+   </div>
    <p id="screened"></p>
    <p id="runid"></p>
+   <p class="btn-row" id="retrieval-rerun" hidden><a class="btn secondary s" href="match.html?rerun=1#review">Rerun search</a></p>
   </div>
  </details>
 </div>
@@ -68,11 +81,6 @@
  </div>
 </section>
 
-<section class="mt3" data-run-content id="failwrap" hidden>
- <h2>Could not be read (<span id="failcount">0</span>)</h2>
- <p class="hint mt1">Sources that failed are listed rather than dropped, so nothing disappears silently.</p>
- <ul id="failures" class="rule-list mt1"></ul>
-</section>
 </div>
 </main>
 <footer class="site-footer"><div class="wrap wide">

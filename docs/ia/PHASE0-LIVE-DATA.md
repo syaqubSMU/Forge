@@ -143,7 +143,7 @@ No limits, caps, access-code rules or billing settings changed.
 - **The unread pages are still unnamed.** Both live searches had 10. PR #27 names them in the response; Render's log records only access lines, not source reads.
 - **The 15-judgment cap left 56 in-window candidates unrated,** and the funder list and Texas pages compete for those 15 slots. Raising the cap would increase cost and needs approval.
 - **Deadlines and Alert draft don't print the Run ID.** Results and the Finished panel do.
-- **The "Search started" status line stays visible under the "could not be reached" error.**
+- **The "Search started" status stays in the screen-reader live region under the "could not be reached" error.** It is not visible on screen. (Corrected in Phase 1; fixed in R4.)
 - **47 Grants.gov listings with no closing date are excluded by default.**
 - **BM25 stemming misses some matches** (for example "earli" and "guid").
 

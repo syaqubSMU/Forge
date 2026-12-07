@@ -42,7 +42,11 @@ Grants.gov (public)                                  Researcher (browser)
 
 **What leaves SMU systems.** SMU does not host this system. The engine, database and pages are on third-party services (Render, Neon, GitHub). For each search, the notice text and the user's typed research areas go to Anthropic's API. The researcher lookup is an API only (`POST /api/pi/search`, which sends a name to OpenAlex); no page calls it. Nothing else is sent to third parties. The pages load no third-party scripts, fonts or images; their only external references are links to grants.gov and the configured engine address (checked by searching `public/signal/` on 5 Dec).
 
-## 3. How a search works, step by step
+## 3. Live data pipeline: how a search works, step by step
+
+**Where it runs.** The pages are static files on Vercel. Every search goes from the browser to the engine on Render, which holds the model key, the access codes, the daily limits and the run log. Render accepts browser requests only from the listed page addresses (`FORGE_CORS_ORIGINS`), never from any site. The free Render instance sleeps when idle, so the first request after a quiet period can take about 50 seconds longer.
+
+**What a search reports.** A live response carries the run ID, the results, the counters, what each source returned (`source`) and when the search finished (`retrieved_at`). When the engine reports them, it also names each page that could not be read (`source_failures`) and when the Grants.gov list was read (`source.grants_gov_listed_at`). Until then the pages show the count of unread pages and say the list was read in the 15 minutes before the search. Results shows all of this under Data retrieval status.
 
 | Step | What happens | Code or AI | Why | Source |
 |---|---|---|---|---|
@@ -198,7 +202,7 @@ All figures are **estimates by the engine's own run log**, from the token usage 
 
 **Unknown:** real December spend in the provider console (not yet confirmed by the owner). Nothing in this section is an accuracy claim about the ratings.
 
-## 8. AI-specific risks and mitigations
+## 8. Technical limitations and AI-specific risks
 
 | Risk | Mitigation | Residual |
 |---|---|---|
@@ -209,6 +213,14 @@ All figures are **estimates by the engine's own run log**, from the token usage 
 | Missed opportunities (retrieval) | Records with no shared word are skipped by design and counted; synonyms are not matched | Not measured beyond one small check (section 9) |
 | Spend | Caps, budget stop, provider limit | Provider limit unconfirmed |
 | Restricted data entered by a user | Warning on pages and in the notice | Nothing in code detects it |
+
+**Technical limitations of a live search:**
+
+- At most 15 announcements are read in full and rated per search. Others in the window are counted as not checked because of the limit.
+- Grants.gov listings with no closing date are left out by default.
+- Pages that cannot be read (blocked, timed out) are counted and, when the engine reports them, named. They are never filled in.
+- Results stay in the browser tab only. There are no accounts and no saved searches.
+- The free hosting plan sleeps when idle, which adds up to about 50 seconds to the first search.
 
 The human boundaries are written in `docs/SIGNAL_BOUNDARIES.md`: SIGNAL never sends, submits or commits anyone to anything; never invents a deadline, eligibility rule or award amount; a person owns every outward-facing message and every rating used for outreach.
 

@@ -35,12 +35,12 @@
    <ol>
     <li><a href="#summary-and-data-flow">1. Summary and data flow</a></li>
     <li><a href="#components-where-they-run-what-data-they-hold">2. Components, where they run, what data they hold</a></li>
-    <li><a href="#how-a-search-works-step-by-step">3. How a search works, step by step</a></li>
+    <li><a href="#live-data-pipeline-how-a-search-works-step-by-step">3. Live data pipeline: how a search works, step by step</a></li>
     <li><a href="#the-prompt">4. The prompt</a></li>
     <li><a href="#the-rubric-and-how-it-is-versioned">5. The rubric and how it is versioned</a></li>
     <li><a href="#controls">6. Controls</a></li>
     <li><a href="#claude-spend-and-spend-per-search">7. Claude spend and spend per search</a></li>
-    <li><a href="#ai-specific-risks-and-mitigations">8. AI-specific risks and mitigations</a></li>
+    <li><a href="#technical-limitations-and-ai-specific-risks">8. Technical limitations and AI-specific risks</a></li>
     <li><a href="#testing-and-evidence">9. Testing and evidence</a></li>
     <li><a href="#accessibility-status">10. Accessibility status</a></li>
     <li><a href="#operations">11. Operations</a></li>
@@ -95,7 +95,9 @@
 <p><strong>What leaves SMU systems.</strong> SMU does not host this system. The engine, database and pages are on third-party services (Render, Neon, GitHub). For each search, the notice text and the user's typed research areas go to Anthropic's API. The researcher lookup is an API only (<code>POST /api/pi/search</code>, which sends a name to OpenAlex); no page calls it. Nothing else is sent to third parties. The pages load no third-party scripts, fonts or images; their only external references are links to grants.gov and the configured engine address (checked by searching <code>public/signal/</code> on 5 Dec).</p>
   </section>
 
-  <section id="how-a-search-works-step-by-step" aria-labelledby="how-a-search-works-step-by-step-h"><h2 id="how-a-search-works-step-by-step-h">3. How a search works, step by step</h2>
+  <section id="live-data-pipeline-how-a-search-works-step-by-step" aria-labelledby="live-data-pipeline-how-a-search-works-step-by-step-h"><h2 id="live-data-pipeline-how-a-search-works-step-by-step-h">3. Live data pipeline: how a search works, step by step</h2>
+<p><strong>Where it runs.</strong> The pages are static files on Vercel. Every search goes from the browser to the engine on Render, which holds the model key, the access codes, the daily limits and the run log. Render accepts browser requests only from the listed page addresses (<code>FORGE_CORS_ORIGINS</code>), never from any site. The free Render instance sleeps when idle, so the first request after a quiet period can take about 50 seconds longer.</p>
+<p><strong>What a search reports.</strong> A live response carries the run ID, the results, the counters, what each source returned (<code>source</code>) and when the search finished (<code>retrieved_at</code>). When the engine reports them, it also names each page that could not be read (<code>source_failures</code>) and when the Grants.gov list was read (<code>source.grants_gov_listed_at</code>). Until then the pages show the count of unread pages and say the list was read in the 15 minutes before the search. Results shows all of this under Data retrieval status.</p>
 <div class="table-scroll" tabindex="0" role="region" aria-label="How a search works, step by step, table 1 (Step) (table, scrolls sideways)">
 <table class="stack"><caption>How a search works, step by step, table 1 (Step)</caption><thead><tr>
 <th scope="col">Step</th>
@@ -265,7 +267,7 @@ Positioning rule: &lt;rule&gt;</code></pre>
 <p><strong>Unknown:</strong> real December spend in the provider console (not yet confirmed by the owner). Nothing in this section is an accuracy claim about the ratings.</p>
   </section>
 
-  <section id="ai-specific-risks-and-mitigations" aria-labelledby="ai-specific-risks-and-mitigations-h"><h2 id="ai-specific-risks-and-mitigations-h">8. AI-specific risks and mitigations</h2>
+  <section id="technical-limitations-and-ai-specific-risks" aria-labelledby="technical-limitations-and-ai-specific-risks-h"><h2 id="technical-limitations-and-ai-specific-risks-h">8. Technical limitations and AI-specific risks</h2>
 <div class="table-scroll" tabindex="0" role="region" aria-label="AI-specific risks and mitigations, table 1 (Risk) (table, scrolls sideways)">
 <table class="stack"><caption>AI-specific risks and mitigations, table 1 (Risk)</caption><thead><tr>
 <th scope="col">Risk</th>
@@ -280,6 +282,14 @@ Positioning rule: &lt;rule&gt;</code></pre>
 <tr><td data-label="Risk">Spend</td><td data-label="Mitigation">Caps, budget stop, provider limit</td><td data-label="Residual">Provider limit unconfirmed</td></tr>
 <tr><td data-label="Risk">Restricted data entered by a user</td><td data-label="Mitigation">Warning on pages and in the notice</td><td data-label="Residual">Nothing in code detects it</td></tr>
 </tbody></table></div>
+<p><strong>Technical limitations of a live search:</strong></p>
+<ul>
+<li>At most 15 announcements are read in full and rated per search. Others in the window are counted as not checked because of the limit.</li>
+<li>Grants.gov listings with no closing date are left out by default.</li>
+<li>Pages that cannot be read (blocked, timed out) are counted and, when the engine reports them, named. They are never filled in.</li>
+<li>Results stay in the browser tab only. There are no accounts and no saved searches.</li>
+<li>The free hosting plan sleeps when idle, which adds up to about 50 seconds to the first search.</li>
+</ul>
 <p>The human boundaries are written in <code>docs/SIGNAL_BOUNDARIES.md</code>: SIGNAL never sends, submits or commits anyone to anything; never invents a deadline, eligibility rule or award amount; a person owns every outward-facing message and every rating used for outreach.</p>
   </section>
 

@@ -32,11 +32,11 @@
 <div class="doc">
 <nav aria-label="On this page"><ol>
  <li><a href="#inputs">Search inputs</a></li>
- <li><a href="#sources">Funding sources</a></li>
- <li><a href="#how">How a search works</a></li>
+ <li><a href="#sources">Live funding sources</a></li>
+ <li><a href="#how">Screening methodology</a></li>
  <li><span class="grp" id="grp-m">Methodology</span><ol aria-labelledby="grp-m">
-  <li><a href="#rating">How fit is rated</a></li>
-  <li><a href="#trust">Evidence and eligibility</a></li>
+  <li><a href="#rating">Relevance evaluation</a></li>
+  <li><a href="#trust">Evidence verification</a></li>
   <li><a href="#people">What people decide</a></li>
  </ol></li>
 </ol></nav>
@@ -58,19 +58,19 @@
 </section>
 
 <section id="sources" aria-labelledby="sources-h">
- <h2 id="sources-h">Funding sources</h2>
+ <h2 id="sources-h">Live funding sources</h2>
  <p data-scope>Live searches read three sources when you search: federal opportunities on Grants.gov, the foundations on the research office&rsquo;s funder list, and Texas state agency pages found by a web search.</p>
  <ul class="plain">
   <li><strong>Grants.gov.</strong> The current list of posted federal opportunities, then the full text of each one that closes inside your deadline window.</li>
   <li><strong>The office&rsquo;s funder list.</strong> Each foundation page the research office chose is read when you search. A deadline appears only when someone at the office entered it from the page; otherwise it is Not stated.</li>
   <li><strong>Texas state agencies.</strong> A web search limited to Texas government sites finds up to eight pages, which are then read. What it finds can differ from one search to the next.</li>
  </ul>
- <p>SIGNAL reads every page itself, and quotes from all three sources are checked the same way. A page that cannot be read is recorded, never skipped silently. The recorded example is older: it read Grants.gov only.</p>
+ <p>SIGNAL reads every page itself, and quotes from all three sources are checked the same way. A page that cannot be read is recorded, never skipped silently. The Grants.gov list itself can be up to 15 minutes old, because the engine reuses it briefly between searches. On Results, <strong>Data retrieval status</strong> shows what each source returned, when the search finished, and any page that could not be read. The recorded example is older: it read Grants.gov only, and it is not read again.</p>
 </section>
 
 <section id="how" aria-labelledby="how-h">
  <div class="sec-head"><div>
-  <h2 id="how-h">How a search works</h2>
+  <h2 id="how-h">Screening methodology</h2>
   <p>Retrieval, ranking, validation, rating and dates are ordinary code. The AI model does one job: it reads a shortlisted announcement and reports observations with quotes. People make the decisions.</p>
  </div></div>
  <ol class="pipeline" aria-label="Search pipeline">
@@ -84,7 +84,7 @@
 </section>
 
 <section id="rating" aria-labelledby="rating-h">
- <h2 id="rating-h">How fit is rated</h2>
+ <h2 id="rating-h">Relevance evaluation</h2>
  <p>The model never picks the rating. It reports observations, each with a quote, and a fixed rubric turns them into a fit word. Every result shows the rule that fired. Fit is never shown as a percentage or a chance of winning.</p>
  <div class="table-wrap mt2" tabindex="0" role="region" aria-label="Rubric tiers"><table>
   <caption class="sr">Rubric tiers</caption>
@@ -102,7 +102,7 @@
 
 <section id="trust" aria-labelledby="trust-h">
  <div class="sec-head"><div>
-  <h2 id="trust-h">Evidence and eligibility</h2>
+  <h2 id="trust-h">Evidence verification</h2>
   <p>Every rating has to point at the sponsor&rsquo;s own words.</p>
  </div></div>
  <ul class="plain">

@@ -218,6 +218,8 @@
     c.appendChild(el("b", {}, [parts[0]]));
     if (parts.length > 1) c.appendChild(document.createTextNode(" \u00b7 " + parts.slice(1).join(" \u00b7 ")));
     c.hidden = false;
+    var rl = $("runid-line"), rid = M.run_id || (M.recorded_run || {}).run_id;   // one search, one Run ID on all three views
+    if (rl && rid) { rl.textContent = (RMODE && !DEMO_RUN ? "Recorded example, Run ID " : "Run ID ") + rid + ". Quote it if you contact the administrator about this search."; rl.hidden = false; }
   }
   /* Start new search: one search per tab, so ask before its results are replaced (decision D2) */
   function clearSearch() { [DRAFT_KEY, RUN_KEY, DEMO_KEY].forEach(function (k) { try { sessionStorage.removeItem(k); } catch (e) { /* nothing kept */ } }); }
@@ -255,7 +257,7 @@
   function noRun(message) {
     document.querySelectorAll("[data-run-content]").forEach(function (w) { w.hidden = true; });
     var nav = document.querySelector(".runnav"); if (nav) nav.hidden = true;
-    ["edit-search", "new-search"].forEach(function (id) { var n = $(id); if (n) n.hidden = true; });
+    ["edit-search", "rerun-search", "new-search"].forEach(function (id) { var n = $(id); if (n) n.hidden = true; });
     var host = $("run-main") || document.querySelector("main");
     host.appendChild(el("div", { class: "status none" }, [el("h1", { class: "sr" }, [document.title.split(" | ")[0]]),
       el("h2", {}, ["No search in this tab"]),
@@ -332,7 +334,7 @@
   }
   /* act: "retry" (Try again) when nothing about the entries is wrong, "edit" (Edit search) when they are; limits offer the example */
   function showError(head, msg, act) {
-    var err = $("runerror"); clear(err);
+    var err = $("runerror"); clear(err); say("");          // the alert speaks; the "Search started" status must not linger
     err.appendChild(el("h2", {}, [head])); err.appendChild(el("p", {}, [msg]));
     if (act) {
       var b = el("button", { class: "btn s", type: "button" }, [act === "edit" ? "Edit search" : "Try again"]);
@@ -580,6 +582,9 @@
     if (start) { form.querySelector('input[name="mode"][value="' + start + '"]').checked = true; history.replaceState(null, "", "match.html#details"); }
     var h = location.hash.slice(1) || AT;   // Find funding (no step in the address) reopens the step reached
     show(STEPS.indexOf(h) >= 0 && reached(h) ? h : "type", false);
+    /* Rerun search (L2): the same entries at Step 4, with what running again costs; nothing is sent until Find funding */
+    var rn = $("rerun-note"), held = readRun();
+    if (rn && /[?&]rerun=1\b/.test(location.search) && held && held.response && cur === "review") rn.hidden = false;
   }
 
   function liveRun(form) {
@@ -590,6 +595,7 @@
     var body = { options: { horizon_months: horizon, lead_time_days: firstNumber($("lead").value, 14) } };
     var input = { minfit: $("minfit").value, funders: "Federal, funder list and Texas web search", horizon: horizon, name: "", lanes: [], type: "" };
     clearInvalid(); $("runerror").hidden = true; $("done").hidden = true;
+    var rn0 = $("rerun-note"); if (rn0) rn0.hidden = true;
     var dup0 = $("rec-offer"); if (dup0) dup0.hidden = false;
 
     var bad = [];
@@ -916,7 +922,7 @@
     recordedBar();
     carryState(DEMO_RUN ? "demo=1" : "example=recorded");
     document.querySelectorAll(".live-only").forEach(function (n) { n.parentNode.removeChild(n); });
-    if (!DEMO_RUN) ["edit-search", "new-search"].forEach(function (id) { var n = $(id); if (n) n.hidden = true; });   // the example is not your search
+    if (!DEMO_RUN) ["edit-search", "rerun-search", "new-search"].forEach(function (id) { var n = $(id); if (n) n.hidden = true; });   // the example is not your search
   }
 
   /* Home: the real Results workspace from the recorded run. The signature moment: the announcements read in full sit together,
@@ -1154,16 +1160,22 @@
       if (c.not_judged_due_to_cap != null) side.push(nf(c.not_judged_due_to_cap) + " in the window were not checked because of the per-search limit.");
       side.push(nf((c.model_call_failures || 0) + (c.source_failures || 0)) + " could not be read.");
       $("sidecounts").textContent = side.join(" ");
-      provenance();
+      provenance(); retrievalStatus();
       var when = M.screened_at || M.retrieved_at;
-      if (when) $("screened").textContent = (RMODE ? "Recorded " + recStamp(when) : "Searched " + new Date(when).toLocaleString("en-US", { dateStyle: "medium", timeStyle: "short" })) + ".";
+      if (when && RMODE) $("screened").textContent = "Recorded " + recStamp(when) + ".";   // a live search's time is the server's, in Data retrieval status (E5.4)
       var rid = M.run_id || (M.recorded_run || {}).run_id;
       if (rid) $("runid").textContent = "Run ID " + rid + " (quote it when asking the administrator about this search).";
       $("exports-note").textContent = (RMODE ? "" : "These results last only while this tab is open. Download the CSV to keep them. ") + (rid ? "Run ID " + rid + "." : "");
       if (c.no_term_overlap) $("sidecounts").appendChild(document.createTextNode(" " + c.no_term_overlap + " announcements in the window share no words with your entries and were not checked."));
       var fails = M.source_failures || [];
       /* a source error already starts with its address, so it is not printed twice */
-      if (fails.length) { $("failwrap").hidden = false; fails.forEach(function (x) { var e = String(x.error || ""); $("failures").appendChild(el("li", {}, [e.indexOf(x.source_id) === 0 ? e : x.source_id + ": " + e])); }); $("failcount").textContent = fails.length; }
+      if (fails.length) {
+        $("failwrap").hidden = false; $("failcount").textContent = fails.length;
+        fails.map(function (x) { return { k: failSource(x.source_id), x: x }; }).sort(function (a, b) { return a.k < b.k ? -1 : a.k > b.k ? 1 : 0; }).forEach(function (f) {
+          var e = String(f.x.error || "");
+          $("failures").appendChild(el("li", {}, [el("strong", {}, [f.k + ": "]), e.indexOf(f.x.source_id) === 0 ? e : f.x.source_id + ": " + e]));
+        });
+      }
 
       /* one note instead of the same caveat on every row */
       var needAll = all.length > 1 && all.every(function (r) { return r.eligibility === "Needs verification"; });
@@ -1456,6 +1468,14 @@
         toErr(to.value.trim() && !validTo() && (toLeft || $("to-err")) ? "Enter a complete email address, such as name@university.edu." : null);
       }
       function changed() { recorded = false; sync(); }               // C-09: one recording per draft and recipient
+      var cp = $("copy-draft");
+      if (cp) cp.addEventListener("click", function () {
+        var d = $("draft"), done = function (ok) { $("copy-status").textContent = ok ? "Copied." : "The text is selected: copy it with your keyboard."; };
+        /* the older route when the Clipboard API is missing or refused; the text is left selected either way */
+        var legacy = function () { d.focus(); d.select(); var ok = false; try { ok = document.execCommand("copy"); } catch (e) { /* manual copy */ } done(ok); };
+        if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(d.value).then(function () { done(true); }, legacy);
+        else legacy();
+      });
       tick.addEventListener("change", sync); to.addEventListener("input", changed); $("draft").addEventListener("input", changed);
       var down = false;                                              // a click elsewhere must land before the error line moves things
       document.addEventListener("pointerdown", function () { down = true; }, true);
@@ -1516,6 +1536,33 @@
     if (/^(failed|skipped)/.test(tx)) gaps.push("the Texas web search did not complete");
     if (n) gaps.push(n + (n === 1 ? " page or announcement" : " pages or announcements") + " could not be read");
     return gaps.length ? "Coverage may be incomplete: " + gaps.join(" and ") + "." : "";
+  }
+  /* which of the three sources a page that could not be read belongs to (L3) */
+  function failSource(id) {
+    var h = (String(id).match(/^https?:\/\/([^/]+)/) || [])[1] || "";
+    if (/(^|\.)grants\.gov$/.test(h)) return "Grants.gov";
+    if (/(^|\.)(texas|txdot)\.gov$/.test(h)) return "Texas web search";
+    return h ? "Funder list" : "Other";
+  }
+  /* Data retrieval status (F10a): what this search read from each source, when, and what it missed */
+  function retrievalStatus() {
+    var line = $("retrieval-line"), dl = $("sources-read"); if (!line || !dl) return;
+    var s = M.source || (M.recorded_run && M.recorded_run.source) || {}, c = M.counters || {};
+    function row(k, v) { dl.appendChild(el("div", {}, [el("dt", {}, [k]), el("dd", {}, [v])])); }
+    if (s.mode === "live" && !s.system) {
+      var gaps = coverageGaps(s, c), t = M.retrieved_at;
+      row("Grants.gov", (s.grants_gov ? s.grants_gov + ". " : "") + "List read " + (s.grants_gov_listed_at ? stamp(s.grants_gov_listed_at) : "in the 15 minutes before the search") + "; each announcement\u2019s full text read during the search.");
+      row("The office\u2019s funder list", (s.funder_list || "Not reported") + ". Each page read during the search.");
+      row("Texas state web search", /^(failed|skipped)/.test(String(s.texas_search || "")) ? "Did not complete." : (s.texas_search || "Not reported") + (s.texas_s ? ", in " + Math.round(s.texas_s) + " s." : "."));
+      line.textContent = (t ? "Read " + stamp(t) + " \u00b7 " : "") + "3 sources \u00b7 " + (gaps ? "coverage may be incomplete" : "every source read");
+      $("retrieval").open = !!gaps;                                // a gap is shown before anyone relies on a result
+      var pv = $("provenance"); if (pv) pv.hidden = true;          // the rows above say the same, source by source
+      var rr = $("retrieval-rerun"); if (rr) rr.hidden = !gaps;
+    } else {
+      var rec = (M.recorded_run || {}).recorded_at || s.retrieved_at;
+      row(s.system || "Grants.gov", "Recorded " + recStamp(rec) + ". Not read again: deadlines and text may have changed since.");
+      line.textContent = "Recorded " + (dateLong(String(rec || "").slice(0, 10)) || "earlier") + " \u00b7 Grants.gov only \u00b7 not read again";
+    }
   }
   function stamp(t) { return new Date(t).toLocaleString("en-US", { dateStyle: "medium", timeStyle: "short" }); }
 

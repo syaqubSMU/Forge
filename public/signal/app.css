@@ -727,6 +727,7 @@ html:has(body.guided){scroll-padding-bottom:120px}   /* focus and errors stay cl
 .rv-h{display:flex;justify-content:space-between;align-items:center;gap:var(--s3);margin-bottom:var(--s2)}
 .rv-h h3,.rv-h h2{font:600 16px/1.35 var(--f-body)}
 #step-review > .privacy{order:-1}   /* F21: logging and limits are read before the summary */
+#step-review > #rerun-note{order:-3}   /* L2: a rerun says its cost before anything else on Step 4 */
 #step-review > #access-slot:has(> #access[data-kind]:not([data-kind=accepted]):not([data-kind=entry]):not([data-kind=collapsed]):not([hidden])){order:-2}
 #type-err{margin-bottom:var(--s2)}   /* a code is needed: say so before the summary */
 .rv-dl{display:grid;grid-template-columns:minmax(120px,34%) minmax(0,1fr);gap:var(--s2) var(--s4);font-size:15px}
@@ -841,3 +842,10 @@ textarea.draft{background:var(--surface);box-shadow:var(--e1);border-color:var(-
 @media(max-width:1023px){.guide{max-height:none;overflow:visible}.ghead{padding-top:var(--s5)}.gafter{padding:0 var(--s6) var(--s4);max-width:calc(600px + 2 * var(--s6))}}
 @media(max-width:520px){.gafter{padding:0 var(--s5) var(--s4)}}
 @media(max-width:620px){.toolbar > .shown{order:5;flex-basis:100%}}   /* phones: Filter and CSV share a row, the count sits under them */
+/* Data retrieval status (F10a): one row per source */
+.sources-read{display:grid;gap:var(--s2);margin:0 0 var(--s3)}
+.sources-read div{display:grid;grid-template-columns:minmax(10rem,14rem) 1fr;gap:var(--s3)}
+.sources-read dt{font-weight:600;color:var(--ink)}
+.sources-read dd{margin:0;max-width:72ch}
+@media (max-width:640px){.sources-read div{grid-template-columns:1fr;gap:2px}}
+.retrieval .body h2{font-size:15px;line-height:1.4;margin:var(--s3) 0 var(--s1);letter-spacing:0}

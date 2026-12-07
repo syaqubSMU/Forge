@@ -155,8 +155,8 @@ def test_finished_and_empty_states_use_the_agreed_words():
 # Step 6: results and evidence (F10, F11, F13, E3.4)
 def test_results_order_and_exports_note():
     html = PUBLIC["results.html"]
-    head = _block(html, r'<div class="page-head run-head".*?</details>')
-    assert head.index('id="count"') < head.index('id="caveat"') < head.index('id="counters"')   # the funnel sits in About these results
+    head = _block(html, r'<div class="page-head run-head".*?id="retrieval".*?</details>')
+    assert head.index('id="count"') < head.index('id="caveat"') < head.index('id="retrieval"') < head.index('id="counters"')   # the funnel sits in Data retrieval status (F10a)
     assert 'id="exports-note"' in html
 
 
@@ -192,8 +192,8 @@ def _h2s(html: str) -> list:
 
 
 def test_documentation_headings():
-    assert _h2s(PUBLIC["how-it-works.html"]) == ["Search inputs", "Funding sources", "How a search works", "How fit is rated",
-                                                 "Evidence and eligibility", "What people decide"]
+    assert _h2s(PUBLIC["how-it-works.html"]) == ["Search inputs", "Live funding sources", "Screening methodology", "Relevance evaluation",
+                                                 "Evidence verification", "What people decide"]
     assert _h2s(PUBLIC["about.html"]) == ["What it does", "Intended audience", "Limits", "Privacy and data", "Pilot status", "Documentation"]
     assert "<h1>About</h1>" in PUBLIC["about.html"]
     for name in ("how-it-works.html", "about.html"):        # the on-page contents list every section, in order
@@ -208,7 +208,7 @@ def test_method_lives_in_how_it_works():
 
 def test_technical_names_all_three_sources():
     html = (PAGES / "technical.html").read_text()
-    for sec in ("summary-and-data-flow", "how-a-search-works-step-by-step"):
+    for sec in ("summary-and-data-flow", "live-data-pipeline-how-a-search-works-step-by-step"):
         body = _block(html, rf'<section id="{sec}".*?</section>')
         assert "Grants.gov" in body and "funder list" in body.lower() and "Texas" in body, sec
 
@@ -263,3 +263,19 @@ def test_app_js_parses():
     r = subprocess.run([node, "-e", "new Function(require('fs').readFileSync(process.argv[1],'utf8'))", str(PAGES / "app.js")],
                        capture_output=True, text=True)
     assert r.returncode == 0, r.stderr[-400:]
+
+
+# Phase 1 revision 2 (live data): Data retrieval status, Run ID on every view, Rerun search, Copy draft text
+def test_revision2_live_data_workspace():
+    res = PUBLIC["results.html"]
+    status = _block(res, r'<details class="caveat retrieval" id="retrieval">.*?</details>')
+    for part in ('id="sources-read"', 'id="provenance"', 'id="counters"', 'id="failures"', 'id="runid"'):
+        assert part in status                                   # one panel says what was read, when, and what was missed
+    for page in ("results.html", "calendar.html", "review.html"):
+        assert 'href="match.html?rerun=1#review" id="rerun-search">Rerun search</a>' in PUBLIC[page]
+    for page in ("calendar.html", "review.html"):
+        assert 'id="runid-line"' in PUBLIC[page]                # the same Run ID on Deadlines and Alert draft
+    assert 'id="rerun-note"' in PUBLIC["match.html"] and "uses one of today" in PUBLIC["match.html"]
+    assert 'id="copy-draft">Copy draft text</button>' in PUBLIC["review.html"]
+    assert "function retrievalStatus(" in APP_JS and "function failSource(" in APP_JS
+    assert 'say("");' in APP_JS[APP_JS.index("function showError("):APP_JS.index("function showDone(")]   # no stale "Search started"

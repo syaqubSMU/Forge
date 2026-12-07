@@ -133,11 +133,44 @@ No limits, caps, access-code rules or billing settings changed.
   - any gap in coverage.
 
 ## Not verified
-1. **forge-signal.vercel.app is one commit behind.** It serves `8d67f13`: live config, but the older `app.js` without the coverage wording. The deploy of `f73868d` was blocked because Vercel Hobby accepts Git deploys only from commits whose author is linked to the account. Commits in the preview repo use an email that isn't linked, and Redeploy offers only "Upgrade to Pro". The fix needs the owner to do one of:
-   - link that commit email to the GitHub or Vercel account; or
-   - allow future preview commits to use an email the account recognises.
-2. **`source_failures` and `grants_gov_listed_at` on Render.** These are in PR #27, which isn't merged, so this search's response did not include them. The page fell back as designed: it showed the count, said "in the 15 minutes before the search", and listed no unread pages.
-3. **The GitHub Pages redirect.** It goes live when PR #27 is merged and the Pages workflow runs. It was checked locally only.
+The three open items from 6 Dec are resolved; see the re-check below. Not verified: screen-reader (VoiceOver) behaviour on the deployed pages.
+
+## Re-check on merged `main` (`f2327c7`), 7 Dec 2026
+**Deployments:**
+- Render deployed `f2327c7`;
+- both Vercel addresses serve the live-only pages, with no recorded example and no simulated path;
+- GitHub Pages redirects to forge-signal.vercel.app.
+
+**The search:**
+- Run ID `5526a0be166842c19d8997349382a8e4`, from https://forge-signal.vercel.app with the same fictional profile.
+- 10 rated: 1 High, 5 Medium, 4 Low.
+- Time: 2 min 2 s in the browser (105.5 s on the server).
+- Cost: $0.575 (40,910 tokens in, 20,592 out).
+
+**Sources:**
+- Grants.gov: 774 listed, list read at 03:42 UTC.
+- The funder list: 10 funders.
+- The Texas web search: 8 pages, in 67.3 s.
+- 254 announcements in the window; 252 read in full.
+- 15 checked by the model; 56 more left out by the cap.
+
+**Traceability** (`verify_run3.py`; public pages only, no model calls):
+- All 10 match their Grants.gov record: number, title and deadline.
+- Every deadline falls inside the 3-month window.
+- Every quote is found in the announcement or the profile.
+
+**Unread pages are now named by source** (`source_failures`):
+- wmkeck.org and templeton.org returned 403;
+- the CPRIT funding page returned 403;
+- 6 CPRIT PDFs were "not a web page";
+- 1 CPRIT PDF returned 404.
+
+**Network:**
+- One `POST /api/runs`.
+- Results, Deadlines and Funding brief each made one `GET /api/runs/{id}/calendar`.
+- Refreshing stays on the live run.
+
+**Wording fix:** the funnel step "read in full" counted the 15 checked by the model, although 252 announcements were read in full. It now reads "checked".
 
 ## Findings for Phase 1
 - **The unread pages are still unnamed.** Both live searches had 10. PR #27 names them in the response; Render's log records only access lines, not source reads.

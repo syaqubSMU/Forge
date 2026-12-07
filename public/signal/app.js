@@ -942,13 +942,13 @@
       var c = M.counters || {};
       /* the counters below already say how many were checked and rated; the lead only adds what they do not */
       $("count").textContent = all.length
-        ? all.length + " rated" + (c.judged != null ? " of " + Number(c.judged).toLocaleString("en-US") + " read in full" : "") + "." + (M.hidden_by_filter ? " " + M.hidden_by_filter + " more rated below your setting are hidden." : "")
+        ? all.length + " rated" + (c.judged != null ? " of " + Number(c.judged).toLocaleString("en-US") + " checked" : "") + "." + (M.hidden_by_filter ? " " + M.hidden_by_filter + " more rated below your setting are hidden." : "")
         : (c.judged === 0 ? "Nothing was checked in this search." : "Nothing was rated at or above your setting in this search.");
       $("count").hidden = !$("count").textContent;
       var stats = $("counters");
       var excludedN = M.excluded_count;
       /* the funnel: the four narrowing steps; the side counts are stated, zeros included, in About these results */
-      [["read", c.opportunities_listed], ["in window", c.in_horizon], ["read in full", c.judged], ["rated", all.length]].forEach(function (s) {
+      [["listed", c.opportunities_listed], ["in window", c.in_horizon], ["checked", c.judged], ["rated", all.length]].forEach(function (s) {
         if (s[1] == null) return;
         stats.appendChild(el("div", { class: "step" }, [el("dt", {}, [s[0]]), el("dd", {}, [Number(s[1]).toLocaleString("en-US")])]));
       });

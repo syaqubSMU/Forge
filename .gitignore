@@ -9,3 +9,4 @@ __pycache__/
 *.pyc
 .pytest_cache/
 docs/redesign/screenshots/loop/guided-*/{1024,768,320}/
+.DS_Store

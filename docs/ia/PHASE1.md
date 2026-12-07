@@ -180,7 +180,7 @@ Find funding                               match.html
 
 Search workspace (one search, one Run ID)  results.html · calendar.html · review.html
 ├── Results
-│   ├── Search summary                     context line + "N rated of M read in full"
+│   ├── Search summary                     context line + "N rated of M checked"
 │   ├── Data retrieval status              Proposed panel (F10a): the "About these results" disclosure becomes this
 │   ├── Funding opportunities              the list
 │   ├── Opportunity details                the detail panel or dialog
@@ -703,7 +703,7 @@ The **Frame** reference points to `wireframes.html`.
 - **Entry:** Finished; the header Results link; the workspace tabs.
 - **Primary, in order:**
   1. the context line;
-  2. count: "7 rated of 15 read in full";
+  2. count: "7 rated of 15 checked";
   3. the list: title, sponsor and number, fit, eligibility, award when any, sponsor deadline with days left, status;
   4. the selected result's detail beside the list (desktop).
 - **Second.:**

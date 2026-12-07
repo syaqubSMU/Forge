@@ -1052,7 +1052,10 @@
     var ids = el("p", { class: "ids" }, [el("span", {}, [r.sponsor]), funderTypeText(r) ? el("span", {}, [funderTypeText(r)]) : null, r.number ? el("span", { class: "tnum" }, [r.number]) : null,
       url ? el("a", { href: url, rel: "noopener noreferrer", target: "_blank" }, ["Official announcement", el("span", { class: "sr" }, [" (opens in a new tab)"])]) : null]);
     body.appendChild(el("header", {}, [el("h2", { id: "detail-title", tabindex: "-1" }, [r.title]), ids,
-      el("div", { class: "verdict" }, [el("span", {}, [el("span", { class: "sr" }, ["Fit: "]), fitLabel(r)]), el("span", {}, [el("span", { class: "sr" }, ["Eligibility: "]), eligLabel(r.eligibility)])])]));
+      el("div", { class: "verdict" }, [el("span", {}, [el("span", { class: "sr" }, ["Fit: "]), fitLabel(r)]), el("span", {}, [el("span", { class: "sr" }, ["Eligibility: "]), eligLabel(r.eligibility)])]),
+      el("p", { class: "hint" }, [r.fit === "High" && r.eligibility !== "Eligible"
+        ? "Fit is not eligibility. This High fit holds only if the sponsor page confirms the researcher\u2019s institution may apply."
+        : "Fit is not eligibility: they are rated separately."])]));
 
     /* three kinds of information, kept visibly apart: quoted (confirmed), SIGNAL's reading (inferred), Not stated */
     var why = el("section", { class: "kind-inferred", "aria-labelledby": "why-h" }, [el("h3", { id: "why-h" }, ["Why it fits ", el("span", { class: "kind" }, ["SIGNAL\u2019s reading"])]),
@@ -1067,18 +1070,18 @@
     body.appendChild(ev);
     body.appendChild(why);
 
-    var elig = el("section", { "aria-labelledby": "elig-h" }, [el("h3", { id: "elig-h" }, ["Eligibility"]),
-      el("p", {}, [eligLabel(r.eligibility)]), el("p", { class: "mt1" }, [yourCheck(r)])]);
-    if (r.fit === "High" && r.eligibility !== "Eligible") elig.appendChild(el("p", { class: "hint mt1" }, ["Fit and eligibility are separate. This High fit holds only if the sponsor page confirms the researcher’s institution may apply."]));
-    body.appendChild(elig);
     var lead = (M.settings && M.settings.lead_time_days) || 14;
     function fact(label, value, sub) { return el("div", {}, [el("dt", {}, [label]), el("dd", {}, [value, sub ? el("span", { class: "sub" }, [sub]) : null])]); }
     var st = statusText(r);
-    body.appendChild(el("dl", { class: "facts" }, [
-      fact("Sponsor deadline", orNot(dateLong(r.close_date), "Not stated"), daysText(r)),
-      fact("Internal deadline", orNot(dateLong(r.internal_deadline), "Not available"), r.internal_deadline ? lead + " days before the sponsor deadline" : "No sponsor date to count from"),
-      fact("Award", orNot(awardText(r), "Not stated"), awardText(r) && !r.amount ? "As listed on Grants.gov" : null),
-      fact("Status", orNot(st, "Not stated"), null)]));
+    body.appendChild(el("section", { class: "kind-unstated", "aria-labelledby": "facts-h" }, [el("h3", { id: "facts-h" }, ["Key facts"]),
+      el("dl", { class: "facts" }, [
+        fact("Sponsor deadline", orNot(dateLong(r.close_date), "Not stated"), daysText(r)),
+        fact("Internal deadline", orNot(dateLong(r.internal_deadline), "Not available"), r.internal_deadline ? lead + " days before the sponsor deadline" : "No sponsor date to count from"),
+        fact("Award", orNot(awardText(r), "Not stated"), awardText(r) && !r.amount ? "As listed on Grants.gov" : null),
+        fact("Status", orNot(st, "Not stated"), null)]),
+      el("p", { class: "hint" }, ["\u201cNot stated\u201d means the announcement does not give it. SIGNAL leaves it empty rather than guess."])]));
+    body.appendChild(el("section", { class: "kind-check", "aria-labelledby": "elig-h" }, [el("h3", { id: "elig-h" }, ["Eligibility ", el("span", { class: "kind" }, ["Check before applying"])]),
+      el("p", {}, [eligLabel(r.eligibility)]), el("p", { class: "mt1" }, [yourCheck(r)])]));
     var conds = (r.flags || []).map(function (f) { return el("span", { class: "tag" }, [f]); })
       .concat((r.currency_flags || []).map(function (f) { return el("span", { class: "tag warn" }, [f]); }));
     if (conds.length) body.appendChild(el("div", {}, [el("h3", {}, ["Conditions"]), el("div", { class: "conditions" }, conds)]));
@@ -1090,9 +1093,15 @@
     if (r.fit === "High" || r.fit === "Medium") actions.appendChild(el("a", { class: "btn secondary s", href: "review.html" }, ["Draft an alert"]));
     body.appendChild(el("section", { class: "next", "aria-labelledby": "next-h" }, [el("h3", { id: "next-h" }, ["Next steps"]), actions,
       (r.fit === "High" || r.fit === "Medium") ? el("p", { class: "hint" }, ["High and Medium results are included in the alert draft."]) : el("p", { class: "hint" }, ["Low results are left out of the alert draft unless you add them yourself."])]));
+    if (narrow) {
+      var pb = el("button", { class: "btn secondary s", type: "button" }, ["Previous"]), nb = el("button", { class: "btn secondary s", type: "button" }, ["Next"]);
+      pb.disabled = prev.disabled; nb.disabled = next.disabled;
+      pb.addEventListener("click", function () { ctx.step(-1); }); nb.addEventListener("click", function () { ctx.step(1); });
+      body.appendChild(el("div", { class: "btn-row detail-foot" }, [pb, nb]));
+    }
     host.appendChild(body);
     host.scrollTop = 0;
-    if (ctx.focus) $("detail-title").focus();
+    if (ctx.focus || narrow) $("detail-title").focus();   // full screen is a modal: focus always goes inside
   }
 
   /* ---------------------------------------------------------------- pages */
@@ -1121,7 +1130,7 @@
       var c = M.counters || {};
       /* the counters below already say how many were checked and rated; the lead only adds what they do not */
       $("count").textContent = all.length
-        ? (M.hidden_by_filter ? M.hidden_by_filter + " more rated below your setting are hidden." : "")
+        ? all.length + " rated" + (c.judged != null ? " of " + Number(c.judged).toLocaleString("en-US") + " read in full" : "") + "." + (M.hidden_by_filter ? " " + M.hidden_by_filter + " more rated below your setting are hidden." : "")
         : (c.judged === 0 ? "Nothing was checked in this search." : "Nothing was rated at or above your setting in this search.");
       $("count").hidden = !$("count").textContent;
       var stats = $("counters");
@@ -1139,7 +1148,9 @@
       provenance();
       var when = M.screened_at || M.retrieved_at;
       if (when) $("screened").textContent = (RMODE ? "Recorded " + recStamp(when) : "Searched " + new Date(when).toLocaleString("en-US", { dateStyle: "medium", timeStyle: "short" })) + ".";
-      if (M.run_id || (M.recorded_run || {}).run_id) $("runid").textContent = "Run ID " + (M.run_id || M.recorded_run.run_id) + " (quote it when asking the administrator about this search).";
+      var rid = M.run_id || (M.recorded_run || {}).run_id;
+      if (rid) $("runid").textContent = "Run ID " + rid + " (quote it when asking the administrator about this search).";
+      $("exports-note").textContent = (RMODE ? "" : "These results last only while this tab is open. Download the CSV to keep them. ") + (rid ? "Run ID " + rid + "." : "");
       if (c.no_term_overlap) $("sidecounts").appendChild(document.createTextNode(" " + c.no_term_overlap + " announcements in the window share no words with your entries and were not checked."));
       var fails = M.source_failures || [];
       if (fails.length) { $("failwrap").hidden = false; fails.forEach(function (x) { $("failures").appendChild(el("li", {}, [x.source_id + ": " + x.error])); }); $("failcount").textContent = fails.length; }
@@ -1192,14 +1203,16 @@
         b.onclick = function () { reset(); render(); controls.q.focus(); };
         cN.appendChild(b); chips.appendChild(cN);
       }
+      function rowKey(r) { return String(r.number || "n" + r._rank); }
+      function keepInHash(r) { history.replaceState(null, "", location.pathname + location.search + (r ? "#r=" + encodeURIComponent(rowKey(r)) : "")); }
       function closeDetail() {
-        var host = $("detail"); host.hidden = true; clear(host); selected = null;
+        var host = $("detail"); host.hidden = true; clear(host); selected = null; keepInHash(null);
         $("workspace").classList.remove("has-detail"); document.body.classList.remove("detail-open");
         list.querySelectorAll("tr.is-selected").forEach(function (t) { t.classList.remove("is-selected"); t.querySelector(".row-open").removeAttribute("aria-current"); });
         if (lastBtn && document.contains(lastBtn)) lastBtn.focus();
       }
       function open(r, focus, byUser) {
-        selected = r;
+        selected = r; keepInHash(r);
         list.querySelectorAll("tbody tr").forEach(function (t) {
           var on = t._r === r; t.classList.toggle("is-selected", on);
           var b = t.querySelector(".row-open"); if (on) { b.setAttribute("aria-current", "true"); lastBtn = b; } else b.removeAttribute("aria-current");
@@ -1276,6 +1289,8 @@
         else if (selected) closeDetail();                        // nothing opens on its own: the table starts full width
       }
 
+      var fromHash = (location.hash.match(/^#r=(.+)$/) || [])[1];
+      if (fromHash) { fromHash = decodeURIComponent(fromHash); selected = all.filter(function (r) { return rowKey(r) === fromHash; })[0] || null; }
       Object.keys(controls).forEach(function (k) { controls[k].addEventListener(k === "q" ? "input" : "change", render); });
       sortSel.addEventListener("change", render);
       document.addEventListener("keydown", function (e) {

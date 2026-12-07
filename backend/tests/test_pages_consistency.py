@@ -150,3 +150,21 @@ def test_every_run_error_offers_a_recovery():
 def test_finished_and_empty_states_use_the_agreed_words():
     assert "funding opportunities" in PUBLIC["match.html"] and 'id="donerun"' in PUBLIC["match.html"]
     assert '"No search in this tab"' in APP_JS and "No search in this tab yet" not in APP_JS
+
+
+# Step 6: results and evidence (F10, F11, F13, E3.4)
+def test_results_order_and_exports_note():
+    html = PUBLIC["results.html"]
+    head = _block(html, r'<div class="page-head run-head".*?</details>')
+    assert head.index('id="count"') < head.index('id="caveat"') < head.index('id="counters"')   # the funnel sits in About these results
+    assert 'id="exports-note"' in html
+
+
+def test_detail_labels_the_four_kinds_of_information():
+    detail = APP_JS[APP_JS.index("function renderDetail("):APP_JS.index("/* ---------------------------------------------------------------- pages")]
+    order = ["From the announcement", "SIGNAL\\u2019s reading", "Not stated\\u201d means", "Check before applying"]
+    assert all(k in detail for k in order)
+    shown = [detail.find(k) for k in ("body.appendChild(ev)", "body.appendChild(why)", '"facts-h"', '"elig-h"')]
+    assert -1 not in shown and shown == sorted(shown), shown   # quotes, reading, not stated, check: the order the panel shows them
+    assert detail.count("Fit is not eligibility") == 2   # one sentence per case, shown once
+    assert '"#r=" + encodeURIComponent(rowKey(r))' in APP_JS

@@ -5,6 +5,12 @@
   "use strict";
   var CFG = window.SIGNAL || { live: false, api: "" };
   var LIVE = !!CFG.live;               // true: talk to the API; false: show the recorded run only
+  /* demo:true (design-review preview only; the repo's config.js leaves it off): no engine, a blank guided search that runs a
+     simulated search, then the recorded run shown as clearly labelled demonstration results. The address alone decides what a
+     page shows (?example=recorded or ?demo=1), so the recorded example never takes over the tab. */
+  var DEMO = !LIVE && !!CFG.demo;
+  var DEMO_KEY = "signal.demo";        // the last simulated search's label, this tab only
+  function urlFlag(re) { return re.test(location.search); }
   var M = window.MOCK || {};
   var RUN_KEY = "signal.run";          // the latest run, kept in this browser tab only
   var MODE_KEY = "signal.mode";        // "recorded" once the visitor chose the recorded example (this tab only)
@@ -12,6 +18,7 @@
   function isLive() { return LIVE && !RMODE; }
   function recordedChosen() {
     /* F11: the recorded example has its own address (results.html?example=recorded), so a new tab, a shared link or an early click still opens it */
+    if (DEMO) return urlFlag(/[?&]example=recorded\b/);
     if (/[?&]example=recorded\b/.test(location.search)) { setMode("recorded"); return true; }
     try { return sessionStorage.getItem(MODE_KEY) === "recorded"; } catch (e) { return false; }
   }
@@ -177,10 +184,15 @@
   function shellState() {
     var chip = $("sys-status");
     if (chip) {
-      if (RMODE) { chip.textContent = "Recorded example"; chip.setAttribute("data-state", "recorded"); }
+      if (RMODE) { chip.textContent = DEMO_RUN ? "Demonstration" : "Recorded example"; chip.setAttribute("data-state", "recorded"); }
       else if (isLive()) { chip.textContent = "Sources: Grants.gov, funder list, Texas web search"; chip.setAttribute("data-state", "live"); }
+      else if (DEMO) { chip.textContent = "Demonstration"; chip.setAttribute("data-state", "recorded"); }
     }
     var hasRun = RMODE || !!(readRun() && readRun().response);
+    if (DEMO && readDemo()) {
+      hasRun = true;
+      document.querySelectorAll("[data-run-link] a").forEach(function (a) { a.setAttribute("href", "results.html?demo=1"); });
+    }
     document.querySelectorAll("[data-run-link]").forEach(function (n) { n.hidden = !hasRun; });
   }
   function wireRecordedLinks() {
@@ -280,6 +292,49 @@
     var next = done.querySelector("a.btn"); (next || done).focus();     // one Enter from here opens the results
     say("Search finished. " + plural(count, "opportunity", "opportunities") + " rated.");
     shellState();
+  }
+
+  var DEMO_RUN = false;                 // set on load: a results page opened from a simulated search
+  function readDemo() { try { return JSON.parse(sessionStorage.getItem(DEMO_KEY) || "null"); } catch (e) { return null; } }
+  /* demo: links between a run's pages keep ?demo=1 or ?example=recorded, including links drawn later (detail panel) */
+  function carryState(param) {
+    var pagesRe = param === "demo=1" ? /^(results|calendar|review)\.html/ : /^(results|calendar|review|match)\.html/;
+    document.addEventListener("click", function (e) {
+      var a = e.target.closest && e.target.closest("a[href]"); if (!a) return;
+      var h = a.getAttribute("href"); if (!pagesRe.test(h) || h.indexOf(param) >= 0) return;
+      if (/^match\.html/.test(h) && a.closest(".site-header, .site-footer, .rec-strip")) return;   // Find funding always opens a blank search
+      var parts = h.split("#"), base = parts[0].split("?")[0];
+      a.setAttribute("href", base + "?" + param + (parts[1] ? "#" + parts[1] : ""));
+    }, true);
+  }
+  function demoNotice() {
+    var ul = document.querySelector(".privacy ul"); if (!ul) return;
+    document.querySelectorAll(".privacy .live-only").forEach(function (n) { n.parentNode.removeChild(n); });
+    ul.insertBefore(el("li", {}, [el("strong", {}, ["Demonstration."]), " Nothing you enter leaves this browser and nothing is logged. Find funding runs a simulated search, then shows a recorded example\u2019s results, not results for your entries."]), ul.firstChild);
+    var h = $("runhint"); if (h) h.textContent = "The simulated search takes a few seconds. Nothing is sent or submitted.";
+  }
+  /* demo: the same progress panel as a live search, stepping through what a live search does; no request is made */
+  function demoRun(input, iv, btn, stopped) {
+    var steps = ["Reading announcements in your deadline window", "Shortlisting by terms shared with your entries", "Reading the closest announcements in full",
+                 "Checking every quote against its source", "Rating fit from the published rubric"];
+    var prog = $("progress"), note = prog.querySelector("p:not([id])"), i = 0;
+    if (note) note.textContent = "Demonstration: these steps are simulated and no announcements are read. A live search takes one to two minutes.";
+    clearInterval(iv);
+    var label = input.type === "pi_name" ? input.name : input.type === "project" ? "a project description" : (input.lanes[0] || "topics");
+    var gl = $("g-lead"); if (gl) gl.textContent = "Simulating a search for " + label + ". A live search would read federal opportunities, the funders on the office\u2019s list and Texas state agency pages.";
+    (function next() {
+      if (stopped()) {
+        showError("You stopped the demonstration", "Nothing was searched. Your entries are still here.");
+        btn.disabled = false; if (RUNHOOK) RUNHOOK("error"); return;
+      }
+      if (i < steps.length) { $("runtimer").textContent = "Step " + (i + 1) + " of " + steps.length + ": " + steps[i]; say(steps[i] + "."); i++; setTimeout(next, 1100); return; }
+      try { sessionStorage.setItem(DEMO_KEY, JSON.stringify({ label: String(label).slice(0, 80), at: new Date().toISOString() })); } catch (e) { /* the address still carries the demo */ }
+      var go = $("done").querySelector("a.btn"); if (go) go.setAttribute("href", "results.html?demo=1");
+      $("donehead").textContent = "Demonstration finished";
+      btn.disabled = false;
+      showDone((M.results || []).length || 7, " These are a recorded example\u2019s results, shown for the demonstration. They were not generated from your entries.");
+      if (RUNHOOK) RUNHOOK("done");
+    })();
   }
 
   function sampleRun() {
@@ -444,7 +499,7 @@
       e.preventDefault();
       if (cur !== "review") { next(); return; }                                 // Enter in a field means Continue
       if (!reached("review")) { show(complete("type") ? "details" : "type", true); next(); return; }
-      if (LIVE) liveRun(form); else sampleRun();
+      if (LIVE || DEMO) liveRun(form); else sampleRun();
     });
     window.addEventListener("popstate", function () {
       var h = location.hash.slice(1);
@@ -519,6 +574,7 @@
     tick(); var iv = setInterval(tick, 1000);
     stop.onclick = function () { over = true; if (ac) ac.abort(); };
     var recbtn = $("runrecbtn"); if (recbtn) recbtn.onclick = function () { over = true; if (ac) ac.abort(); chooseRecorded(); };
+    if (DEMO) { demoRun(input, iv, btn, function () { return over; }); return; }
 
     api("/api/runs", { method: "POST", body: body, headers: codeHeaders(), signal: ac ? ac.signal : undefined }).then(function (resp) {
       saveRun({ input: input, response: resp, savedAt: new Date().toISOString() });
@@ -757,7 +813,11 @@
     var wide = hdr && hdr.querySelector(".wrap.wide");
     var retrieved = (R.source && R.source.retrieved_at) || M.retrieved_at;
     var w = el("div", { class: "wrap" + (wide ? " wide" : "") });
-    w.appendChild(el("p", {}, [el("strong", {}, ["Recorded example."]),
+    var d = DEMO_RUN ? readDemo() : null;
+    if (DEMO_RUN) w.appendChild(el("p", {}, [el("strong", {}, ["Demonstration results."]),
+      document.createTextNode(" Your search" + (d && d.label ? " for " + d.label : "") + " was simulated. Below is a real search recorded on " +
+        dateLong((R.recorded_at || "").slice(0, 10)) + " for a fictional researcher, shown so you can explore the workspace. It was not generated from what you entered.")]));
+    else w.appendChild(el("p", {}, [el("strong", {}, ["Recorded example."]),
       document.createTextNode(" A real search made on " + dateLong((R.recorded_at || "").slice(0, 10)) + " for a fictional researcher. Not live, and not your input.")]));
     var kv = el("dl", {});
     [["Recorded", recStamp(R.recorded_at)], ["Researcher", (M.profile || {}).investigator], ["Model", R.model],
@@ -771,16 +831,19 @@
       a.addEventListener("click", function () { setMode(null); });
       w.appendChild(a);
     }
-    var strip = el("div", { class: "rec-strip", role: "region", "aria-label": "Recorded example notice" }, [w]);
+    if (DEMO) w.appendChild(DEMO_RUN ? el("a", { class: "leave", href: "match.html#review" }, ["Back to your search"])
+                                     : el("a", { class: "leave", href: "match.html" }, ["Try the search"]));
+    var strip = el("div", { class: "rec-strip", role: "region", "aria-label": DEMO_RUN ? "Demonstration notice" : "Recorded example notice" }, [w]);
     if (hdr) hdr.parentNode.insertBefore(strip, hdr.nextSibling); else document.body.insertBefore(strip, document.body.firstChild);
   }
 
   function recordedChrome() {
     recordedBar();
+    if (DEMO) carryState(DEMO_RUN ? "demo=1" : "example=recorded");
     document.querySelectorAll(".live-only").forEach(function (n) { n.parentNode.removeChild(n); });
     document.querySelectorAll(".rec-only").forEach(function (n) { n.hidden = false; });
     document.querySelectorAll("[data-rec]").forEach(function (n) { n.textContent = n.getAttribute("data-rec"); });
-    var ed = $("edit-search"); if (ed) ed.textContent = "See the input used";
+    var ed = $("edit-search"); if (ed && !DEMO_RUN) ed.textContent = "See the input used";
   }
 
   /* Home: the real Results workspace from the recorded run. The signature moment: the announcements read in full sit together,
@@ -1373,7 +1436,8 @@
       var form = $("runform");
       if (RMODE) { recordedInputPanel(form); return; }
       if (isLive()) { wakeEngine(); setupAccess(); setupExample(); }
-      if (LIVE) ["pi-name", "lanes", "rules"].forEach(function (id) { var f = $(id); if (f) f.value = ""; });   // real searches start empty
+      if (LIVE || DEMO) ["pi-name", "lanes", "rules"].forEach(function (id) { var f = $(id); if (f) f.value = ""; });   // real searches start empty
+      if (DEMO) { setupExample(); demoNotice(); }
       restoreDraft();
       inlineValidation();
       guided(form);
@@ -1461,7 +1525,8 @@
       if (p === "home") { homeSpecimen(M); homeStart(); }
       if (pages[p]) pages[p]();
     }
-    if (!LIVE || recordedChosen()) {
+    DEMO_RUN = DEMO && urlFlag(/[?&]demo=1\b/) && (p === "results" || p === "calendar" || p === "review");
+    if ((!LIVE && !DEMO) || recordedChosen() || DEMO_RUN) {
       /* a deploy without a backend, or a visitor who chose the recorded example: no search request to /api/ is made */
       loadRecorded().then(function (m) { M = m; RMODE = true; prepRecorded(); runPage(); },
         function (e) { shellState(); noRun(e.message + " Reload the page to try again."); });

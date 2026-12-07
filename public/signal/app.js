@@ -1503,8 +1503,11 @@
 
   var root = el("div", "ask");
   var btn = el("button", "ask-open btn"); btn.type = "button"; btn.setAttribute("aria-expanded", "false"); btn.setAttribute("aria-controls", "ask-panel");
-  btn.appendChild(el("span", "ask-dot")); btn.appendChild(el("span", "ask-long", "Ask SIGNAL")); btn.appendChild(el("span", "ask-short", "Ask"));
-  btn.setAttribute("aria-label", "Ask SIGNAL a question");
+  var NS = "http://www.w3.org/2000/svg", ico = document.createElementNS(NS, "svg");
+  ico.setAttribute("viewBox", "0 0 24 24"); ico.setAttribute("aria-hidden", "true"); ico.setAttribute("class", "ask-ico");
+  var path = document.createElementNS(NS, "path"); path.setAttribute("d", "M7.9 20A9 9 0 1 0 4 16.1L2 22Z"); ico.appendChild(path);   /* Lucide message-circle (ISC) */
+  btn.appendChild(ico); btn.appendChild(el("span", "ask-dot"));
+  btn.setAttribute("aria-label", "Ask SIGNAL a question"); btn.title = "Ask SIGNAL";
   var panel = el("section", "ask-panel"); panel.id = "ask-panel"; panel.hidden = true; panel.setAttribute("aria-labelledby", "ask-h");
   var head = el("div", "ask-head");
   var h = el("h2", null, "Ask SIGNAL"); h.id = "ask-h";

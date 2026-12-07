@@ -17,6 +17,7 @@ from .adapters.base import judge_fit
 from .schemas import SchemaError
 from . import retrieval
 from .sources import grants_gov as gg
+from .sources.registry import window_group
 from .validator import validate_factors
 
 # One cap on simultaneous model calls for the whole process, however many runs are in flight. Per process: with
@@ -78,7 +79,7 @@ def rank_candidates(details, profile, limit):
     return ranked, max(0, len(hits) - len(ranked)), len(details) - len(hits)
 
 
-def run_match(db, run_id, adapter, settings, profile, question, lister=None, detailer=None) -> dict:
+def run_match(db, run_id, adapter, settings, profile, question, lister=None, detailer=None, refresher=None) -> dict:
     """Execute one run. Source and model failures are recorded, never silently dropped."""
     lister = lister or gg.list_opportunities
     detailer = detailer or gg.fetch_details
@@ -92,7 +93,8 @@ def run_match(db, run_id, adapter, settings, profile, question, lister=None, det
     is_local = getattr(detailer, "is_local", None)
     cap = None if (is_local and is_local()) else settings["max_detail_fetches"]
     short = gg.shortlist(listed, horizon_months=settings["horizon_months"],
-                         include_undated=settings["include_undated_deadlines"], limit=cap)
+                         include_undated=settings["include_undated_deadlines"], limit=cap,
+                         no_gate=bool(settings.get("retrieval_no_date_gate")))
     details, failures = detailer([r["source_record_id"] for r in short],
                                  timeout=settings["source_timeout_s"], concurrency=settings["source_concurrency"])
     source_status = {r["source_record_id"]: r.get("status") for r in short}
@@ -106,6 +108,11 @@ def run_match(db, run_id, adapter, settings, profile, question, lister=None, det
         db.add_source_failure(run_id, f.get("source_record_id", ""), f.get("error", ""))
 
     ranked, skipped, no_overlap = rank_candidates(details, profile, settings["max_judgments"])
+    if refresher is not None:                        # registry retrieval: the best candidates are read fresh before they are judged
+        ranked, reread_failures = refresher(ranked)
+        for f in reread_failures:
+            db.add_source_failure(run_id, f.get("source_record_id", ""), f.get("error", ""))
+        failures = list(failures) + reread_failures
     prof_text = profile_text(profile)
     results = []
     prepared = []
@@ -185,6 +192,9 @@ def run_match(db, run_id, adapter, settings, profile, question, lister=None, det
             "failed_citation_count": len(checked["failed_citations"]),
             "prefilter_shared_terms": shared,
         }
+        if settings.get("retrieval_mode") == "registry":
+            row["window_group"] = window_group(d.get("close_date"), settings["horizon_months"])   # grouping only: the window no longer gates
+            row["text_source"] = d.get("reread") or "stored"          # "live" = read fresh for this run; "stored" = the stored copy
         if tier.word is not None:                      # Excluded stays in the log, not in results
             results.append(row)
         db.add_match(run_id, row)

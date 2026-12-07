@@ -273,7 +273,7 @@ def test_database_at_version_2_upgrades_to_3_with_data_intact(tmp_path, monkeypa
     old.conn.close()
     monkeypatch.setattr(dbmod, "MIGRATIONS", full)
     new = Database(target)
-    assert new.schema_version() == 3
+    assert new.schema_version() == len(full)
     row = new.q("SELECT id, cost_usd, access_code_id FROM runs", one=True)
     assert (row["id"], row["cost_usd"], row["access_code_id"]) == ("abcdef123456", 0.5, None)
     assert new.q("SELECT COUNT(*) c FROM access_codes", one=True)["c"] == 0

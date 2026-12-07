@@ -171,7 +171,50 @@ def clear_cache():
 
 
 # ---------------------------------------------------------------- detail
+def _normalize_forecast(d: dict, record_id: str) -> dict:
+    """A forecast is an announcement that funds are expected, not an open call. Grants.gov keeps its text in `forecast`,
+    not `synopsis` (reading only `synopsis` left 588 of 589 stored forecasts with no text at all). Its estimated dates are
+    estimates: the posting and response dates are written into the text as the sponsor's estimates, and close_date stays
+    unstated, so a forecast is never shown with a deadline the sponsor has not set."""
+    f = d.get("forecast") or {}
+    types = [t.get("description", "") for t in (f.get("applicantTypes") or []) if t.get("description")]
+    est = [x for x in (("estimated posting date", parse_detail_date(f.get("estSynopsisPostingDate"))),
+                       ("estimated application due date", parse_detail_date(f.get("estApplicationResponseDate"))),
+                       ("fiscal year", f.get("fiscalYear"))) if x[1]]
+    desc = clean_text(f.get("forecastDesc"))
+    if est:
+        desc = (desc + "\n\nForecast only, not open for applications. Sponsor's estimates: "
+                + "; ".join(f"{k} {v}" for k, v in est) + ".").strip()
+    archive = parse_detail_date(f.get("archiveDate"))
+    related = [str(r.get("id")) for r in (d.get("relatedOpps") or []) if r.get("id")]
+    flags = ["Forecast only: not yet open for applications"]
+    if related:
+        flags.append("Sponsor lists a related or replacement posting")
+    return {
+        "source_record_id": record_id,
+        "number": d.get("opportunityNumber") or "",
+        "title": d.get("opportunityTitle") or "",
+        "sponsor": (f.get("agencyName") or (f.get("agencyDetails") or {}).get("agencyName") or "").strip(),
+        "description": desc,
+        "eligibility_text": ("Applicant types listed by the sponsor: " + "; ".join(types) + ".") if types else "",
+        "applicant_types": types,
+        "close_date": None,
+        "posting_date": parse_detail_date(f.get("postingDate")),
+        "archive_date": archive,
+        "last_updated": parse_detail_date(f.get("lastUpdatedDate")),
+        "award_floor": parse_money(f.get("awardFloor")),
+        "award_ceiling": parse_money(f.get("awardCeiling")),
+        "cost_sharing": f.get("costSharing"),
+        "related_opportunity_ids": related,
+        "currency_flags": flags,
+        "doc_type": "forecast",
+        "url": f"https://www.grants.gov/search-results-detail/{record_id}",
+    }
+
+
 def _normalize_detail(d: dict, record_id: str) -> dict:
+    if not d.get("synopsis") and d.get("forecast"):
+        return _normalize_forecast(d, record_id)
     syn = d.get("synopsis") or {}
     archive = parse_detail_date(syn.get("archiveDate"))
     related = [str(r.get("id")) for r in (d.get("relatedOpps") or []) if r.get("id")]
@@ -197,6 +240,7 @@ def _normalize_detail(d: dict, record_id: str) -> dict:
         "cost_sharing": syn.get("costSharing"),
         "related_opportunity_ids": related,
         "currency_flags": flags,                  # FR-9: never inferred, read from the sponsor record
+        "doc_type": "synopsis",
         "url": f"https://www.grants.gov/search-results-detail/{record_id}",
     }
 
@@ -225,13 +269,16 @@ def fetch_details(record_ids, timeout=30.0, concurrency=8) -> tuple:
 
 
 # ---------------------------------------------------------------- shortlist (plain code)
-def shortlist(records, horizon_months=3, include_undated=False, limit=250, today=None) -> list:
-    """Filter by the deadline window. Sorted by nearest deadline. No scoring here."""
+def shortlist(records, horizon_months=3, include_undated=False, limit=250, today=None, no_gate=False) -> list:
+    """Filter by the deadline window. Sorted by nearest deadline. No scoring here. no_gate (registry retrieval): keep every
+    record whatever its deadline; the window then only groups results."""
     today = today or date.today()
     horizon_days = int(round(horizon_months * 30.44))
     keep = []
     for r in records:
         d = days_until(r.get("close_date"), today)
+        if no_gate:
+            keep.append((10 ** 6 if d is None else d, r)); continue
         if d is None:
             # funder pages and Texas pages usually state no single date: kept, shown as Not stated
             if include_undated or r.get("source_system", "Grants.gov") != "Grants.gov":

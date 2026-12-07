@@ -67,10 +67,14 @@ def ingest(db, statuses=("posted", "forecasted"), detail_window_months=12, liste
                  (r["source_record_id"], r.get("source_system", "Grants.gov"), r.get("number"), r.get("title"), r.get("sponsor"),
                   r.get("agency_code"), r.get("status"), _iso(r.get("open_date")), _iso(r.get("close_date")), r.get("url"), stamp), write=True)
         # records that have disappeared from the sponsor's list are not deleted; their status simply stops being refreshed
-        have = {x["source_record_id"] for x in db.q("SELECT source_record_id FROM opportunities WHERE detail IS NOT NULL")}
+        have, empty = set(), set()
+        for x in db.q("SELECT source_record_id, detail FROM opportunities WHERE detail IS NOT NULL AND source_system='Grants.gov'"):
+            have.add(x["source_record_id"])
+            if not (json.loads(x["detail"]).get("description") or "").strip():
+                empty.add(x["source_record_id"])         # stored with no text (forecasts were once read from the wrong field): read again
         horizon = int(round(detail_window_months * 30.44))
         want = [r["source_record_id"] for r in listed
-                if r["source_record_id"] not in have
+                if r["source_record_id"] not in have or r["source_record_id"] in empty
                 or (gg.days_until(r.get("close_date")) is not None and 0 <= gg.days_until(r.get("close_date")) <= horizon)]
         details, failures = detailer(want, timeout=timeout, concurrency=concurrency)
         dstamp = now()

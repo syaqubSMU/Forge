@@ -214,7 +214,7 @@ def test_documentation_headings():
     assert _h2s(PUBLIC["how-it-works.html"]) == ["Search inputs", "Live funding sources", "Screening methodology", "Relevance evaluation",
                                                  "Evidence verification", "What people decide"]
     assert _h2s(PUBLIC["about.html"]) == ["What it does, and what it does not", "Privacy and data", "Pilot status", "Documentation"]
-    assert "<h1>About</h1>" in PUBLIC["about.html"]
+    assert "<h1>About SIGNAL <span>" in PUBLIC["about.html"]
     for name in ("how-it-works.html", "about.html"):        # the on-page contents list every section, in order
         nav = _block(PUBLIC[name], r'<nav aria-label="On this page">.*?</nav>')
         assert [_text(a) for a in re.findall(r"<a\b[^>]*>(.*?)</a>", nav)] == _h2s(PUBLIC[name]), name

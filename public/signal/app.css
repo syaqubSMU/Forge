@@ -907,7 +907,7 @@ body[data-page="home"] .site-header .site-cta{display:none}
 
 /* Inner pages: the home hero's light-blue wash behind each page head; titles in ink, 38 px at most */
 .page-head,.pagehead{background:linear-gradient(115deg,var(--surface) 0%,var(--surface) 40%,var(--sky) 85%,var(--sky-2) 135%);border:1px solid var(--line);border-radius:16px;padding:var(--s7) var(--s7) var(--s6)}
-.page-head h1,.pagehead h1{color:var(--fg)}
+.page-head h1,.pagehead h1{color:var(--navy);font-weight:600}
 .doc-head{border-bottom:1px solid var(--line);margin-top:var(--s6)}
 .pagehead.tech-head{padding:var(--s7) var(--s7) var(--s6)}
 .work .page-head,.work .pagehead{padding:var(--s5) var(--s6)}
@@ -941,3 +941,19 @@ body[data-page="home"] .site-header .site-cta{display:none}
 .doccards a.lead-card{grid-column:1/-1;background:var(--action-tint);border-color:var(--action-tint-2)}
 @media(max-width:1000px){.doc-head .glance{grid-template-columns:1fr 1fr}.cards3{grid-template-columns:1fr 1fr}}
 @media(max-width:620px){.doc-head .glance,.does,.cards3,.doccards{grid-template-columns:1fr}}
+
+/* Page heroes (7 Dec): About, How it works and Technical documentation open like the home page:
+   full-width light-blue wash, faint signal lines, navy title with a Trust Blue second line */
+main{overflow-x:clip}
+.page-hero{position:relative;isolation:isolate;overflow:hidden;border:0;border-radius:0;border-bottom:1px solid var(--line);
+  background:linear-gradient(115deg,var(--bg) 0%,var(--bg) 35%,var(--sky) 75%,var(--sky-2) 130%)}
+.page-head.page-hero{margin:calc(var(--s7) * -1) calc(50% - 50vw) var(--s9);padding:var(--s9) calc(50vw - 50%) var(--s8)}
+.pagehead.tech-head.page-hero{margin-top:calc(var(--s7) * -1);padding:var(--s9) 0 var(--s8)}
+.page-hero .hero-orb{width:min(52vw,720px);right:-8vw;top:-170px}
+.page-hero .doc-intro,.page-hero > .wrap{position:relative}
+h1{font-weight:600;letter-spacing:-.03em;color:var(--navy)}
+.page-hero h1 span{display:block;color:var(--action);font-weight:400}
+.page-hero .lead{color:var(--fg-2)}
+.page-hero .glance{position:relative}
+.does h3,.glance b{font:600 17px/1.3 var(--f-body);letter-spacing:-.005em}
+@media(max-width:620px){.page-head.page-hero{padding:var(--s7) calc(50vw - 50%) var(--s6)}.pagehead.tech-head.page-hero{padding:var(--s7) 0 var(--s6)}}

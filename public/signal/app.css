@@ -20,7 +20,7 @@
   --navy:#213159; --action:#3D6098; --action-hover:#213159; --action-press:#182444; --action-tint:#E8EDF5; --action-tint-2:#D3DDEE;
   /* coral: the logo coral #F04B4C is for marks (an evidence rule, underline or dot, a focus ring, an active marker), never a fill behind text (white on it is 3.6:1);
      coral-action is its deeper shade for the second kind of button (white text 4.6:1, hover 6.2:1); coral-ink is the only coral text colour (5.9:1 on the page, 6.2:1 on white) */
-  --coral:#F04B4C; --coral-ink:#B8282B; --coral-tint:#FDEDED; --coral-action:#D63A3F; --coral-action-hover:#B8292F; --coral-action-press:#9A2026;
+  --coral:#F04B4C; --coral-ink:#B8282B; --coral-tint:#FDEDED; --coral-action:#D63A3F; --coral-action-hover:#B8282B; --coral-action-press:#9A2026;
   /* status */
   --success:#1F6B4A; --success-bg:#EAF3EE; --success-line:#B5D7C6;
   --warning:#7A5200; --warning-bg:#FBF3E1; --warning-line:#E8CF98;
@@ -803,7 +803,7 @@ textarea.draft{background:var(--surface);box-shadow:var(--e1);border-color:var(-
 .elig-line{margin:0 0 var(--s3);font-size:13px;color:var(--fg-3)}
 /* Recorded walkthrough: the label on every page of the view, and the link on Find funding */
 .rec-bar{margin:0;padding:var(--s3) var(--s5);background:var(--warning-bg);border-bottom:1px solid var(--warning-line);color:var(--warning);font-size:14px;font-weight:500;text-align:center}
-.gwalk{padding-bottom:var(--s5)}.gwalk a{font-weight:600;color:var(--fg-2)}
+.gwalk{padding-bottom:var(--s5);display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2) var(--s3)}
 .gshell[data-run] .gwalk{display:none}
 .sources-read{min-width:0}.sources-read div{grid-template-columns:minmax(10rem,14rem) minmax(0,1fr)}
 .sources-read dd,.sources-read dt{overflow-wrap:anywhere}
@@ -817,3 +817,7 @@ textarea.draft{background:var(--surface);box-shadow:var(--e1);border-color:var(-
 .vctl{position:absolute;right:var(--s3);bottom:var(--s3);min-height:44px;padding:0 var(--s4);border:1px solid var(--on-action);border-radius:var(--r-2);background:var(--navy);color:var(--on-action);font:500 14px/1 var(--f-body);cursor:pointer}
 .vctl:hover{background:var(--action-press)}
 .vctl:focus-visible{outline:3px solid var(--on-action);outline-offset:2px}
+
+/* coral outline: the quieter coral action (coral-ink text and border on white, 6.2:1) */
+.btn.outline-coral{background:var(--surface);color:var(--coral-ink);border-color:var(--coral-action)}
+.btn.outline-coral:hover{background:var(--coral-tint);color:var(--coral-action-hover);border-color:var(--coral-action-hover)}

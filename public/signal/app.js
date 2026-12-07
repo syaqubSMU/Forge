@@ -1544,7 +1544,11 @@
     bubble("me", q);
     var wait = bubble("bot wait", "Looking through the website…");
     fetch((CFG.api || "") + "/api/ask", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ question: q }) })
-      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok) { var d = j && j.detail; throw new Error(typeof d === "string" ? d : (d && d.message) || "The assistant could not answer right now."); } return j; }); })
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) {
+        if (r.ok) return j;
+        var e = new Error(""); e.status = r.status;
+        if (r.status !== 404 && r.status !== 405) { var d = j && j.detail; e.message = typeof d === "string" ? d : (d && d.message) || ""; }
+        throw e; }); })
       .then(function (j) {
         wait.remove();
         var b = bubble("bot", j.answer || "No answer came back.");
@@ -1557,7 +1561,15 @@
           });
           var lbl = el("p", "ask-src-h", "From the website:"); b.appendChild(lbl); b.appendChild(ul);
         }
-      }, function (e) { wait.remove(); bubble("bot err", e.message || "The assistant could not answer right now."); })
+      }, function (e) {
+        wait.remove();
+        if (e.status === 404 || e.status === 405) {       // an engine without the assistant: never show the raw server text
+          var b = bubble("bot err", "Ask SIGNAL isn't switched on yet. These pages answer most questions:");
+          var ul = el("ul", "ask-src");
+          [["About", "about.html"], ["How it works", "how-it-works.html"]].forEach(function (x) { var li = el("li"), a = el("a", null, x[0]); a.href = BASE + x[1]; li.appendChild(a); ul.appendChild(li); });
+          b.appendChild(ul);
+        } else bubble("bot err", e.status && e.message ? e.message : "The assistant could not be reached. Please try again in a minute.");   // engine messages (limits, budget) are shown as written
+      })
       .then(function () { busy = false; go.disabled = false; input.focus(); log.scrollTop = log.scrollHeight; });
   }
   form.addEventListener("submit", function (e) { e.preventDefault(); send(input.value); });

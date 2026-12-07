@@ -131,6 +131,13 @@ Operating rules for the window: the owner sets the provider limit first; opens t
 **Status and claims.** Nothing is built. No document, page, slide or report may say SIGNAL learns or improves with use. Open owner decisions: `docs/LEARNING_MODE.md` section 10.
 **Alignment.** PRD 14.1 and hard rules, SIGNAL_BOUNDARIES (Learning Mode section), DR-8 (spend is counted in the budget stop), course rubric (roadmap only; not in the live walkthrough).
 
+### DR-11 Registry knowledge base for retrieval (**Decided by the owner's request**; built behind `FORGE_RETRIEVAL`; 7 Dec 2026) [[CONFIRM status and date against the merged code]]
+**Context.** The course rubric asks, if RAG is used, for a robust knowledge base tailored to the business problem. The owner states that live searches must come only from her Grant Funding Source Registry (Grants.gov, federal sponsor pages, Texas agencies, Welch, foundation official pages) and finds search slow and not accurate.
+**Decision.** (1) The knowledge base is the stored Grants.gov copy (posted and forecasted records, all closing dates, full text, ingest date shown) plus the funder pages on the research office's list. (2) A search ranks the whole knowledge base by word matching, takes the top 15, re-reads those official pages live and judges the fresh text; a failed re-read falls back to the stored text and says so. (3) The deadline window groups results (inside the window, later, rolling or not stated) and no longer excludes them. (4) No open web search: the Texas web search is off and Texas agencies enter as registry entries. (5) [[IF C SHIPS: the model proposes at most 20 related terms once per search, used for ranking only, shown on the results page, never evidence; setting to switch off]]. (6) Acceptance: recall at 15 on the research office's own known-relevant opportunities, before and after.
+**Unchanged.** Quote validator, conservative defaults, rubric tier in code, Needs verification, no percentages, human review, no researcher profiles in the registry tables.
+**Risks.** A stale stored copy (ingest before grading; live re-read; retrieval time shown); a registry page that cannot be read (recorded failure); model-proposed terms drifting (cap, logged, visible, off switch).
+**Claims.** Retrieval-grounded over a registry; keyword (not semantic) retrieval; no completeness or accuracy claim (technical documentation section 3b).
+
 ## 8. What the model never decides
 Tier, word, dates, days to deadline, internal deadline, groupings, the 45-day action list, status flags. The model proposes factor values and quotes; a person decides everything outward-facing.
 

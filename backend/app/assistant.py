@@ -94,6 +94,18 @@ def _stem(w: str) -> str:
     return w[:6]                                          # accurate / accuracy, eligible / eligibility meet here
 
 
+EXPAND = {                                 # visitor words the pages say differently
+    "built": "capstone project owner", "build": "capstone project owner", "made": "capstone project owner",
+    "created": "capstone project owner", "author": "capstone project owner", "creator": "capstone project owner",
+    "behind": "capstone project owner", "student": "capstone project course", "class": "capstone course ITOM",
+    "cost": "budget spend", "price": "budget spend", "free": "account budget",
+}
+
+
+def expand(q: str) -> str:
+    return q + " " + " ".join(v for k, v in EXPAND.items() if re.search(r"\b" + k + r"\b", q.lower()))
+
+
 def _tokens(s: str) -> list:
     return [_stem(w) for w in re.findall(r"[a-z0-9]+", s.lower()) if w not in STOP and len(w) > 1]
 
@@ -151,7 +163,7 @@ def build_prompt(question: str, hits: list) -> str:
 def answer(adapter, index: Index, question: str) -> dict:
     """Retrieve, ask the model, and return {answer, sources:[{title, heading, href}]} with only cited sources."""
     q = re.sub(r"\s+", " ", question or "").strip()[:MAX_QUESTION]
-    hits = index.search(q)
+    hits = index.search(expand(q))
     if not hits:
         return {"answer": "I couldn't find that on the SIGNAL website. The About and How it works pages explain what "
                           "SIGNAL does, its limits and how ratings are made.",
@@ -167,7 +179,14 @@ def answer(adapter, index: Index, question: str) -> dict:
         adapter.max_tokens = MAX_OUTPUT_TOKENS
     text = adapter.complete(SYSTEM, build_prompt(q, hits)).strip()
     used = sorted({int(n) for n in re.findall(r"\[(\d+)\]", text) if 1 <= int(n) <= len(hits)})
-    text = re.sub(r"\s*\[(\d+)\]", lambda m: f" [{used.index(int(m.group(1))) + 1}]" if int(m.group(1)) in used else "", text)
+    hrefs = []                                                  # two passages of one section become one source link
+    for n in used:
+        if link(hits[n - 1]) not in hrefs: hrefs.append(link(hits[n - 1]))
+    num = {n: hrefs.index(link(hits[n - 1])) + 1 for n in used}
+    text = re.sub(r"\s*\[(\d+)\]", lambda m: f" [{num[int(m.group(1))]}]" if int(m.group(1)) in num else "", text)
+    text = re.sub(r"( \[(\d+)\])(?: \[\2\])+", r"\1", text)      # [1] [1] -> [1]
     text = re.sub(r"[*#`]+", "", text).strip()
-    srcs = [{"title": hits[n - 1]["title"], "heading": hits[n - 1]["heading"], "href": link(hits[n - 1])} for n in used]
+    first = {}
+    for n in used: first.setdefault(link(hits[n - 1]), hits[n - 1])
+    srcs = [{"title": h["title"], "heading": h["heading"], "href": href} for href, h in first.items()]
     return {"answer": text, "sources": srcs, "model_called": True}

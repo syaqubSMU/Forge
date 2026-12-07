@@ -87,3 +87,16 @@ def test_ask_has_no_limit_or_budget_stop_while_paused(client, monkeypatch):
     client.db.set_setting("assistant_per_hour", 1); client.db.set_setting("pilot_budget_usd", 0.0001)
     monkeypatch.setenv("FORGE_LIMITS_OFF_UNTIL", (datetime.now(timezone.utc) + timedelta(days=1)).isoformat())
     assert [client.post("/api/ask", json={"question": "How is fit rated?"}).status_code for _ in range(3)] == [200, 200, 200]
+
+
+def test_who_built_it_finds_the_pilot_status_section():
+    assert any(h["page"] == "about.html" and h["heading"] == "Pilot status" for h in A.Index(SITE).search(A.expand("Who built SIGNAL?")))
+
+
+def test_two_passages_of_one_section_become_one_link():
+    ix = A.Index(SITE)
+    hits = ix.search("Which sources does SIGNAL read?")
+    hits = [hits[0], dict(hits[0], text="second passage of the same section")] + hits[1:]
+    ix.search = lambda q, k=A.TOP_K: hits
+    out = A.answer(Fake("One [1]. Two [2]. Both [1] [2]."), ix, "Which sources does SIGNAL read?")
+    assert len(out["sources"]) == 1 and "[2]" not in out["answer"] and "[1] [1]" not in out["answer"]

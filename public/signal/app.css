@@ -10,12 +10,12 @@
 @font-face{font-family:"Sora";src:url("assets/fonts/sora-latin-var.woff2") format("woff2");font-weight:400 800;font-style:normal;font-display:swap}
 
 :root{
-  /* surfaces: cool neutrals (BRAND_KIT, Trust Blue system) */
-  --bg:#F8F9FA; --surface:#FFFFFF; --sunk:#F1F4F6; --sunk-2:#E5E9ED;
+  /* surfaces: cool blue-grey neutrals tinted from Trust Blue (owner, 7 Dec) */
+  --bg:#F2F5F9; --surface:#FFFFFF; --sunk:#E9EEF4; --sunk-2:#DDE4EC;
   /* foreground */
   --fg:#18232D; --fg-2:#2E3A45; --fg-3:#56616D;
   /* borders */
-  --border:#E5E9ED; --border-2:#C5CDD5; --border-3:#9DA9B5; --border-control:#85919E;
+  --border:#DDE4EC; --border-2:#C3CDD8; --border-3:#9AA7B5; --border-control:#7A8696;
   /* action: Trust Blue, the one primary action per view (white on it 9.07:1). --navy is the logo navy, logo only */
   --navy:#213159; --action:#244B70; --action-hover:#1B3A58; --action-press:#152E46; --action-tint:#EAF0F6; --action-tint-2:#D6E2EE;
   /* evidence: coral marks quoted source text (a rule, underline or dot, never a fill behind text); coral-ink is its only text colour */

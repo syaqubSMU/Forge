@@ -44,7 +44,7 @@ One palette, written once in `:root` of `app.css`. It is the brand-kit system (`
 
 | Token | Hex | Use | Contrast |
 |---|---|---|---|
-| --action | #244B70 | Trust Blue. Every filled button, links, selected controls, focus ring | 9.07 with white text; 8.6 on --bg |
+| --action | #244B70 | Trust Blue. Every filled button, links, selected controls, focus ring | 9.07 with white text; 8.3 on --bg |
 | --action-hover / --action-press | #1B3A58 / #152E46 | Button hover and pressed | 11.7 / 13.9 with white text |
 | --action-tint / --action-tint-2 | #EAF0F6 / #D6E2EE | Selected or hovered backgrounds, borders of selected items | 7.9 / 6.9 for Trust Blue text |
 | --navy | #213159 | Logo navy. Used by the logo files only | n/a |
@@ -53,7 +53,7 @@ One palette, written once in `:root` of `app.css`. It is the brand-kit system (`
 | --coral-tint | #FCEFEA | Quiet background behind coral-ink text | see --coral-ink |
 | --success / --warning / --error | #1F6B4A / #7A5200 / #A3261F | Status words, always with an icon and never a button | 6.4 / 6.9 / 7.4 on white (each with its own tint) |
 | --info | #244B70 | Information notes (with --info-bg #EAF0F6) | 9.07 on white |
-| Neutrals | --bg #F8F9FA, --surface #FFFFFF, --sunk #F1F4F6, --fg #18232D, --fg-2 #2E3A45, --fg-3 #56616D, borders #E5E9ED to #85919E | Page, cards, text, rules | --fg 15.1, --fg-2 11.0, --fg-3 6.0 on --bg |
+| Neutrals | --bg #F2F5F9, --surface #FFFFFF, --sunk #E9EEF4, --fg #18232D, --fg-2 #2E3A45, --fg-3 #56616D, borders #DDE4EC to #7A8696 | Page (a cool blue-grey tinted from Trust Blue), cards, text, rules | --fg 14.6, --fg-2 10.6, --fg-3 5.8 on --bg; control border 3.4 on --bg, 3.7 on white |
 
 Type: Sora (headings) and Inter (body), both self-hosted variable woff2 under the SIL Open Font License (`assets/fonts/OFL-*.txt`); identifiers use the system monospace.
 

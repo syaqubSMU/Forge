@@ -101,7 +101,8 @@ def _post(client: httpx.Client, endpoint: str, body: dict) -> dict:
                 _log(endpoint, body, True, status, t0)
                 return data.get("data") or {}
         except httpx.HTTPError as e:
-            last = SourceError(f"{endpoint}: {type(e).__name__}")
+            code = getattr(getattr(e, "response", None), "status_code", None)     # e.g. 429: named, so a recorded failure says why
+            last = SourceError(f"{endpoint}: HTTP {code}" if code else f"{endpoint}: {type(e).__name__}")
         except SourceError as e:
             _log(endpoint, body, False, status, t0, str(e)[:200]); raise
         _log(endpoint, body, False, status, t0, str(last)[:200])

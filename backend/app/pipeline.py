@@ -153,46 +153,48 @@ def run_match(db, run_id, adapter, settings, profile, question, lister=None, det
     pool.shutdown(wait=False, cancel_futures=True)
     t_judged = time.time()
     model_failures = call_failures = 0
-    for (d, shared, opp_id, sources), (fj, err, was_call) in zip(prepared, outcomes):
-        if err:
-            model_failures += 1
-            call_failures += was_call
-            w.add_source_failure(run_id, opp_id, err)
-            continue
-        checked = validate_factors(fj, sources, rubric)
-        tier = R.evaluate(rubric, checked["factors"])
-        for name, cites in checked["factor_citations"].items():
-            for c in cites:
-                w.add_citation(run_id, c.source_id, c.quote, True, f"factor:{name}")
-        for c in checked["eligibility_citations"]:
-            w.add_citation(run_id, c.source_id, c.quote, True, "eligibility")
-        for f in checked["failed_citations"]:
-            w.add_citation(run_id, f["source_id"], f["quote"], False, "quote not found in source")
-        row = {
-            "title": d["title"], "sponsor": d["sponsor"], "number": d["number"], "url": d["url"],
-            "close_date": d["close_date"].isoformat() if d.get("close_date") else None,
-            "source_status": d.get("source_status"),
-            "funder_type": d.get("funder_type", "federal"), "found_by": d.get("found_by"), "deadline_checked": d.get("deadline_checked"),
-            "cost_sharing": d.get("cost_sharing"),
-            "days_to_deadline": gg.days_until(d.get("close_date")),
-            "award_floor": d.get("award_floor"), "award_ceiling": d.get("award_ceiling"),
-            "currency_flags": d.get("currency_flags", []),
-            "related_opportunity_ids": d.get("related_opportunity_ids", []),
-            "tier": tier.tier, "fit": tier.word, "eligibility": checked["eligibility"],
-            "rationale": checked["rationale"],
-            "how_calculated": {"factors": checked["factors"], "rules_fired": tier.rule_ids,
-                               "reasons": tier.rules, "adjustments": checked["adjustments"]},
-            "citations": [{"source_id": c.source_id, "quote": c.quote, "for": name}
-                          for name, cs in checked["factor_citations"].items() for c in cs]
-                         + [{"source_id": c.source_id, "quote": c.quote, "for": "eligibility"}
-                            for c in checked["eligibility_citations"]],
-            "failed_citation_count": len(checked["failed_citations"]),
-            "prefilter_shared_terms": shared,
-        }
-        if tier.word is not None:                      # Excluded stays in the log, not in results
-            results.append(row)
-        w.add_match(run_id, row)
-    w.flush()
+    try:                                             # an ordinary error below must not drop the rows already built
+        for (d, shared, opp_id, sources), (fj, err, was_call) in zip(prepared, outcomes):
+            if err:
+                model_failures += 1
+                call_failures += was_call
+                w.add_source_failure(run_id, opp_id, err)
+                continue
+            checked = validate_factors(fj, sources, rubric)
+            tier = R.evaluate(rubric, checked["factors"])
+            for name, cites in checked["factor_citations"].items():
+                for c in cites:
+                    w.add_citation(run_id, c.source_id, c.quote, True, f"factor:{name}")
+            for c in checked["eligibility_citations"]:
+                w.add_citation(run_id, c.source_id, c.quote, True, "eligibility")
+            for f in checked["failed_citations"]:
+                w.add_citation(run_id, f["source_id"], f["quote"], False, "quote not found in source")
+            row = {
+                "title": d["title"], "sponsor": d["sponsor"], "number": d["number"], "url": d["url"],
+                "close_date": d["close_date"].isoformat() if d.get("close_date") else None,
+                "source_status": d.get("source_status"),
+                "funder_type": d.get("funder_type", "federal"), "found_by": d.get("found_by"), "deadline_checked": d.get("deadline_checked"),
+                "cost_sharing": d.get("cost_sharing"),
+                "days_to_deadline": gg.days_until(d.get("close_date")),
+                "award_floor": d.get("award_floor"), "award_ceiling": d.get("award_ceiling"),
+                "currency_flags": d.get("currency_flags", []),
+                "related_opportunity_ids": d.get("related_opportunity_ids", []),
+                "tier": tier.tier, "fit": tier.word, "eligibility": checked["eligibility"],
+                "rationale": checked["rationale"],
+                "how_calculated": {"factors": checked["factors"], "rules_fired": tier.rule_ids,
+                                   "reasons": tier.rules, "adjustments": checked["adjustments"]},
+                "citations": [{"source_id": c.source_id, "quote": c.quote, "for": name}
+                              for name, cs in checked["factor_citations"].items() for c in cs]
+                             + [{"source_id": c.source_id, "quote": c.quote, "for": "eligibility"}
+                                for c in checked["eligibility_citations"]],
+                "failed_citation_count": len(checked["failed_citations"]),
+                "prefilter_shared_terms": shared,
+            }
+            if tier.word is not None:                      # Excluded stays in the log, not in results
+                results.append(row)
+            w.add_match(run_id, row)
+    finally:
+        w.flush()
     t_saved = time.time()
     results.sort(key=lambda r: ({"High": 0, "Medium": 1, "Low": 2}.get(r["fit"], 3),
                                 r["days_to_deadline"] if r["days_to_deadline"] is not None else 10 ** 6))

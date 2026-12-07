@@ -54,6 +54,9 @@ def api(monkeypatch):
             page = state["corpus"][start:start + rows]
             return httpx.Response(200, json={"errorcode": 0, "data": {"hitCount": len(state["corpus"]), "oppHits": page}})
         oid = str(payload.get("opportunityId"))
+        if state.get("limit429", {}).get(oid, 0) > 0:                 # rate limited this many more times
+            state["limit429"][oid] -= 1
+            return httpx.Response(429, json={})
         if oid in state["detail_fail_ids"]:
             return httpx.Response(404, json={})
         return httpx.Response(200, json={"errorcode": 0, "data": detail(oid)})
@@ -168,3 +171,10 @@ def test_listed_at_is_when_the_list_was_really_fetched(api):
     assert first and first.endswith("+00:00")
     g.list_opportunities(("posted",))                       # served from memory: the time does not move
     assert g.listed_at(("posted",)) == first
+
+
+def test_a_rate_limit_is_retried_with_backoff_and_a_persistent_one_is_a_named_recorded_failure(api):
+    api["limit429"] = {"1": 2, "2": 99}                                      # id 1 recovers on the third try; id 2 never does
+    details, failures = g.fetch_details(["1", "2", "3"], concurrency=3)
+    assert sorted(d["source_record_id"] for d in details) == ["1", "3"]
+    assert len(failures) == 1 and failures[0]["source_record_id"] == "2" and "HTTP 429" in failures[0]["error"]

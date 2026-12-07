@@ -55,6 +55,9 @@ To use the real model, set a key (below), then switch the active model: `PUT /ap
 | `FORGE_TRUSTED_PROXY_HOPS` | Number of trusted proxies in front of the server (Render: 1, to be confirmed). Default 0: `X-Forwarded-For` ignored. |
 | `FORGE_MAX_BODY_BYTES` | Cap on public POST bodies (default 400000). |
 | `FORGE_MODEL_MAX_CONCURRENT` | Process-wide cap on simultaneous model calls (default 16). |
+| `FORGE_TEXAS_SEARCH` | `off` skips the Texas web search entirely (not started, not paid; every run's `source.texas_search` says "off"). Default on. The search costs model tokens (about $0.2-0.3) and takes about a minute, so with the 15 s budget below it is usually abandoned; an abandoned call is NOT in the run's recorded cost, so with it on the budget stop undercounts by up to about $0.30 per run. Recommended `off` for the grading period. |
+| `FORGE_TEXAS_BUDGET_S`, `FORGE_TEXAS_GRACE_S` | Longest the Texas search may run from its start (default 15) and how long after Grants.gov and the funder pages are read it may still be waited for (default 2). When it misses, its pages are dropped and the run says so (`source.texas_search` and a recorded source failure). |
+| `FORGE_PAGE_TIMEOUT_S` | Timeout for one funder or Texas page (default 10; the Grants.gov source timeout stays 30). |
 | `FORGE_API_BASE` | Optional override of the model API address (default `https://api.anthropic.com`). |
 
 ## Endpoints

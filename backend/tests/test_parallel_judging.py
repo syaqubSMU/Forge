@@ -183,3 +183,30 @@ def test_run_writes_are_batched_and_a_run_reports_each_stage_time():
     assert [r["quote"] for r in db.q("SELECT quote FROM run_citations WHERE run_id=? ORDER BY id", (rid,))] == [f"q{i}" for i in range(20)]
     if not db.pg:
         assert len(commits) <= 4                                              # not 23
+
+
+def test_an_error_while_saving_does_not_drop_the_rows_already_built(monkeypatch):
+    """The buffered rows are written in a finally: an ordinary exception on the Nth answer keeps failures, citations and matches of the first N-1."""
+    import pytest
+    import app.pipeline as pl
+    real, calls = pl.validate_factors, []
+
+    def flaky(*a, **k):
+        calls.append(1)
+        if len(calls) == 5:
+            raise RuntimeError("boom")
+        return real(*a, **k)
+    monkeypatch.setattr(pl, "validate_factors", flaky)
+    db = Database(":memory:")
+    corpus = [opp(i, days=10 + i) for i in range(1, 9)]
+    s = dict(DEFAULT_SETTINGS, judge_concurrency=4, max_judgments=8)
+    rid = db.create_run("v", "pi_name", "x", s, "r", "slow")
+    ad = SlowAdapter(delay=0.01, fail_on=(1,))                              # item 1 fails in the model: a recorded failure row
+    with pytest.raises(RuntimeError):
+        run_match(db, rid, ad, s, {"career_stage": "established", "lanes": ["photochemistry and flavin biology"]}, "q",
+                  lister=lambda *a, **k: [dict(o) for o in corpus],
+                  detailer=lambda ids, **k: ([dict(o) for o in corpus if o["source_record_id"] in ids], []))
+    n = lambda t: db.q(f"SELECT COUNT(*) c FROM {t} WHERE run_id=?", (rid,), one=True)["c"]
+    assert n("run_source_failures") == 1                                   # the failed model call was kept
+    assert n("run_matches") == 4                                           # the four answers saved before the 5th validation raised were kept
+    assert n("run_citations") >= 3

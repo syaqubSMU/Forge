@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FORGE SIGNAL: Phase 1 wireframes (low fidelity)</title>
+<style>
+/* Low-fidelity wireframes: greyscale, system font, no brand tokens. Hierarchy and actions only. */
+*{box-sizing:border-box}
+body{margin:0;font:14px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;color:#222;background:#eee}
+.page{max-width:1080px;margin:0 auto;padding:32px 20px 80px}
+h1{font-size:24px;margin:0 0 4px}h2{font-size:18px;margin:48px 0 8px;padding-top:16px;border-top:2px solid #999}
+p.intro{max-width:72ch;color:#444}
+.key{display:flex;flex-wrap:wrap;gap:16px;align-items:center;margin:12px 0 0;font-size:12px;color:#444}
+.toc{columns:3;font-size:13px;margin:8px 0 0;padding-left:18px}
+.fr{margin:28px 0}
+.fh{display:flex;gap:8px;align-items:baseline;margin:0 0 6px}
+.fh b{font-size:15px}.fh code{background:#ddd;padding:1px 5px;border-radius:3px;font-size:12px}
+.chg{font-size:12px;background:#333;color:#fff;padding:1px 6px;border-radius:9px}
+.row{display:flex;gap:20px;align-items:flex-start;flex-wrap:wrap}
+.scr{background:#fff;border:1px solid #888;border-radius:6px;overflow:hidden;width:100%}
+.scr.m{width:300px;flex:none}
+.notes{font-size:12px;color:#333;margin:6px 0 0;padding-left:20px}
+.notes li{margin:2px 0}
+/* shell pieces */
+.hd{display:flex;align-items:center;gap:14px;padding:10px 14px;border-bottom:1px solid #bbb;background:#f6f6f6;font-size:13px}
+.hd .sp{flex:1}.logo{font-weight:700;letter-spacing:.04em}
+.ctx{color:#333;font-size:13px}
+.tabs{display:flex;gap:18px;padding:0 14px;border-bottom:1px solid #bbb;font-size:13px;align-items:center}
+.tabs span{padding:8px 0}.tabs .on{border-bottom:3px solid #222;font-weight:700}
+.ft{padding:10px 14px;border-top:1px solid #bbb;background:#f6f6f6;font-size:12px;color:#555}
+.strip{padding:8px 14px;background:#d9d9d9;font-size:12px;border-bottom:1px solid #999;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.body{padding:16px}
+.col{max-width:620px;margin:0 auto}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.split{display:grid;grid-template-columns:1.25fr 1fr;gap:0;border-top:1px solid #ccc}
+.split>div{padding:12px}.split>div+div{border-left:1px solid #ccc;background:#fafafa}
+.side{display:grid;grid-template-columns:200px 1fr;gap:16px}
+/* content */
+.t1{font-size:22px;font-weight:700;margin:0 0 6px;line-height:1.2}
+.t2{font-size:15px;font-weight:700;margin:10px 0 4px}
+.t3{font-size:13px;font-weight:700;margin:8px 0 2px}
+.s{font-size:12px;color:#555}
+.ln{display:block;height:8px;background:#ccc;border-radius:4px;margin:6px 0}
+.box{border:1px solid #bbb;border-radius:5px;padding:10px;margin:8px 0;background:#fafafa}
+.dash{border-style:dashed}
+.fld{margin:10px 0}.fld .lab{font-size:12px;font-weight:700}.fld .in{height:28px;border:1px solid #999;border-radius:4px;background:#fff;margin-top:3px}
+.fld .ta{height:72px}.req{font-weight:400;color:#555}
+.err{border-color:#222;border-width:2px}.errt{font-size:12px;font-weight:700}
+.seg{display:inline-flex;border:1px solid #999;border-radius:4px;overflow:hidden;font-size:12px;margin-top:3px}
+.seg span{padding:4px 10px}.seg span+span{border-left:1px solid #999}.seg .on{background:#555;color:#fff}
+.opt{border:1px solid #999;border-radius:5px;padding:10px;margin:6px 0;display:flex;gap:10px;align-items:flex-start}
+.opt.on{border-width:2px;border-color:#222}
+.dot{width:14px;height:14px;border:1px solid #666;border-radius:50%;flex:none;margin-top:2px}.opt.on .dot{background:#222}
+.prog{display:flex;gap:6px;font-size:12px;margin:0 0 12px}
+.prog span{flex:1;border-top:4px solid #ccc;padding-top:4px;color:#666}.prog .done{border-color:#888}.prog .on{border-color:#222;color:#222;font-weight:700}
+.bar{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #bbb;padding:10px 14px;background:#f6f6f6}
+.b{display:inline-block;border:1px solid #444;border-radius:4px;padding:5px 12px;font-size:12px;background:#fff;white-space:nowrap}
+.b.p{background:#222;color:#fff;border-color:#222;font-weight:700}
+.b.hp{border-width:2px;font-weight:700}
+.lk{text-decoration:underline;font-size:12px}
+.badge{display:inline-block;border:1px solid #666;border-radius:9px;padding:0 7px;font-size:12px;margin-right:4px}
+.badge.f{background:#ddd}
+table{border-collapse:collapse;width:100%;font-size:12px}th,td{border-bottom:1px solid #ddd;padding:5px 6px;text-align:left;vertical-align:top}th{font-size:12px;color:#555}
+tr.sel td{background:#e6e6e6;font-weight:700}
+.q{border-left:4px solid #222;padding:4px 8px;background:#f0f0f0;font-size:12px;margin:6px 0}
+.kind{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:#555}
+.n{display:inline-flex;align-items:center;justify-content:center;width:19px;height:19px;border-radius:50%;background:#666;color:#fff;font-size:12px;font-weight:700;margin-right:4px;vertical-align:middle;flex:none}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.m .cards,.m .two,.m .split,.m .side{grid-template-columns:1fr}
+.m .split>div+div{border-left:0;border-top:1px solid #ccc}
+.m .body{padding:12px}
+.sticky{position:relative}
+.diagram{background:#fff;border:1px solid #888;border-radius:6px;padding:14px;font:12px/1.5 ui-monospace,Menlo,monospace;white-space:pre;overflow:auto}
+.mx td,.mx th{text-align:center}.mx td:first-child,.mx th:first-child{text-align:left}
+@media (max-width:760px){.two,.split,.side,.cards{grid-template-columns:1fr}.toc{columns:1}}
+</style>
+</head>
+<body>
+<div class="page">
+<h1>FORGE SIGNAL: Phase 1 wireframes</h1>
+<p class="intro">Low fidelity: grey boxes and the system font. These show hierarchy, order and actions, not styling. They go with <a href="PHASE1.md">PHASE1.md</a>; each frame's ID corresponds to a screen specification in section F. Copy is the shipped copy unless a frame is tagged <span class="chg">changed</span>. Recorded-example data (Dr. R. Alvarez, fictional; 25 Nov 2026) stands in as representative data.</p>
+<div class="key"><span class="b p">Primary action</span> one per frame · <span class="b">Secondary</span> · <span class="b hp">Header call to action</span> · <span class="n">1</span> reading order · <span class="q" style="margin:0">quoted evidence (coral in the real design)</span></div>
+<ol class="toc">
+<li><a href="#shells">Shells and sitemap</a></li><li><a href="#H">H Home</a></li><li><a href="#W">W How it works</a></li><li><a href="#A">A About</a></li><li><a href="#T">T Technical documentation</a></li><li><a href="#S1">S1 Search type</a></li><li><a href="#S2a">S2 Research details (3)</a></li><li><a href="#S3">S3 Search criteria</a></li><li><a href="#S4">S4 Review search</a></li><li><a href="#P1">P1–P3 Processing</a></li><li><a href="#R">R Results</a></li><li><a href="#D">D Detail and evidence</a></li><li><a href="#DL">DL Deadlines</a></li><li><a href="#AD">AD Alert draft</a></li><li><a href="#E1">E1–E3 Empty states</a></li><li><a href="#X1">X1–X2 Recorded example</a></li><li><a href="#mobile">Mobile, core journey</a></li>
+</ol>
+
+<!-- ============ SHELLS ============ -->
+<h2 id="shells">Shells and sitemap</h2>
+<div class="diagram">MARKETING  Home · How it works · About · Technical documentation
+           [Logo]  How it works · About · [Results*]  ……………  [Find funding]          * only when this tab holds a search
+
+SEARCH     match.html  #type → #details → #criteria → #review → Searching → Finished | Could not run
+           [Logo]  Find funding  ……………………………………………………………  [Exit search]
+           1 Search type · 2 Research details · 3 Search criteria · 4 Review search
+           [Back]  status  [Continue]          (Step 4: [Find funding])
+
+WORKSPACE  Results · Deadlines · Alert draft   = three views of ONE search
+           [Logo]  Results for Dr. R. Alvarez · next 3 months · read 6 Dec 2026  ……  [Edit search] [Start new search] How it works ↗
+           Results (7) · Deadlines · Alert draft  ……………………………………………………  [this view's export]
+
+EXAMPLE    ?example=recorded on the same three views, plus "View original search inputs"; never touches your draft or search
+
+FOOTER     Find funding · Explore an example · How it works · About · Privacy and data · Technical documentation · © 2026–2030 Shazia Yaqub
+INTERNAL   admin/ · settings.html · /api/admin/*   (never linked; the API needs ADMIN_TOKEN)</div>
+
+<!-- ============ HOME ============ -->
+<h2 id="H">Marketing</h2>
+<section class="fr" data-frame="H" data-primary="1">
+<div class="fh"><b>H · Home</b><code>index.html</code><span class="chg">changed: Step 1 cards replace the free-text box (D1, F6, F20)</span></div>
+<div class="scr">
+ <div class="hd"><span class="logo">FORGE SIGNAL</span><span>How it works</span><span>About</span><span class="sp"></span><span class="b hp">Find funding</span></div>
+ <div class="body">
+  <div class="two">
+   <div>
+    <p class="t1"><span class="n">1</span>Find funding that fits your research.</p>
+    <p class="s"><span class="n">2</span>Discover funding opportunities that fit your research and see why, with evidence you can verify.</p>
+    <p style="margin:12px 0"><span class="n">3</span><span class="b p">Find funding</span> <span class="b">Explore an example</span></p>
+    <p class="t3"><span class="n">4</span>Or start from</p>
+    <div class="cards"><div class="box">A researcher<span class="ln" style="width:80%"></span></div><div class="box">A research project<span class="ln" style="width:70%"></span></div><div class="box">Research topics<span class="ln" style="width:75%"></span></div></div>
+    <p class="s">Live searches read three sources when you search: federal opportunities on Grants.gov, the foundations on the research office’s funder list, and Texas state agency pages found by a web search.</p>
+   </div>
+   <div class="box"><span class="n">5</span><b>Product demonstration</b> (recorded run): a dense table of announcements dims; 7 rated rows remain; the detail opens on the quote.<span class="ln"></span><span class="ln" style="width:85%"></span><span class="ln" style="width:60%"></span><div class="q">“…must involve at least 1 clinical trial…” From the announcement, PAR-25-081</div></div>
+  </div>
+  <p class="t2"><span class="n">6</span>How one search narrowed to seven</p>
+  <div class="box">787 read → 253 in the window → 15 read in full → 7 rated <span class="s">(drawn to scale)</span></div>
+  <p class="t2"><span class="n">7</span>What you can rely on</p>
+  <div class="cards"><div class="box">Official sources, dated</div><div class="box">The sentence behind every rating</div><div class="box">Eligibility is never guessed</div></div>
+  <p class="t2"><span class="n">8</span>Who uses it <span class="chg">new</span></p>
+  <div class="two"><div class="box"><b>Researchers</b>: funding for your own research areas or a project, with the quote behind each rating.</div><div class="box"><b>Research administrators</b>: screen announcements for faculty, check eligibility, plan around internal deadlines, prepare an alert draft.</div></div>
+  <div class="box" style="text-align:center"><span class="n">9</span>Ready when you are. <span class="b">Find funding</span></div>
+ </div>
+ <div class="ft">Find funding · Explore an example · How it works · About · Privacy and data · Technical documentation</div>
+</div>
+<ol class="notes"><li>Headline answers “what”. 2 answers “why trust it”. 3 is how to start. 4 is Step 1 itself: each card opens Step 2 for that type. 5–8 support the decision; 9 repeats the call to action (secondary style, so one primary per screen).</li></ol>
+</section>
+
+<section class="fr" data-frame="W" data-primary="1">
+<div class="fh"><b>W · How it works</b><code>how-it-works.html</code><span class="chg">changed: the single home of the method (F10, F28)</span></div>
+<div class="scr">
+ <div class="hd"><span class="logo">FORGE SIGNAL</span><span><u>How it works</u></span><span>About</span><span class="sp"></span><span class="b hp">Find funding</span></div>
+ <div class="body"><div class="side">
+  <div class="box s">On this page<br>Search inputs<br>Funding sources<br>Screening<br>Fit rating<br>Evidence and eligibility<br>What people decide</div>
+  <div style="max-width:72ch"><p class="t1"><span class="n">1</span>How it works</p><span class="ln"></span><span class="ln" style="width:80%"></span>
+   <p class="t2"><span class="n">2</span>Search inputs <span class="chg">new</span></p><span class="ln"></span><span class="ln" style="width:60%"></span>
+   <p class="t2">Funding sources</p><span class="ln" style="width:90%"></span>
+   <p class="t2">Screening</p><div class="box s">Pipeline: read → window → shortlist → read in full → validate quotes → rate in code → a person decides</div>
+   <p class="t2">Fit rating</p><table><tr><th>Rubric tier</th><th>Shown as</th></tr><tr><td>Direct, Very strong</td><td>High</td></tr><tr><td>Strong</td><td>Medium</td></tr><tr><td>Conditional</td><td>Low</td></tr><tr><td>Excluded</td><td>Set aside</td></tr></table>
+   <p class="t2">Evidence and eligibility</p><span class="ln"></span>
+   <p class="t2">What people decide</p><span class="ln" style="width:70%"></span>
+   <p style="margin-top:12px"><span class="n">3</span><span class="b p">Find funding</span> <span class="b">Explore an example</span> <span class="lk">Technical documentation</span></p></div>
+ </div></div>
+ <div class="ft">Footer (as Home)</div>
+</div>
+</section>
+
+<section class="fr" data-frame="A" data-primary="1">
+<div class="fh"><b>A · About</b><code>about.html</code><span class="chg">changed: method moves out (F10); one name for Privacy and data (F21)</span></div>
+<div class="scr">
+ <div class="hd"><span class="logo">FORGE SIGNAL</span><span>How it works</span><span><u>About</u></span><span class="sp"></span><span class="b hp">Find funding</span></div>
+ <div class="body"><div class="side">
+  <div class="box s">On this page<br>Project context<br>Intended audience<br>Scope and limitations<br>Privacy and data<br>Pilot status</div>
+  <div style="max-width:72ch"><p class="t1"><span class="n">1</span>About SIGNAL</p>
+   <p class="t2">Project context</p><span class="ln"></span><span class="ln" style="width:70%"></span>
+   <p class="t2">Intended audience <span class="chg">new</span></p><span class="ln" style="width:85%"></span>
+   <p class="t2"><span class="n">2</span>Scope and limitations</p><span class="ln"></span><span class="ln" style="width:60%"></span>
+   <p class="t2">Privacy and data</p><span class="ln"></span>
+   <p class="t2">Pilot status</p><div class="box s">Disclaimer: not an approved or endorsed university service (unchanged)</div>
+   <p><span class="n">3</span><span class="b p">Find funding</span> <span class="lk">How it works</span></p></div>
+ </div></div>
+ <div class="ft">Footer (as Home)</div>
+</div>
+</section>
+
+<section class="fr" data-frame="T" data-primary="0">
+<div class="fh"><b>T · Technical documentation</b><code>technical.html</code><span class="chg">changed: name (F15), all three sources (F3), grouped contents</span></div>
+<div class="scr">
+ <div class="hd"><span class="logo">FORGE SIGNAL</span><span>How it works</span><span>About</span><span class="sp"></span><span class="b hp">Find funding</span></div>
+ <div class="body"><div class="side">
+  <div class="box s">System architecture §1–2<br>Data sources §1, §3<br>Technical method §3–5<br>Evaluation §8–10<br>Supporting documentation §11–12</div>
+  <div style="max-width:72ch"><p class="t1"><span class="n">1</span>Technical documentation</p><p class="s">For capstone and IT reviewers. The method itself is in How it works.</p><span class="b">Print</span>
+   <p class="t2"><span class="n">2</span>1. Summary and data flow</p><div class="box s">Grants.gov API · funder list · Texas agency pages → engine → validator → rubric → run log</div>
+   <p class="t2">2. Components …  12. Links</p><span class="ln"></span><span class="ln" style="width:80%"></span></div>
+ </div></div>
+ <div class="ft">Footer (as Home)</div>
+</div>
+<ol class="notes"><li>A reading page: no primary action. Reached from the footer and the end of How it works, never from the search path.</li></ol>
+</section>
+
+<!-- ============ SEARCH ============ -->
+<h2 id="S1">Guided search</h2>
+<section class="fr" data-frame="S1" data-primary="1">
+<div class="fh"><b>S1 · Step 1, Search type</b><code>match.html#type</code><span class="chg">changed: search shell with Exit search (F4, F11)</span></div>
+<div class="scr">
+ <div class="hd"><span class="logo">FORGE SIGNAL</span><span>Find funding</span><span class="sp"></span><span class="b">Exit search</span></div>
+ <div class="body"><div class="col">
+  <div class="prog"><span class="on">1 Search type</span><span>2 Research details</span><span>3 Search criteria</span><span>4 Review search</span></div>
+  <p class="t1"><span class="n">1</span>What are you seeking funding for?</p><p class="s">Choose a starting point for your funding search. It decides what announcements are compared against.</p>
+  <div class="opt on"><span class="dot"></span><div><b>A researcher</b><br><span class="s">Opportunities that fit one investigator’s established research areas, as you describe them.</span></div></div>
+  <div class="opt"><span class="dot"></span><div><b>A research project</b><br><span class="s">Funding for a specific proposal, read from its description or abstract.</span></div></div>
+  <div class="opt"><span class="dot"></span><div><b>Research topics</b><br><span class="s">An exploratory search on topics or keywords, not tied to a person.</span></div></div>
+  <p class="s"><span class="n">2</span>Next: the details of the researcher, project or topics. You can go back to any step; your entries stay in this tab.</p>
+ </div></div>
+ <div class="bar"><span></span><span class="s">Step 1 of 4</span><span class="b p">Continue</span></div>
+</div>
+</section>
+
+<section class="fr" data-frame="S2a" data-primary="1">
+<div class="fh"><b>S2a · Step 2, Research details: A researcher</b><code>#details</code><span class="chg">changed: fields start empty (F22); required and optional marked</span></div>
+<div class="scr">
+ <div class="hd"><span class="logo">FORGE SIGNAL</span><span>Find funding</span><span class="sp"></span><span class="b">Exit search</span></div>
+ <div class="body"><div class="col">
+  <div class="prog"><span class="done">1 Search type ✓</span><span class="on">2 Research details</span><span>3 Search criteria</span><span>4 Review search</span></div>
+  <p class="t1"><span class="n">1</span>Tell us about the researcher.</p><p class="s">SIGNAL checks announcements only against the areas you enter. It never infers new ones.</p>
+  <div class="fld"><span class="lab">Researcher name <span class="req">(required)</span></span><div class="in"></div><span class="s">Labels this search and the draft alert. SIGNAL does not look the name up.</span></div>
+  <div class="fld"><span class="lab"><span class="n">2</span>Established research areas <span class="req">(required)</span></span><div class="in ta err"></div><span class="errt">Enter at least one research area.</span> <span class="s">One area per line, in the researcher’s own words.</span></div>
+  <div class="fld"><span class="lab">Career stage</span><br><span class="seg"><span class="on">Not stated</span><span>Established</span><span>Early career</span></span><br><span class="s">Early career means within 7 years of the doctorate. SIGNAL never guesses a stage.</span></div>
+  <div class="fld"><span class="lab">Positioning rules <span class="req">(optional)</span></span><div class="in ta" style="height:44px"></div><span class="s">One rule per line. A rule that is not met caps the rating, and the result says which rule did it.</span></div>
+ </div></div>
+ <div class="bar"><span class="b">Back</span><span class="errt">1 field needs attention</span><span class="b p">Continue</span></div>
+</div>
+<ol class="notes"><li>Error state shown on the required field; focus moves to the first error; the bar message is a live region.</li></ol>
+</section>
+
+<section class="fr" data-frame="S2bc" data-primary="0">
+<div class="fh"><b>S2b · Step 2: A research project</b> and <b>S2c · Step 2: Research topics</b><code>#details</code></div>
+<div class="row">
+ <div class="scr" style="flex:1;min-width:300px" data-frame="S2b" data-primary="1">
+  <div class="hd"><span class="logo">FORGE SIGNAL</span><span class="sp"></span><span class="b">Exit search</span></div>
+  <div class="body"><div class="prog"><span class="done">1 ✓</span><span class="on">2 Research details</span><span>3</span><span>4</span></div>
+   <p class="t1" style="font-size:18px"><span class="n">1</span>What is the research project about?</p><p class="s">SIGNAL reads the description as written. It does not pick out key terms.</p>
+   <div class="fld"><span class="lab">Project description <span class="req">(required)</span></span><div class="in ta" style="height:110px"></div><span class="s">0 of 4,000 characters</span></div></div>
+  <div class="bar"><span class="b">Back</span><span class="b p">Continue</span></div>
+ </div>
+ <div class="scr" style="flex:1;min-width:300px" data-frame="S2c" data-primary="1">
+  <div class="hd"><span class="logo">FORGE SIGNAL</span><span class="sp"></span><span class="b">Exit search</span></div>
+  <div class="body"><div class="prog"><span class="done">1 ✓</span><span class="on">2 Research details</span><span>3</span><span>4</span></div>
+   <p class="t1" style="font-size:18px"><span class="n">1</span>What research topics are you exploring?</p><p class="s">Results show what mentions these topics, not what fits a particular person.</p>
+   <div class="fld"><span class="lab">Topics <span class="req">(required)</span></span><div class="in"></div><span class="s">Separate topics with commas.</span></div></div>
+  <div class="bar"><span class="b">Back</span><span class="b p">Continue</span></div>
+ </div>
+</div>
+</section>
+
+<section class="fr" data-frame="S3" data-primary="1">
+<div class="fh"><b>S3 · Step 3, Search criteria</b><code>#criteria</code><span class="chg">changed: the scope sentence appears only here (F25)</span></div>
+<div class="scr">
+ <div class="hd"><span class="logo">FORGE SIGNAL</span><span>Find funding</span><span class="sp"></span><span class="b">Exit search</span></div>
+ <div class="body"><div class="col">
+  <div class="prog"><span class="done">1 ✓</span><span class="done">2 ✓</span><span class="on">3 Search criteria</span><span>4 Review search</span></div>
+  <p class="t1"><span class="n">1</span>Refine your funding search.</p><p class="s">Set the deadline window, or continue with the defaults.</p>
+  <div class="fld"><span class="lab"><span class="n">2</span>Deadline window</span><br><span class="seg"><span class="on">Next 3 months</span><span>Next 6 months</span><span>Next 12 months</span></span><br><span class="s">Only opportunities closing in this window are checked.</span></div>
+  <div class="fld"><span class="lab">Funding sources</span><div class="box s">Live searches read three sources when you search: Grants.gov, the research office’s funder list, and Texas state agency pages.</div></div>
+  <div class="box"><span class="n">3</span>▸ Advanced criteria <span class="s">defaults in use</span><br><span class="s">Internal deadline: 14 / 30 / 45 days · Show results rated: High only / Medium and above / All</span></div>
+ </div></div>
+ <div class="bar"><span class="b">Back</span><span></span><span class="b p">Continue</span></div>
+</div>
+</section>
+
+<section class="fr" data-frame="S4" data-primary="1">
+<div class="fh"><b>S4 · Step 4, Review search</b><code>#review</code><span class="chg">changed: label “Review search”; tab-only note; Start over</span></div>
+<div class="scr">
+ <div class="hd"><span class="logo">FORGE SIGNAL</span><span>Find funding</span><span class="sp"></span><span class="b">Exit search</span></div>
+ <div class="body"><div class="col">
+  <div class="prog"><span class="done">1 ✓</span><span class="done">2 ✓</span><span class="done">3 ✓</span><span class="on">4 Review search</span></div>
+  <p class="t1"><span class="n">1</span>Ready to find funding?</p><p class="s">Check your entries. Nothing is searched until you choose Find funding.</p>
+  <div class="box"><b>Search type</b>: A researcher <span class="b" style="float:right">Edit search type</span></div>
+  <div class="box"><b>Research details</b>: Dr. R. Alvarez · 4 research areas · Not stated · 2 rules <span class="b" style="float:right">Edit research details</span></div>
+  <div class="box"><b>Search criteria</b>: next 3 months · internal 14 days · all ratings <span class="b" style="float:right">Edit search criteria</span></div>
+  <div class="box dash"><span class="n">2</span><b>Access code</b> (only when required) <div class="fld"><div class="in" style="width:60%"></div></div><span class="s">States: code needed · not accepted · expired · no searches left</span></div>
+  <div class="box"><span class="n">3</span><b>Before you search</b><br><span class="s">• This search is logged for 90 days (live only) · • Public information only · • Takes one to two minutes; keep this tab open; nothing is sent · • <b>Your entries and results stay in this tab only</b> <span class="chg">new</span></span></div>
+  <p class="lk">Start over (asks first)</p>
+ </div></div>
+ <div class="bar"><span class="b">Back</span><span class="s">Step 4 of 4</span><span class="b p">Find funding</span></div>
+</div>
+</section>
+
+<section class="fr" data-frame="P1" data-primary="0">
+<div class="fh"><b>P1 · Searching</b> · <b>P2 · Finished</b> · <b>P3 · Could not run</b><code>match.html</code><span class="chg">changed: “See results”; one recovery per error</span></div>
+<div class="row">
+ <div class="scr" style="flex:1;min-width:300px">
+  <div class="hd"><span class="logo">FORGE SIGNAL</span><span class="sp"></span><span class="s">Exit search (locked)</span></div>
+  <div class="body"><div class="prog"><span class="done">1</span><span class="done">2</span><span class="done">3</span><span class="on">4 locked</span></div>
+   <p class="t1" style="font-size:18px"><span class="n">1</span>Searching</p><p class="tnum"><b>0:42</b> elapsed</p>
+   <p class="s">Reading announcements in your deadline window, then checking the closest candidates against your entries. The server does not report each step, so there is no progress bar.</p>
+   <div class="box dash s">After 60 s: “This is taking longer than usual.” <span class="b">See the recorded example</span></div>
+   <span class="b">Stop waiting</span></div>
+ </div>
+ <div class="scr" style="flex:1;min-width:300px" data-frame="P2" data-primary="1">
+  <div class="hd"><span class="logo">FORGE SIGNAL</span><span class="sp"></span><span class="b">Exit search</span></div>
+  <div class="body"><p class="t1" style="font-size:18px"><span class="n">1</span>Search finished</p><p>7 funding opportunities rated.</p><p class="s">Results stay in this tab until you close it.</p>
+   <p><span class="n">2</span><span class="b p">See results</span> <span class="b">Edit search</span></p></div>
+ </div>
+ <div class="scr" style="flex:1;min-width:300px" data-frame="P3" data-primary="1">
+  <div class="hd"><span class="logo">FORGE SIGNAL</span><span class="sp"></span><span class="b">Exit search</span></div>
+  <div class="body"><p class="t1" style="font-size:18px"><span class="n">1</span>Search limit reached</p><p class="s">Cause in one sentence, from the server message. Run ID when one exists.</p>
+   <p><span class="n">2</span><span class="b p">Try again</span> <span class="b">Edit search</span> <span class="b">Explore an example</span></p>
+   <p class="s">Other headings: Request too large → Edit search · Nothing could be rated → Edit search · Live searches paused / Service not available / You stopped waiting / Network → Try again</p></div>
+ </div>
+</div>
+<ol class="notes"><li>Searching has no primary action by design: nothing to do but wait or stop. Real elapsed time only; no invented progress.</li></ol>
+</section>
+
+<!-- ============ WORKSPACE ============ -->
+<h2 id="R">Search workspace</h2>
+<section class="fr" data-frame="R" data-primary="1">
+<div class="fh"><b>R · Results, with the detail open</b><code>results.html</code><span class="chg">changed: workspace shell, one active state (F4, F7, F8), exports line (F13)</span></div>
+<div class="scr">
+ <div class="hd"><span class="logo">FORGE SIGNAL</span><span class="ctx"><span class="n">1</span><b>Results for Dr. R. Alvarez</b> · next 3 months · read 6 Dec 2026</span><span class="sp"></span><span class="b">Edit search</span><span class="b">Start new search</span><span class="lk">How it works ↗</span></div>
+ <div class="tabs"><span class="on">Results (7)</span><span>Deadlines</span><span>Alert draft</span><span class="sp" style="flex:1"></span><span class="s">Run ID 6f2… · results stay in this tab only</span><span class="b">Download CSV</span></div>
+ <div class="body">
+  <p><span class="n">2</span><b>7 rated</b> of 15 read in full <span class="s">· ▸ About these results (787 read → 253 in window → 15 → 7; set aside 8; could not be read 0)</span></p>
+  <div class="box s">Screening results, not decisions. Fit is not eligibility.</div>
+  <p class="s"><span class="n">3</span>Filter: [Search] Fit ▾ Eligibility ▾ Status ▾ Sponsor ▾ Sort: fit ▾ · chips · Clear all · keys j k Enter /</p>
+ </div>
+ <div class="split">
+  <div><table><tr><th>Title</th><th>Fit</th><th>Eligibility</th><th>Sponsor deadline</th><th>Status</th></tr>
+   <tr class="sel"><td>Research Project Grant (R01) Clinical Trial Optional<br><span class="s">NIH · PAR-25-081</span></td><td>High</td><td>Needs verification</td><td>7 Jan 2027<br><span class="s">32 days</span></td><td>Posted</td></tr>
+   <tr><td>Exploratory/Developmental Grant (R21)<br><span class="s">NIH · PAR-25-079</span></td><td>High</td><td>Needs verification</td><td>7 Jan 2027</td><td>Posted</td></tr>
+   <tr><td><span class="ln" style="width:80%"></span></td><td>Medium</td><td>Eligible</td><td>25 Jan 2027</td><td>Posted</td></tr>
+   <tr><td><span class="ln" style="width:70%"></span></td><td>Low</td><td>Eligible</td><td>No fixed deadline</td><td>Forecast</td></tr></table>
+   <p class="s">▸ Set aside (8), each with the rule that excluded it</p></div>
+  <div><span class="n">4</span><b>Detail</b> (see frame D)<br><span class="s">1 of 7 · ‹ ›  ×</span><p class="t3">Research Project Grant (R01)…</p><span class="badge f">Fit: High</span><span class="badge">Eligibility: Needs verification</span><div class="q">“The proposed project must involve at least 1 clinical trial…”</div><p><span class="n">5</span><span class="b p">Open the official announcement ↗</span></p></div>
+ </div>
+ <div class="ft">Footer</div>
+</div>
+<ol class="notes"><li>Reading order: search context → count → list → detail. The primary action belongs to the open result. Exports and the tab-only note sit on the view-tab row.</li></ol>
+</section>
+
+<section class="fr" data-frame="D" data-primary="1">
+<div class="fh"><b>D · Result detail and evidence</b><code>results.html#r=1</code><span class="chg">changed: four evidence kinds in text; “Why it fits”; open result in the URL</span></div>
+<div class="scr"><div class="body"><div class="col" style="max-width:700px">
+ <p class="s">‹ Back to results · 1 of 7 · Previous · Next</p>
+ <p class="t1" style="font-size:19px"><span class="n">1</span>Research Project Grant (R01) Clinical Trial Optional</p>
+ <p class="s">NIH · Federal · PAR-25-081 · <span class="lk">Official announcement ↗</span></p>
+ <p><span class="n">2</span><span class="badge f">Fit: High</span> <span class="badge">Eligibility: Needs verification</span> <span class="s">Fit is not eligibility.</span></p>
+ <div class="box"><span class="n">3</span><span class="kind">From the announcement · quoted word for word</span><div class="q">“The proposed project must involve at least 1 clinical trial related to the scientific interests of one or more of the following research programs…”</div><span class="s">Grants.gov, retrieved 25 Nov 2026 14:34 UTC</span><br><span class="kind">From your entries</span> <span class="s">“Biological sensing and signal transduction”</span><br><span class="s">▸ How the rating was calculated</span></div>
+ <div class="box"><span class="n">4</span><span class="kind">SIGNAL’s reading</span><p class="t3" style="margin-top:2px">Why it fits</p><span class="ln"></span><span class="ln" style="width:70%"></span></div>
+ <div class="box"><span class="n">5</span><span class="kind">Check before applying</span><p class="t3" style="margin-top:2px">Eligibility</p><span class="s">The announcement does not say who may apply. Check: institution type; investigator status.</span></div>
+ <div class="two"><div class="box s"><b>Sponsor deadline</b> 7 Jan 2027<br><b>Internal deadline</b> 24 Dec 2026</div><div class="box s"><span class="kind">Not stated</span><br><b>Award</b> Not stated<br><b>Status</b> Posted</div></div>
+ <p><span class="n">6</span><span class="b p">Open the official announcement ↗</span> <span class="b">See deadlines</span> <span class="b">Draft an alert</span></p>
+</div></div></div>
+<ol class="notes"><li>What it is → fit vs eligibility → confirmed quote → SIGNAL’s reading → what to check → facts, with “Not stated” shown, never filled → next action. Each evidence kind is labelled in words, not by colour alone.</li></ol>
+</section>
+
+<section class="fr" data-frame="DL" data-primary="1">
+<div class="fh"><b>DL · Deadlines</b><code>calendar.html</code><span class="chg">changed: shell and naming only (F8, F18)</span></div>
+<div class="scr">
+ <div class="hd"><span class="logo">FORGE SIGNAL</span><span class="ctx"><b>Results for Dr. R. Alvarez</b> · next 3 months · read 6 Dec 2026</span><span class="sp"></span><span class="b">Edit search</span><span class="b">Start new search</span><span class="lk">How it works ↗</span></div>
+ <div class="tabs"><span>Results (7)</span><span class="on">Deadlines</span><span>Alert draft</span><span class="sp" style="flex:1"></span><span class="b">Download spreadsheet (.xlsx)</span><span class="b">Add to calendar (.ics)</span></div>
+ <div class="body">
+  <p class="t1"><span class="n">1</span>Deadlines</p><p class="s">Internal deadline = 14 days before each sponsor deadline (your office’s own cut-off).</p>
+  <div class="box"><span class="n">2</span><b>Closer than your internal deadline</b> (2) <span class="ln" style="width:60%"></span></div>
+  <p class="t2"><span class="n">3</span>January 2027</p>
+  <table><tr><th>Sponsor deadline</th><th>Internal</th><th>Title</th><th>Fit</th><th>Eligibility</th><th>Next action</th></tr>
+  <tr><td>Thu 7 Jan 2027</td><td>Thu 24 Dec 2026</td><td>Research Project Grant (R01)…</td><td>High</td><td>Needs verification</td><td><span class="b p">Open result</span></td></tr>
+  <tr><td>Mon 25 Jan 2027</td><td>Mon 11 Jan 2027</td><td><span class="ln" style="width:70%"></span></td><td>Medium</td><td>Eligible</td><td><span class="lk">Open result</span></td></tr></table>
+  <p class="t2">No fixed deadline</p><span class="ln" style="width:50%"></span>
+ </div>
+</div>
+<ol class="notes"><li>Example and demo: the downloads are replaced by “Downloads work on live searches only.”</li></ol>
+</section>
+
+<section class="fr" data-frame="AD" data-primary="1">
+<div class="fh"><b>AD · Alert draft</b><code>review.html</code><span class="chg">changed: “Confirm simulated alert” (F23), Ways to share (F14), Copy draft text if approved (U2)</span></div>
+<div class="scr">
+ <div class="hd"><span class="logo">FORGE SIGNAL</span><span class="ctx"><b>Results for Dr. R. Alvarez</b> · next 3 months · read 6 Dec 2026</span><span class="sp"></span><span class="b">Edit search</span><span class="b">Start new search</span><span class="lk">How it works ↗</span></div>
+ <div class="tabs"><span>Results (7)</span><span>Deadlines</span><span class="on">Alert draft</span><span class="sp" style="flex:1"></span><span class="b">Copy draft text</span></div>
+ <div class="body"><div class="split" style="border:0">
+  <div><p class="t1"><span class="n">1</span>Alert draft <span class="badge">Simulated sending: nothing leaves SIGNAL</span></p>
+   <p class="s">For: Dr. R. Alvarez · built from the High and Medium results of this search</p>
+   <div class="fld"><span class="lab"><span class="n">2</span>Draft</span><div class="in ta" style="height:140px"></div></div>
+   <div class="fld"><span class="lab">Recipient email <span class="req">(required)</span></span><div class="in"></div></div>
+   <p class="s">☐ I have reviewed this draft</p>
+   <p><span class="n">3</span><span class="b p">Confirm simulated alert</span> <span class="s">Enabled after a valid recipient and the tick.</span></p></div>
+  <div><p class="t3">In this alert (5)</p><span class="ln"></span><span class="ln" style="width:80%"></span><p class="t3">Left out: Low (2)</p><p class="t3">Set aside (8)</p><p class="t3">Coverage</p><span class="ln" style="width:60%"></span>
+   <div class="box"><span class="n">4</span><b>Ways to share this list</b><br><span class="lk">Results CSV</span> · <span class="lk">Deadlines .xlsx</span> · <span class="lk">Calendar .ics</span></div></div>
+ </div></div>
+</div>
+</section>
+
+<section class="fr" data-frame="E1" data-primary="1">
+<div class="fh"><b>E1 · No search in this tab</b> · <b>E2 · Nothing rated</b> · <b>E3 · Filters too narrow</b></div>
+<div class="row">
+ <div class="scr" style="flex:1;min-width:300px">
+  <div class="hd"><span class="logo">FORGE SIGNAL</span><span>How it works</span><span>About</span><span class="sp"></span><span class="b hp">Find funding</span></div>
+  <div class="body"><p class="t1" style="font-size:18px"><span class="n">1</span>No search in this tab</p><p class="s">Results last only while the tab is open. Files you downloaded still work.</p><p><span class="b p">Find funding</span> <span class="b">Explore an example</span></p></div>
+ </div>
+ <div class="scr" style="flex:1;min-width:300px" data-frame="E2" data-primary="1">
+  <div class="tabs"><span class="on">Results (0)</span><span>Deadlines</span><span>Alert draft</span></div>
+  <div class="body"><p class="t1" style="font-size:18px"><span class="n">1</span>No funding opportunities fit these criteria</p><p class="s">787 read → 253 in window → 15 read in full → 0 rated</p><p><span class="b p">Edit search</span></p></div>
+ </div>
+ <div class="scr" style="flex:1;min-width:300px" data-frame="E3" data-primary="1">
+  <div class="tabs"><span class="on">Results (7)</span><span>Deadlines</span><span>Alert draft</span></div>
+  <div class="body"><p class="s">Fit: High × · Eligibility: Eligible ×</p><p class="t1" style="font-size:18px"><span class="n">1</span>No results match these filters</p><p><span class="b p">Clear all</span></p></div>
+ </div>
+</div>
+<ol class="notes"><li>Loading: workspace pages render from the tab, so they have no loading state. Searching (P1) is the only wait. Errors: P3.</li></ol>
+</section>
+
+<!-- ============ EXAMPLE ============ -->
+<h2 id="X1">Recorded example</h2>
+<section class="fr" data-frame="X1" data-primary="1">
+<div class="fh"><b>X1 · Example results</b><code>results.html?example=recorded</code><span class="chg">changed: an address, never a mode (F1, F5, F12, F16)</span></div>
+<div class="scr">
+ <div class="hd"><span class="logo">FORGE SIGNAL</span><span class="ctx"><b>Recorded example</b> · Dr. R. Alvarez (fictional) · 25 Nov 2026</span><span class="sp"></span><span class="lk">How it works ↗</span></div>
+ <div class="strip"><span class="n">1</span><b>Recorded example, not your search.</b> A real search on 25 Nov 2026 for a fictional researcher, Grants.gov only. <span class="lk">Recording details</span><span class="sp" style="flex:1"></span><span class="b">View original search inputs</span><span class="b p">Start your own search</span></div>
+ <div class="tabs"><span class="on">Results (7)</span><span>Deadlines</span><span>Alert draft</span><span class="sp" style="flex:1"></span><span class="b">Download CSV</span></div>
+ <div class="body"><p class="s">Same layout as frame R, from recorded-run.js only. Tabs carry ?example=recorded. Edit search and Start new search are not shown.</p><span class="ln"></span><span class="ln" style="width:85%"></span><span class="ln" style="width:70%"></span></div>
+</div>
+</section>
+
+<section class="fr" data-frame="X2" data-primary="1">
+<div class="fh"><b>X2 · View original search inputs</b><code>panel on the example workspace</code><span class="chg">changed: moved off match.html (F2)</span></div>
+<div class="scr"><div class="body"><div class="col">
+ <p class="t1" style="font-size:18px"><span class="n">1</span>The recorded search’s inputs <span class="badge">read-only</span></p>
+ <div class="box s"><b>Search type</b> A researcher<br><b>Researcher name</b> Dr. R. Alvarez (fictional)<br><b>Research areas</b> Photochemistry and flavin chemistry; Structural biology and protein dynamics; …<br><b>Career stage</b> Not stated · <b>Rules</b> 2 · <b>Deadline window</b> next 3 months · <b>Sources</b> Grants.gov only<br><b>Question put to the model</b> …</div>
+ <p><span class="n">2</span><span class="b p">Start your own search</span> <span class="b">Close</span></p>
+ <p class="s">Your own search form stays yours: this panel never fills or replaces it.</p>
+</div></div></div>
+</section>
+
+<!-- ============ MOBILE ============ -->
+<h2 id="mobile">Mobile, core journey (390 px, shown at 300)</h2>
+<div class="row">
+ <section class="fr" data-frame="H-m" data-primary="1"><div class="fh"><b>H-m Home</b></div><div class="scr m">
+  <div class="hd"><span class="logo">FORGE SIGNAL</span><span class="sp"></span><span class="b hp">Find funding</span><span>☰</span></div>
+  <div class="body"><p class="t1" style="font-size:19px">Find funding that fits your research.</p><span class="ln"></span><span class="ln" style="width:70%"></span><p><span class="b p">Find funding</span> <span class="b">Explore an example</span></p><p class="t3">Or start from</p><div class="cards"><div class="box">A researcher</div><div class="box">A research project</div><div class="box">Research topics</div></div><p class="s">Demonstration below the fold ↓</p></div></div></section>
+
+ <section class="fr" data-frame="S1-m" data-primary="1"><div class="fh"><b>S1-m Step 1</b></div><div class="scr m">
+  <div class="hd"><span class="logo">FORGE SIGNAL</span><span class="sp"></span><span class="b">Exit search</span></div>
+  <div class="body"><p class="s">Step 1 of 4 · Search type</p><div class="prog"><span class="on"></span><span></span><span></span><span></span></div><p class="t1" style="font-size:18px">What are you seeking funding for?</p><div class="opt on"><span class="dot"></span>A researcher</div><div class="opt"><span class="dot"></span>A research project</div><div class="opt"><span class="dot"></span>Research topics</div></div>
+  <div class="bar"><span></span><span class="b p">Continue</span></div></div></section>
+
+ <section class="fr" data-frame="S2-m" data-primary="1"><div class="fh"><b>S2-m Step 2</b></div><div class="scr m">
+  <div class="hd"><span class="logo">FORGE SIGNAL</span><span class="sp"></span><span class="b">Exit search</span></div>
+  <div class="body"><p class="s">Step 2 of 4 · Research details</p><div class="prog"><span class="done"></span><span class="on"></span><span></span><span></span></div><p class="t1" style="font-size:18px">Tell us about the researcher.</p><div class="fld"><span class="lab">Researcher name <span class="req">(required)</span></span><div class="in"></div></div><div class="fld"><span class="lab">Established research areas <span class="req">(required)</span></span><div class="in ta" style="height:96px"></div></div><div class="fld"><span class="lab">Career stage</span><br><span class="seg"><span class="on">Not stated</span><span>Established</span><span>Early</span></span></div><div class="fld"><span class="lab">Positioning rules <span class="req">(optional)</span></span><div class="in ta" style="height:40px"></div></div></div>
+  <div class="bar"><span class="b">Back</span><span class="b p">Continue</span></div></div></section>
+
+ <section class="fr" data-frame="S3-m" data-primary="1"><div class="fh"><b>S3-m Step 3</b></div><div class="scr m">
+  <div class="hd"><span class="logo">FORGE SIGNAL</span><span class="sp"></span><span class="b">Exit search</span></div>
+  <div class="body"><p class="s">Step 3 of 4 · Search criteria</p><div class="prog"><span class="done"></span><span class="done"></span><span class="on"></span><span></span></div><p class="t1" style="font-size:18px">Refine your funding search.</p><span class="seg"><span class="on">3 months</span><span>6</span><span>12</span></span><div class="box s">Sources sentence</div><div class="box s">▸ Advanced criteria · defaults in use</div></div>
+  <div class="bar"><span class="b">Back</span><span class="b p">Continue</span></div></div></section>
+
+ <section class="fr" data-frame="S4-m" data-primary="1"><div class="fh"><b>S4-m Step 4</b></div><div class="scr m">
+  <div class="hd"><span class="logo">FORGE SIGNAL</span><span class="sp"></span><span class="b">Exit search</span></div>
+  <div class="body"><p class="s">Step 4 of 4 · Review search</p><div class="prog"><span class="done"></span><span class="done"></span><span class="done"></span><span class="on"></span></div><p class="t1" style="font-size:18px">Ready to find funding?</p><div class="box s">Search type · <u>Edit</u></div><div class="box s">Research details · <u>Edit</u></div><div class="box s">Search criteria · <u>Edit</u></div><div class="box s">Before you search (4 points)</div></div>
+  <div class="bar"><span class="b">Back</span><span class="b p">Find funding</span></div></div></section>
+
+ <section class="fr" data-frame="P-m" data-primary="0"><div class="fh"><b>P-m Searching</b></div><div class="scr m">
+  <div class="hd"><span class="logo">FORGE SIGNAL</span></div>
+  <div class="body"><p class="t1" style="font-size:18px">Searching</p><p><b>0:42</b> elapsed</p><p class="s">Reading announcements… no progress bar because the server does not report steps.</p><span class="b">Stop waiting</span></div></div></section>
+
+ <section class="fr" data-frame="R-m" data-primary="1"><div class="fh"><b>R-m Results list</b></div><div class="scr m">
+  <div class="hd"><span class="logo">FS</span><span class="ctx" style="font-size:12px"><b>Dr. R. Alvarez</b> · 3 mo</span><span class="sp"></span><span>☰</span></div>
+  <div class="tabs"><span class="on">Results (7)</span><span>Deadlines</span><span>Alert draft</span></div>
+  <div class="body"><p class="s"><b>7 rated</b> · ▸ About these results</p><p><span class="b">Filter (0)</span> <span class="b">Download CSV</span></p>
+   <div class="box"><b>Research Project Grant (R01)…</b><br><span class="badge f">High</span><span class="badge">Needs verification</span><br><span class="s">7 Jan 2027 · 32 days</span></div>
+   <div class="box"><b>Exploratory Grant (R21)</b><br><span class="badge f">High</span><span class="badge">Needs verification</span></div>
+   <div class="box"><span class="ln"></span><span class="badge f">Medium</span><span class="badge">Eligible</span></div>
+   <p><span class="b p">Open first result</span></p></div></div></section>
+
+ <section class="fr" data-frame="D-m" data-primary="1"><div class="fh"><b>D-m Result detail (full screen)</b></div><div class="scr m">
+  <div class="hd"><span>‹ Back to results</span><span class="sp"></span><span class="s">1 of 7</span></div>
+  <div class="body"><p class="t3">Research Project Grant (R01)…</p><span class="badge f">Fit: High</span><span class="badge">Needs verification</span><div class="q">“…must involve at least 1 clinical trial…”</div><span class="kind">SIGNAL’s reading</span><span class="ln"></span><span class="kind">Check before applying</span><span class="ln" style="width:70%"></span><p class="s">Sponsor 7 Jan 2027 · Internal 24 Dec 2026 · Award: Not stated</p><p><span class="b p">Open the official announcement ↗</span></p></div>
+  <div class="bar"><span class="b">‹ Previous</span><span class="b">Next ›</span></div></div></section>
+
+ <section class="fr" data-frame="DL-m" data-primary="1"><div class="fh"><b>DL-m Deadlines</b></div><div class="scr m">
+  <div class="hd"><span class="logo">FS</span><span class="ctx" style="font-size:12px"><b>Dr. R. Alvarez</b> · 3 mo</span><span class="sp"></span><span>☰</span></div>
+  <div class="tabs"><span>Results</span><span class="on">Deadlines</span><span>Alert draft</span></div>
+  <div class="body"><div class="box s"><b>Closer than your internal deadline (2)</b></div><p class="t3">January 2027</p><div class="box s"><b>Thu 7 Jan</b> · internal 24 Dec<br>R01… · High</div><div class="box s"><b>Mon 25 Jan</b> · internal 11 Jan<br>… · Medium</div><p><span class="b p">Add to calendar (.ics)</span> <span class="b">.xlsx</span></p></div></div></section>
+
+ <section class="fr" data-frame="AD-m" data-primary="1"><div class="fh"><b>AD-m Alert draft</b></div><div class="scr m">
+  <div class="hd"><span class="logo">FS</span><span class="ctx" style="font-size:12px"><b>Dr. R. Alvarez</b> · 3 mo</span><span class="sp"></span><span>☰</span></div>
+  <div class="tabs"><span>Results</span><span>Deadlines</span><span class="on">Alert draft</span></div>
+  <div class="body"><span class="badge">Simulated sending</span><div class="fld"><span class="lab">Draft</span><div class="in ta" style="height:110px"></div></div><div class="fld"><span class="lab">Recipient email</span><div class="in"></div></div><p class="s">☐ I have reviewed this draft</p><p><span class="b p">Confirm simulated alert</span></p><p class="s">▸ In this alert (5) · Left out (2) · Set aside (8)</p></div></div></section>
+</div>
+
+<p class="s" style="margin-top:40px">Admin and settings are intentionally absent. No styling decisions are implied by these frames.</p>
+</div>
+</body>
+</html>

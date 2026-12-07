@@ -338,6 +338,63 @@
     if (FIELD_HINT[id]) f.setAttribute("aria-describedby", FIELD_HINT[id]); else f.removeAttribute("aria-describedby");
     if (!document.querySelector("#runform [aria-invalid]:not(#access-code)")) $("runerror").hidden = true;
   }
+  /* Researcher lookup (OpenAlex, public scholarly index). Name -> pick the right person -> PROPOSED areas from their recent
+     public papers -> the person keeps, edits or removes them. Nothing is searched until the person continues. */
+  var PI_FIND = null;
+  function piLookup() {
+    var btn = $("pi-find"); if (!btn) return;
+    var note = $("pi-find-note"), cands = $("pi-cands"), terms = $("pi-terms");
+    function reset() { clear(cands); clear(terms); cands.hidden = true; terms.hidden = true; }
+    function fail(e) { note.textContent = (e && e.message) || "The lookup did not work. You can type the research areas yourself."; btn.disabled = false; }
+    function find() {
+      var name = $("pi-name").value.trim();
+      reset();
+      if (name.length < 2) { clearInvalid(); markInvalid("pi-name", "Enter at least 2 characters of the researcher\u2019s name.").focus(); return; }
+      btn.disabled = true; note.textContent = "Looking up " + name + " in OpenAlex\u2026";
+      api("/api/pi/search", { method: "POST", body: { name: name }, headers: codeHeaders() }).then(function (r) {
+        btn.disabled = false; note.textContent = r.note || "";
+        if (!r.candidates || !r.candidates.length) return;
+        var list = el("ul", { class: "pi-list", "aria-label": "Researchers matching the name" });
+        r.candidates.forEach(function (c) {
+          var meta = [(c.institutions || [])[0], c.works_count != null ? n0(c.works_count) + " works" : null,
+                      c.last_active_year ? "last published " + c.last_active_year : null].filter(Boolean).join(" \u00b7 ");
+          var b = el("button", { type: "button", class: "pi-cand" }, [el("span", { class: "pi-n" }, [c.name]), el("span", { class: "pi-m" }, [meta]),
+            el("span", { class: "pi-t" }, [(c.top_topics || []).join("; ")])]);
+          b.addEventListener("click", function () { pick(c, b); });
+          list.appendChild(el("li", {}, [b]));
+        });
+        cands.appendChild(el("p", { class: "pi-h" }, ["Which researcher is it?"])); cands.appendChild(list); cands.hidden = false;
+        if (r.candidates.length === 1 && r.status === "single") list.querySelector("button").focus();
+        reveal(cands);
+      }, fail);
+    }
+    function pick(c, b) {
+      cands.querySelectorAll(".pi-cand").forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+      clear(terms); terms.hidden = true; note.textContent = "Reading the recent public papers of " + c.name + "\u2026";
+      api("/api/pi/" + encodeURIComponent(c.openalex_id) + "/expertise", { headers: codeHeaders() }).then(function (r) {
+        note.textContent = r.note || "";
+        if (!r.terms || !r.terms.length) return;
+        var fs = el("fieldset", { class: "pi-terms" }, [el("legend", { class: "pi-h" }, ["Proposed research areas for " + c.name + " (from " + plural(r.works_considered, "paper", "papers") + " since " + r.from_year + ")"])]);
+        r.terms.forEach(function (t, i) {
+          var id = "pi-term-" + i, cb = el("input", { type: "checkbox", id: id, value: t.term });
+          if (i < 8) cb.checked = true;
+          fs.appendChild(el("div", { class: "pi-term" }, [cb, el("label", { for: id }, [t.term, el("span", { class: "pi-c" }, [" " + plural(t.work_count, "paper", "papers")])])]));
+        });
+        var use = el("button", { type: "button", class: "btn s" }, ["Use these areas"]);
+        use.addEventListener("click", function () {
+          var picked = Array.prototype.map.call(fs.querySelectorAll("input:checked"), function (x) { return x.value; });
+          if (!picked.length) { note.textContent = "Tick at least one area, or type them yourself."; return; }
+          $("lanes").value = picked.join("\n"); unmark("lanes");
+          $("lanes").dispatchEvent(new Event("input", { bubbles: true }));
+          note.textContent = "Added " + plural(picked.length, "area", "areas") + " from " + c.name + "\u2019s public papers. Check and edit them before you continue.";
+          terms.hidden = true; cands.hidden = true; $("lanes").focus();
+        });
+        terms.appendChild(fs); terms.appendChild(el("div", { class: "btn-row" }, [use])); terms.hidden = false; reveal(terms);
+      }, fail);
+    }
+    btn.addEventListener("click", find);
+    PI_FIND = find;
+  }
   function inlineValidation() {
     Object.keys(REQUIRED).forEach(function (id) {
       var f = $(id), touched = false; if (!f) return;
@@ -505,6 +562,10 @@
         document.querySelector('input[name="mode"]').focus(); return;
       }
       if (cur === "details") {
+        if (modePanel() === "p-pi" && $("pi-name").value.trim().length >= 2 && !$("lanes").value.trim() && PI_FIND) {
+          clearInvalid(); msg.textContent = "Only a name was entered: pick the researcher below to fill in their research areas, or type them.";
+          PI_FIND(); return;
+        }
         clearInvalid();
         var bad = detailFields().map(function (id) { var m = fieldProblem(id); return m ? markInvalid(id, m) : null; }).filter(Boolean);
         if (bad.length) { msg.textContent = bad.length === 1 ? "One field needs attention." : bad.length + " fields need attention."; bad[0].focus(); return; }
@@ -1287,6 +1348,7 @@
       setupExample();
       restoreDraft();
       inlineValidation();
+      piLookup();
       guided(form);
     },
 

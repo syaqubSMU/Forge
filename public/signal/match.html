@@ -84,10 +84,16 @@
     <p class="hint" id="example-note" role="status"></p></div>
    <div class="field"><label for="pi-name">Researcher name <span class="opt">(required)</span></label>
     <input type="text" id="pi-name" autocomplete="off" aria-describedby="pi-name-hint">
-    <p class="hint" id="pi-name-hint">Labels this search and the funding brief. SIGNAL does not look the name up. Stored with the search in the run log.</p></div>
+    <p class="hint" id="pi-name-hint">Labels this search and the funding brief. Stored with the search in the run log. With a name only, SIGNAL can look the researcher up in OpenAlex, a public index of published research, and propose their areas for you to check.</p>
+    <div class="pi-lookup">
+     <button type="button" class="btn secondary s" id="pi-find">Find their research areas</button>
+     <p class="hint" id="pi-find-note" role="status" aria-live="polite"></p>
+     <div id="pi-cands" hidden></div>
+     <div id="pi-terms" hidden></div>
+    </div></div>
    <div class="field"><label for="lanes">Established research areas <span class="opt">(required)</span></label>
     <textarea id="lanes" rows="5" placeholder="For example: Cancer early detection and biomarkers" aria-describedby="lanes-hint"></textarea>
-    <p class="hint" id="lanes-hint">One area per line, in the researcher&rsquo;s own words. These are the only areas the search checks against.</p></div>
+    <p class="hint" id="lanes-hint">One area per line. Type them, or use Find their research areas above to propose them from the name. These are the only areas the search checks against.</p></div>
    <fieldset class="field" aria-describedby="stage-hint">
     <legend class="label">Career stage <span class="opt">(optional)</span></legend>
     <div class="segmented">

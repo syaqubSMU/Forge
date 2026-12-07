@@ -848,3 +848,21 @@ body[data-page="home"] .site-header .site-cta{display:none}
 .principles-grid{border-top:0;padding-top:0}
 .principles-grid .elig{display:inline-flex;margin:0 0 var(--s2)}
 .home-section .trust-head{border-bottom:0;padding-bottom:0;margin-bottom:var(--s6)}
+/* researcher lookup on Find funding (OpenAlex): candidates to pick from, then proposed areas to keep or untick */
+.pi-lookup{margin-top:var(--s3);display:grid;gap:var(--s3);justify-items:start}
+.pi-lookup > *{width:100%}
+.pi-lookup > .btn{width:auto}
+.pi-h{font-weight:600;color:var(--fg);margin:0 0 var(--s2);font-size:15px}
+.pi-list{list-style:none;margin:0;padding:0;display:grid;gap:var(--s2)}
+.pi-cand{display:grid;gap:2px;width:100%;text-align:left;font:inherit;padding:var(--s3) var(--s4);background:var(--surface);border:1px solid var(--border-2);border-radius:var(--r-2);cursor:pointer;color:var(--fg-2)}
+.pi-cand:hover{border-color:var(--action);background:var(--action-tint)}
+.pi-cand[aria-pressed="true"]{border-color:var(--action);box-shadow:inset 0 0 0 1px var(--action);background:var(--action-tint)}
+.pi-cand:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.pi-n{font-weight:600;color:var(--fg)}
+.pi-m,.pi-t{font-size:13px;color:var(--fg-3)}
+.pi-terms{border:1px solid var(--border);border-radius:var(--r-3);background:var(--surface);padding:var(--s4) var(--s5);margin:0;display:grid;grid-template-columns:1fr 1fr;gap:var(--s2) var(--s5)}
+.pi-terms legend{padding:0 var(--s1)}
+.pi-term{display:flex;gap:var(--s2);align-items:flex-start}
+.pi-term input{margin-top:4px}
+.pi-c{color:var(--fg-3);font-size:13px}
+@media(max-width:620px){.pi-terms{grid-template-columns:1fr}}

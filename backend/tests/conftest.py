@@ -11,6 +11,7 @@ def _generous_limits_for_tests(request, monkeypatch):
     """Production defaults are sized to the pilot budget (6 runs a day, 3 an hour per visitor, 15 judgments). Tests
     that make many runs keep their own fixtures: the earlier generous numbers. Mark a test `real_defaults` to see the
     production defaults."""
+    monkeypatch.setenv("FORGE_LIMITS_OFF_UNTIL", "")                   # tests check the limits as they apply after the pause
     if request.node.get_closest_marker("real_defaults"):
         yield; return
     import app.db as dbmod

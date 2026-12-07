@@ -84,6 +84,18 @@ def _csv_safe(v):
 PLAIN_SETTING = re.compile(r"[A-Za-z0-9._:-]{1,80}")
 
 
+# Owner, 7 Dec 2026: no search limits until the end of 15 Dec (Central). Until then the hourly, daily and public caps
+# are not applied; the pilot budget stop still is. Override with FORGE_LIMITS_OFF_UNTIL (ISO time, or empty to keep limits).
+LIMITS_OFF_UNTIL_DEFAULT = "2026-12-16T06:00:00+00:00"          # 00:00 16 Dec Central (CST, UTC-6)
+
+
+def limits_paused() -> bool:
+    v = os.environ.get("FORGE_LIMITS_OFF_UNTIL", LIMITS_OFF_UNTIL_DEFAULT).strip()
+    if not v: return False
+    try: return datetime.now(timezone.utc) < datetime.fromisoformat(v)
+    except ValueError: return False
+
+
 def estimated_run_cost(st) -> float:
     """What one full run is assumed to cost: judgments per run times an estimated cost per judgment (about 3 cents, measured at
     claude-opus-5-5 list prices). Derived from max_judgments so that raising it can never make the budget reservation undercount."""
@@ -291,9 +303,10 @@ def create_app(db_path: str = None, lister=None, detailer=None, openalex_client=
         code_row = access_gate(s, vh, x_access_code) if (s["require_access_code"] or x_access_code) else None
         hour_ago = (datetime.now(timezone.utc) - timedelta(hours=1)).isoformat(timespec="seconds")
         day_start = datetime.now(timezone.utc).strftime("%Y-%m-%dT00:00:00")
-        if db.count_runs_since(vh, hour_ago) >= s["rate_limit_per_hour"]: raise HTTPException(429, "Too many searches from this visitor in the last hour. Please try again later, or look at the recorded example.")
-        if db.count_runs_since(None, day_start) >= s["daily_cap"]: raise HTTPException(503, "The pilot's daily search limit has been reached. Please try again tomorrow, or look at the recorded example. For additional searches, please contact Shazia Yaqub through the ITOM 6216 course. The count restarts at 18:00 Central.")
-        if code_row is None and db.count_runs_since(None, day_start, public_only=True) >= s["public_daily_cap"]:
+        paused = limits_paused()
+        if not paused and db.count_runs_since(vh, hour_ago) >= s["rate_limit_per_hour"]: raise HTTPException(429, "Too many searches from this visitor in the last hour. Please try again later, or look at the recorded example.")
+        if not paused and db.count_runs_since(None, day_start) >= s["daily_cap"]: raise HTTPException(503, "The pilot's daily search limit has been reached. Please try again tomorrow, or look at the recorded example. For additional searches, please contact Shazia Yaqub through the ITOM 6216 course. The count restarts at 18:00 Central.")
+        if not paused and code_row is None and db.count_runs_since(None, day_start, public_only=True) >= s["public_daily_cap"]:
             # searches without a code have their own, smaller daily cap, so a public rush can never block code holders
             raise HTTPException(503, {"code": "public_cap_reached", "recorded_example": True, "message": (f"The pilot allows {s['public_daily_cap']} live {'search' if s['public_daily_cap'] == 1 else 'searches'} each day without an access code, and today's {'has' if s['public_daily_cap'] == 1 else 'have'} all been used. "
                        "You can look at the recorded example instead, or use an access code if you have one. "
@@ -538,6 +551,7 @@ def create_app(db_path: str = None, lister=None, detailer=None, openalex_client=
         d0 = datetime.now(timezone.utc).strftime("%Y-%m-%dT00:00:00")
         total, public, coded = db.count_runs_since(None, d0), db.count_runs_since(None, d0, public_only=True), db.count_runs_since(None, d0, coded_only=True)
         return {"day_resets_at": "00:00 UTC = 18:00 Central (CST, UTC-6) in December", "utc_date": d0[:10],
+                "limits_paused": limits_paused(), "limits_off_until": os.environ.get("FORGE_LIMITS_OFF_UNTIL", LIMITS_OFF_UNTIL_DEFAULT),
                 "runs_today": total, "runs_today_public": public, "runs_today_with_code": coded,
                 "public_daily_cap": st["public_daily_cap"], "public_capacity_remaining": max(0, st["public_daily_cap"] - public),
                 "daily_cap": st["daily_cap"], "daily_capacity_remaining": max(0, st["daily_cap"] - total)}

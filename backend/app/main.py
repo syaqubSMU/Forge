@@ -26,6 +26,7 @@ from .schemas import FIT, SchemaError
 from .sources.grants_gov import SourceError
 from .sources import live as live_sources
 from .sources import registry as registry_sources
+from . import expansion
 from .sources import openalex
 from .template_xlsx import preview
 from .validator import validate
@@ -89,6 +90,11 @@ def retrieval_mode() -> str:
     """FORGE_RETRIEVAL: "live" (default: today's path) or "registry" (rank the stored registry, re-read the best live).
     Read on every search, so a change needs a redeploy, never a code change. Anything else counts as live."""
     return "registry" if (os.environ.get("FORGE_RETRIEVAL") or "live").strip().lower() == "registry" else "live"
+
+
+def expansion_on() -> bool:
+    """FORGE_QUERY_EXPANSION=on: registry retrieval asks the model for up to 20 extra ranking terms first. Default off."""
+    return (os.environ.get("FORGE_QUERY_EXPANSION") or "off").strip().lower() == "on"
 
 
 def estimated_run_cost(st) -> float:
@@ -361,7 +367,7 @@ def create_app(db_path: str = None, lister=None, detailer=None, openalex_client=
             if not profile["lanes"]:
                 profile["lanes"] = [body.input_text.strip()]
             try:
-                refresher, mode = None, None
+                refresher, mode, exp_terms, exp_note = None, None, [], None
                 if injected:
                     L, D, src = lister, detailer, store.provenance(db)
                 elif retrieval_mode() == "registry" and registry_sources.has_registry(db):
@@ -376,10 +382,13 @@ def create_app(db_path: str = None, lister=None, detailer=None, openalex_client=
                     L, D, src = live_sources.sources(profile, adapter)
                     if retrieval_mode() == "registry":
                         src["registry_unavailable"] = "FORGE_RETRIEVAL=registry but the stored copy is empty; this search used the live path"
+                if mode == "registry" and expansion_on():
+                    exp_terms, exp_note = expansion.propose(adapter, profile)       # ranking only; recorded below; a failure just means no expansion
                 if mode:
-                    db.q("UPDATE runs SET retrieval_mode=?, stored_copy_at=? WHERE id=?",
-                         (mode, src.get("stored_copy_retrieved_at"), rid), write=True)
-                out = run_match(db, rid, adapter, s, profile, body.question, lister=L, detailer=D, refresher=refresher)
+                    db.q("UPDATE runs SET retrieval_mode=?, stored_copy_at=?, query_expansion=? WHERE id=?",
+                         (mode, src.get("stored_copy_retrieved_at"),
+                          json.dumps({"terms": exp_terms, "note": exp_note}) if exp_note is not None else None, rid), write=True)
+                out = run_match(db, rid, adapter, s, profile, body.question, lister=L, detailer=D, refresher=refresher, expansion_terms=exp_terms)
             except SourceError as e:
                 db.finish_run(rid, "failed", int((time.time() - t0) * 1000), f"source unavailable: {e}")
                 refund()                                    # nothing was spent: do not charge the tester's allowance
@@ -402,6 +411,7 @@ def create_app(db_path: str = None, lister=None, detailer=None, openalex_client=
                 c["retrieval_mode"] = mode
                 if mode == "registry":
                     c["registry"] = {k: src.get(k) for k in ("stored_copy_retrieved_at", "ranked_records", "reread_live", "reread_stored")}
+                    c["query_expansion"] = {"on": exp_note is not None, "terms": exp_terms, "note": exp_note}
             c["cost_usd"] = cost_of(adapter, s, c["input_tokens"], c["output_tokens"])
             c["cost_basis"] = "estimate from reported token usage; needs both prices set; excludes calls abandoned or failed"
             db.finish_run(rid, "ok", c["latency_ms"], None, c["input_tokens"], c["output_tokens"],
@@ -585,7 +595,7 @@ def create_app(db_path: str = None, lister=None, detailer=None, openalex_client=
         return {"database": "postgres" if db.pg else ("memory" if db.target == ":memory:" else "sqlite file"),
                 "schema_version": db.schema_version(),
                 "admin_token_set": bool(os.environ.get("ADMIN_TOKEN")), "salt_set": bool(os.environ.get("FORGE_SALT")),
-                "retrieval_mode": retrieval_mode(), "retrieval_env_value": plain_setting(os.environ.get("FORGE_RETRIEVAL")),
+                "retrieval_mode": retrieval_mode(), "query_expansion": "on" if expansion_on() else "off", "retrieval_env_value": plain_setting(os.environ.get("FORGE_RETRIEVAL")),
                 "salt_missing": bool(db.pg and not os.environ.get("FORGE_SALT")),   # hosted Postgres on the public default salt
                 "model_key_variable": key_var,                      # the variable's NAME, never its value
                 "active_model": db.settings()["active_model"],

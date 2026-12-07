@@ -27,7 +27,8 @@ class SrcMock(ModelAdapter):
     def complete(self, system, prompt):
         src = next(l for l in prompt.splitlines() if "source_id: " in l and "researcher-profile" not in l).split("source_id: ")[1].rstrip("]")
         self._record({"input_tokens": 10, "output_tokens": 5})
-        return factors_json(src=src)
+        quote = "supports photochemistry and flavin biology" if "supports photochemistry and flavin biology" in prompt else "energy storage characterization"
+        return factors_json(src=src, quote=quote)
 
 
 def stored(i, days, status="posted", title="Photoreceptor mechanisms in plants", **kw):
@@ -202,3 +203,88 @@ def test_acceptance_script_reports_ranks_and_recall(tmp_path, capsys):
     assert "no term overlap" in rows["OPP-5"]["registry"]                                                   # battery: never ranked
     assert rows["OPP-404"]["registry"] == "not in the stored copy"
     assert out["recall_at_3"]["registry"] > out["recall_at_3"]["live"] and out["stored_records_ranked"]["registry"] > out["stored_records_ranked"]["live"]
+
+
+# ---------------------------------------------------------------- query expansion (C)
+from app import expansion
+from app.retrieval import BM25
+
+
+class ExpMock(SrcMock):
+    """Answers the expansion call with terms, and every judgment with a valid answer."""
+    def __init__(self, terms=("battery electrodes",), broken=False):
+        super().__init__(); self.terms, self.broken, self.expansion_calls = list(terms), broken, 0
+
+    def complete(self, system, prompt):
+        if "propose search terms" in system:
+            self.expansion_calls += 1
+            if self.broken:
+                return "not json"
+            import json
+            return json.dumps({"terms": self.terms})
+        return super().complete(system, prompt)
+
+
+def test_expansion_terms_are_cleaned_capped_and_never_repeat_the_areas():
+    raw = ["Battery Electrodes", "battery electrodes", "x" * 50, "photochemistry and flavin biology", "<script>alert(1)</script>", 7, "ion  transport"] + [f"term {i}" for i in range(40)]
+    out = expansion.clean(raw, ["photochemistry and flavin biology"])
+    assert len(out) == 20 and out[0] == "Battery Electrodes" and "ion transport" in out
+    assert len({t.lower() for t in out}) == 20 and all(len(t) <= 40 for t in out)
+    assert "photochemistry and flavin biology" not in out and "script alert 1 script" in out      # markup is flattened to plain words
+
+
+def test_expansion_terms_carry_half_the_weight_and_a_shared_term_counts_once():
+    idx = BM25([("Battery electrodes", "storage of energy"), ("Flavin photochemistry", "plants")])
+    base = idx.scores("flavin")
+    assert base[0] == 0 and base[1] > 0
+    ext = idx.scores("flavin", extra="battery")
+    assert ext[0] > 0 and ext[1] == base[1]                                   # the research area's own match is untouched
+    assert ext[0] < idx.scores("battery")[0]                                  # an expansion term counts for less than an area term
+    assert idx.scores("flavin", extra="flavin") == base                       # a term in both counts once, in full
+
+
+def test_expansion_off_by_default_makes_no_extra_call(client, monkeypatch):
+    monkeypatch.setenv("FORGE_RETRIEVAL", "registry"); monkeypatch.delenv("FORGE_QUERY_EXPANSION", raising=False); fresh_ok(monkeypatch)
+    ad = ExpMock()
+    monkeypatch.setitem(registry.PROVIDERS, "mock", lambda: ad)
+    r = client.post("/api/runs", json=BODY)
+    assert r.status_code == 200 and ad.expansion_calls == 0
+    assert r.json()["counters"]["query_expansion"] == {"on": False, "terms": [], "note": None}
+    assert client.db.q("SELECT query_expansion FROM runs", one=True)["query_expansion"] is None
+    assert client.get("/api/admin/environment", headers=ADMIN).json()["query_expansion"] == "off"
+
+
+def test_expansion_on_finds_a_record_the_areas_alone_miss_and_records_the_terms(client, monkeypatch):
+    monkeypatch.setenv("FORGE_RETRIEVAL", "registry"); monkeypatch.setenv("FORGE_QUERY_EXPANSION", "on"); fresh_ok(monkeypatch)
+    ad = ExpMock(terms=("battery", "energy storage"))
+    monkeypatch.setitem(registry.PROVIDERS, "mock", lambda: ad)
+    r = client.post("/api/runs", json=BODY)
+    assert r.status_code == 200 and ad.expansion_calls == 1                   # exactly one extra call
+    by = {x["url"].rsplit("/", 1)[1]: x for x in r.json()["results"]}
+    assert "5" in by                                                          # the battery record shares no word with the areas: found through a proposed term
+    assert by["5"]["matched_expansion_terms"] and by["5"]["prefilter_shared_terms"] == []
+    assert by["1"]["matched_expansion_terms"] == []
+    q = r.json()["counters"]["query_expansion"]
+    assert q["on"] and q["terms"] == ["battery", "energy storage"] and q["note"] == "2 terms"
+    import json
+    assert json.loads(client.db.q("SELECT query_expansion FROM runs", one=True)["query_expansion"])["terms"] == ["battery", "energy storage"]
+    assert client.get("/api/admin/environment", headers=ADMIN).json()["query_expansion"] == "on"
+
+
+def test_a_failed_expansion_call_means_no_expansion_not_a_failed_run(client, monkeypatch):
+    monkeypatch.setenv("FORGE_RETRIEVAL", "registry"); monkeypatch.setenv("FORGE_QUERY_EXPANSION", "on"); fresh_ok(monkeypatch)
+    monkeypatch.setitem(registry.PROVIDERS, "mock", lambda: ExpMock(broken=True))
+    r = client.post("/api/runs", json=BODY)
+    assert r.status_code == 200 and "5" not in {x["url"].rsplit("/", 1)[1] for x in r.json()["results"]}
+    q = r.json()["counters"]["query_expansion"]
+    assert q["terms"] == [] and q["note"].startswith("failed")
+
+
+def test_expansion_never_applies_to_the_live_path(client, monkeypatch):
+    monkeypatch.delenv("FORGE_RETRIEVAL", raising=False); monkeypatch.setenv("FORGE_QUERY_EXPANSION", "on")
+    ad = ExpMock()
+    monkeypatch.setitem(registry.PROVIDERS, "mock", lambda: ad)
+    monkeypatch.setattr(mainmod.live_sources, "sources", lambda profile, adapter: (
+        lambda *a, **k: [dict(o) for o in STORE if o["status"] == "posted"],
+        lambda ids, **k: ([dict(o) for o in STORE if o["source_record_id"] in ids], []), {"mode": "live"}))
+    assert client.post("/api/runs", json=BODY).status_code == 200 and ad.expansion_calls == 0

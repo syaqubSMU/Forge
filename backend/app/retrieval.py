@@ -74,15 +74,18 @@ class BM25:
         self.avgdl = (sum(self.len) / self.n) if self.n else 0.0
         self.idf = {t: math.log(1 + (self.n - d + 0.5) / (d + 0.5)) for t, d in df.items()}
 
-    def scores(self, query: str) -> list:
-        q = Counter(tokens(query))
+    def scores(self, query: str, extra: str = "", extra_weight: float = 0.5) -> list:
+        """`extra` (query expansion terms) counts for extra_weight of a term in `query`; a term in both counts once, in full."""
+        q = {t: 1.0 for t in Counter(tokens(query))}
+        for t in Counter(tokens(extra)):
+            q.setdefault(t, extra_weight)
         out = []
         for tf, dl in zip(self.tf, self.len):
             s = 0.0
-            for t, qn in q.items():
+            for t, w in q.items():
                 f = tf.get(t)
                 if f:
-                    s += self.idf[t] * f * (self.k1 + 1) / (f + self.k1 * (1 - self.b + self.b * dl / (self.avgdl or 1)))
+                    s += w * self.idf[t] * f * (self.k1 + 1) / (f + self.k1 * (1 - self.b + self.b * dl / (self.avgdl or 1)))
             out.append(s)
         return out
 

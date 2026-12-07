@@ -101,7 +101,7 @@ def sources(db, info=None):
                 d = {**d, "reread": "stored", "currency_flags": list(d.get("currency_flags") or []) + [note]}
                 reason = str(e)[:150] if isinstance(e, gg.SourceError) else type(e).__name__
                 return (d, shared), {"source_record_id": d["url"], "error": f"live re-read failed ({reason}); judged the stored copy retrieved {when}"}
-            keep = {k: d[k] for k in ("sponsor", "found_by") if d.get(k)}
+            keep = {k: d[k] for k in ("sponsor", "found_by", "expansion_matched") if d.get(k)}
             status = d.get("source_status")
             if fresh.get("doc_type") == "synopsis" and status == "forecasted":
                 status = "posted"                      # the sponsor has opened it since the copy was stored

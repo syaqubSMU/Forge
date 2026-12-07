@@ -64,22 +64,26 @@ def rank_candidates_overlap(details, profile, limit):
     return ranked, max(0, len(details) - len(ranked))
 
 
-def rank_candidates(details, profile, limit):
+def rank_candidates(details, profile, limit, extra_terms=()):
     """BM25 over title and text against the research areas (app/retrieval.py). Records sharing no term with the
-    research areas are never sent to the model. Ties go to the nearest deadline.
+    research areas (or, when query expansion is on, with its terms) are never sent to the model. Ties go to the nearest deadline.
     Returns (ranked, skipped_for_cap, no_overlap) where ranked is [(detail, matched_terms)]."""
     q = retrieval.query_text(profile)
     idx = retrieval.BM25([(d.get("title", ""), " ".join(x for x in (d.get("description"), d.get("eligibility_text")) if x))
                           for d in details])
-    scores = idx.scores(q)
+    extra = " ".join(extra_terms or ())                # query expansion (ranking only); half the weight of the research areas' own terms
+    scores = idx.scores(q, extra)
     order = sorted(range(len(details)), key=lambda i: (-scores[i], details[i].get("close_date") or gg.date.max,
                                                        details[i].get("source_record_id", "")))
     hits = [i for i in order if scores[i] > 0]
-    ranked = [(details[i], idx.matched_terms(i, q)) for i in hits[:limit]]
+    top = hits[:limit]
+    ranked = [(details[i], idx.matched_terms(i, q)) for i in top]
+    if extra:                                          # which expansion terms a candidate matched, kept apart from the research areas' own terms
+        ranked = [({**details[i], "expansion_matched": [t for t in idx.matched_terms(i, extra) if t not in sh]}, sh) for i, (_, sh) in zip(top, ranked)]
     return ranked, max(0, len(hits) - len(ranked)), len(details) - len(hits)
 
 
-def run_match(db, run_id, adapter, settings, profile, question, lister=None, detailer=None, refresher=None) -> dict:
+def run_match(db, run_id, adapter, settings, profile, question, lister=None, detailer=None, refresher=None, expansion_terms=()) -> dict:
     """Execute one run. Source and model failures are recorded, never silently dropped."""
     lister = lister or gg.list_opportunities
     detailer = detailer or gg.fetch_details
@@ -107,7 +111,7 @@ def run_match(db, run_id, adapter, settings, profile, question, lister=None, det
     for f in failures:
         db.add_source_failure(run_id, f.get("source_record_id", ""), f.get("error", ""))
 
-    ranked, skipped, no_overlap = rank_candidates(details, profile, settings["max_judgments"])
+    ranked, skipped, no_overlap = rank_candidates(details, profile, settings["max_judgments"], extra_terms=expansion_terms)
     if refresher is not None:                        # registry retrieval: the best candidates are read fresh before they are judged
         ranked, reread_failures = refresher(ranked)
         for f in reread_failures:
@@ -192,6 +196,8 @@ def run_match(db, run_id, adapter, settings, profile, question, lister=None, det
             "failed_citation_count": len(checked["failed_citations"]),
             "prefilter_shared_terms": shared,
         }
+        if expansion_terms:
+            row["matched_expansion_terms"] = d.get("expansion_matched") or []   # found through a proposed term, not the research areas' words
         if settings.get("retrieval_mode") == "registry":
             row["window_group"] = window_group(d.get("close_date"), settings["horizon_months"])   # grouping only: the window no longer gates
             row["text_source"] = d.get("reread") or "stored"          # "live" = read fresh for this run; "stored" = the stored copy

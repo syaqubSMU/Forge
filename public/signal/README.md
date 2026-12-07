@@ -61,8 +61,8 @@ One palette, written once in `:root` of `app.css`, derived from the logo (navy #
 | --action-tint | #E8EDF5 | Selected or hovered backgrounds; navy text on it | 10.8 for navy text; 5.4 for blue text |
 | --action-tint-2 | #D3DDEE | Stronger tint (borders of selected items, hover on tints) | 9.3 for navy text; 4.6 for blue text |
 | --coral | #F04B4C | Logo coral. Marks only: an evidence rule, underline or dot beside quoted source text, a focus ring, an active marker. Never a fill behind text, never text | 3.6 against white (graphics need 3.0); white text on it fails (3.6), navy text on it fails (3.5) |
-| --coral-action | #D63A3F | Deeper logo coral. The second kind of button (coral fill): downloads and other actions that move the person on. White text | 4.6 with white text |
-| --coral-action-hover / --coral-action-press | #B8292F / #9A2026 | Coral button hover and press | 6.2 / 8.1 with white text |
+| --coral-action | #D63A3F | Deeper logo coral. The second kind of button: coral fill (`.btn.accent`, white text) for downloads; coral outline (`.btn.outline-coral`, coral-ink text on white, tint on hover) for "See a recorded walkthrough" | 4.6 with white text; 6.2 for coral-ink on white |
+| --coral-action-hover / --coral-action-press | #B8282B / #9A2026 | Coral button hover and press | 6.2 / 8.1 with white text |
 | --coral-ink | #B8282B | The only coral that may be text | 5.9 on --bg; 6.2 on white; 5.5 on --coral-tint |
 | --coral-tint | #FDEDED | Quiet background behind coral-ink text | see --coral-ink |
 | --success / --warning / --error | #1F6B4A / #7A5200 / #A3261F | Status words, always with an icon and never a button | 6.4 / 6.9 / 7.4 on white (each with its own tint) |

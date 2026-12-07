@@ -306,8 +306,9 @@
   function recordedNote() {
     document.querySelectorAll("[data-run-content]").forEach(function (w) { w.hidden = true; });
     var host = $("run-main") || document.querySelector("main");
-    host.appendChild(el("div", { class: "status none" }, [el("h1", { class: "sr" }, [document.title.split(" | ")[0]]),
-      el("h2", {}, ["Not part of the recorded walkthrough"]),
+    document.querySelectorAll("[data-run-content] h1").forEach(function (h) { h.parentNode.removeChild(h); });   // the page keeps exactly one h1: the heading below
+    host.appendChild(el("div", { class: "status none" }, [
+      el("h1", {}, ["Not part of the recorded walkthrough"]),
       el("p", {}, ["The deadline calendar and the funding brief are made by the live engine from a search of your own, so this recorded walkthrough shows the results only. Deadlines in the results are as read on 7 Dec 2026."]),
       el("div", { class: "btn-row" }, [el("a", { class: "btn", href: "results.html?example=recorded" }, ["Back to the recorded results"]), el("a", { class: "btn secondary", href: "match.html" }, ["Find funding"])])]));
   }

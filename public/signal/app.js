@@ -74,6 +74,7 @@
   function daysUntil(iso) { return Math.round((parseDay(iso) - dayStart(new Date())) / 864e5); }
   function addDays(iso, k) { var d = parseDay(iso); d.setDate(d.getDate() + k); return isoDay(d); }
   function orNot(v, word) { return v == null || v === "" ? el("span", { class: "nostate" }, [word || "Not specified"]) : document.createTextNode(String(v)); }
+  function sentence(m) { m = String(m || "").trim(); return /[.!?]$/.test(m) ? m : m + "."; }   // a server message ends its own sentence
   function plural(n, one, many) { return n + " " + (n === 1 ? one : (many || one + "s")); }
   function factorLabel(k) { var t = String(k).replace(/_/g, " ").replace(/\bpi\b/gi, "PI"); return t.charAt(0).toUpperCase() + t.slice(1); }
 
@@ -248,8 +249,8 @@
     ["edit-search", "new-search"].forEach(function (id) { var n = $(id); if (n) n.hidden = true; });
     var host = $("run-main") || document.querySelector("main");
     host.appendChild(el("div", { class: "status none" }, [el("h1", { class: "sr" }, [document.title.split(" | ")[0]]),
-      el("h2", {}, ["No search in this tab yet"]),
-      el("p", {}, [message || "Results, deadlines and the alert draft are built from a search made in this browser tab. Start a search, or look at a recorded example."]),
+      el("h2", {}, ["No search in this tab"]),
+      el("p", {}, [message || "Results last only while the tab they were made in is open; files you downloaded still work. Start a search, or explore an example."]),
       el("div", { class: "btn-row" }, [el("a", { class: "btn", href: "match.html" }, ["Find funding"]),
         el("a", { class: "btn secondary", href: "results.html?example=recorded" }, ["Explore an example"])])]));
   }
@@ -320,19 +321,28 @@
     f.parentNode.insertBefore(el("p", { class: "field-err", id: eid }, [msg]), f.nextSibling);
     return f;
   }
-  function showError(head, msg) {
+  /* act: "retry" (Try again) when nothing about the entries is wrong, "edit" (Edit search) when they are; limits offer the example */
+  function showError(head, msg, act) {
     var err = $("runerror"); clear(err);
     err.appendChild(el("h2", {}, [head])); err.appendChild(el("p", {}, [msg]));
+    if (act) {
+      var b = el("button", { class: "btn s", type: "button" }, [act === "edit" ? "Edit search" : "Try again"]);
+      b.addEventListener("click", act === "edit"
+        ? function () { err.hidden = true; if (GOTO) GOTO("details"); }
+        : function () { err.hidden = true; $("runbtn").click(); });
+      err.appendChild(el("div", { class: "btn-row" }, [b]));
+    }
     err.hidden = false; $("progress").hidden = true; $("done").hidden = true;
   }
-  function showDone(count, note) {
+  function showDone(count, note, runId) {
     $("progress").hidden = true; $("runerror").hidden = true;
     var done = $("done");
-    $("donecount").textContent = String(count);
+    $("donecount").textContent = plural(count, "funding opportunity", "funding opportunities");
     $("donenote").textContent = note || "";
+    var rid = $("donerun"); if (rid) { rid.hidden = !runId; rid.textContent = runId ? "Run ID " + runId + ". Quote it if you contact the administrator about this search." : ""; }
     done.hidden = false; reveal(done);
     var next = done.querySelector("a.btn"); (next || done).focus();     // one Enter from here opens the results
-    say("Search finished. " + plural(count, "opportunity", "opportunities") + " rated.");
+    say("Search finished. " + plural(count, "funding opportunity", "funding opportunities") + " rated.");
     shellState();
   }
 
@@ -365,7 +375,7 @@
     var gl = $("g-lead"); if (gl) gl.textContent = "Simulating a search for " + label + ". A live search would read federal opportunities, the funders on the office\u2019s list and Texas state agency pages.";
     (function next() {
       if (stopped()) {
-        showError("You stopped the demonstration", "Nothing was searched. Your entries are still here.");
+        showError("You stopped the demonstration", "Nothing was searched. Your entries are still here.", "retry");
         btn.disabled = false; if (RUNHOOK) RUNHOOK("error"); return;
       }
       if (i < steps.length) { $("runtimer").textContent = "Step " + (i + 1) + " of " + steps.length + ": " + steps[i]; say(steps[i] + "."); i++; setTimeout(next, 1100); return; }
@@ -382,6 +392,7 @@
   /* ---------------------------------------------------------------- guided search: one decision at a time
      The steps only show, hide and check the fields liveRun() reads; the request it sends is unchanged. */
   var RUNHOOK = null;                    // the guided shell follows the search: running, done or error
+  var GOTO = null;                       // opens a step of the guided search (Edit search from an error)
   var DRAFT_KEY = "signal.draft";        // the form as typed, kept in this browser tab only (owner decision)
   var DRAFT_FIELDS = ["pi-name", "lanes", "rules", "abstract", "kw", "lead", "minfit"];
   var STEPS = ["type", "details", "criteria", "review"];
@@ -547,9 +558,10 @@
       if (main.getAttribute("data-run") === "running") { history.replaceState(null, "", "#" + cur); return; }
       if (STEPS.indexOf(h) >= 0 && reached(h)) show(h, true, true); else history.replaceState(null, "", "#" + cur);
     });
+    GOTO = function (s) { main.removeAttribute("data-run"); show(s, true); };
     RUNHOOK = function (state) {
       if (state === "running") { main.setAttribute("data-run", "running"); q.textContent = "Searching for funding"; lead.textContent = summary(); q.focus(); }   // the button it came from is hidden now
-      else if (state === "done") { main.setAttribute("data-run", "done"); q.textContent = "Your search is finished"; lead.textContent = "Open the results to see each rating and the sentence it rests on. Your entries are still here if you want to refine the search."; }
+      else if (state === "done") { main.setAttribute("data-run", "done"); q.textContent = "Your search is finished"; lead.textContent = "Open the results to see each rating and the sentence it rests on. Your entries and results stay in this tab until you close it."; }
       else { main.removeAttribute("data-run"); show("review", false); $("runerror").focus(); }
     };
 
@@ -631,25 +643,29 @@
         note += " " + plural(ACC.remaining, "live search", "live searches") + " left on this code.";
         if (ACC.required || ACC.open) renderAccess("accepted", null, false);
       }
-      showDone(n, note);
+      showDone(n, note, resp.run_id);
     }, function (e) {
       if (over || (e && e.name === "AbortError")) {
-        showError("You stopped waiting", "The search may still finish on the server and appear in the run log; it was not cancelled. Your entries are still here.");
+        showError("You stopped waiting", "The search may still finish on the server and appear in the run log; it was not cancelled. Your entries are still here.", "retry");
       } else if (accessRunError(e) || publicLimitError(e)) {
         /* shown by accessRunError or publicLimitError */
-      } else if (e.status === 413) {
-        showError("Request too large", e.message);
+      } else if (e.status === 413 || e.status === 411 || e.status === 400 || e.status === 422) {
+        showError(e.status === 400 || e.status === 422 ? "Check your entries" : "Request too large", e.message, "edit");
       } else if (e.status === 429) {
-        showError("Search limit reached", e.message + " Your entries are still here."); offerInError();
+        showError("Search limit reached", sentence(e.message) + " Your entries are still here."); offerInError();
       } else if (e.status === 502) {
         // every model call failed or every answer was unreadable: not the same as "no results"
-        showError("Nothing could be rated", e.message + " No results were saved. Your entries are still here. The recorded example shows what a completed search looks like.");
+        showError("Nothing could be rated", sentence(e.message) + " No results were saved. Your entries are still here. The recorded example shows what a completed search looks like.", "retry");
         offerInError();
       } else if (e.status === 503) {
         if (e.code === "budget_reached") { showError("Live searches are paused", e.message); offerInError(); }
-        else { showError("Service not available", e.message + " Your entries are still here."); offerInError(); }
+        // ponytail: the daily cap answers with plain text and no code; matched by its wording until the server sends a code
+        else if (/daily search limit/i.test(e.message || "")) { showError("Daily search limit reached", e.message); offerInError(); }
+        else { showError("Service not available", sentence(e.message) + " Your entries are still here.", "retry"); offerInError(); }
+      } else if (e.status === 409) {
+        showError("Search not started", e.message); offerInError();
       } else {
-        showError("The search did not finish", e.network ? "The SIGNAL server could not be reached. Your entries are still here. Check your connection, then choose Find funding again." : e.message);
+        showError("The search did not finish", e.network ? "The SIGNAL server could not be reached. Your entries are still here. Check your connection, then choose Find funding again." : e.message, "retry");
       }
       reveal($("runerror"));
     }).then(function () {
@@ -994,9 +1010,10 @@
   }
   function offerInError() {
     var dup = $("rec-offer"); if (dup) dup.hidden = true;      // the message already offers the recorded example
-    var b = el("button", { class: "btn secondary s", type: "button" }, ["Explore an example"]);
+    var row = $("runerror").querySelector(".btn-row");
+    var b = el("button", { class: row ? "btn secondary s" : "btn s", type: "button" }, ["Explore an example"]);   // the recovery itself when nothing can be retried
     b.addEventListener("click", chooseRecorded);
-    $("runerror").appendChild(el("div", { class: "btn-row" }, [b]));
+    if (row) row.appendChild(b); else $("runerror").appendChild(el("div", { class: "btn-row" }, [b]));
   }
 
 

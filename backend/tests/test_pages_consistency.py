@@ -137,3 +137,16 @@ def test_start_over_and_tab_note_on_review():
     review = _block(PUBLIC["match.html"], r'<section class="gstep" id="step-review".*?</section>')
     assert 'id="start-over"' in review and "This tab only." in review
     assert '"Start over?"' in APP_JS and "confirmFirst(b," in APP_JS
+
+
+# Step 5: processing and recovery (F9, F14)
+def test_every_run_error_offers_a_recovery():
+    run = APP_JS[APP_JS.index("function liveRun("):APP_JS.index("tester access code")]
+    for call in re.findall(r"showError\((.*?)\);", run):
+        line = run[run.index(call):].split("\n", 1)[0]
+        assert re.search(r'"(retry|edit)"$', call) or "offerInError()" in line or "Fix the highlighted" in call, call[:60]
+
+
+def test_finished_and_empty_states_use_the_agreed_words():
+    assert "funding opportunities" in PUBLIC["match.html"] and 'id="donerun"' in PUBLIC["match.html"]
+    assert '"No search in this tab"' in APP_JS and "No search in this tab yet" not in APP_JS

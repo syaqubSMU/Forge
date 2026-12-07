@@ -221,6 +221,13 @@
   }
   /* Start new search: one search per tab, so ask before its results are replaced (decision D2) */
   function clearSearch() { [DRAFT_KEY, RUN_KEY, DEMO_KEY].forEach(function (k) { try { sessionStorage.removeItem(k); } catch (e) { /* nothing kept */ } }); }
+  /* phones: one Menu for the workspace actions (D3); Escape closes it and returns focus */
+  function wireShellMenu() {
+    var b = $("shell-menu"), hdr = b && b.closest(".site-header"); if (!b) return;
+    function set(open) { hdr.classList.toggle("menu-open", open); b.setAttribute("aria-expanded", String(open)); }
+    b.addEventListener("click", function () { set(b.getAttribute("aria-expanded") !== "true"); });
+    hdr.addEventListener("keydown", function (e) { if (e.key === "Escape" && b.getAttribute("aria-expanded") === "true") { set(false); b.focus(); } });
+  }
   function wireNewSearch() {
     var a = $("new-search"); if (!a) return;
     a.addEventListener("click", function (e) {
@@ -1557,7 +1564,7 @@
     if (document.body.getAttribute("data-page") === "about" && /^#(how|rating|trust|people)$/.test(location.hash)) { location.replace("how-it-works.html" + location.hash); return; }
     if (window.ResizeObserver) new ResizeObserver(queueHints).observe(document.body);   // also catches tables drawn later
     var p = document.body.getAttribute("data-page");
-    wireNewSearch();
+    wireNewSearch(); wireShellMenu();
     function runPage() {
       if (RMODE) recordedChrome();
       shellState();

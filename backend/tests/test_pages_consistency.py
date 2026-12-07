@@ -222,3 +222,14 @@ def test_colours_come_from_tokens():
         raw = re.findall(r"#[0-9A-Fa-f]{3,8}\b|rgba?\(", css)
         assert not raw, (name, raw)
     assert ".eyebrow" not in (PAGES / "app.css").read_text()
+
+
+# Step 10: phones get one Menu for the workspace actions (D3); it is hidden wherever the links fit
+def test_workspace_phone_menu():
+    for name in ("results.html", "calendar.html", "review.html"):
+        header = _block(PUBLIC[name], r'<header class="site-header".*?</header>')
+        assert re.search(r'<button[^>]*id="shell-menu"[^>]*aria-expanded="false"[^>]*aria-controls="shell-actions"', header), name
+        assert 'id="shell-actions"' in header, name
+    css = (PAGES / "app.css").read_text()
+    assert ".site-header .shell-menu{display:none}" in css     # .btn sets display too; this must outrank it
+    assert '"Escape"' in APP_JS[APP_JS.index("function wireShellMenu"):APP_JS.index("function wireNewSearch")]

@@ -27,7 +27,7 @@ html,body{width:1280px;height:720px;overflow:hidden;background:#F8F9FA;font-fami
 .chip{padding:5px 12px;border-radius:999px;border:1px solid}
 .fitH{color:#1B3A58;border-color:#244B70;background:#EAF0F6}
 .fitM{color:#2E3A45;border-color:#C5CDD5;background:#F1F4F6}
-.ver{color:#7A5200;border-color:#E8CF98;background:#FBF2DE}
+.ver{color:#B23B2A;border-color:#F3C3B4;background:#FCEFEA}
 .dl{color:#2E3A45;border-color:#E5E9ED}
 /* quote */
 .quote{position:absolute;left:110px;right:110px;top:70px;font-size:31px;line-height:1.45;color:#2E3A45;font-weight:450}
@@ -106,7 +106,10 @@ var S=[["s1",0,4.2],["s2",4.2,9],["s3",9,14],["s4",14,19],["s5",19,24],["s6",24,
 function cl(x){return Math.max(0,Math.min(1,x))}
 function ease(x){x=cl(x);return x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2}
 function $(i){return document.getElementById(i)}
+// owner, 7 Dec: about 20% slower. The same timeline is played at 1/1.2 speed over 36 s, rendered frame by frame.
+var SLOW=1.2;
 window.render=function(t){
+ t=t/SLOW;
  S.forEach(function(s){var a=s[1],b=s[2],o=cl((t-a)/0.35)*cl((b-t)/0.35);if(s[0]=="s1")o=cl((b-t)/0.35)*(t<0.0001?1:cl(t/0.25+0.0001)||1);if(s[0]=="s7")o=cl((t-a)/0.35);$(s[0]).style.opacity=o});
  // S1 fast scroll
  $('feedin').style.transform='translateY('+(-t*420)+'px)';

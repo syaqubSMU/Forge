@@ -1,5 +1,7 @@
 # FORGE SIGNAL brand kit
 
+> **Governing palette again (7 Dec 2026).** On the owner's decision the interface is back on this kit's Trust Blue + coral system: Trust Blue `#244B70` for action, coral `#E98262` for evidence marks only, cool neutrals, Sora headings and Inter body text. `public/signal/app.css` `:root`, `DESIGN.md` and `public/signal/README.md` carry the same values. One deliberate difference: the footer stays light (white with a hairline), so the standard logo is used there instead of the on-dark version.
+
 This kit describes the brand as the interface uses it on `main` (the redesign, merged 6 Dec 2026, D-23); `DESIGN.md` is the governing spec. The logo files and their rules come from `logo-final/LOGO_USAGE.md` and are unchanged. Every colour, size and ratio below is taken from `public/signal/app.css`. Where the kit and the owner's rules still disagree, the item is listed under [Open questions](#open-questions-for-the-owner) and not decided here.
 
 Visual sheet: [`brand-kit.html`](brand-kit.html). It shows the logo versions, construction and clear space, colour, type, indicators and scales, built on the real `app.css` and self-hosted fonts. Open it from disk; it uses no external origins. Its small monospace annotations belong to the sheet only; the interface never uses a monospace face for labels.

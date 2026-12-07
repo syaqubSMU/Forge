@@ -1,47 +1,47 @@
-/* FORGE SIGNAL design system: Institutional Intelligence (Dec 2026). One file, no framework.
-   Light-first. Warm neutral surfaces, graphite type, the logo blue for the one primary action and quiet accents.
+/* FORGE SIGNAL design system: Trust Blue + coral (BRAND_KIT, restored 7 Dec 2026). One file, no framework.
+   Light-first. Cool neutral surfaces, ink type, Trust Blue for the one primary action and quiet accents.
    Coral is evidence and nothing else: a mark (underline, rule, dot) beside quoted source text; as text only in --coral-ink.
    Three kinds of information stay visibly apart: confirmed (quoted, coral), inferred (SIGNAL's reading, labelled) and Not stated.
    Status is always a word plus a shape, never colour alone. Elevation is purposeful: e1 for controls, e2 for raised work surfaces.
-   Grid 4 px. Spacing 4 8 12 16 20 24 32 40 48 64 80 96. Radii 4 / 8 / 12. Type: Geist for words, Geist Mono for identifiers only;
+   Grid 4 px. Spacing 4 8 12 16 20 24 32 40 48 64 80 96. Radii 4 / 8 / 12. Type: Sora for headings, Inter for body, system monospace for identifiers only;
    tabular numerals for every quantity. Motion: shared durations and easings; one expressive moment (evidence emerging). */
 
-@font-face{font-family:"Geist";src:url("assets/fonts/geist-latin.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
-@font-face{font-family:"Geist Mono";src:url("assets/fonts/geist-mono-latin.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
+@font-face{font-family:"Inter";src:url("assets/fonts/inter-latin-var.woff2") format("woff2");font-weight:400 700;font-style:normal;font-display:swap}
+@font-face{font-family:"Sora";src:url("assets/fonts/sora-latin-var.woff2") format("woff2");font-weight:400 800;font-style:normal;font-display:swap}
 
 :root{
-  /* surfaces */
-  --bg:#FAF9F6; --surface:#FFFFFF; --sunk:#F3F1EC; --sunk-2:#ECE9E2;
+  /* surfaces: cool neutrals (BRAND_KIT, Trust Blue system) */
+  --bg:#F8F9FA; --surface:#FFFFFF; --sunk:#F1F4F6; --sunk-2:#E5E9ED;
   /* foreground */
-  --fg:#1C2321; --fg-2:#373D3A; --fg-3:#5C605A;
+  --fg:#18232D; --fg-2:#2E3A45; --fg-3:#56616D;
   /* borders */
-  --border:#E7E3DB; --border-2:#D3CDC2; --border-3:#A69F93; --border-control:#8A8378;
-  /* action: the logo blue, the one primary action per view; hover and press go to the logo navy */
-  --navy:#213159; --action:#3D6098; --action-hover:#213159; --action-press:#182444; --action-tint:#E8EDF5; --action-tint-2:#D3DDEE;
-  /* evidence: the logo coral marks quoted source text (a rule, underline or dot, never a fill behind text: white on it is 3.6:1); coral-ink is its only text colour (5.9:1 on the page, 6.2:1 on white) */
-  --coral:#F04B4C; --coral-ink:#B8282B; --coral-tint:#FDEDED;
+  --border:#E5E9ED; --border-2:#C5CDD5; --border-3:#9DA9B5; --border-control:#85919E;
+  /* action: Trust Blue, the one primary action per view (white on it 9.07:1). --navy is the logo navy, logo only */
+  --navy:#213159; --action:#244B70; --action-hover:#1B3A58; --action-press:#152E46; --action-tint:#EAF0F6; --action-tint-2:#D6E2EE;
+  /* evidence: coral marks quoted source text (a rule, underline or dot, never a fill behind text); coral-ink is its only text colour */
+  --coral:#E98262; --coral-ink:#9A4A22; --coral-tint:#FCEFEA;
   /* status */
-  --success:#1F6B4A; --success-bg:#EAF3EE; --success-line:#B5D7C6;
-  --warning:#7A5200; --warning-bg:#FBF3E1; --warning-line:#E8CF98;
-  --error:#A3261F; --error-bg:#FBECEA; --error-line:#EDB9B4;
-  --info:var(--fg); --info-bg:var(--sunk); --info-line:var(--border-2);
-  --on-action:#FFFFFF; --header-bg:rgba(255,255,255,.97); --scrim:rgba(28,35,33,.35);
+  --success:#1F6B4A; --success-bg:#E8F3EE; --success-line:#B5D7C6;
+  --warning:#7A5200; --warning-bg:#FBF2DE; --warning-line:#E8CF98;
+  --error:#A3261F; --error-bg:#FBEAE8; --error-line:#EDB9B4;
+  --info:#244B70; --info-bg:#EAF0F6; --info-line:#C3D3E3;
+  --on-action:#FFFFFF; --header-bg:rgba(255,255,255,.97); --scrim:rgba(24,35,45,.35);
   --focus:var(--action);
   /* type */
-  --f-body:"Geist",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif; --f-head:var(--f-body);
-  --f-mono:"Geist Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --f-body:"Inter",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif; --f-head:"Sora",ui-sans-serif,system-ui,sans-serif;
+  --f-mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
   /* geometry */
   --r-1:4px; --r-2:8px; --r-3:12px;
   --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:20px; --s6:24px; --s7:32px; --s8:40px; --s9:48px; --s10:64px; --s11:80px; --s12:96px;
-  --e1:0 0 0 1px rgba(28,35,33,.07),0 1px 2px rgba(28,35,33,.05);
-  --e2:0 0 0 1px rgba(28,35,33,.07),0 2px 4px rgba(28,35,33,.03),0 18px 40px -22px rgba(28,35,33,.28);
+  --e1:0 0 0 1px rgba(24,35,45,.07),0 1px 2px rgba(24,35,45,.05);
+  --e2:0 0 0 1px rgba(24,35,45,.07),0 2px 4px rgba(24,35,45,.03),0 18px 40px -22px rgba(24,35,45,.28);
   --hdr:64px;
   /* motion */
   --t-fast:120ms; --t:180ms; --t-panel:240ms; --t-slow:420ms; --ease:cubic-bezier(.2,.7,.2,1); --ease-out:cubic-bezier(.16,1,.3,1);
   /* aliases for older rules and technical.css: everything resolves to the tokens above */
   --ink:var(--fg); --text:var(--fg-2); --text-2:var(--fg-3); --text-3:var(--fg-3); --canvas:var(--bg); --paper:var(--surface);
   --line:var(--border); --line-2:var(--border-2); --line-3:var(--border-3);
-  --brand:var(--fg); --brand-hover:var(--navy); --brand-tint:var(--action-tint); --brand-tint-2:var(--action-tint-2);
+  --brand:var(--action); --brand-hover:var(--action-hover); --brand-tint:var(--action-tint); --brand-tint-2:var(--action-tint-2);
   --muted:var(--fg-3);
 }
 
@@ -546,7 +546,7 @@ textarea.draft{min-height:440px;font:400 14px/1.65 var(--f-body)}
 
 .doc-head{padding:var(--s9) 0 var(--s7);margin-bottom:var(--s9);border-bottom:1px solid var(--line)}
 /* methodology ------------------------------------------------------------------- */
-.doc article p,.doc article li,.doc article dd{max-width:35em}   /* F28: about 72 characters; ch runs wide in Geist (68ch was ~95 characters) */
+.doc article p,.doc article li,.doc article dd{max-width:35em}   /* F28: about 72 characters; ch runs wide in the body face (68ch was ~95 characters) */
 .doc{display:grid;grid-template-columns:200px minmax(0,1fr);gap:var(--s10);align-items:start}
 .doc > nav{position:sticky;top:calc(var(--hdr) + var(--s6));font-size:15px}
 .doc > nav ol{list-style:none;padding:0;margin:0;display:grid;border-left:1px solid var(--line)}

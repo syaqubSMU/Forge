@@ -1421,7 +1421,7 @@
   var v = document.getElementById("hero-video"), b = document.getElementById("hero-video-toggle");
   if (!v || !b) return;
   var still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  function label() { var on = !v.paused; b.textContent = on ? "Pause video" : "Play video"; b.setAttribute("aria-pressed", on ? "false" : "true"); }
+  function label() { var on = !v.paused; b.setAttribute("aria-label", on ? "Pause video" : "Play video"); b.setAttribute("aria-pressed", on ? "false" : "true"); }
   b.hidden = false;
   b.addEventListener("click", function () { if (v.paused) { v.play(); } else { v.pause(); } });
   v.addEventListener("play", label); v.addEventListener("pause", label);

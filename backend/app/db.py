@@ -18,7 +18,7 @@ DEFAULT_SETTINGS = {
     "max_detail_fetches": 250, "max_judgments": PILOT_DEFAULTS["max_judgments"], "judge_concurrency": 8, "judge_deadline_s": 90, "source_timeout_s": 30, "source_concurrency": 24,
     "cache_ttl_minutes": 15, "include_undated_deadlines": False,
     "require_access_code": True, "access_code_default_expiry": "2026-12-08", "access_failures_per_hour": 20, "estimated_cost_per_judgment_usd": 0.03,
-    "price_per_mtok_input": 4.0, "price_per_mtok_output": 20.0, "pilot_budget_usd": 9.0,
+    "price_per_mtok_input": 4.0, "price_per_mtok_output": 20.0, "pilot_budget_usd": 9.0, "texas_cost_reserve_usd": 0.30,
     "rate_limit_per_hour": PILOT_DEFAULTS["rate_limit_per_hour"], "pi_lookups_per_hour": 20, "pi_lookups_per_day": 200, "daily_cap": PILOT_DEFAULTS["daily_cap"], "public_daily_cap": PILOT_DEFAULTS["public_daily_cap"], "retention_days": 90,
     "email_mode": "dummy", "test_mailbox": "", "sender_label": "Forge Signal (pilot)", "active_model": "mock",
 }
@@ -228,10 +228,10 @@ class Database:
         return rid
 
     def finish_run(self, rid, status, latency_ms, error=None, input_tokens=0, output_tokens=0,
-                   opportunities_listed=0, details_fetched=0, cost_usd=None):
+                   opportunities_listed=0, details_fetched=0, cost_usd=None, cost_reserve_usd=None):
         self.q("UPDATE runs SET status=?, latency_ms=?, error=?, input_tokens=?, output_tokens=?,"
-               " opportunities_listed=?, details_fetched=?, cost_usd=? WHERE id=?",
-               (status, latency_ms, error, input_tokens, output_tokens, opportunities_listed, details_fetched, cost_usd, rid), write=True)
+               " opportunities_listed=?, details_fetched=?, cost_usd=?, cost_reserve_usd=? WHERE id=?",
+               (status, latency_ms, error, input_tokens, output_tokens, opportunities_listed, details_fetched, cost_usd, cost_reserve_usd, rid), write=True)
 
     def add_source_failure(self, rid, source_id, error):
         self.q("INSERT INTO run_source_failures(run_id,source_id,error) VALUES(?,?,?)", (rid, source_id, str(error)[:300]), write=True)
@@ -282,8 +282,9 @@ class Database:
 
     def spent_usd(self) -> float:
         """Sum of the recorded cost estimates of all runs. Read from the database, so it survives restarts. Spend made
-        outside this database (engineering tests, other databases) and failed or abandoned calls are not in it."""
-        return float(self.q("SELECT COALESCE(SUM(cost_usd), 0) t FROM runs", one=True)["t"] or 0)
+        outside this database (engineering tests, other databases) and failed or abandoned calls are not in it, except for the
+        per-run reserve (cost_reserve_usd) added for the Texas search, whose abandoned calls are not measured."""
+        return float(self.q("SELECT COALESCE(SUM(COALESCE(cost_usd, 0) + COALESCE(cost_reserve_usd, 0)), 0) t FROM runs", one=True)["t"] or 0)
 
     def archive_older_than(self, days) -> int:
         cutoff = (datetime.now(timezone.utc) - timedelta(days=days)).isoformat(timespec="seconds")

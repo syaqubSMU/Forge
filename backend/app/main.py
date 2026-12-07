@@ -87,7 +87,22 @@ PLAIN_SETTING = re.compile(r"[A-Za-z0-9._:-]{1,80}")
 def estimated_run_cost(st) -> float:
     """What one full run is assumed to cost: judgments per run times an estimated cost per judgment (about 3 cents, measured at
     claude-opus-5-5 list prices). Derived from max_judgments so that raising it can never make the budget reservation undercount."""
-    return round(st["max_judgments"] * st["estimated_cost_per_judgment_usd"], 4)
+    return round(st["max_judgments"] * st["estimated_cost_per_judgment_usd"] + texas_reserve_estimate(st), 4)
+
+
+def texas_reserve_estimate(st) -> float:
+    """With the Texas search ON and a real model, each live run is assumed to cost this much more than measured: an abandoned
+    Texas call and the web-search fee are not in the ledger. Zero when the search is off or the active model is the mock."""
+    if not live_sources.TEXAS_ON or st.get("active_model", "mock") == "mock":
+        return 0.0
+    return float(st.get("texas_cost_reserve_usd") or 0)
+
+
+def texas_reserve_for_run(st, adapter, info) -> float:
+    """The reserve actually recorded on a live run: only when the Texas search was started (a model with a client, not switched off)."""
+    if not live_sources.TEXAS_ON or getattr(adapter, "client", None) is None or str((info or {}).get("texas_search") or "").startswith("off"):
+        return 0.0
+    return float(st.get("texas_cost_reserve_usd") or 0)
 
 
 def cost_of(adapter, settings, input_tokens, output_tokens):
@@ -331,7 +346,8 @@ def create_app(db_path: str = None, lister=None, detailer=None, openalex_client=
             if ctx["rid"]:
                 u = getattr(adapter, "total_usage", {}) or {}
                 db.finish_run(ctx["rid"], "failed", 0, f"unexpected error: {type(e).__name__}", u.get("input_tokens", 0), u.get("output_tokens", 0),
-                              cost_usd=cost_of(adapter, s, u.get("input_tokens", 0), u.get("output_tokens", 0)))
+                              cost_usd=cost_of(adapter, s, u.get("input_tokens", 0), u.get("output_tokens", 0)),
+                              cost_reserve_usd=ctx.get("reserve") or None)
             if ctx["claimed"] and code_row is not None and not (getattr(adapter, "total_usage", {}) or {}).get("input_tokens"):
                 access.refund(db, code_row["id"])
             raise
@@ -353,14 +369,16 @@ def create_app(db_path: str = None, lister=None, detailer=None, openalex_client=
             profile = body.profile.model_dump()
             if not profile["lanes"]:
                 profile["lanes"] = [body.input_text.strip()]
+            reserve = 0.0
             try:
                 if injected:
                     L, D, src = lister, detailer, store.provenance(db)
                 else:                                   # live: Grants.gov, the funder list and a Texas web search, read now
                     L, D, src = live_sources.sources(profile, adapter)
+                    ctx["reserve"] = reserve = texas_reserve_for_run(s, adapter, src)    # the Texas call starts with the lister
                 out = run_match(db, rid, adapter, s, profile, body.question, lister=L, detailer=D)
             except SourceError as e:
-                db.finish_run(rid, "failed", int((time.time() - t0) * 1000), f"source unavailable: {e}")
+                db.finish_run(rid, "failed", int((time.time() - t0) * 1000), f"source unavailable: {e}", cost_reserve_usd=reserve or None)
                 refund()                                    # nothing was spent: do not charge the tester's allowance
                 raise HTTPException(503, "The funding source could not be read right now. The attempt was logged.")
             c = out["counters"]
@@ -371,7 +389,7 @@ def create_app(db_path: str = None, lister=None, detailer=None, openalex_client=
                           else f"model answers unreadable: all {c['model_failures']} answers were invalid")
                 # a failed run still spent tokens (unreadable answers cost output): keep its cost so the budget sum is not understated
                 db.finish_run(rid, "failed", c["latency_ms"], reason, c["input_tokens"], c["output_tokens"],
-                              c["opportunities_listed"], c["details_fetched"], cost_of(adapter, s, c["input_tokens"], c["output_tokens"]))
+                              c["opportunities_listed"], c["details_fetched"], cost_of(adapter, s, c["input_tokens"], c["output_tokens"]), cost_reserve_usd=reserve or None)
                 if not c["input_tokens"]:
                     refund()                                # no model call succeeded, nothing spent; unreadable answers did spend, so they count
                 raise HTTPException(502, "The model could not be reached, so nothing was rated. The attempt was logged; please try again later."
@@ -379,8 +397,9 @@ def create_app(db_path: str = None, lister=None, detailer=None, openalex_client=
                                     "The model's answers could not be read, so nothing was rated. The attempt was logged; please try again later.")
             c["cost_usd"] = cost_of(adapter, s, c["input_tokens"], c["output_tokens"])
             c["cost_basis"] = "estimate from reported token usage; needs both prices set; excludes calls abandoned or failed"
+            c["cost_reserve_usd"] = reserve                  # added on top for the budget stop: abandoned Texas calls and the search fee are not measured
             db.finish_run(rid, "ok", c["latency_ms"], None, c["input_tokens"], c["output_tokens"],
-                          c["opportunities_listed"], c["details_fetched"], c["cost_usd"])
+                          c["opportunities_listed"], c["details_fetched"], c["cost_usd"], cost_reserve_usd=reserve or None)
             return {"run_id": rid, "results": out["results"], "counters": c, **({"access": access_info()} if code_row is not None else {}),
                     "retrieved_at": (store.as_of(db) if injected and store.status(db)["with_full_text"]
                                      else datetime.now(timezone.utc).isoformat(timespec="seconds")),
@@ -531,7 +550,9 @@ def create_app(db_path: str = None, lister=None, detailer=None, openalex_client=
         return {"state": "reached" if spent >= limit else "active", "pilot_budget_usd": limit, "recorded_spend_estimate_usd": spent,
                 "prices_in_use": {"input_usd_per_million": st["price_per_mtok_input"], "output_usd_per_million": st["price_per_mtok_output"],
                                   "basis": "estimate: list prices for claude-opus-5-5 (cached 2026-11-03); the owner confirms them in the provider console"},
-                "counts": "only runs in this database; not the roughly $7 of earlier engineering spend"}
+                "counts": "only runs in this database; not the roughly $7 of earlier engineering spend",
+                "texas_reserve_per_run_usd": texas_reserve_estimate(st),
+                "includes_reserve": "each live run that started the Texas search carries texas_cost_reserve_usd on top of its measured cost"}
 
     def today_report(st) -> dict:
         """Runs counted since 00:00 UTC, which is 18:00 Central (CST, UTC-6) in December: the same count the caps use."""
@@ -547,7 +568,7 @@ def create_app(db_path: str = None, lister=None, detailer=None, openalex_client=
         outstanding = sum(c["remaining"] for c in access.listing(db)
                           if not c["revoked"] and not (c["expires_at"] and c["expires_at"] <= now()))
         est, spent = estimated_run_cost(st), round(db.spent_usd(), 4)
-        return {"outstanding_runs": outstanding, "estimated_run_cost_usd": est, "derived_from": f"{st['max_judgments']} judgments x ${st['estimated_cost_per_judgment_usd']} each",
+        return {"outstanding_runs": outstanding, "estimated_run_cost_usd": est, "derived_from": f"{st['max_judgments']} judgments x ${st['estimated_cost_per_judgment_usd']} each" + (f" + ${texas_reserve_estimate(st)} Texas reserve" if texas_reserve_estimate(st) else ""),
                 "committed_estimate_usd": round(outstanding * est, 2),
                 "recorded_spend_estimate_usd": spent, "total_usd": round(spent + outstanding * est, 2), "pilot_budget_usd": st["pilot_budget_usd"]}
 

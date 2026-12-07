@@ -44,4 +44,5 @@ MIGRATIONS = [
         " runs_used INTEGER NOT NULL DEFAULT 0, expires_at TEXT, revoked_at TEXT, created_at TEXT NOT NULL, created_by TEXT, last_used_at TEXT)",
         "ALTER TABLE runs ADD COLUMN access_code_id TEXT",
         "CREATE INDEX ix_runs_access_code ON runs(access_code_id)"]),
+    (4, "cost reserve per run", ["ALTER TABLE runs ADD COLUMN cost_reserve_usd REAL"]),
 ]

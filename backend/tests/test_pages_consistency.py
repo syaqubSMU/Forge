@@ -213,7 +213,7 @@ def _h2s(html: str) -> list:
 def test_documentation_headings():
     assert _h2s(PUBLIC["how-it-works.html"]) == ["Search inputs", "Live funding sources", "Screening methodology", "Relevance evaluation",
                                                  "Evidence verification", "What people decide"]
-    assert _h2s(PUBLIC["about.html"]) == ["What it does", "Intended audience", "Limits", "Privacy and data", "Pilot status", "Documentation"]
+    assert _h2s(PUBLIC["about.html"]) == ["What it does, and what it does not", "Privacy and data", "Pilot status", "Documentation"]
     assert "<h1>About</h1>" in PUBLIC["about.html"]
     for name in ("how-it-works.html", "about.html"):        # the on-page contents list every section, in order
         nav = _block(PUBLIC[name], r'<nav aria-label="On this page">.*?</nav>')

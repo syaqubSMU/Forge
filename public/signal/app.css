@@ -912,3 +912,32 @@ body[data-page="home"] .site-header .site-cta{display:none}
 .pagehead.tech-head{padding:var(--s7) var(--s7) var(--s6)}
 .work .page-head,.work .pagehead{padding:var(--s5) var(--s6)}
 @media(max-width:620px){.page-head,.pagehead,.pagehead.tech-head{padding:var(--s5) var(--s4);border-radius:12px}}
+
+/* About (7 Dec): at-a-glance strip, does / does not, card grids */
+.doc-head .glance{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s4);margin:var(--s6) 0 0;padding:0;list-style:none}
+.glance li{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:var(--s4)}
+.glance b{display:block;font:600 17px/1.3 var(--f-head);color:var(--fg);margin-bottom:4px}
+.glance span{font-size:14px;color:var(--text-2);line-height:1.45}
+.doc:has(.does) article{max-width:880px}
+.does,.cards3,.doccards{display:grid;gap:var(--s4);margin-top:var(--s5)}
+.does{grid-template-columns:1fr 1fr}
+.does > div,.cards3 > div,.doccards a{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:var(--s5)}
+.does h3{font:600 16px/1.3 var(--f-head);margin:0 0 var(--s3)}
+.does .not h3{color:var(--coral-ink)}
+.doc article .does li{max-width:none;font-size:15px}
+.does ul{margin:0;padding-left:18px;display:grid;gap:6px}
+.doc section > p.note{display:block;max-width:none;background:var(--action-tint);border:1px solid var(--action-tint-2);border-radius:12px;padding:var(--s4) var(--s5);margin-top:var(--s5);font-size:15px}
+.note b{color:var(--action)}
+.cards3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.cards3 > div{padding:var(--s4)}
+.cards3 b{display:block;font-size:15px;margin-bottom:4px;color:var(--fg)}
+.doc article .cards3 p{margin:0;font-size:14px;color:var(--text-2);line-height:1.5;max-width:none}
+.doccards{grid-template-columns:1fr 1fr}
+.doccards a{display:block;padding:var(--s4);text-decoration:none;color:var(--fg)}
+.doccards a:hover{border-color:var(--action)}
+.doccards a:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.doccards b{display:block;color:var(--action);margin-bottom:4px}
+.doccards span{font-size:14px;color:var(--text-2)}
+.doccards a.lead-card{grid-column:1/-1;background:var(--action-tint);border-color:var(--action-tint-2)}
+@media(max-width:1000px){.doc-head .glance{grid-template-columns:1fr 1fr}.cards3{grid-template-columns:1fr 1fr}}
+@media(max-width:620px){.doc-head .glance,.does,.cards3,.doccards{grid-template-columns:1fr}}

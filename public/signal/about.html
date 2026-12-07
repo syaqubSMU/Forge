@@ -24,80 +24,77 @@
 <div class="page-head doc-head">
  <div class="doc-intro">
   <h1>About</h1>
-  <p class="prov">Last reviewed 6 December 2026</p>
-  <p class="lead">What SIGNAL does, its limits, how data is handled, and the documents behind it. Written for research development staff and reviewers. How a search works and the method behind every rating are on <a href="how-it-works.html">How it works</a>.</p>
+  <p class="prov">Last reviewed 7 December 2026</p>
+  <p class="lead">A screening aid for research development offices. It finds funding that fits a researcher, a project or a topic, and shows the sponsor&rsquo;s own sentence behind every rating, so a person can check it and decide. How a search works is on <a href="how-it-works.html">How it works</a>.</p>
  </div>
+ <ul class="glance" aria-label="At a glance">
+  <li><b>Three sources, read live</b><span>Grants.gov, the office&rsquo;s funder list, Texas state agency pages</span></li>
+  <li><b>A quote per rating</b><span>Code checks each quote against the sponsor&rsquo;s text before it is shown</span></li>
+  <li><b>People decide</b><span>No scores, no eligibility calls, nothing sent or submitted</span></li>
+  <li><b>No account</b><span>Open to anyone; the run log is kept 90 days, seen only by the administrator</span></li>
+ </ul>
 </div>
 
 <div class="doc">
 <nav aria-label="On this page"><ol>
- <li><a href="#what">What it does</a></li>
- <li><a href="#audience">Intended audience</a></li>
- <li><a href="#limits">Limits</a></li>
+ <li><a href="#what">What it does, and what it does not</a></li>
  <li><a href="#data">Privacy and data</a></li>
  <li><a href="#built">Pilot status</a></li>
  <li><a href="#docs">Documentation</a></li>
 </ol></nav>
-
 <article>
 <section id="what" aria-labelledby="what-h">
- <h2 id="what-h">What it does</h2>
- <p>SIGNAL helps a research development office find funding opportunities that fit a researcher, a project or a topic. It reads current federal funding announcements, the foundation pages on the office’s funder list and Texas state agency pages found by a web search, rates how well each fits what you described, and shows the sentence each rating rests on, so a person can check it in seconds and decide what to pursue.</p>
- <dl class="kv mt2">
-  <dt>Searched today</dt><dd data-scope>Live searches read three sources when you search: federal opportunities on Grants.gov, the foundations on the research office&rsquo;s funder list, and Texas state agency pages found by a web search.</dd>
-  <dt>Not yet searchable</dt><dd>States other than Texas, Texas sites that refuse automated readers (such as CPRIT), and any foundation not on the list. Added funders get the same evidence checks.</dd>
- </dl>
-</section>
-
-<section id="audience" aria-labelledby="audience-h">
- <h2 id="audience-h">Intended audience</h2>
- <p>Research development professionals and research administrators, who screen funding for many researchers, and researchers looking for their own next opportunity. It is a screening aid: the sponsor&rsquo;s announcement stays the authority.</p>
-</section>
-
-<section id="limits" aria-labelledby="limits-h">
- <h2 id="limits-h">Limits</h2>
- <ul class="plain">
-  <li>Covers federal opportunities from Grants.gov, only the foundations on the office’s funder list, and the Texas state pages a web search finds at that moment, which can differ from one search to the next. Foundation and state pages rarely state one deadline, so the deadline shows as Not stated unless the office entered it.</li>
-  <li>Checks a capped number of the closest candidates per search; the results say how many were not checked.</li>
-  <li>Does not predict whether an award is likely and gives no scores or percentages.</li>
-  <li>Does not decide eligibility, send email or submit anything.</li>
-  <li>No accuracy figure has been measured yet; do not quote one. A learning or feedback mode is planned, not built.</li>
-  <li>Sponsor text goes into the model&rsquo;s prompt. The fixed rubric, code-computed ratings and human review limit the effect of misleading text, but there is no technical block.</li>
-  <li>Live searches are limited in this pilot and some need an access code.</li>
- </ul>
- <p>The sponsor&rsquo;s announcement is the authority, so check it before acting on any result; reviewers can reach the project owner through the ITOM 6216 course.</p>
+ <h2 id="what-h">What it does, and what it does not</h2>
+ <p>Built for research development staff and research administrators who screen funding for many researchers, and for researchers looking for their own next opportunity. The sponsor&rsquo;s announcement stays the authority: check it before acting on any result.</p>
+ <div class="does">
+  <div><h3>It does</h3><ul>
+   <li data-scope>Live searches read three sources when you search: federal opportunities on Grants.gov, the foundations on the research office&rsquo;s funder list, and Texas state agency pages found by a web search.</li>
+   <li>Look a researcher up by name in OpenAlex, a public index of published work, and propose research areas for you to check</li>
+   <li>Rate fit as High, Medium or Low with a fixed rubric; code, not the model, sets the rating</li>
+   <li>Quote the sentence each rating rests on, after code has checked the quote is in the sponsor&rsquo;s text</li>
+   <li>Say how many close candidates it did not check because of the per-search limit</li>
+  </ul></div>
+  <div class="not"><h3>It does not</h3><ul>
+   <li>Predict whether an award is likely, or give scores or percentages</li>
+   <li>Decide eligibility, send email or submit anything</li>
+   <li>Search states other than Texas, sites that refuse automated readers (such as CPRIT), or foundations not on the list</li>
+   <li>Claim an accuracy figure: none has been measured yet. A learning or feedback mode is planned, not built</li>
+   <li>Block misleading sponsor text technically. The fixed rubric, code-set ratings and human review limit its effect</li>
+  </ul></div>
+ </div>
+ <p class="note"><b>Deadlines.</b> Foundation and state pages rarely state one date, so the deadline shows as Not stated unless the office entered it. Texas pages come from a web search at that moment, so they can differ from one search to the next.</p>
 </section>
 
 <section id="data" aria-labelledby="data-h">
  <h2 id="data-h">Privacy and data</h2>
- <ul class="plain">
-  <li class="live-only"><strong>No account needed.</strong> What you enter for a search, its results and its calendar are kept in a run log for 90 days for the pilot report, then archived (archiving is a manual step, and archived is not deleted). Only the administrator can see the log.</li>
-  <li><strong>No standing profiles.</strong> What you describe is used for that search only and is not reused to answer later searches.</li>
-  <li class="live-only"><strong>Network address.</strong> Not stored. A shortened, salted code made from it is kept to apply limits.</li>
-  <li class="live-only"><strong>Access codes.</strong> Kept in this browser tab only and sent only to the SIGNAL engine. Never shown back or put in an address.</li>
-  <li><strong>Public information only.</strong> Do not enter student records, health information or financial account details.</li>
-  <li><strong>Results stay in your tab.</strong> A search&rsquo;s results live in this browser tab; closing it closes them. Download the CSV from Results to keep a copy.</li>
- </ul>
+ <div class="cards3">
+  <div><b>Run log, 90 days</b><p>What you enter, its results and calendar are kept for the pilot report, then archived. Archiving is a manual step, and archived is not deleted.</p></div>
+  <div><b>No standing profiles</b><p>What you describe is used for that search only, not reused for later searches.</p></div>
+  <div><b>Network address not stored</b><p>Only a shortened, salted code made from it, used to apply limits.</p></div>
+  <div><b>Name lookup</b><p>If you use Find their research areas, the name you typed is sent to OpenAlex. Nothing else is.</p></div>
+  <div><b>Access codes</b><p>Kept in this browser tab, sent only to the SIGNAL engine, never shown back or put in an address.</p></div>
+  <div><b>Results stay in your tab</b><p>Closing the tab closes them. Download the CSV from Results to keep a copy.</p></div>
+ </div>
+ <p class="note"><b>Public information only.</b> Do not enter student records, health information or financial account details.</p>
 </section>
 
 <section id="built" aria-labelledby="built-h">
  <h2 id="built-h">Pilot status</h2>
- <p>SIGNAL is a capstone project by Shazia Yaqub for the SMU Cox MS in AI in Business (Generative AI for Business), built with a research development office as the intended user. It is a class project under test: not an approved or endorsed university service, not a system of record, and not a replacement for your institution&rsquo;s grants, pre-award or compliance systems.</p>
+ <p>SIGNAL is a capstone project by Shazia Yaqub for the SMU Cox MS in AI in Business (ITOM 6216, Generative AI for Business), built with a research development office as the intended user. It is a class project under test: not an approved or endorsed university service, not a system of record, and not a replacement for your institution&rsquo;s grants, pre-award or compliance systems.</p>
+ <p>Live searches are open without an account. They pause if the pilot&rsquo;s AI budget is used up; the recorded example on Find funding stays available. Feedback and questions reach the project owner through the ITOM 6216 course.</p>
  <p>These pages were checked with automated accessibility tests and keyboard use. A person using a screen reader has not reviewed them yet.</p>
- <p>Reviewing the project? Start with the <a href="technical.html">technical documentation</a>.</p>
 </section>
 
 <section id="docs" aria-labelledby="docs-h">
  <h2 id="docs-h">Documentation</h2>
- <p>The documents behind SIGNAL. All but the first open on GitHub, in the project&rsquo;s public repository.</p>
- <ul class="doclist">
-  <li><a href="technical.html">Technical documentation</a><span>Data flow, components, the prompt, the rubric, controls, spend, risks and testing.</span></li>
-  <li><a href="https://github.com/syaqubSMU/Forge/blob/latest/main-2026-11-29/docs/PRD_v0.2.md">Product requirements (PRD v0.2)</a><span>What is being built, the decisions that govern it, and what is planned.</span></li>
-  <li><a href="https://github.com/syaqubSMU/Forge/blob/latest/main-2026-11-29/docs/ARCHITECTURE.md">Architecture and decision records</a><span>How the engine and pages fit together, and why.</span></li>
-  <li><a href="https://github.com/syaqubSMU/Forge/blob/latest/main-2026-11-29/docs/SIGNAL_BOUNDARIES.md">Boundaries between AI and people</a><span>What the model may do, and what stays with people.</span></li>
-  <li><a href="https://github.com/syaqubSMU/Forge/tree/latest/main-2026-11-29">Source code</a><span>The engine, the rubric, the tests and these pages.</span></li>
- </ul>
- <p class="credits">Illustrations from unDraw by Katerina Limpitsouni, recoloured. Icons from Lucide (ISC licence).</p>
+ <div class="doccards">
+  <a class="lead-card" href="technical.html"><b>Reviewing the project? Start here: technical documentation</b><span>Data flow, components, the prompt, the rubric, controls, spend, risks and testing.</span></a>
+  <a href="https://github.com/syaqubSMU/Forge/blob/main/docs/PRD_v0.2.md"><b>Product requirements (PRD v0.2)</b><span>What is being built, the decisions that govern it, and what is planned.</span></a>
+  <a href="https://github.com/syaqubSMU/Forge/blob/main/docs/ARCHITECTURE.md"><b>Architecture and decision records</b><span>How the engine and pages fit together, and why.</span></a>
+  <a href="https://github.com/syaqubSMU/Forge/blob/main/docs/SIGNAL_BOUNDARIES.md"><b>Boundaries between AI and people</b><span>What the model may do, and what stays with people.</span></a>
+  <a href="https://github.com/syaqubSMU/Forge/tree/main"><b>Source code</b><span>The engine, the rubric, the tests and these pages.</span></a>
+ </div>
+ <p class="credits">The last four open on GitHub, in the project&rsquo;s public repository. Icons from Lucide (ISC licence).</p>
 </section>
 </article>
 </div>

@@ -1,0 +1,8 @@
+{
+  "replace": [
+    ["AI", "A I"],
+    ["FORGE", "Forge"],
+    ["SIGNAL", "Signal"]
+  ],
+  "note": "Applied to the narration text only before speech, never to the captions or the transcript. Re-listen after any change."
+}

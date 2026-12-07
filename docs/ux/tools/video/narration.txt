@@ -1,0 +1,23 @@
+[Scene 1, 0-8 s]
+Public funding announcements are long free text. Whether your institution may apply can depend on a single sentence.
+
+[Scene 2, 8-18 s]
+The AI proposes, quoting the exact sentence. Code checks each quote, and works out the rating and the dates. A person decides.
+
+[Scene 3, 18-24 s]
+Here is a fictional researcher. SIGNAL checks fifteen shortlisted announcements against their research areas.
+
+[Scene 4, 24-35 s]
+Each result shows a rating word and the sentence it rests on. When the announcement is silent on who may apply, eligibility reads Needs verification.
+
+[Scene 5, 35-43 s]
+The calendar lists sponsor deadlines and internal dates. Code computes them, never the AI, and a missing date stays blank.
+
+[Scene 6, 43-52 s]
+Review is where a person decides. SIGNAL sends nothing. The person edits the draft, ticks the confirmation and sends it themselves.
+
+[Scene 7, 52-64 s]
+This is a class capstone project, not an approved or endorsed university service. It reads public announcements only. No accuracy has been measured, and results can vary between runs.
+
+[Scene 8, 64-70 s]
+Open the link on screen to try the recorded example or the live app.

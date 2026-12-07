@@ -117,3 +117,23 @@ def test_home_cards_open_step_two_with_the_type_set():
     assert hrefs == ["match.html?for=pi#details", "match.html?for=project#details", "match.html?for=keywords#details"]
     modes = re.findall(r'name="mode" value="(\w+)"', PUBLIC["match.html"])
     assert [h.split("=")[1].split("#")[0] for h in hrefs] == modes
+
+
+# Step 4: the four-step search (D2, F22, F25)
+def test_every_text_field_says_required_or_optional():
+    html = PUBLIC["match.html"]
+    details = _block(html, r'<section class="gstep" id="step-details".*?</section>')
+    for lab in re.findall(r"<label for=\"[\w-]+\">(.*?)</label>", details, re.S):
+        assert "(required)" in lab or "(optional)" in lab, lab
+
+
+def test_scope_sentence_only_in_step_three():
+    html = PUBLIC["match.html"]
+    assert html.count("data-scope") == 1
+    assert "data-scope" in _block(html, r'<section class="gstep" id="step-criteria".*?</section>')
+
+
+def test_start_over_and_tab_note_on_review():
+    review = _block(PUBLIC["match.html"], r'<section class="gstep" id="step-review".*?</section>')
+    assert 'id="start-over"' in review and "This tab only." in review
+    assert '"Start over?"' in APP_JS and "confirmFirst(b," in APP_JS

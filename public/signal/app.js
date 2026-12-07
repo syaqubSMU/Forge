@@ -222,19 +222,24 @@
     var a = $("new-search"); if (!a) return;
     a.addEventListener("click", function (e) {
       var held = (readRun() && readRun().response) || readDemo();
-      if (!held || !window.HTMLDialogElement) { clearSearch(); return; }
+      if (!held) { clearSearch(); return; }
       e.preventDefault();
-      var keep = el("button", { class: "btn secondary", value: "keep", autofocus: "" }, ["Keep these results"]);
-      var dlg = el("dialog", { class: "confirm", "aria-labelledby": "ns-h", "aria-describedby": "ns-p" }, [
-        el("h2", { id: "ns-h" }, ["Start a new search?"]),
-        el("p", { id: "ns-p" }, ["This replaces the results in this tab. Download the CSV first if you need them."]),
-        el("form", { method: "dialog", class: "btn-row" }, [el("button", { class: "btn", value: "new" }, ["Start new search"]), keep])]);
-      dlg.addEventListener("close", function () {
-        var go = dlg.returnValue === "new"; dlg.parentNode.removeChild(dlg);
-        if (go) { clearSearch(); location.href = a.getAttribute("href"); } else a.focus();
-      });
-      document.body.appendChild(dlg); dlg.showModal(); keep.focus();
+      confirmFirst(a, "Start a new search?", "This replaces the results in this tab. Download the CSV first if you need them.",
+        "Start new search", "Keep these results", function () { clearSearch(); location.href = a.getAttribute("href"); });
     });
+  }
+  /* ask before anything is discarded; the safe choice has focus */
+  function confirmFirst(from, title, text, yes, no, onYes) {
+    if (!window.HTMLDialogElement) { onYes(); return; }
+    var ok = el("button", { type: "button", class: "btn", value: "yes" }, [yes]);
+    var keep = el("button", { type: "button", class: "btn secondary", value: "keep", autofocus: "" }, [no]);
+    var dlg = el("dialog", { class: "confirm", "aria-labelledby": "cf-h", "aria-describedby": "cf-p" }, [
+      el("h2", { id: "cf-h" }, [title]), el("p", { id: "cf-p" }, [text]), el("div", { class: "btn-row" }, [ok, keep])]);
+    function done(go) { dlg.close(); dlg.parentNode.removeChild(dlg); if (go) onYes(); else from.focus(); }
+    ok.addEventListener("click", function () { done(true); });
+    keep.addEventListener("click", function () { done(false); });
+    dlg.addEventListener("cancel", function (e) { e.preventDefault(); done(false); });   // Esc keeps everything
+    document.body.appendChild(dlg); dlg.showModal(); keep.focus();
   }
 
   function noRun(message) {
@@ -456,7 +461,6 @@
         ["Internal deadline", firstNumber($("lead").value, 14) + " days before each sponsor deadline"], ["Show results rated", $("minfit").value]]);
     }
     function steps(i) {
-      $("g-count").textContent = "Step " + (i + 1) + " of " + STEPS.length;
       $("g-steps").querySelectorAll("li").forEach(function (li, k) {
         var s = li.getAttribute("data-for"), lab = li.getAttribute("data-label") || li.textContent.replace(/^\d+/, "").trim();
         li.setAttribute("data-label", lab); clear(li);
@@ -468,6 +472,7 @@
           li.appendChild(b);
         } else li.appendChild(el("span", k === i ? { class: "gs-l", "aria-current": "step" } : { class: "gs-l" }, [lab]));
       });
+      $("g-count").textContent = "Step " + (i + 1) + " of " + STEPS.length + " \u00b7 " + $("g-steps").querySelectorAll("li")[i].getAttribute("data-label");
     }
     function show(step, focus, fromHistory) {
       cur = AT = step; main.setAttribute("data-step", step);
@@ -519,6 +524,11 @@
     }
 
     $("g-next").addEventListener("click", next);
+    $("start-over").addEventListener("click", function () {   // the only control that discards entries (D2)
+      var b = this;
+      confirmFirst(b, "Start over?", "This clears everything you entered for this search. Results you already have stay until you search again.",
+        "Clear my entries", "Keep my entries", function () { try { sessionStorage.removeItem(DRAFT_KEY); } catch (e) { /* nothing kept */ } location.replace("match.html"); });
+    });
     $("g-back").addEventListener("click", function () { show(STEPS[STEPS.indexOf(cur) - 1], true); });
     $("g-again").addEventListener("click", function () { main.removeAttribute("data-run"); $("done").hidden = true; show("review", true); });
     form.addEventListener("input", function () { saveDraft(); advState(); counter(); });

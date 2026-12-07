@@ -727,7 +727,9 @@ html:has(body.guided){scroll-padding-bottom:120px}   /* focus and errors stay cl
 .rv-dl dd{margin:0;color:var(--ink);overflow-wrap:anywhere}
 .rv-list{margin:0;padding-left:18px}
 #step-review .privacy{max-width:none;padding:var(--s4) var(--s5);background:var(--sunk);border-radius:var(--r-2)}
-.gshell[data-run=recorded] .gfoot p:last-child,.gshell[data-step=criteria] .gfoot p:first-child{display:none}   /* step 3 states the coverage itself */
+.gshell:not([data-step=type]):not([data-step=details]) .ghelp{display:none}   /* help on Steps 1 and 2 (D2) */
+.start-over{margin-top:var(--s5)}
+button.textlink{background:none;border:0;padding:0;font-family:inherit;cursor:pointer}
 #step-review #access.card{padding:0}
 @media(max-width:1279px){.gshell{--g-pad:var(--s8)}.guide{padding:var(--g-pad) var(--s7) var(--s7) var(--s8)}.gpanel > *:not(form),#runform > #runstatus,.gstep,.gbar-in{padding-left:var(--s8);padding-right:var(--s8)}}
 @media(max-width:1023px){

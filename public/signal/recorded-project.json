@@ -1,0 +1,731 @@
+{
+ "run_id": "85a27f47d9794b22971989d5bac1446e",
+ "results": [
+  {
+   "title": "NRL Long Range Broad Agency Announcement (BAA) for Basic and Applied Research",
+   "sponsor": "Naval Research Laboratory",
+   "number": "N00173-24-S-BA01",
+   "url": "https://www.grants.gov/search-results-detail/352741",
+   "close_date": "2026-12-30",
+   "source_status": "posted",
+   "funder_type": "federal",
+   "found_by": null,
+   "deadline_checked": null,
+   "cost_sharing": false,
+   "days_to_deadline": 23,
+   "award_floor": null,
+   "award_ceiling": null,
+   "currency_flags": [],
+   "related_opportunity_ids": [],
+   "tier": "Conditional",
+   "fit": "Low",
+   "eligibility": "Needs verification",
+   "rationale": "The researcher's work is machine learning on sensor data for predicting power-grid equipment failures. No listed NRL summary topic covers power grids, but the work is scientifically next to the information and decision sciences topic and the distributed computing topic. Competing would require a bridge to a Navy application. The BAA encourages educational institutions to submit, but it gives no formal eligibility statement, and the sources do not describe the researcher's institution, so eligibility needs verification against the full BAA.",
+   "how_calculated": {
+    "factors": {
+     "centrality": "adjacent",
+     "repositioning": "partner",
+     "pi_can_lead": "yes",
+     "career_stage_excluded": "no",
+     "positioning_violation": "no"
+    },
+    "rules_fired": [
+     "R4"
+    ],
+    "reasons": [
+     "Scientifically adjacent: Conditional, only with a clear topic or partner bridge."
+    ],
+    "adjustments": []
+   },
+   "citations": [
+    {
+     "source_id": "researcher-profile",
+     "quote": "Using machine learning on sensor data to predict equipment failures in regional electric power grids, so that utilities can schedule maintenance before outages.",
+     "for": "centrality"
+    },
+    {
+     "source_id": "https://www.grants.gov/search-results-detail/352741",
+     "quote": "55-24-01 - INFORMATION AND DECISION SCIENCES",
+     "for": "centrality"
+    },
+    {
+     "source_id": "https://www.grants.gov/search-results-detail/352741",
+     "quote": "55-24-05 - FEDERATED, DISTRIBUTED COMPUTING/NETWORK INFRASTRUCTURE",
+     "for": "centrality"
+    },
+    {
+     "source_id": "https://www.grants.gov/search-results-detail/352741",
+     "quote": "The basic research program is driven by perceptions about future requirements of the Navy.",
+     "for": "repositioning"
+    },
+    {
+     "source_id": "researcher-profile",
+     "quote": "The project combines field sensor networks, edge computing and open grid-reliability datasets",
+     "for": "repositioning"
+    },
+    {
+     "source_id": "https://www.grants.gov/search-results-detail/352741",
+     "quote": "prospective offerors shall first submit a White Paper (WP) to the email address identified in the individual Summary Topics contained in Appendix 1, to include a rough cost estimate.",
+     "for": "pi_can_lead"
+    },
+    {
+     "source_id": "https://www.grants.gov/search-results-detail/352741",
+     "quote": "NRL encourages Educational Institutions, Small Businesses (SBs), Small Disadvantaged Business Concerns (SDBs) and Historically Black Colleges and Universities (HBCUs) and Minority Institutions (MIs) to submit proposals under this BAA.",
+     "for": "eligibility"
+    }
+   ],
+   "failed_citation_count": 0,
+   "prefilter_shared_terms": [
+    "comput",
+    "data",
+    "network",
+    "power",
+    "sensor"
+   ]
+  },
+  {
+   "title": "Advancing Real-Time Control and Optimization in Small- and Medium- Size Water Treatment Systems Using Super Intelligence",
+   "sponsor": "Environmental Protection Agency",
+   "number": "EPA-OA-OASES-26-13",
+   "url": "https://www.grants.gov/search-results-detail/364346",
+   "close_date": "2027-02-03",
+   "source_status": "posted",
+   "funder_type": "federal",
+   "found_by": null,
+   "deadline_checked": null,
+   "cost_sharing": true,
+   "days_to_deadline": 58,
+   "award_floor": null,
+   "award_ceiling": 1000000,
+   "currency_flags": [],
+   "related_opportunity_ids": [],
+   "tier": "Conditional",
+   "fit": "Low",
+   "eligibility": "Needs verification",
+   "rationale": "The researcher's sensor-based machine learning for utility electric grids is scientifically next to this water and wastewater treatment control program. Competing would likely need a water-utility partner or application bridge. Universities are listed as eligible, but the sources do not name the researcher's institution and refer to Section 2 for full eligibility details, so eligibility needs verification.",
+   "how_calculated": {
+    "factors": {
+     "centrality": "adjacent",
+     "repositioning": "partner",
+     "pi_can_lead": "yes",
+     "career_stage_excluded": "no",
+     "positioning_violation": "no"
+    },
+    "rules_fired": [
+     "R4"
+    ],
+    "reasons": [
+     "Scientifically adjacent: Conditional, only with a clear topic or partner bridge."
+    ],
+    "adjustments": []
+   },
+   "citations": [
+    {
+     "source_id": "researcher-profile",
+     "quote": "Using machine learning on sensor data to predict equipment failures in regional electric power grids, so that utilities can schedule maintenance before outages.",
+     "for": "centrality"
+    },
+    {
+     "source_id": "https://www.grants.gov/search-results-detail/364346",
+     "quote": "to fund research that uses Super Intelligence (SI) to enhance realtime control and optimization in drinking water, wastewater treatment processes, or both",
+     "for": "centrality"
+    },
+    {
+     "source_id": "https://www.grants.gov/search-results-detail/364346",
+     "quote": "support pilot or fullscale testing in real-world drinking water or wastewater treatment systems",
+     "for": "repositioning"
+    },
+    {
+     "source_id": "researcher-profile",
+     "quote": "The project combines field sensor networks, edge computing and open grid-reliability datasets..",
+     "for": "repositioning"
+    },
+    {
+     "source_id": "https://www.grants.gov/search-results-detail/364346",
+     "quote": "This NOFO is intended for research teams aiming to better understand the opportunities, barriers, risks, implementation challenges, and management and security considerations associated with applying SI in small- and medium-size drinking water and wastewater treatment systems.",
+     "for": "pi_can_lead"
+    },
+    {
+     "source_id": "https://www.grants.gov/search-results-detail/364346",
+     "quote": "Eligible applicants include public water systems , regional water organizations, universities and certain nonprofit organizations, with a similar goal.",
+     "for": "eligibility"
+    },
+    {
+     "source_id": "https://www.grants.gov/search-results-detail/364346",
+     "quote": "See Section 2 of the Notice of Funding Opportunity for eligibility information.",
+     "for": "eligibility"
+    }
+   ],
+   "failed_citation_count": 0,
+   "prefilter_shared_terms": [
+    "data",
+    "dataset",
+    "field",
+    "region",
+    "util"
+   ]
+  },
+  {
+   "title": "Grid Supply Chain Alternatives to Lead Energy Dominance (SCALED)",
+   "sponsor": "National Energy Technology Laboratory",
+   "number": "DE-FOA-0003641",
+   "url": "https://www.grants.gov/search-results-detail/364174",
+   "close_date": "2027-02-08",
+   "source_status": "posted",
+   "funder_type": "federal",
+   "found_by": null,
+   "deadline_checked": null,
+   "cost_sharing": true,
+   "days_to_deadline": 63,
+   "award_floor": 1,
+   "award_ceiling": 237000000,
+   "currency_flags": [],
+   "related_opportunity_ids": [],
+   "tier": "Conditional",
+   "fit": "Low",
+   "eligibility": "Needs verification",
+   "rationale": "The researcher's machine-learning work on predicting grid equipment failures relates to reliable energy infrastructure, but it is next to, not inside, this program's focus on grid supply chains and foundational grid technologies, so a partner or topic bridge would be needed. The sources only clarify eligibility for TVA and PMAs under Topic Area 2 and do not state whether universities are eligible, so eligibility needs verification against the full NOFO.",
+   "how_calculated": {
+    "factors": {
+     "centrality": "adjacent",
+     "repositioning": "partner",
+     "pi_can_lead": "yes",
+     "career_stage_excluded": "no",
+     "positioning_violation": "no"
+    },
+    "rules_fired": [
+     "R4"
+    ],
+    "reasons": [
+     "Scientifically adjacent: Conditional, only with a clear topic or partner bridge."
+    ],
+    "adjustments": []
+   },
+   "citations": [
+    {
+     "source_id": "https://www.grants.gov/search-results-detail/364174",
+     "quote": "This initiative will deploy a multi-faceted approach to bolster domestic capabilities to withstand supply chain shocks, ensure a reliable energy infrastructure, and position the U.S. as a global leader in foundational grid technologies.",
+     "for": "centrality"
+    },
+    {
+     "source_id": "researcher-profile",
+     "quote": "Using machine learning on sensor data to predict equipment failures in regional electric power grids, so that utilities can schedule maintenance before outages.",
+     "for": "centrality"
+    },
+    {
+     "source_id": "https://www.grants.gov/search-results-detail/364174",
+     "quote": "Grid Supply Chain Alternatives to Lead Energy Dominance (SCALED)",
+     "for": "repositioning"
+    },
+    {
+     "source_id": "researcher-profile",
+     "quote": "The project combines field sensor networks, edge computing and open grid-reliability datasets.",
+     "for": "repositioning"
+    },
+    {
+     "source_id": "researcher-profile",
+     "quote": "Using machine learning on sensor data to predict equipment failures in regional electric power grids, so that utilities can schedule maintenance before outages.",
+     "for": "pi_can_lead"
+    },
+    {
+     "source_id": "https://www.grants.gov/search-results-detail/364174",
+     "quote": "Modification 000001: Issued to update NOFO, Part 1 Section II.A. Eligibility - Participant Limitations to clarify that Tennessee Valley Authority (TVA) and Department of Energy Power Marketing Administrations (PMAs) as eligible (prime) applicants for Topic Area 2, only.",
+     "for": "eligibility"
+    }
+   ],
+   "failed_citation_count": 0,
+   "prefilter_shared_terms": [
+    "grid",
+    "power"
+   ]
+  },
+  {
+   "title": "Climate Program Office FY 2027 - Super Intelligence/Machine Learning Innovation to Advance NOAA's Earth System Science and Support Hazard Resilience",
+   "sponsor": "DOC NOAA - ERA Production",
+   "number": "NOAA-OAR-CPO-2027-33392",
+   "url": "https://www.grants.gov/search-results-detail/364160",
+   "close_date": "2027-02-09",
+   "source_status": "posted",
+   "funder_type": "federal",
+   "found_by": null,
+   "deadline_checked": null,
+   "cost_sharing": false,
+   "days_to_deadline": 64,
+   "award_floor": 1,
+   "award_ceiling": 750000,
+   "currency_flags": [],
+   "related_opportunity_ids": [],
+   "tier": "Conditional",
+   "fit": "Low",
+   "eligibility": "Needs verification",
+   "rationale": "The researcher's machine-learning work on power-grid equipment failure sits next to this opportunity's focus on applying ML to Earth system prediction, hazard resilience decision support, and extreme heat, so competing would need a climate or hazard partner or an application bridge, such as weather-driven grid hazards. The sources list eligible applicant types but do not name the researcher's institution or its type, so eligibility needs verification.",
+   "how_calculated": {
+    "factors": {
+     "centrality": "adjacent",
+     "repositioning": "partner",
+     "pi_can_lead": "yes",
+     "career_stage_excluded": "no",
+     "positioning_violation": "no"
+    },
+    "rules_fired": [
+     "R4"
+    ],
+    "reasons": [
+     "Scientifically adjacent: Conditional, only with a clear topic or partner bridge."
+    ],
+    "adjustments": []
+   },
+   "citations": [
+    {
+     "source_id": "researcher-profile",
+     "quote": "Using machine learning on sensor data to predict equipment failures in regional electric power grids, so that utilities can schedule maintenance before outages.",
+     "for": "centrality"
+    },
+    {
+     "source_id": "https://www.grants.gov/search-results-detail/364160",
+     "quote": "Proposals will focus on examining the application of SI/ML to advance NOAA's capabilities across the following three Priority Areas: 1) multi-annual to decadal prediction, 2) hazard resilience decision-support information, and 3) extreme heat predictions and preparedness.",
+     "for": "centrality"
+    },
+    {
+     "source_id": "researcher-profile",
+     "quote": "The project combines field sensor networks, edge computing and open grid-reliability datasets..",
+     "for": "repositioning"
+    },
+    {
+     "source_id": "https://www.grants.gov/search-results-detail/364160",
+     "quote": "Empowering communities across the Nation to be safer, healthier, and more prosperous in the face of climate-relevant hazards, including supporting preparedness for and protection against extreme weather, heat, floods, wildfire, and related air quality issues;",
+     "for": "repositioning"
+    },
+    {
+     "source_id": "researcher-profile",
+     "quote": "Using machine learning on sensor data to predict equipment failures in regional electric power grids",
+     "for": "pi_can_lead"
+    },
+    {
+     "source_id": "https://www.grants.gov/search-results-detail/364160",
+     "quote": "to inform hazard resilience decision making through the application of Super Intelligence/Machine Learning (SI/ML).",
+     "for": "pi_can_lead"
+    },
+    {
+     "source_id": "https://www.grants.gov/search-results-detail/364160",
+     "quote": "Eligible applicants are: Institutions of higher education; Other nonprofits; Commercial organizations; Local and federally recognized Tribal governments; Federal agencies that possess the statutory authority to receive transfers of funds.",
+     "for": "eligibility"
+    },
+    {
+     "source_id": "https://www.grants.gov/search-results-detail/364160",
+     "quote": "Foreign or international institutions are not eligible to apply.",
+     "for": "eligibility"
+    }
+   ],
+   "failed_citation_count": 0,
+   "prefilter_shared_terms": [
+    "before",
+    "edge",
+    "learn",
+    "machine",
+    "network",
+    "predict"
+   ]
+  },
+  {
+   "title": "Pathways to Enable Secure Open-Source Ecosystems (PESOSE)",
+   "sponsor": "U.S. National Science Foundation",
+   "number": "26-506",
+   "url": "https://www.grants.gov/search-results-detail/361333",
+   "close_date": "2027-03-02",
+   "source_status": "posted",
+   "funder_type": "federal",
+   "found_by": null,
+   "deadline_checked": null,
+   "cost_sharing": false,
+   "days_to_deadline": 85,
+   "award_floor": null,
+   "award_ceiling": null,
+   "currency_flags": [],
+   "related_opportunity_ids": [],
+   "tier": "Conditional",
+   "fit": "Low",
+   "eligibility": "Needs verification",
+   "rationale": "The researcher's grid-reliability machine learning work uses open datasets and could relate to open-source tools, but PESOSE centers on building, governing and securing open-source ecosystems. Competing would require a bridge to an ecosystem-ready open-source product and partners for governance and community. The profile names no institution or appointment, so institutional and PI eligibility must be verified.",
+   "how_calculated": {
+    "factors": {
+     "centrality": "adjacent",
+     "repositioning": "partner",
+     "pi_can_lead": "yes",
+     "career_stage_excluded": "no",
+     "positioning_violation": "no"
+    },
+    "rules_fired": [
+     "R4"
+    ],
+    "reasons": [
+     "Scientifically adjacent: Conditional, only with a clear topic or partner bridge."
+    ],
+    "adjustments": []
+   },
+   "citations": [
+    {
+     "source_id": "researcher-profile",
+     "quote": "Using machine learning on sensor data to predict equipment failures in regional electric power grids, so that utilities can schedule maintenance before outages.",
+     "for": "centrality"
+    },
+    {
+     "source_id": "https://www.grants.gov/search-results-detail/361333",
+     "quote": "The Pathways to Enable Secure Open-Source Ecosystems (PESOSE) program supports the translation of open-source science and engineering-focused research products into safe and sustainable ecosystems that address national and societal challenges.",
+     "for": "centrality"
+    },
+    {
+     "source_id": "https://www.grants.gov/search-results-detail/361333",
+     "quote": "Open-source tools such as software, hardware, machine learning models, languages, and data platforms are designed to be shared as they are publicly-accessible and modifiable.",
+     "for": "centrality"
+    },
+    {
+     "source_id": "https://www.grants.gov/search-results-detail/361333",
+     "quote": "2) establish and expand a sustainable OSE based on a robust, promising open-source product that meets an emergent societal or national need",
+     "for": "repositioning"
+    },
+    {
+     "source_id": "https://www.grants.gov/search-results-detail/361333",
+     "quote": "PESOSE supports the creation of managing organizations for these ecosystems, ensuring strong governance, distributed development, and broad user communities across academia, industry, and government.",
+     "for": "repositioning"
+    },
+    {
+     "source_id": "researcher-profile",
+     "quote": "The project combines field sensor networks, edge computing and open grid-reliability datasets",
+     "for": "repositioning"
+    },
+    {
+     "source_id": "https://www.grants.gov/search-results-detail/361333",
+     "quote": "a primary, full-time, paid appointment in a research or teaching position, or",
+     "for": "pi_can_lead"
+    },
+    {
+     "source_id": "https://www.grants.gov/search-results-detail/361333",
+     "quote": "a tenured or tenure-track position, or",
+     "for": "career_stage_excluded"
+    },
+    {
+     "source_id": "https://www.grants.gov/search-results-detail/361333",
+     "quote": "Institutions of Higher Education (IHEs): Two- and four-year IHEs (including community colleges) accredited in, and having a campus located in the US, acting on behalf of their faculty members.",
+     "for": "eligibility"
+    }
+   ],
+   "failed_citation_count": 0,
+   "prefilter_shared_terms": [
+    "comput",
+    "data",
+    "field",
+    "learn",
+    "machine",
+    "open"
+   ]
+  },
+  {
+   "title": "The Texas Energy Fund (TxEF)",
+   "sponsor": "Texas state agency (www.puc.texas.gov)",
+   "number": "",
+   "url": "https://www.puc.texas.gov/industry/electric/business/texas-energy-fund/",
+   "close_date": null,
+   "source_status": null,
+   "funder_type": "state",
+   "found_by": "web search",
+   "deadline_checked": null,
+   "cost_sharing": null,
+   "days_to_deadline": null,
+   "award_floor": null,
+   "award_ceiling": null,
+   "currency_flags": [],
+   "related_opportunity_ids": [],
+   "tier": "Conditional",
+   "fit": "Low",
+   "eligibility": "Needs verification",
+   "rationale": "The Texas Energy Fund finances construction, maintenance and modernization of electric facilities through qualifying companies and existing facility owners, which sits next to the investigator's grid-reliability machine-learning work but is not a research program. Any role would likely be supporting a utility or cooperative applicant, and the sources do not state whether a university is eligible, so eligibility needs verification against the cited PUCT rules.",
+   "how_calculated": {
+    "factors": {
+     "centrality": "adjacent",
+     "repositioning": "partner",
+     "pi_can_lead": "no",
+     "career_stage_excluded": "no",
+     "positioning_violation": "no"
+    },
+    "rules_fired": [
+     "R4"
+    ],
+    "reasons": [
+     "Scientifically adjacent: Conditional, only with a clear topic or partner bridge."
+    ],
+    "adjustments": []
+   },
+   "citations": [
+    {
+     "source_id": "https://www.puc.texas.gov/industry/electric/business/texas-energy-fund/",
+     "quote": "The Texas Energy Fund (TxEF) provides grants and loans to finance the construction, maintenance, and modernization of electric facilities in Texas.",
+     "for": "centrality"
+    },
+    {
+     "source_id": "researcher-profile",
+     "quote": "Using machine learning on sensor data to predict equipment failures in regional electric power grids, so that utilities can schedule maintenance before outages.",
+     "for": "centrality"
+    },
+    {
+     "source_id": "https://www.puc.texas.gov/industry/electric/business/texas-energy-fund/",
+     "quote": "The Outside ERCOT Grant Program (OEGP) provides existing transmission and distribution infrastructure and electric generating facilities grants for: facility modernization facility weatherization reliability and resiliency vegetation management",
+     "for": "repositioning"
+    },
+    {
+     "source_id": "https://www.puc.texas.gov/industry/electric/business/texas-energy-fund/",
+     "quote": "The In-ERCOT Generation Loan Program provides low-interest loans to qualifying companies for the construction of new or expansion of existing dispatchable electric generating facilities in the ERCOT power region.",
+     "for": "pi_can_lead"
+    },
+    {
+     "source_id": "https://www.puc.texas.gov/industry/electric/business/texas-energy-fund/",
+     "quote": "The Outside ERCOT Grant Program (OEGP) provides existing transmission and distribution infrastructure and electric generating facilities grants for: facility modernization facility weatherization reliability and resiliency vegetation management",
+     "for": "pi_can_lead"
+    },
+    {
+     "source_id": "https://www.puc.texas.gov/industry/electric/business/texas-energy-fund/",
+     "quote": "PUCT rule 16 TAC §25.512 establishes a rigorous application and review process for OEGP grants, including eligibility requirements, and grant award and payment process information.",
+     "for": "eligibility"
+    }
+   ],
+   "failed_citation_count": 0,
+   "prefilter_shared_terms": [
+    "before",
+    "data",
+    "electric",
+    "equip",
+    "grid",
+    "maintenance",
+    "power",
+    "region",
+    "reliabil",
+    "util"
+   ]
+  },
+  {
+   "title": "Governor Abbott Announces $149 Million Cybersecurity Grant To Texas Tech University",
+   "sponsor": "Texas state agency (gov.texas.gov)",
+   "number": "",
+   "url": "https://gov.texas.gov/news/post/governor-abbott-announces-149-million-cybersecurity-grant-to-texas-tech-university",
+   "close_date": null,
+   "source_status": null,
+   "funder_type": "state",
+   "found_by": "web search",
+   "deadline_checked": null,
+   "cost_sharing": null,
+   "days_to_deadline": null,
+   "award_floor": null,
+   "award_ceiling": null,
+   "currency_flags": [],
+   "related_opportunity_ids": [],
+   "tier": "Conditional",
+   "fit": "Low",
+   "eligibility": "Needs verification",
+   "rationale": "The source is a press release about a grant already awarded to Texas Tech University for EMP testing and cybersecurity of critical infrastructure. It is not an open solicitation and states no eligibility criteria, and the researcher's institution is not given. The researcher's ML-based grid reliability and predictive-maintenance work is adjacent to the grant's electric-grid protection goals, but it would need a security or resilience bridge or a partner at the awardee to connect.",
+   "how_calculated": {
+    "factors": {
+     "centrality": "adjacent",
+     "repositioning": "partner",
+     "pi_can_lead": "no",
+     "career_stage_excluded": "no",
+     "positioning_violation": "no"
+    },
+    "rules_fired": [
+     "R4"
+    ],
+    "reasons": [
+     "Scientifically adjacent: Conditional, only with a clear topic or partner bridge."
+    ],
+    "adjustments": []
+   },
+   "citations": [
+    {
+     "source_id": "https://gov.texas.gov/news/post/governor-abbott-announces-149-million-cybersecurity-grant-to-texas-tech-university",
+     "quote": "awarded $149 million to Texas Tech University to support the development of an Electromagnetic Pulse (EMP) testing site and cybersecurity infrastructure enhancements",
+     "for": "centrality"
+    },
+    {
+     "source_id": "https://gov.texas.gov/news/post/governor-abbott-announces-149-million-cybersecurity-grant-to-texas-tech-university",
+     "quote": "This grant will expand initiatives aimed at identifying vulnerabilities and reinforcing the protection of essential infrastructure systems, including the electric grid",
+     "for": "centrality"
+    },
+    {
+     "source_id": "researcher-profile",
+     "quote": "Using machine learning on sensor data to predict equipment failures in regional electric power grids, so that utilities can schedule maintenance before outages.",
+     "for": "centrality"
+    },
+    {
+     "source_id": "https://gov.texas.gov/news/post/governor-abbott-announces-149-million-cybersecurity-grant-to-texas-tech-university",
+     "quote": "capable of withstanding attacks from hostile foreign adversaries",
+     "for": "repositioning"
+    },
+    {
+     "source_id": "researcher-profile",
+     "quote": "The project combines field sensor networks, edge computing and open grid-reliability datasets",
+     "for": "repositioning"
+    },
+    {
+     "source_id": "https://gov.texas.gov/news/post/governor-abbott-announces-149-million-cybersecurity-grant-to-texas-tech-university",
+     "quote": "Governor Greg Abbott today announced that his Public Safety Office (PSO) has awarded $149 million to Texas Tech University",
+     "for": "pi_can_lead"
+    }
+   ],
+   "failed_citation_count": 0,
+   "prefilter_shared_terms": [
+    "edge",
+    "electric",
+    "grid",
+    "network",
+    "util"
+   ]
+  }
+ ],
+ "counters": {
+  "opportunities_listed": 793,
+  "in_horizon": 264,
+  "details_fetched": 254,
+  "judged": 15,
+  "model_failures": 0,
+  "model_call_failures": 0,
+  "not_judged_due_to_cap": 173,
+  "no_term_overlap": 66,
+  "source_failures": 10,
+  "latency_ms": 105758,
+  "judging_ms": 20269,
+  "judge_concurrency": 15,
+  "input_tokens": 53082,
+  "output_tokens": 19729,
+  "cost_usd": 0.606908,
+  "cost_basis": "estimate from reported token usage; needs both prices set; excludes calls abandoned or failed"
+ },
+ "retrieved_at": "2026-12-07T06:49:21+00:00",
+ "source": {
+  "mode": "live",
+  "grants_gov": "783 listed",
+  "funder_list": "10 funders listed",
+  "texas_search": "8 pages found",
+  "grants_gov_listed_at": "2026-12-07T06:45:27+00:00",
+  "texas_s": 36.0
+ },
+ "notice": "Runs, inputs and calendars are logged for the pilot report, kept for 90 days, then archived. Only the administrator can see them. Do not enter restricted data.",
+ "source_failures": [
+  {
+   "source_id": "https://www.wmkeck.org/research-overview/",
+   "error": "https://www.wmkeck.org/research-overview/: HTTP 403"
+  },
+  {
+   "source_id": "https://www.wmkeck.org/research-overview/",
+   "error": "https://www.wmkeck.org/research-overview/: HTTP 403"
+  },
+  {
+   "source_id": "https://www.templeton.org/grants/apply-for-grant",
+   "error": "https://www.templeton.org/grants/apply-for-grant: HTTP 403"
+  },
+  {
+   "source_id": "https://www.templeton.org/grants/apply-for-grant",
+   "error": "https://www.templeton.org/grants/apply-for-grant: HTTP 403"
+  },
+  {
+   "source_id": "https://www.tceq.texas.gov/downloads/air-quality/terp/reports/reports-project-list-ntig.pdf/@@download/file/reports-project-list-ntig.pdf",
+   "error": "https://www.tceq.texas.gov/downloads/air-quality/terp/reports/reports-project-list-ntig.pdf/@@download/file/reports-project-list-ntig.pdf: HTTP 404"
+  },
+  {
+   "source_id": "https://ftp.puc.texas.gov/public/puct-info/agency/resources/pubs/news/2025/PUCT_Selects_First_Four_Projects_for_the_Texas_Energy_Fund's_Outside_ERCOT_Grant_Program.pdf",
+   "error": "https://ftp.puc.texas.gov/public/puct-info/agency/resources/pubs/news/2025/PUCT_Selects_First_Four_Projects_for_the_Texas_Energy_Fund's_Outside_ERCOT_Grant_Program.pdf: not a web page (application/pdf"
+  },
+  {
+   "source_id": "https://www.txdot.gov/content/dam/docs/division/rti/fy-2025-work-program-report.pdf",
+   "error": "https://www.txdot.gov/content/dam/docs/division/rti/fy-2025-work-program-report.pdf: not a web page (application/pdf)"
+  },
+  {
+   "source_id": "https://hro.house.texas.gov/pdf/focus/gridreliability.pdf",
+   "error": "https://hro.house.texas.gov/pdf/focus/gridreliability.pdf: not a web page (application/pdf)"
+  },
+  {
+   "source_id": "https://www.txenergyfund.texas.gov/Outside-ERCOT-Grants",
+   "error": "https://www.txenergyfund.texas.gov/Outside-ERCOT-Grants: page has too little readable text"
+  },
+  {
+   "source_id": "https://tlc.texas.gov/docs/sessions/89goventities.pdf",
+   "error": "https://tlc.texas.gov/docs/sessions/89goventities.pdf: not a web page (application/pdf)"
+  }
+ ],
+ "_recording": {
+  "label": "Recorded run: real live search on 7 Dec 2026 (Grants.gov, the office's funder list and a Texas state web search) for a fictional example project (machine learning for power-grid maintenance). Deadlines and eligibility as read that day; check the sponsor page before acting.",
+  "recorded_at": "2026-12-07T06:49:21+00:00",
+  "engine": "https://forge-signal.onrender.com",
+  "profile": {
+   "input_type": "project",
+   "input_text": "Using machine learning on sensor data to predict equipment failures in regional electric power grids, so that utilities can schedule maintenance before outages. The project combines field sensor networks, edge computing and open grid-reliability datasets.",
+   "profile": {
+    "career_stage": "",
+    "lanes": [],
+    "positioning_rules": []
+   },
+   "options": {
+    "horizon_months": 3,
+    "lead_time_days": 14
+   }
+  }
+ },
+ "_calendar": {
+  "computed_as_of": "2026-12-07",
+  "lead_days": 14,
+  "by_url": {
+   "https://www.grants.gov/search-results-detail/352741": {
+    "status": "Open",
+    "flags": [],
+    "internal_deadline": "2026-12-16",
+    "amount": null,
+    "next_action": "Verify eligibility on the sponsor page before any outreach."
+   },
+   "https://www.grants.gov/search-results-detail/364346": {
+    "status": "Open",
+    "flags": [
+     "Cost sharing required"
+    ],
+    "internal_deadline": "2027-01-20",
+    "amount": "up to $1,000,000",
+    "next_action": "Verify eligibility on the sponsor page before any outreach."
+   },
+   "https://www.grants.gov/search-results-detail/364174": {
+    "status": "Open",
+    "flags": [
+     "Cost sharing required"
+    ],
+    "internal_deadline": "2027-01-25",
+    "amount": "$1 to $237,000,000",
+    "next_action": "Verify eligibility on the sponsor page before any outreach."
+   },
+   "https://www.grants.gov/search-results-detail/364160": {
+    "status": "Open",
+    "flags": [],
+    "internal_deadline": "2027-01-26",
+    "amount": "$1 to $750,000",
+    "next_action": "Verify eligibility on the sponsor page before any outreach."
+   },
+   "https://www.grants.gov/search-results-detail/361333": {
+    "status": "Open",
+    "flags": [],
+    "internal_deadline": "2027-02-16",
+    "amount": null,
+    "next_action": "Verify eligibility on the sponsor page before any outreach."
+   },
+   "https://gov.texas.gov/news/post/governor-abbott-announces-149-million-cybersecurity-grant-to-texas-tech-university": {
+    "status": "Rolling",
+    "flags": [],
+    "internal_deadline": null,
+    "amount": null,
+    "next_action": "Verify eligibility on the sponsor page before any outreach."
+   },
+   "https://www.puc.texas.gov/industry/electric/business/texas-energy-fund/": {
+    "status": "Rolling",
+    "flags": [],
+    "internal_deadline": null,
+    "amount": null,
+    "next_action": "Verify eligibility on the sponsor page before any outreach."
+   }
+  },
+  "note": "Computed by backend/app/calendar.py build_calendar(today=2026-12-07) from the recorded results; no engine call."
+ }
+}

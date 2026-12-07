@@ -1,0 +1,1048 @@
+{
+ "run_id": "cac70cdcfeae4feba7e5020294743c4a",
+ "results": [
+  {
+   "title": "The Genesis Mission:  Transforming Science and Energy with AI",
+   "sponsor": "Office of Science",
+   "number": "DE-FOA-0003612",
+   "url": "https://www.grants.gov/search-results-detail/361526",
+   "close_date": "2026-12-17",
+   "source_status": "posted",
+   "funder_type": "federal",
+   "found_by": null,
+   "deadline_checked": null,
+   "cost_sharing": true,
+   "days_to_deadline": 10,
+   "award_floor": 500000,
+   "award_ceiling": 16000000,
+   "currency_flags": [],
+   "related_opportunity_ids": [],
+   "tier": "Very strong",
+   "fit": "High",
+   "eligibility": "Needs verification",
+   "rationale": "The researcher's machine learning for materials discovery work falls at the core of this AI-for-science call, which lists critical materials and semiconductors among its topic areas, though proposals would need to be framed around the Genesis Mission challenges, a specific focus area and an interdisciplinary team. The provided excerpt does not state institutional eligibility, so it must be checked in the full RFA.",
+   "how_calculated": {
+    "factors": {
+     "centrality": "central",
+     "repositioning": "framing",
+     "pi_can_lead": "yes",
+     "career_stage_excluded": "no",
+     "positioning_violation": "no"
+    },
+    "rules_fired": [
+     "R7"
+    ],
+    "reasons": [
+     "Central science; needs sponsor-specific framing: Very strong."
+    ],
+    "adjustments": []
+   },
+   "citations": [
+    {
+     "source_id": "https://www.grants.gov/search-results-detail/361526",
+     "quote": "accelerate scientific discovery and research and development (R&D) workflows using novel artificial intelligence (AI) models and frameworks",
+     "for": "centrality"
+    },
+    {
+     "source_id": "https://www.grants.gov/search-results-detail/361526",
+     "quote": "advanced manufacturing, biotechnology, critical materials, nuclear fission, nuclear fusion, quantum information science, semiconductors and microelectronics, discovery science, and energy",
+     "for": "centrality"
+    },
+    {
+     "source_id": "researcher-profile",
+     "quote": "machine learning for materials discovery",
+     "for": "centrality"
+    },
+    {
+     "source_id": "https://www.grants.gov/search-results-detail/361526",
+     "quote": "interdisciplinary teams addressing the Genesis Mission National Science and Technology Challenges",
+     "for": "repositioning"
+    },
+    {
+     "source_id": "https://www.grants.gov/search-results-detail/361526",
+     "quote": "see specific focus areas in Section III Program Descriptions",
+     "for": "repositioning"
+    },
+    {
+     "source_id": "https://www.grants.gov/search-results-detail/361526",
+     "quote": "DOE is soliciting new FY26 Phase I small team and Phase II large team applications",
+     "for": "pi_can_lead"
+    }
+   ],
+   "failed_citation_count": 0,
+   "prefilter_shared_terms": [
+    "discoveri",
+    "materi"
+   ]
+  },
+  {
+   "title": "Designing Materials to Revolutionize and Engineer our Future (DMREF)",
+   "sponsor": "U.S. National Science Foundation",
+   "number": "27-504",
+   "url": "https://www.grants.gov/search-results-detail/364347",
+   "close_date": "2027-02-01",
+   "source_status": "posted",
+   "funder_type": "federal",
+   "found_by": null,
+   "deadline_checked": null,
+   "cost_sharing": false,
+   "days_to_deadline": 56,
+   "award_floor": 1500000,
+   "award_ceiling": 2000000,
+   "currency_flags": [],
+   "related_opportunity_ids": [],
+   "tier": "Very strong",
+   "fit": "High",
+   "eligibility": "Needs verification",
+   "rationale": "The investigator's machine learning for materials discovery work is central to DMREF's focus on data- and AI-driven materials design. However, the program requires integrated synthesis and characterization, so experimental partners are needed. Eligibility needs verification because the sources do not name the institution, the investigator's appointment type, or whether the investigator holds a prior NSF 25-508 DMREF award.",
+   "how_calculated": {
+    "factors": {
+     "centrality": "central",
+     "repositioning": "partner",
+     "pi_can_lead": "yes",
+     "career_stage_excluded": "no",
+     "positioning_violation": "no"
+    },
+    "rules_fired": [
+     "R8"
+    ],
+    "reasons": [
+     "Central science; a collaborator or bridge helps and the investigator can lead: Very strong."
+    ],
+    "adjustments": []
+   },
+   "citations": [
+    {
+     "source_id": "researcher-profile",
+     "quote": "machine learning for materials discovery",
+     "for": "centrality"
+    },
+    {
+     "source_id": "https://www.grants.gov/search-results-detail/364347",
+     "quote": "invests in the design, discovery, and development of materials",
+     "for": "centrality"
+    },
+    {
+     "source_id": "https://www.grants.gov/search-results-detail/364347",
+     "quote": "It promotes the effective use of super intelligence and digital data in materials development, from discovery to demonstration.",
+     "for": "centrality"
+    },
+    {
+     "source_id": "https://www.grants.gov/search-results-detail/364347",
+     "quote": "The program requires a deeply collaborative integration and iterative process between predictive theory, simulations, materials synthesis, and characterization.",
+     "for": "repositioning"
+    },
+    {
+     "source_id": "https://www.grants.gov/search-results-detail/364347",
+     "quote": "DMREF supports interdisciplinary teams of researchers.",
+     "for": "repositioning"
+    },
+    {
+     "source_id": "researcher-profile",
+     "quote": "Established research areas: machine learning for materials discovery; computational chemistry.",
+     "for": "repositioning"
+    },
+    {
+     "source_id": "researcher-profile",
+     "quote": "machine learning for materials discovery",
+     "for": "pi_can_lead"
+    },
+    {
+     "source_id": "https://www.grants.gov/search-results-detail/364347",
+     "quote": "predictive theory, simulations",
+     "for": "pi_can_lead"
+    },
+    {
+     "source_id": "https://www.grants.gov/search-results-detail/364347",
+     "quote": "A tenured or tenure-track position, orA primary, full-time, paid appointment in a research or teaching position",
+     "for": "career_stage_excluded"
+    },
+    {
+     "source_id": "https://www.grants.gov/search-results-detail/364347",
+     "quote": "Institutions of Higher Education (IHEs): Two- and four-year IHEs (including community colleges) accredited in, and having a campus located in the US, acting on behalf of their faculty members.",
+     "for": "eligibility"
+    },
+    {
+     "source_id": "https://www.grants.gov/search-results-detail/364347",
+     "quote": "An investigator who is a PI or co-PI of a DMREF award based on a proposal submitted in response to the previous DMREF funding opportunity (NSF 25-508) cannot be a PI or co-PI on proposals submitted to this funding opportunity, but may serve as other senior/key personnel.",
+     "for": "eligibility"
+    }
+   ],
+   "failed_citation_count": 0,
+   "prefilter_shared_terms": [
+    "discoveri",
+    "materi"
+   ]
+  },
+  {
+   "title": "Cottrell Scholar Award",
+   "sponsor": "Research Corporation for Science Advancement",
+   "number": "",
+   "url": "https://rescorp.org/cottrell-scholars/",
+   "close_date": null,
+   "source_status": "posted",
+   "funder_type": "foundation",
+   "found_by": "funder list",
+   "deadline_checked": null,
+   "cost_sharing": null,
+   "days_to_deadline": null,
+   "award_floor": null,
+   "award_ceiling": null,
+   "currency_flags": [],
+   "related_opportunity_ids": [],
+   "tier": "Very strong",
+   "fit": "High",
+   "eligibility": "Needs verification",
+   "rationale": "Computational chemistry falls within the program's chemistry scope, but the proposal must also present an educational program. The profile does not give the investigator's first tenure-track start year or institution type, so career-stage and institutional eligibility need to be verified.",
+   "how_calculated": {
+    "factors": {
+     "centrality": "central",
+     "repositioning": "framing",
+     "pi_can_lead": "yes",
+     "career_stage_excluded": "no",
+     "positioning_violation": "no"
+    },
+    "rules_fired": [
+     "R7"
+    ],
+    "reasons": [
+     "Central science; needs sponsor-specific framing: Very strong."
+    ],
+    "adjustments": []
+   },
+   "citations": [
+    {
+     "source_id": "https://rescorp.org/cottrell-scholars/",
+     "quote": "The Cottrell Scholar program champions the very best early career teacher-scholars in chemistry, physics, and astronomy",
+     "for": "centrality"
+    },
+    {
+     "source_id": "researcher-profile",
+     "quote": "Established research areas: machine learning for materials discovery; computational chemistry.",
+     "for": "centrality"
+    },
+    {
+     "source_id": "https://rescorp.org/cottrell-scholars/",
+     "quote": "Outstanding candidates are admitted to the ranks of Cottrell Scholars through a stringent peer-review process based on their innovative research proposals and educational programs.",
+     "for": "repositioning"
+    },
+    {
+     "source_id": "https://rescorp.org/cottrell-scholars/",
+     "quote": "by providing significant discretionary awards for research",
+     "for": "pi_can_lead"
+    },
+    {
+     "source_id": "https://rescorp.org/cottrell-scholars/",
+     "quote": "For the 2027 proposal cycle, eligibility is limited to faculty who started their first tenure-track appointment anytime in calendar year 2024.",
+     "for": "eligibility"
+    },
+    {
+     "source_id": "https://rescorp.org/cottrell-scholars/",
+     "quote": "the program fosters synergy among faculty at major U.S. and Canadian research universities and primarily undergraduate institutions",
+     "for": "eligibility"
+    }
+   ],
+   "failed_citation_count": 0,
+   "prefilter_shared_terms": [
+    "chemistri",
+    "learn"
+   ]
+  },
+  {
+   "title": "NRL Long Range Broad Agency Announcement (BAA) for Basic and Applied Research",
+   "sponsor": "Naval Research Laboratory",
+   "number": "N00173-24-S-BA01",
+   "url": "https://www.grants.gov/search-results-detail/352741",
+   "close_date": "2026-12-30",
+   "source_status": "posted",
+   "funder_type": "federal",
+   "found_by": null,
+   "deadline_checked": null,
+   "cost_sharing": false,
+   "days_to_deadline": 23,
+   "award_floor": null,
+   "award_ceiling": null,
+   "currency_flags": [],
+   "related_opportunity_ids": [],
+   "tier": "Strong",
+   "fit": "Medium",
+   "eligibility": "Needs verification",
+   "rationale": "The researcher's machine learning for materials discovery and computational chemistry overlap part of this broad NRL BAA, especially the Materials Performance, Processing, and Modeling topic, but a White Paper would need to be framed toward a specific Summary Topic and Navy needs. The BAA encourages educational institutions to submit, but the sources do not identify the researcher's institution or give formal eligibility terms, so eligibility needs verification.",
+   "how_calculated": {
+    "factors": {
+     "centrality": "partial",
+     "repositioning": "framing",
+     "pi_can_lead": "yes",
+     "career_stage_excluded": "no",
+     "positioning_violation": "no"
+    },
+    "rules_fired": [
+     "R9"
+    ],
+    "reasons": [
+     "Partial overlap that depends on a topic, partner or bridge: Strong."
+    ],
+    "adjustments": []
+   },
+   "citations": [
+    {
+     "source_id": "https://www.grants.gov/search-results-detail/352741",
+     "quote": "63-24-01 - MATERIALS PERFORMANCE, PROCESSING, AND MODELING",
+     "for": "centrality"
+    },
+    {
+     "source_id": "researcher-profile",
+     "quote": "machine learning for materials discovery; computational chemistry",
+     "for": "centrality"
+    },
+    {
+     "source_id": "https://www.grants.gov/search-results-detail/352741",
+     "quote": "prospective offerors shall first submit a White Paper (WP) to the email address identified in the individual Summary Topics contained in Appendix 1, to include a rough cost estimate",
+     "for": "repositioning"
+    },
+    {
+     "source_id": "https://www.grants.gov/search-results-detail/352741",
+     "quote": "The basic research program is driven by perceptions about future requirements of the Navy.",
+     "for": "repositioning"
+    },
+    {
+     "source_id": "https://www.grants.gov/search-results-detail/352741",
+     "quote": "NRL encourages Educational Institutions, Small Businesses (SBs), Small Disadvantaged Business Concerns (SDBs) and Historically Black Colleges and Universities (HBCUs) and Minority Institutions (MIs) to submit proposals under this BAA.",
+     "for": "pi_can_lead"
+    },
+    {
+     "source_id": "https://www.grants.gov/search-results-detail/352741",
+     "quote": "This notice constitutes a Broad Agency Announcement (BAA) as contemplated in FAR 6.302(d) that provides for the competitive selection of research proposals.",
+     "for": "career_stage_excluded"
+    },
+    {
+     "source_id": "https://www.grants.gov/search-results-detail/352741",
+     "quote": "NRL encourages Educational Institutions, Small Businesses (SBs), Small Disadvantaged Business Concerns (SDBs) and Historically Black Colleges and Universities (HBCUs) and Minority Institutions (MIs) to submit proposals under this BAA.",
+     "for": "eligibility"
+    }
+   ],
+   "failed_citation_count": 0,
+   "prefilter_shared_terms": [
+    "chemistri",
+    "computation",
+    "materi"
+   ]
+  },
+  {
+   "title": "AFRL/AFOSR-Taiwan NSTC Frontiers in Materials and Nanostructures: AI-Driven Discovery, Quantum Geometry, and Energy-Efficient Information Technologies 2027-2030",
+   "sponsor": "Air Force Office of Scientific Research",
+   "number": "FA955027S0002",
+   "url": "https://www.grants.gov/search-results-detail/364165",
+   "close_date": "2027-02-19",
+   "source_status": "posted",
+   "funder_type": "federal",
+   "found_by": null,
+   "deadline_checked": null,
+   "cost_sharing": false,
+   "days_to_deadline": 74,
+   "award_floor": 150000,
+   "award_ceiling": 450000,
+   "currency_flags": [],
+   "related_opportunity_ids": [],
+   "tier": "Strong",
+   "fit": "Medium",
+   "eligibility": "Needs verification",
+   "rationale": "The researcher's machine learning for materials discovery work matches the AI-Driven Discovery theme, which is one of the program's three named themes. Competing requires a counterpart investigator from the other country. Eligibility needs verification because the sources do not say where the researcher's institution is, and applicants must come from a US institution or DoD Lab, or from a Taiwan institution.",
+   "how_calculated": {
+    "factors": {
+     "centrality": "partial",
+     "repositioning": "partner",
+     "pi_can_lead": "yes",
+     "career_stage_excluded": "no",
+     "positioning_violation": "no"
+    },
+    "rules_fired": [
+     "R9"
+    ],
+    "reasons": [
+     "Partial overlap that depends on a topic, partner or bridge: Strong."
+    ],
+    "adjustments": []
+   },
+   "citations": [
+    {
+     "source_id": "https://www.grants.gov/search-results-detail/364165",
+     "quote": "Frontiers in Materials and Nanostructures: AI-Driven Discovery, Quantum Geometry, and Energy-Efficient Information Technologies.",
+     "for": "centrality"
+    },
+    {
+     "source_id": "researcher-profile",
+     "quote": "Established research areas: machine learning for materials discovery; computational chemistry.",
+     "for": "centrality"
+    },
+    {
+     "source_id": "https://www.grants.gov/search-results-detail/364165",
+     "quote": "Pre-proposals must have two investigators - one from a US institution or DoD Lab, and one from a Taiwan institution.",
+     "for": "repositioning"
+    },
+    {
+     "source_id": "https://www.grants.gov/search-results-detail/364165",
+     "quote": "Teams consisting of a US investigator and his/her counterpart from Taiwan should submit a joint pre-proposal (white paper) indicating what their collaboration could accomplish with three years of funding.",
+     "for": "repositioning"
+    },
+    {
+     "source_id": "https://www.grants.gov/search-results-detail/364165",
+     "quote": "Teams consisting of a US investigator and his/her counterpart from Taiwan should submit a joint pre-proposal (white paper)",
+     "for": "pi_can_lead"
+    },
+    {
+     "source_id": "https://www.grants.gov/search-results-detail/364165",
+     "quote": "This is an open call with open competition; therefore, all applications are welcome.",
+     "for": "career_stage_excluded"
+    },
+    {
+     "source_id": "https://www.grants.gov/search-results-detail/364165",
+     "quote": "Pre-proposals must have two investigators - one from a US institution or DoD Lab, and one from a Taiwan institution.",
+     "for": "eligibility"
+    }
+   ],
+   "failed_citation_count": 0,
+   "prefilter_shared_terms": [
+    "discoveri",
+    "materi"
+   ]
+  },
+  {
+   "title": "Training-based Workforce Development for Advanced Cyberinfrastructure",
+   "sponsor": "U.S. National Science Foundation",
+   "number": "23-520",
+   "url": "https://www.grants.gov/search-results-detail/344608",
+   "close_date": "2027-01-21",
+   "source_status": "posted",
+   "funder_type": "federal",
+   "found_by": null,
+   "deadline_checked": null,
+   "cost_sharing": false,
+   "days_to_deadline": 45,
+   "award_floor": null,
+   "award_ceiling": 1000000,
+   "currency_flags": [],
+   "related_opportunity_ids": [],
+   "tier": "Conditional",
+   "fit": "Low",
+   "eligibility": "Needs verification",
+   "rationale": "The researcher's machine learning and computational chemistry work is next to this program, which funds training and curriculum for advanced cyberinfrastructure rather than domain research, so competing would require a training-focused project and a co-PI with OAC-relevant expertise. The sources do not state which institutions are eligible, so the institution's eligibility needs verification.",
+   "how_calculated": {
+    "factors": {
+     "centrality": "adjacent",
+     "repositioning": "partner",
+     "pi_can_lead": "yes",
+     "career_stage_excluded": "no",
+     "positioning_violation": "no"
+    },
+    "rules_fired": [
+     "R4"
+    ],
+    "reasons": [
+     "Scientifically adjacent: Conditional, only with a clear topic or partner bridge."
+    ],
+    "adjustments": []
+   },
+   "citations": [
+    {
+     "source_id": "https://www.grants.gov/search-results-detail/344608",
+     "quote": "This solicitation calls for innovative, scalable training, education, and curriculum/instructional materials—targeting one or more of the solicitation goals—to address emerging needs and unresolved bottlenecks in the S&E research workforce development",
+     "for": "centrality"
+    },
+    {
+     "source_id": "https://www.grants.gov/search-results-detail/344608",
+     "quote": "integrate core literacy and discipline-appropriate advanced skills in advanced CI as well as computational and data-driven methods for advancing fundamental research",
+     "for": "centrality"
+    },
+    {
+     "source_id": "researcher-profile",
+     "quote": "Established research areas: machine learning for materials discovery; computational chemistry.",
+     "for": "centrality"
+    },
+    {
+     "source_id": "https://www.grants.gov/search-results-detail/344608",
+     "quote": "All proposals shall include at least one PI/co-PI with expertise relevant to OAC.",
+     "for": "repositioning"
+    },
+    {
+     "source_id": "https://www.grants.gov/search-results-detail/344608",
+     "quote": "The intent of the CyberTraining program is to encourage collaboration between CI and S&E domain disciplines.",
+     "for": "repositioning"
+    },
+    {
+     "source_id": "https://www.grants.gov/search-results-detail/344608",
+     "quote": "those proposals of interest to one or more domain divisions must include at least one PI/co-PI with expertise relevant to the targeted research discipline.",
+     "for": "pi_can_lead"
+    }
+   ],
+   "failed_citation_count": 0,
+   "prefilter_shared_terms": [
+    "computation",
+    "materi"
+   ]
+  },
+  {
+   "title": "Frontier Advancement in Scalable Technologies for Energy Resilience (FASTER)",
+   "sponsor": "Advanced Research Projects Agency Energy",
+   "number": "DE-FOA-0003642",
+   "url": "https://www.grants.gov/search-results-detail/364330",
+   "close_date": "2027-02-02",
+   "source_status": "posted",
+   "funder_type": "federal",
+   "found_by": null,
+   "deadline_checked": null,
+   "cost_sharing": true,
+   "days_to_deadline": 57,
+   "award_floor": null,
+   "award_ceiling": 500000,
+   "currency_flags": [],
+   "related_opportunity_ids": [],
+   "tier": "Conditional",
+   "fit": "Low",
+   "eligibility": "Needs verification",
+   "rationale": "The investigator's machine learning for materials discovery and computational chemistry sits next to this broad ARPA-E call for transformative, applied energy R&D, but would need a bridge to a specific energy technology application to compete. The provided sources do not state applicant eligibility, which is in the full NOFO, so eligibility needs verification.",
+   "how_calculated": {
+    "factors": {
+     "centrality": "adjacent",
+     "repositioning": "partner",
+     "pi_can_lead": "no",
+     "career_stage_excluded": "no",
+     "positioning_violation": "no"
+    },
+    "rules_fired": [
+     "R4"
+    ],
+    "reasons": [
+     "Scientifically adjacent: Conditional, only with a clear topic or partner bridge."
+    ],
+    "adjustments": [
+     "pi_can_lead: no supported quote, using the conservative value 'no' instead of 'yes'"
+    ]
+   },
+   "citations": [
+    {
+     "source_id": "researcher-profile",
+     "quote": "Established research areas: machine learning for materials discovery; computational chemistry.",
+     "for": "centrality"
+    },
+    {
+     "source_id": "https://www.grants.gov/search-results-detail/364330",
+     "quote": "This announcement is purposely broad in scope to encourage submission of the most innovative ideas to support transformative energy R&D",
+     "for": "centrality"
+    },
+    {
+     "source_id": "https://www.grants.gov/search-results-detail/364330",
+     "quote": "ARPA-E funds applied research and development (R&D).",
+     "for": "repositioning"
+    },
+    {
+     "source_id": "https://www.grants.gov/search-results-detail/364330",
+     "quote": "ARPA-E funds technology with the potential to be disruptive in the marketplace.",
+     "for": "repositioning"
+    },
+    {
+     "source_id": "https://www.grants.gov/search-results-detail/364330",
+     "quote": "To view the NOFO in its entirety, please visit https://exchange.energy.gov/.",
+     "for": "eligibility"
+    }
+   ],
+   "failed_citation_count": 0,
+   "prefilter_shared_terms": [
+    "discoveri",
+    "learn",
+    "materi"
+   ]
+  },
+  {
+   "title": "Climate Program Office FY 2027 - Super Intelligence/Machine Learning Innovation to Advance NOAA's Earth System Science and Support Hazard Resilience",
+   "sponsor": "DOC NOAA - ERA Production",
+   "number": "NOAA-OAR-CPO-2027-33392",
+   "url": "https://www.grants.gov/search-results-detail/364160",
+   "close_date": "2027-02-09",
+   "source_status": "posted",
+   "funder_type": "federal",
+   "found_by": null,
+   "deadline_checked": null,
+   "cost_sharing": false,
+   "days_to_deadline": 64,
+   "award_floor": 1,
+   "award_ceiling": 750000,
+   "currency_flags": [],
+   "related_opportunity_ids": [],
+   "tier": "Conditional",
+   "fit": "Low",
+   "eligibility": "Needs verification",
+   "rationale": "The researcher's machine learning expertise matches the opportunity's method, but their established science (materials discovery, computational chemistry) is next to the Earth system and hazard scope rather than in it, so a climate or Earth-system partner would be needed to bridge the domain. The sources do not state the researcher's institution type or country, so eligibility must be verified against the listed applicant categories and the exclusion of foreign institutions.",
+   "how_calculated": {
+    "factors": {
+     "centrality": "adjacent",
+     "repositioning": "partner",
+     "pi_can_lead": "yes",
+     "career_stage_excluded": "no",
+     "positioning_violation": "no"
+    },
+    "rules_fired": [
+     "R4"
+    ],
+    "reasons": [
+     "Scientifically adjacent: Conditional, only with a clear topic or partner bridge."
+    ],
+    "adjustments": []
+   },
+   "citations": [
+    {
+     "source_id": "https://www.grants.gov/search-results-detail/364160",
+     "quote": "Proposals will focus on examining the application of SI/ML to advance NOAA's capabilities across the following three Priority Areas: 1) multi-annual to decadal prediction, 2) hazard resilience decision-support information, and 3) extreme heat predictions and preparedness.",
+     "for": "centrality"
+    },
+    {
+     "source_id": "researcher-profile",
+     "quote": "Established research areas: machine learning for materials discovery; computational chemistry.",
+     "for": "centrality"
+    },
+    {
+     "source_id": "https://www.grants.gov/search-results-detail/364160",
+     "quote": "jointly soliciting proposals to accelerate innovation in NOAA's Earth system science and to inform hazard resilience decision making through the application of Super Intelligence/Machine Learning (SI/ML)",
+     "for": "repositioning"
+    },
+    {
+     "source_id": "researcher-profile",
+     "quote": "Established research areas: machine learning for materials discovery; computational chemistry.",
+     "for": "repositioning"
+    },
+    {
+     "source_id": "researcher-profile",
+     "quote": "Established research areas: machine learning for materials discovery; computational chemistry.",
+     "for": "pi_can_lead"
+    },
+    {
+     "source_id": "https://www.grants.gov/search-results-detail/364160",
+     "quote": "Eligible applicants are: Institutions of higher education; Other nonprofits; Commercial organizations; Local and federally recognized Tribal governments; Federal agencies that possess the statutory authority to receive transfers of funds.",
+     "for": "eligibility"
+    },
+    {
+     "source_id": "https://www.grants.gov/search-results-detail/364160",
+     "quote": "Foreign or international institutions are not eligible to apply.",
+     "for": "eligibility"
+    }
+   ],
+   "failed_citation_count": 0,
+   "prefilter_shared_terms": [
+    "learn",
+    "machine"
+   ]
+  },
+  {
+   "title": "Science of Learning and Augmented Intelligence (SL)",
+   "sponsor": "U.S. National Science Foundation",
+   "number": "PD-19-127Y",
+   "url": "https://www.grants.gov/search-results-detail/320753",
+   "close_date": "2027-02-10",
+   "source_status": "posted",
+   "funder_type": "federal",
+   "found_by": null,
+   "deadline_checked": null,
+   "cost_sharing": false,
+   "days_to_deadline": 65,
+   "award_floor": 550,
+   "award_ceiling": null,
+   "currency_flags": [],
+   "related_opportunity_ids": [],
+   "tier": "Conditional",
+   "fit": "Low",
+   "eligibility": "Needs verification",
+   "rationale": "The investigator's machine learning for materials discovery and computational chemistry work sits next to this program, which centers on the principles and mechanisms of learning and augmented intelligence. The program names materials science only as a beneficiary of insights from biological learners, so competing would need a learning-science partner or topic bridge. The sources do not state institutional eligibility, so it must be verified.",
+   "how_calculated": {
+    "factors": {
+     "centrality": "adjacent",
+     "repositioning": "partner",
+     "pi_can_lead": "yes",
+     "career_stage_excluded": "no",
+     "positioning_violation": "no"
+    },
+    "rules_fired": [
+     "R4"
+    ],
+    "reasons": [
+     "Scientifically adjacent: Conditional, only with a clear topic or partner bridge."
+    ],
+    "adjustments": []
+   },
+   "citations": [
+    {
+     "source_id": "researcher-profile",
+     "quote": "Established research areas: machine learning for materials discovery; computational chemistry.",
+     "for": "centrality"
+    },
+    {
+     "source_id": "https://www.grants.gov/search-results-detail/320753",
+     "quote": "develops basic theoretical insights and fundamental knowledge about principles, processes and mechanisms of learning",
+     "for": "centrality"
+    },
+    {
+     "source_id": "https://www.grants.gov/search-results-detail/320753",
+     "quote": "How can insights from biological learners contribute and derive new theoretical perspectives to artificial intelligence, neuromorphic engineering, materials science and nanotechnology?",
+     "for": "centrality"
+    },
+    {
+     "source_id": "https://www.grants.gov/search-results-detail/320753",
+     "quote": "How can the ability of biological systems to learn from relatively few examples improve efficiency of artificial systems?",
+     "for": "repositioning"
+    },
+    {
+     "source_id": "https://www.grants.gov/search-results-detail/320753",
+     "quote": "Projects that are convergent or interdisciplinary may be especially valuable in advancing basic understanding of these areas",
+     "for": "repositioning"
+    },
+    {
+     "source_id": "https://www.grants.gov/search-results-detail/320753",
+     "quote": "The program supports a variety of approaches, including experiments, field studies, surveys, computational modeling, and artificial intelligence or machine learning methods.",
+     "for": "pi_can_lead"
+    }
+   ],
+   "failed_citation_count": 0,
+   "prefilter_shared_terms": [
+    "computation",
+    "learn",
+    "machine",
+    "materi"
+   ]
+  },
+  {
+   "title": "NLM Institutional Grants for Research Training in Biomedical Informatics, Data Science, and AI (T15 Independent Clinical Trial Not Allowed)",
+   "sponsor": "National Institutes of Health",
+   "number": "RFA-LM-28-001",
+   "url": "https://www.grants.gov/search-results-detail/361318",
+   "close_date": "2027-02-11",
+   "source_status": "posted",
+   "funder_type": "federal",
+   "found_by": null,
+   "deadline_checked": null,
+   "cost_sharing": false,
+   "days_to_deadline": 66,
+   "award_floor": 500000,
+   "award_ceiling": 775000,
+   "currency_flags": [],
+   "related_opportunity_ids": [],
+   "tier": "Conditional",
+   "fit": "Low",
+   "eligibility": "Needs verification",
+   "rationale": "The researcher's machine learning and computational chemistry work is next to this NLM training program, but it is not inside its scope, which requires clear relevance to health and biomedical research. Competing would need a biomedical application bridge or partner, and eligibility needs verification because the sources do not say whether the researcher's institution is a domestic U.S. organization.",
+   "how_calculated": {
+    "factors": {
+     "centrality": "adjacent",
+     "repositioning": "partner",
+     "pi_can_lead": "yes",
+     "career_stage_excluded": "no",
+     "positioning_violation": "no"
+    },
+    "rules_fired": [
+     "R4"
+    ],
+    "reasons": [
+     "Scientifically adjacent: Conditional, only with a clear topic or partner bridge."
+    ],
+    "adjustments": []
+   },
+   "citations": [
+    {
+     "source_id": "researcher-profile",
+     "quote": "Established research areas: machine learning for materials discovery; computational chemistry.",
+     "for": "centrality"
+    },
+    {
+     "source_id": "https://www.grants.gov/search-results-detail/361318",
+     "quote": "These programs are designed to meet the growing demand for researchers with deep expertise in biomedical computing, data science, and AI/ML, with clear relevance to health and biomedical research.",
+     "for": "centrality"
+    },
+    {
+     "source_id": "https://www.grants.gov/search-results-detail/361318",
+     "quote": "Recognizing the inherently interdisciplinary nature of these fields, NLM seeks programs that integrate methods and perspectives across disciplines to advance biomedical informatics, data science, and AI/ML.",
+     "for": "repositioning"
+    },
+    {
+     "source_id": "https://www.grants.gov/search-results-detail/361318",
+     "quote": "Applications may propose the creation of new training programs or the renewal of existing NLM-supported programs.",
+     "for": "pi_can_lead"
+    },
+    {
+     "source_id": "https://www.grants.gov/search-results-detail/361318",
+     "quote": "Non-domestic (non-U.S.) Entities (Foreign Institutions) are not eligible to apply.",
+     "for": "eligibility"
+    },
+    {
+     "source_id": "https://www.grants.gov/search-results-detail/361318",
+     "quote": "Non-domestic (non-U.S.) components of U.S. Organizations are not eligible to apply.",
+     "for": "eligibility"
+    }
+   ],
+   "failed_citation_count": 0,
+   "prefilter_shared_terms": [
+    "computation",
+    "learn",
+    "machine"
+   ]
+  },
+  {
+   "title": "Funding opportunities",
+   "sponsor": "Burroughs Wellcome Fund",
+   "number": "",
+   "url": "https://www.bwfund.org/funding-opportunities/",
+   "close_date": null,
+   "source_status": "posted",
+   "funder_type": "foundation",
+   "found_by": "funder list",
+   "deadline_checked": null,
+   "cost_sharing": null,
+   "days_to_deadline": null,
+   "award_floor": null,
+   "award_ceiling": null,
+   "currency_flags": [],
+   "related_opportunity_ids": [],
+   "tier": "Conditional",
+   "fit": "Low",
+   "eligibility": "Needs verification",
+   "rationale": "The researcher's work is next to the sponsor's biomedical focus, not inside it. Machine learning for materials discovery and computational chemistry would need a biomedical application bridge, possibly through the Interfaces in Science area. The sources do not name the researcher's institution or career stage, so eligibility (degree-granting US/Canadian 501(c)(3) institution, institutional nomination) and fit with BWF's early-career emphasis both need verification.",
+   "how_calculated": {
+    "factors": {
+     "centrality": "adjacent",
+     "repositioning": "partner",
+     "pi_can_lead": "yes",
+     "career_stage_excluded": "no",
+     "positioning_violation": "no"
+    },
+    "rules_fired": [
+     "R4"
+    ],
+    "reasons": [
+     "Scientifically adjacent: Conditional, only with a clear topic or partner bridge."
+    ],
+    "adjustments": []
+   },
+   "citations": [
+    {
+     "source_id": "https://www.bwfund.org/funding-opportunities/",
+     "quote": "The Burroughs Wellcome Fund’s grantmaking strategies support biomedical scientists at the beginning of their careers and areas of science that are poised for significant advancement but are currently undervalued and underfunded.",
+     "for": "centrality"
+    },
+    {
+     "source_id": "researcher-profile",
+     "quote": "Established research areas: machine learning for materials discovery; computational chemistry.",
+     "for": "centrality"
+    },
+    {
+     "source_id": "https://www.bwfund.org/funding-opportunities/",
+     "quote": "Interfaces in Science",
+     "for": "centrality"
+    },
+    {
+     "source_id": "https://www.bwfund.org/funding-opportunities/",
+     "quote": "nurturing a diverse group of leaders in biomedical sciences to improve human health through education and powering discovery in frontiers of greatest need.",
+     "for": "repositioning"
+    },
+    {
+     "source_id": "https://www.bwfund.org/funding-opportunities/",
+     "quote": "Most awards are made to degree-granting institutions in the United States and Canada on behalf of individual researchers, who must be nominated by their institution.",
+     "for": "pi_can_lead"
+    },
+    {
+     "source_id": "https://www.bwfund.org/funding-opportunities/",
+     "quote": "Most awards are made to degree-granting institutions in the United States and Canada on behalf of individual researchers, who must be nominated by their institution.",
+     "for": "eligibility"
+    },
+    {
+     "source_id": "https://www.bwfund.org/funding-opportunities/",
+     "quote": "All institutions receiving awards must be tax-exempt 501(c)(3) organizations.",
+     "for": "eligibility"
+    }
+   ],
+   "failed_citation_count": 0,
+   "prefilter_shared_terms": [
+    "discoveri",
+    "learn"
+   ]
+  }
+ ],
+ "counters": {
+  "opportunities_listed": 783,
+  "in_horizon": 254,
+  "details_fetched": 252,
+  "judged": 14,
+  "model_failures": 1,
+  "model_call_failures": 0,
+  "not_judged_due_to_cap": 48,
+  "no_term_overlap": 189,
+  "source_failures": 10,
+  "latency_ms": 122417,
+  "judging_ms": 37523,
+  "judge_concurrency": 15,
+  "input_tokens": 59679,
+  "output_tokens": 25335,
+  "cost_usd": 0.745416,
+  "cost_basis": "estimate from reported token usage; needs both prices set; excludes calls abandoned or failed"
+ },
+ "retrieved_at": "2026-12-07T06:47:29+00:00",
+ "source": {
+  "mode": "live",
+  "grants_gov": "773 listed",
+  "funder_list": "10 funders listed",
+  "texas_search": "8 pages found",
+  "grants_gov_listed_at": "2026-12-07T06:45:27+00:00",
+  "texas_s": 47.5
+ },
+ "notice": "Runs, inputs and calendars are logged for the pilot report, kept for 90 days, then archived. Only the administrator can see them. Do not enter restricted data.",
+ "source_failures": [
+  {
+   "source_id": "https://www.wmkeck.org/research-overview/",
+   "error": "https://www.wmkeck.org/research-overview/: HTTP 403"
+  },
+  {
+   "source_id": "https://www.templeton.org/grants/apply-for-grant",
+   "error": "https://www.templeton.org/grants/apply-for-grant: HTTP 403"
+  },
+  {
+   "source_id": "https://reportcenter.highered.texas.gov/reports/data/strategic-plan-for-research-texas-state/",
+   "error": "https://reportcenter.highered.texas.gov/reports/data/strategic-plan-for-research-texas-state/: not a web page (application/pdf;charset=UTF-8)"
+  },
+  {
+   "source_id": "https://reportcenter.highered.texas.gov/correspondence/commissioner-correspondence/fiscal-year-2026-texas-university-fund-addendum/",
+   "error": "https://reportcenter.highered.texas.gov/correspondence/commissioner-correspondence/fiscal-year-2026-texas-university-fund-addendum/: not a web page (application/pdf;charset=UTF-8)"
+  },
+  {
+   "source_id": "https://reportcenter.highered.texas.gov/correspondence/commissioner-correspondence/fiscal-year-2026-texas-university-fund-tuf-eligibility/",
+   "error": "https://reportcenter.highered.texas.gov/correspondence/commissioner-correspondence/fiscal-year-2026-texas-university-fund-tuf-eligibility/: not a web page (application/pdf;charset=UTF-8)"
+  },
+  {
+   "source_id": "https://reportcenter.highered.texas.gov/agency-publication/guidelines-manuals/toward-excellence-access-success-texas-fy-2026-program-guidelines/",
+   "error": "https://reportcenter.highered.texas.gov/agency-publication/guidelines-manuals/toward-excellence-access-success-texas-fy-2026-program-guidelines/: not a web page (application/pdf;charset=UTF-8)"
+  },
+  {
+   "source_id": "https://reportcenter.highered.texas.gov/agency-publication/guidelines-manuals/texas-transfer-grant-program-fy-2026-guidelines/",
+   "error": "https://reportcenter.highered.texas.gov/agency-publication/guidelines-manuals/texas-transfer-grant-program-fy-2026-guidelines/: not a web page (application/pdf;charset=UTF-8)"
+  },
+  {
+   "source_id": "https://cprit.texas.gov/news-events/articles/cprit-awards-more-than-103-million-in-cancer-grants-expands-rural-clinical-trials/",
+   "error": "https://cprit.texas.gov/news-events/articles/cprit-awards-more-than-103-million-in-cancer-grants-expands-rural-clinical-trials/: HTTP 403"
+  },
+  {
+   "source_id": "https://www.lbb.texas.gov/Documents/SFC_Summary_Recs/89R/Agency_781.pdf",
+   "error": "https://www.lbb.texas.gov/Documents/SFC_Summary_Recs/89R/Agency_781.pdf: not a web page (application/pdf)"
+  },
+  {
+   "source_id": "https://cprit.texas.gov/media/4c4btjzj/proposed_grant_award_book_02182026.pdf",
+   "error": "https://cprit.texas.gov/media/4c4btjzj/proposed_grant_award_book_02182026.pdf: not a web page (application/pdf)"
+  },
+  {
+   "source_id": "https://sloan.org/fellowships",
+   "error": "model output invalid: model output invalid after retry: Extra data: line 1 column 1728 (char 1727)"
+  }
+ ],
+ "_recording": {
+  "label": "Recorded run: real live search on 7 Dec 2026 (Grants.gov, the office's funder list and a Texas state web search) for example research topics (machine learning for materials discovery; computational chemistry). Deadlines and eligibility as read that day; check the sponsor page before acting.",
+  "recorded_at": "2026-12-07T06:47:29+00:00",
+  "engine": "https://forge-signal.onrender.com",
+  "profile": {
+   "input_type": "keywords",
+   "input_text": "machine learning for materials discovery; computational chemistry",
+   "profile": {
+    "career_stage": "",
+    "lanes": [],
+    "positioning_rules": []
+   },
+   "options": {
+    "horizon_months": 3,
+    "lead_time_days": 14
+   }
+  }
+ },
+ "_calendar": {
+  "computed_as_of": "2026-12-07",
+  "lead_days": 14,
+  "by_url": {
+   "https://www.grants.gov/search-results-detail/361526": {
+    "status": "Open",
+    "flags": [
+     "Internal lead time already passed: 10 days to the sponsor deadline",
+     "Closing soon",
+     "Cost sharing required"
+    ],
+    "internal_deadline": "2026-12-03",
+    "amount": "$500,000 to $16,000,000",
+    "next_action": "Verify eligibility on the sponsor page before any outreach."
+   },
+   "https://www.grants.gov/search-results-detail/352741": {
+    "status": "Open",
+    "flags": [],
+    "internal_deadline": "2026-12-16",
+    "amount": null,
+    "next_action": "Verify eligibility on the sponsor page before any outreach."
+   },
+   "https://www.grants.gov/search-results-detail/344608": {
+    "status": "Open",
+    "flags": [],
+    "internal_deadline": "2027-01-07",
+    "amount": "up to $1,000,000",
+    "next_action": "Verify eligibility on the sponsor page before any outreach."
+   },
+   "https://www.grants.gov/search-results-detail/364347": {
+    "status": "Open",
+    "flags": [],
+    "internal_deadline": "2027-01-18",
+    "amount": "$1,500,000 to $2,000,000",
+    "next_action": "Verify eligibility on the sponsor page before any outreach."
+   },
+   "https://www.grants.gov/search-results-detail/364330": {
+    "status": "Open",
+    "flags": [
+     "Cost sharing required"
+    ],
+    "internal_deadline": "2027-01-19",
+    "amount": "up to $500,000",
+    "next_action": "Verify eligibility on the sponsor page before any outreach."
+   },
+   "https://www.grants.gov/search-results-detail/364160": {
+    "status": "Open",
+    "flags": [],
+    "internal_deadline": "2027-01-26",
+    "amount": "$1 to $750,000",
+    "next_action": "Verify eligibility on the sponsor page before any outreach."
+   },
+   "https://www.grants.gov/search-results-detail/320753": {
+    "status": "Open",
+    "flags": [],
+    "internal_deadline": "2027-01-27",
+    "amount": "from $550",
+    "next_action": "Verify eligibility on the sponsor page before any outreach."
+   },
+   "https://www.grants.gov/search-results-detail/361318": {
+    "status": "Open",
+    "flags": [],
+    "internal_deadline": "2027-01-28",
+    "amount": "$500,000 to $775,000",
+    "next_action": "Verify eligibility on the sponsor page before any outreach."
+   },
+   "https://www.grants.gov/search-results-detail/364165": {
+    "status": "Open",
+    "flags": [],
+    "internal_deadline": "2027-02-05",
+    "amount": "$150,000 to $450,000",
+    "next_action": "Verify eligibility on the sponsor page before any outreach."
+   },
+   "https://rescorp.org/cottrell-scholars/": {
+    "status": "Rolling",
+    "flags": [],
+    "internal_deadline": null,
+    "amount": null,
+    "next_action": "Verify eligibility on the sponsor page before any outreach."
+   },
+   "https://www.bwfund.org/funding-opportunities/": {
+    "status": "Rolling",
+    "flags": [],
+    "internal_deadline": null,
+    "amount": null,
+    "next_action": "Verify eligibility on the sponsor page before any outreach."
+   }
+  },
+  "note": "Computed by backend/app/calendar.py build_calendar(today=2026-12-07) from the recorded results; no engine call."
+ }
+}

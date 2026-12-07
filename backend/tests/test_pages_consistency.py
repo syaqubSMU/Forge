@@ -28,7 +28,8 @@ def test_only_live_data_is_shown():
         for gone in ("data-recorded", "Explore an example", "recorded-run.js", "homecard", "RMODE"):
             assert gone not in text, (p.name, gone)
     # the walkthrough is one static file, linked only from Find funding, and its code path makes no engine call
-    assert (PAGES / "recorded-walkthrough.json").exists()
+    for f in ("recorded-walkthrough.json", "recorded-topics.json", "recorded-project.json"):   # one saved real run per search type (owner, 7 Dec)
+        assert (PAGES / f).exists(), f
     linkers = [p.name for p in HTML if "example=recorded" in p.read_text()]
     assert linkers == ["match.html"], linkers
     app = (PAGES / "app.js").read_text()

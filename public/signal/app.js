@@ -14,7 +14,12 @@
   /* The one saved real walkthrough (7 Dec 2026): an address, never a mode. ?example=recorded on Results, Deadlines and the Funding brief
      reads recorded-walkthrough.json, a static copy of a real live run. It makes no engine call and never reads or writes the search in this tab. */
   var ON_EXAMPLE = WORKSPACE && urlFlag(/[?&]example=recorded\b/);
-  var REC_LABEL = "Recorded walkthrough: a real live search on 7 Dec 2026 for a fictional example researcher. Deadlines and eligibility are as read that day; check the sponsor page before acting.";
+  /* three saved real runs (7 Dec 2026), one per search type; &sample= picks one, the researcher run is the default */
+  var SAMPLES = { researcher: { file: "recorded-walkthrough.json", who: "a fictional example researcher" },
+                  topics: { file: "recorded-topics.json", who: "example research topics" },
+                  project: { file: "recorded-project.json", who: "a fictional example project" } };
+  var SAMPLE = (/[?&]sample=(topics|project)\b/.exec(location.search) || [])[1] || "researcher";
+  var REC_LABEL = "Recorded walkthrough: a real live search on 7 Dec 2026 for " + SAMPLES[SAMPLE].who + ". Deadlines and eligibility are as read that day; check the sponsor page before acting.";
   try { sessionStorage.removeItem("signal.mode"); } catch (e) { /* older copies remembered a mode in the tab */ }
 
   function api(path, opts) {
@@ -279,7 +284,7 @@
 
   /* the saved walkthrough, shaped like loadLive's result so the same pages draw it; no calendar and no engine call */
   function loadRecorded() {
-    return fetch("recorded-walkthrough.json").then(function (r) {
+    return fetch(SAMPLES[SAMPLE].file).then(function (r) {
       if (!r.ok) throw new Error("the recorded walkthrough is missing");
       return r.json();
     }).then(function (d) {
@@ -290,14 +295,16 @@
         ["status", "flags", "internal_deadline", "amount", "next_action"].forEach(function (k) { if (c[k] != null) r[k] = c[k]; });
         return r;
       });
-      return { run_id: d.run_id, profile: { investigator: inp.input_text || "", lanes: pr.lanes || [], type: inp.input_type },
+      var typ = { keywords: "keywords", project: "project" }[inp.input_type] || "researcher";
+      return { run_id: d.run_id, profile: { investigator: typ === "researcher" ? inp.input_text || "" : "", lanes: (pr.lanes && pr.lanes.length) ? pr.lanes : [inp.input_text || ""], type: typ },
                settings: { lead_time_days: opt.lead_time_days || cal.lead_days || null, horizon_months: opt.horizon_months || null }, retrieved_at: d.retrieved_at, counters: d.counters,
                results: results, excluded_count: (d.results || []).filter(function (r) { return !r.fit; }).length,
                source_failures: d.source_failures || [], source: d.source, hidden_by_filter: 0, screened_at: rec.recorded_at };
     });
   }
   var REC_PAGES = /^(results|calendar|review)\.html(?=[#?]|$)/;
-  function recHref(h) { return REC_PAGES.test(h) && !/[?&]example=recorded\b/.test(h) ? h.replace(/^([^#?]+)(\?[^#]*)?/, function (m, a, q) { return a + (q ? q + "&" : "?") + "example=recorded"; }) : h; }
+  var REC_Q = "example=recorded" + (SAMPLE !== "researcher" ? "&sample=" + SAMPLE : "");
+  function recHref(h) { return REC_PAGES.test(h) && !/[?&]example=recorded\b/.test(h) ? h.replace(/^([^#?]+)(\?[^#]*)?/, function (m, a, q) { return a + (q ? q + "&" : "?") + REC_Q; }) : h; }
   /* the label sits on every page of the walkthrough; its links stay inside it */
   function recordedChrome() {
     var bar = el("p", { class: "rec-bar", role: "region", "aria-label": "Recorded walkthrough" }, [REC_LABEL]);

@@ -25,12 +25,14 @@
  <div class="doc-intro">
   <h1>How it works</h1>
   <p class="prov">Last reviewed 6 December 2026</p>
-  <p class="lead">How a search works and the method behind every rating: the rubric, the evidence rules and what people decide. Written for research development staff and reviewers.</p>
+  <p class="lead">What you enter, which sources are read, and the method behind every rating: the rubric, the evidence rules and what people decide. Written for research development staff and reviewers.</p>
  </div>
 </div>
 
 <div class="doc">
 <nav aria-label="On this page"><ol>
+ <li><a href="#inputs">Search inputs</a></li>
+ <li><a href="#sources">Funding sources</a></li>
  <li><a href="#how">How a search works</a></li>
  <li><span class="grp" id="grp-m">Methodology</span><ol aria-labelledby="grp-m">
   <li><a href="#rating">How fit is rated</a></li>
@@ -40,14 +42,40 @@
 </ol></nav>
 
 <article>
+<section id="inputs" aria-labelledby="inputs-h">
+ <h2 id="inputs-h">Search inputs</h2>
+ <p>A search starts from one of three types. Each asks only for what the method uses.</p>
+ <div class="table-wrap mt2" tabindex="0" role="region" aria-label="Search types and their fields"><table>
+  <caption class="sr">Search types and their fields</caption>
+  <thead><tr><th scope="col">Search type</th><th scope="col">What you enter</th></tr></thead>
+  <tbody>
+   <tr><td>A researcher</td><td>A name, which labels the search and is never looked up, and the researcher&rsquo;s established research areas, one per line. Optional: career stage, and positioning rules. A rule that is not met caps the rating.</td></tr>
+   <tr><td>A research project</td><td>A project description of up to 4,000 characters: the aims, the methods and the field.</td></tr>
+   <tr><td>Research topics</td><td>Topics separated by commas. Results show what mentions the topics, not what fits a particular person.</td></tr>
+  </tbody>
+ </table></div>
+ <p>Every type then sets the same criteria: the deadline window (the next 3, 6 or 12 months), your internal deadline (14, 30 or 45 days before each sponsor deadline) and which ratings Results shows. The ratings choice changes what is shown, not what is searched.</p>
+</section>
+
+<section id="sources" aria-labelledby="sources-h">
+ <h2 id="sources-h">Funding sources</h2>
+ <p data-scope>Live searches read three sources when you search: federal opportunities on Grants.gov, the foundations on the research office&rsquo;s funder list, and Texas state agency pages found by a web search.</p>
+ <ul class="plain">
+  <li><strong>Grants.gov.</strong> The current list of posted federal opportunities, then the full text of each one that closes inside your deadline window.</li>
+  <li><strong>The office&rsquo;s funder list.</strong> Each foundation page the research office chose is read when you search. A deadline appears only when someone at the office entered it from the page; otherwise it is Not stated.</li>
+  <li><strong>Texas state agencies.</strong> A web search limited to Texas government sites finds up to eight pages, which are then read. What it finds can differ from one search to the next.</li>
+ </ul>
+ <p>SIGNAL reads every page itself, and quotes from all three sources are checked the same way. A page that cannot be read is recorded, never skipped silently. The recorded example is older: it read Grants.gov only.</p>
+</section>
+
 <section id="how" aria-labelledby="how-h">
  <div class="sec-head"><div>
   <h2 id="how-h">How a search works</h2>
   <p>Retrieval, ranking, validation, rating and dates are ordinary code. The AI model does one job: it reads a shortlisted announcement and reports observations with quotes. People make the decisions.</p>
  </div></div>
  <ol class="pipeline" aria-label="Search pipeline">
-  <li class="code"><span class="who">Code</span><strong>Retrieve</strong><span data-scope>Live searches read three sources when you search: federal opportunities on Grants.gov, the foundations on the research office&rsquo;s funder list, and Texas state agency pages found by a web search.</span></li>
-  <li class="code"><span class="who">Code</span><strong>Shortlist</strong>Narrowed to your deadline window and ranked by terms shared with your entries. This limits cost; it is not a fit judgment.</li>
+  <li class="code"><span class="who">Code</span><strong>Retrieve</strong>Reads the three funding sources above, at the moment you search.</li>
+  <li class="code"><span class="who">Code</span><strong>Shortlist</strong>Narrowed to your deadline window (pages with no stated date are kept) and ranked by terms shared with your entries. This limits cost; it is not a fit judgment.</li>
   <li class="ai"><span class="who">AI model</span><strong>Assess</strong>Reads each shortlisted announcement and reports factor values, an eligibility call and exact quotes.</li>
   <li class="code"><span class="who">Code</span><strong>Validate</strong>Every quote is matched against its source. Quotes that are not found are discarded.</li>
   <li class="code"><span class="who">Code</span><strong>Rate</strong>The fit word is calculated from the published rubric. Deadlines are computed, never estimated.</li>

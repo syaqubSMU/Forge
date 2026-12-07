@@ -184,3 +184,30 @@ def test_alert_draft_names_and_share_list():
     assert ">Confirm simulated alert<" in html and 'id="send-why"' in html
     share = _block(html, r"<section><h2>Ways to share this list</h2>.*?</section>")
     assert 'id="share"' in share
+
+
+# Step 8: documentation consistency (B2, F3, F10, F17)
+def _h2s(html: str) -> list:
+    return [_text(h) for h in re.findall(r"<h2\b[^>]*>(.*?)</h2>", html, re.S)]
+
+
+def test_documentation_headings():
+    assert _h2s(PUBLIC["how-it-works.html"]) == ["Search inputs", "Funding sources", "How a search works", "How fit is rated",
+                                                 "Evidence and eligibility", "What people decide"]
+    assert _h2s(PUBLIC["about.html"]) == ["What it does", "Intended audience", "Limits", "Privacy and data", "Pilot status", "Documentation"]
+    assert "<h1>About</h1>" in PUBLIC["about.html"]
+    for name in ("how-it-works.html", "about.html"):        # the on-page contents list every section, in order
+        nav = _block(PUBLIC[name], r'<nav aria-label="On this page">.*?</nav>')
+        assert [_text(a) for a in re.findall(r"<a\b[^>]*>(.*?)</a>", nav)] == _h2s(PUBLIC[name]), name
+
+
+def test_method_lives_in_how_it_works():
+    assert 'class="pipeline"' in PUBLIC["how-it-works.html"]
+    assert not any('class="pipeline"' in PUBLIC[n] for n in ("about.html", "technical.html"))
+
+
+def test_technical_names_all_three_sources():
+    html = (PAGES / "technical.html").read_text()
+    for sec in ("summary-and-data-flow", "how-a-search-works-step-by-step"):
+        body = _block(html, rf'<section id="{sec}".*?</section>')
+        assert "Grants.gov" in body and "funder list" in body.lower() and "Texas" in body, sec

@@ -1,8 +1,8 @@
 """Record ONE real run for the public pages.
 
-The public pages show a fictional sample (public/signal/mock-data.js). A recorded run replaces it with what the real
-pipeline produced for a FICTIONAL researcher against the stored public Grants.gov copy, labelled as a recording, so the
-pages can show real behaviour without any visitor spending model money.
+Evaluation tooling only: the public pages show live searches and never load a recording. A recording keeps what the
+real pipeline produced for a FICTIONAL researcher against the stored public Grants.gov copy, so results can be
+re-checked offline (docs/recorded-run/).
 
 Nothing here invents content: results, counters, tokens and timings come from `run_match`. Before anything is written,
 every quote is re-checked against the stored source text it claims to come from (this reuses the pipeline's own matching

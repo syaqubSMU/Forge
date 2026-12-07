@@ -53,6 +53,11 @@
         ],
         "createdAt": "2026-12-06T15:58:33.989Z",
         "reason": "Funnel columns: the first column has no border or fill and aligns to the page text edge; later columns are inset 20px from their divider rule."
+      },
+      {
+        "rule": "overused-font",
+        "value": "geist",
+        "createdAt": "2026-12-06T23:59:39.394Z"
       }
     ]
   }

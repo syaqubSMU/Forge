@@ -15,25 +15,26 @@
  <nav class="mainnav" aria-label="Main"><ul>
   <li><a href="how-it-works.html">How it works</a></li>
   <li><a href="about.html" aria-current="page">About</a></li>
+  <li data-run-link hidden><a href="results.html">Results</a></li>
  </ul></nav>
- <a class="btn site-cta" href="match.html">Open SIGNAL</a>
+ <a class="btn site-cta" href="match.html">Find funding</a>
 </div></header>
 <main id="main">
 <div class="wrap">
 <div class="page-head doc-head">
  <div class="doc-intro">
-  <h1>About SIGNAL</h1>
+  <h1>About</h1>
   <p class="prov">Last reviewed 6 December 2026</p>
   <p class="lead">What SIGNAL does, its limits, how data is handled, and the documents behind it. Written for research development staff and reviewers. How a search works and the method behind every rating are on <a href="how-it-works.html">How it works</a>.</p>
  </div>
- <img class="head-art" src="assets/illustrations/file-search.svg" alt="" width="360" height="220">
 </div>
 
 <div class="doc">
 <nav aria-label="On this page"><ol>
  <li><a href="#what">What it does</a></li>
+ <li><a href="#audience">Intended audience</a></li>
  <li><a href="#limits">Limits</a></li>
- <li><a href="#data">Data and privacy</a></li>
+ <li><a href="#data">Privacy and data</a></li>
  <li><a href="#built">Pilot status</a></li>
  <li><a href="#docs">Documentation</a></li>
 </ol></nav>
@@ -41,12 +42,16 @@
 <article>
 <section id="what" aria-labelledby="what-h">
  <h2 id="what-h">What it does</h2>
- <p>SIGNAL helps a research development office find funding opportunities that fit a researcher, a project or a topic. It reads current federal funding announcements the foundation pages on the office’s funder list and Texas state agency pages found by a web search, rates how well each fits what you described, and shows the sentence each rating rests on, so a person can check it in seconds and decide what to pursue.</p>
- <p>It is built for research development professionals, research administrators and researchers. It is a screening aid: the sponsor&rsquo;s announcement stays the authority.</p>
+ <p>SIGNAL helps a research development office find funding opportunities that fit a researcher, a project or a topic. It reads current federal funding announcements, the foundation pages on the office’s funder list and Texas state agency pages found by a web search, rates how well each fits what you described, and shows the sentence each rating rests on, so a person can check it in seconds and decide what to pursue.</p>
  <dl class="kv mt2">
-  <dt>Searched today</dt><dd>Federal opportunities from the public Grants.gov API, the foundation pages on the research office’s funder list, and Texas state agency pages found by a web search of Texas government sites. All are read at the moment you search.</dd>
+  <dt>Searched today</dt><dd data-scope>Live searches read three sources when you search: federal opportunities on Grants.gov, the foundations on the research office&rsquo;s funder list, and Texas state agency pages found by a web search.</dd>
   <dt>Not yet searchable</dt><dd>States other than Texas, Texas sites that refuse automated readers (such as CPRIT), and any foundation not on the list. Added funders get the same evidence checks.</dd>
  </dl>
+</section>
+
+<section id="audience" aria-labelledby="audience-h">
+ <h2 id="audience-h">Intended audience</h2>
+ <p>Research development professionals and research administrators, who screen funding for many researchers, and researchers looking for their own next opportunity. It is a screening aid: the sponsor&rsquo;s announcement stays the authority.</p>
 </section>
 
 <section id="limits" aria-labelledby="limits-h">
@@ -58,21 +63,20 @@
   <li>Does not decide eligibility, send email or submit anything.</li>
   <li>No accuracy figure has been measured yet; do not quote one. A learning or feedback mode is planned, not built.</li>
   <li>Sponsor text goes into the model&rsquo;s prompt. The fixed rubric, code-computed ratings and human review limit the effect of misleading text, but there is no technical block.</li>
-  <li>Live searches are limited in this pilot and some need an access code. A recorded example shows a real earlier run for a fictional researcher.</li>
+  <li>Live searches are limited in this pilot and some need an access code.</li>
  </ul>
  <p>The sponsor&rsquo;s announcement is the authority, so check it before acting on any result; reviewers can reach the project owner through the ITOM 6216 course.</p>
 </section>
 
 <section id="data" aria-labelledby="data-h">
- <h2 id="data-h">Data and privacy</h2>
+ <h2 id="data-h">Privacy and data</h2>
  <ul class="plain">
   <li class="live-only"><strong>No account needed.</strong> What you enter for a search, its results and its calendar are kept in a run log for 90 days for the pilot report, then archived (archiving is a manual step, and archived is not deleted). Only the administrator can see the log.</li>
-  <li class="rec-only" hidden><strong>No account needed.</strong> The recorded example asks for nothing and keeps nothing.</li>
   <li><strong>No standing profiles.</strong> What you describe is used for that search only and is not reused to answer later searches.</li>
   <li class="live-only"><strong>Network address.</strong> Not stored. A shortened, salted code made from it is kept to apply limits.</li>
   <li class="live-only"><strong>Access codes.</strong> Kept in this browser tab only and sent only to the SIGNAL engine. Never shown back or put in an address.</li>
   <li><strong>Public information only.</strong> Do not enter student records, health information or financial account details.</li>
-  <li><strong>Results stay in your tab.</strong> A search&rsquo;s results live in this browser tab; closing it closes them. Download the spreadsheet to keep a copy.</li>
+  <li><strong>Results stay in your tab.</strong> A search&rsquo;s results live in this browser tab; closing it closes them. Download the CSV from Results to keep a copy.</li>
  </ul>
 </section>
 
@@ -87,7 +91,7 @@
  <h2 id="docs-h">Documentation</h2>
  <p>The documents behind SIGNAL. All but the first open on GitHub, in the project&rsquo;s public repository.</p>
  <ul class="doclist">
-  <li><a href="technical.html">For reviewers</a><span>Data flow, components, the prompt, the rubric, controls, spend, risks and testing.</span></li>
+  <li><a href="technical.html">Technical documentation</a><span>Data flow, components, the prompt, the rubric, controls, spend, risks and testing.</span></li>
   <li><a href="https://github.com/syaqubSMU/Forge/blob/latest/main-2026-11-29/docs/PRD_v0.2.md">Product requirements (PRD v0.2)</a><span>What is being built, the decisions that govern it, and what is planned.</span></li>
   <li><a href="https://github.com/syaqubSMU/Forge/blob/latest/main-2026-11-29/docs/ARCHITECTURE.md">Architecture and decision records</a><span>How the engine and pages fit together, and why.</span></li>
   <li><a href="https://github.com/syaqubSMU/Forge/blob/latest/main-2026-11-29/docs/SIGNAL_BOUNDARIES.md">Boundaries between AI and people</a><span>What the model may do, and what stays with people.</span></li>
@@ -99,20 +103,12 @@
 </div>
 </div>
 </main>
-<footer class="site-footer" data-variant="full"><div class="wrap">
-  <div class="sf-top">
-   <div class="sf-brand"><img class="logo" src="assets/forge-signal-logo-on-dark.svg" alt="FORGE SIGNAL" width="140" height="34"><p>FORGE SIGNAL &middot; capstone project, SMU Cox MS in AI in Business. Not an approved or endorsed university service, and not a replacement for university systems.</p></div>
-   <nav class="sf-nav" aria-label="Footer">
-    <div><h2>Explore</h2><ul><li><a href="match.html">Find funding</a></li><li><a href="results.html" data-recorded>Recorded example</a></li></ul></div>
-    <div><h2>Resources</h2><ul><li><a href="how-it-works.html">How it works</a></li><li><a href="how-it-works.html#rating">How fit is rated</a></li><li><a href="about.html#what">Funding sources</a></li><li><a href="technical.html">For reviewers</a></li></ul></div>
-    <div><h2>Information</h2><ul><li><a href="about.html#built">About SIGNAL</a></li><li><a href="about.html#data">Privacy and data</a></li><li><a href="about.html#limits">Pilot limitations</a></li></ul></div>
-   </nav>
-  </div>
-  <div class="sf-sign"><img src="assets/forge-signal-logo-stacked-on-dark.svg" alt="" width="1100" height="640"><p class="sf-tag"><span>Research intelligence.</span> <span>Connecting opportunities.</span> <span>Grounded in evidence.</span></p></div>
-  <div class="sf-util">
-   <p>FORGE SIGNAL &middot; Federal and foundation funding &middot; Pilot release</p>
-   <p>&copy; 2026&ndash;2030 Shazia Yaqub.</p>
-  </div>
+<footer class="site-footer"><div class="wrap">
+ <div class="sf-row">
+  <a href="index.html"><img class="logo" src="assets/forge-signal-logo.svg" alt="FORGE SIGNAL home" width="140" height="34"></a>
+  <nav aria-label="Footer"><ul><li><a href="match.html">Find funding</a></li><li><a href="how-it-works.html">How it works</a></li><li><a href="about.html">About</a></li><li><a href="about.html#data">Privacy and data</a></li><li><a href="technical.html">Technical documentation</a></li></ul></nav>
+ </div>
+ <div class="sf-fine"><p>Capstone project, SMU Cox MS in AI in Business. Not an approved or endorsed university service, and not a replacement for university systems.</p><p>&copy; 2026&ndash;2030 Shazia Yaqub.</p></div>
 </div></footer>
 <script src="config.js"></script>
 <script src="app.js"></script>

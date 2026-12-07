@@ -1,17 +1,17 @@
 /* Shared rendering for the FORGE SIGNAL interface.
-   Live: the pages call the engine's API. Recorded: one real earlier run (recorded-run.js), clearly labelled.
+   Live data only: the pages call the engine's API and show the search made in this tab, nothing else.
    All text is inserted as text nodes, never as HTML: opportunity text is sponsor-supplied. */
 (function () {
   "use strict";
   var CFG = window.SIGNAL || { live: false, api: "" };
-  var LIVE = !!CFG.live;               // true: talk to the API; false: show the recorded run only
-  var M = window.MOCK || {};
+  var LIVE = !!CFG.live;               // true: talk to the API; false: no engine here, so a search says it is not connected and nothing else
+  function urlFlag(re) { return re.test(location.search); }
+  var M = {};
   var RUN_KEY = "signal.run";          // the latest run, kept in this browser tab only
-  var MODE_KEY = "signal.mode";        // "recorded" once the visitor chose the recorded example (this tab only)
-  var RMODE = false;                   // true while a page shows the recorded run
-  function isLive() { return LIVE && !RMODE; }
-  function recordedChosen() { try { return sessionStorage.getItem(MODE_KEY) === "recorded"; } catch (e) { return false; } }
-  function setMode(v) { try { if (v) sessionStorage.setItem(MODE_KEY, v); else sessionStorage.removeItem(MODE_KEY); } catch (e) { /* not remembered */ } }
+  function isLive() { return LIVE; }
+  /* Only live data is shown: Results, Deadlines and the Funding brief show the search made in this tab, nothing else. */
+  var WORKSPACE = /^(results|calendar|review)$/.test(document.body.getAttribute("data-page") || "");
+  try { sessionStorage.removeItem("signal.mode"); } catch (e) { /* older copies remembered a mode in the tab */ }
 
   function api(path, opts) {
     opts = opts || {};
@@ -67,6 +67,7 @@
   function daysUntil(iso) { return Math.round((parseDay(iso) - dayStart(new Date())) / 864e5); }
   function addDays(iso, k) { var d = parseDay(iso); d.setDate(d.getDate() + k); return isoDay(d); }
   function orNot(v, word) { return v == null || v === "" ? el("span", { class: "nostate" }, [word || "Not specified"]) : document.createTextNode(String(v)); }
+  function sentence(m) { m = String(m || "").trim(); return /[.!?]$/.test(m) ? m : m + "."; }   // a server message ends its own sentence
   function plural(n, one, many) { return n + " " + (n === 1 ? one : (many || one + "s")); }
   function factorLabel(k) { var t = String(k).replace(/_/g, " ").replace(/\bpi\b/gi, "PI"); return t.charAt(0).toUpperCase() + t.slice(1); }
 
@@ -74,7 +75,7 @@
      Fit and eligibility always carry words; the meter and the symbols are shapes, so colour is never the only signal. */
   /* the fit word only; the rubric tier is shown and explained in "How this fit was calculated" (owner decision B-19) */
   function fitLabel(r) {
-    if (!r.fit) return el("span", { class: "fit excluded" }, ["Excluded"]);
+    if (!r.fit) return el("span", { class: "fit excluded" }, ["Set aside"]);
     return el("span", { class: "fit " + r.fit.toLowerCase() }, [el("span", { class: "meter", "aria-hidden": "true" }, [el("i"), el("i"), el("i")]), r.fit]);
   }
   function eligLabel(e) {
@@ -173,32 +174,83 @@
   function shellState() {
     var chip = $("sys-status");
     if (chip) {
-      if (RMODE) { chip.textContent = "Recorded example"; chip.setAttribute("data-state", "recorded"); }
-      else if (isLive()) { chip.textContent = "Sources: Grants.gov, funder list, Texas web search"; chip.setAttribute("data-state", "live"); }
+      if (isLive()) { chip.textContent = "Sources: Grants.gov, funder list, Texas web search"; chip.setAttribute("data-state", "live"); }
     }
-    var hasRun = RMODE || !!(readRun() && readRun().response);
+    var hasRun = !!(readRun() && readRun().response);
     document.querySelectorAll("[data-run-link]").forEach(function (n) { n.hidden = !hasRun; });
   }
-  function wireRecordedLinks() {
-    document.querySelectorAll("[data-recorded]").forEach(function (a) {
-      a.addEventListener("click", function () { if (LIVE) setMode("recorded"); });
+
+  /* the search's name: a researcher, the start of a project description, or the topics */
+  function searchName() {
+    var p = M.profile || {}, lanes = p.lanes || [];
+    if (p.type !== "project" && p.type !== "keywords") return p.investigator || "";
+    var s = lanes[0] || ""; if (!s) return "";
+    s = "\u201c" + (s.length > 60 ? s.slice(0, 60) + "\u2026" : s) + "\u201d";
+    return p.type === "project" ? "the project " + s : s;
+  }
+  /* a result's address in Results (#r=<key>); _rank is its place among the rated results */
+  function rowKey(r) { return String(r.number || "n" + r._rank); }
+  /* workspace header: which search these views belong to (the search made in this tab) */
+  function shellContext() {
+    var c = $("shell-context"); if (!c || !M) return;
+    var parts;
+    var hz = (M.settings || {}).horizon_months;
+    parts = [searchName() || "Your search", hz && "next " + hz + " months", M.retrieved_at && "read " + dateLong(String(M.retrieved_at).slice(0, 10))];
+    parts = parts.filter(Boolean);
+    c.textContent = "";
+    c.appendChild(el("b", {}, [parts[0]]));
+    if (parts.length > 1) c.appendChild(document.createTextNode(" \u00b7 " + parts.slice(1).join(" \u00b7 ")));
+    c.hidden = false;
+    var rl = $("runid-line"), rid = M.run_id;   // one search, one Run ID on all three views
+    if (rl && rid) { rl.textContent = "Run ID " + rid + ". Quote it if you contact the administrator about this search."; rl.hidden = false; }
+  }
+  /* Start new search: one search per tab, so ask before its results are replaced (decision D2) */
+  function clearSearch() { [DRAFT_KEY, RUN_KEY, "signal.demo"].forEach(function (k) { try { sessionStorage.removeItem(k); } catch (e) { /* nothing kept */ } }); }
+  /* phones: one Menu for the workspace actions (D3); Escape closes it and returns focus */
+  function wireShellMenu() {
+    var b = $("shell-menu"), hdr = b && b.closest(".site-header"); if (!b) return;
+    function set(open) { hdr.classList.toggle("menu-open", open); b.setAttribute("aria-expanded", String(open)); }
+    b.addEventListener("click", function () { set(b.getAttribute("aria-expanded") !== "true"); });
+    hdr.addEventListener("keydown", function (e) { if (e.key === "Escape" && b.getAttribute("aria-expanded") === "true") { set(false); b.focus(); } });
+  }
+  function wireNewSearch() {
+    var a = $("new-search"); if (!a) return;
+    a.addEventListener("click", function (e) {
+      var held = (readRun() && readRun().response);
+      if (!held) { clearSearch(); return; }
+      e.preventDefault();
+      confirmFirst(a, "Start a new search?", "This replaces the results in this tab. Download the CSV first if you need them.",
+        "Start new search", "Keep these results", function () { clearSearch(); location.href = a.getAttribute("href"); });
     });
+  }
+  /* ask before anything is discarded; the safe choice has focus */
+  function confirmFirst(from, title, text, yes, no, onYes) {
+    if (!window.HTMLDialogElement) { onYes(); return; }
+    var ok = el("button", { type: "button", class: "btn", value: "yes" }, [yes]);
+    var keep = el("button", { type: "button", class: "btn secondary", value: "keep", autofocus: "" }, [no]);
+    var dlg = el("dialog", { class: "confirm", "aria-labelledby": "cf-h", "aria-describedby": "cf-p" }, [
+      el("h2", { id: "cf-h" }, [title]), el("p", { id: "cf-p" }, [text]), el("div", { class: "btn-row" }, [ok, keep])]);
+    function done(go) { dlg.close(); dlg.parentNode.removeChild(dlg); if (go) onYes(); else from.focus(); }
+    ok.addEventListener("click", function () { done(true); });
+    keep.addEventListener("click", function () { done(false); });
+    dlg.addEventListener("cancel", function (e) { e.preventDefault(); done(false); });   // Esc keeps everything
+    document.body.appendChild(dlg); dlg.showModal(); keep.focus();
   }
 
   function noRun(message) {
     document.querySelectorAll("[data-run-content]").forEach(function (w) { w.hidden = true; });
     var nav = document.querySelector(".runnav"); if (nav) nav.hidden = true;
+    ["edit-search", "rerun-search", "new-search"].forEach(function (id) { var n = $(id); if (n) n.hidden = true; });
     var host = $("run-main") || document.querySelector("main");
     host.appendChild(el("div", { class: "status none" }, [el("h1", { class: "sr" }, [document.title.split(" | ")[0]]),
-      el("h2", {}, ["No search in this tab yet"]),
-      el("p", {}, [message || "Results, deadlines and the alert draft are built from a search made in this browser tab. Start a search, or look at a recorded example."]),
-      el("div", { class: "btn-row" }, [el("a", { class: "btn", href: "match.html" }, ["Find funding"]),
-        (function () { var a = el("a", { class: "btn secondary", href: "results.html" }, ["Explore an example"]); a.addEventListener("click", function () { if (LIVE) setMode("recorded"); }); return a; })()])]));
+      el("h2", {}, ["No search in this tab"]),
+      el("p", {}, [message || "Results last only while the tab they were made in is open; files you downloaded still work. Start a search to see results."]),
+      el("div", { class: "btn-row" }, [el("a", { class: "btn", href: "match.html" }, ["Find funding"])])]));
   }
 
   var RANKS = { "High only": ["High"], "Medium and above": ["High", "Medium"], "All": ["High", "Medium", "Low"], "Low and above": ["High", "Medium", "Low"] };
 
-  /* the saved run plus the engine's calendar for it, shaped like the recorded run the pages were built on */
+  /* the saved run plus the engine's calendar for it, shaped for the pages */
   function loadLive() {
     var saved = readRun();
     if (!saved || !saved.response) return Promise.resolve(null);
@@ -216,7 +268,7 @@
       return { run_id: resp.run_id, profile: { investigator: inp.name || "", lanes: inp.lanes || [], type: inp.type },
                settings: { lead_time_days: cal.lead_days, horizon_months: inp.horizon || null }, retrieved_at: resp.retrieved_at, counters: resp.counters,
                results: results, excluded_count: resp.results.filter(function (r) { return !r.fit; }).length,
-               source_failures: [], source: resp.source, hidden_by_filter: resp.results.filter(function (r) { return r.fit && keep.indexOf(r.fit) < 0; }).length,
+               source_failures: resp.source_failures || [], source: resp.source, hidden_by_filter: resp.results.filter(function (r) { return r.fit && keep.indexOf(r.fit) < 0; }).length,
                screened_at: saved.savedAt };
     });
   }
@@ -262,46 +314,53 @@
     f.parentNode.insertBefore(el("p", { class: "field-err", id: eid }, [msg]), f.nextSibling);
     return f;
   }
-  function showError(head, msg) {
-    var err = $("runerror"); clear(err);
+  /* act: "retry" (Try again) when nothing about the entries is wrong, "edit" (Edit search) when they are */
+  function showError(head, msg, act) {
+    var err = $("runerror"); clear(err); say("");          // the alert speaks; the "Search started" status must not linger
     err.appendChild(el("h2", {}, [head])); err.appendChild(el("p", {}, [msg]));
+    if (act) {
+      var b = el("button", { class: "btn s", type: "button" }, [act === "edit" ? "Edit search" : "Try again"]);
+      b.addEventListener("click", act === "edit"
+        ? function () { err.hidden = true; if (GOTO) GOTO("details"); }
+        : function () { err.hidden = true; $("runbtn").click(); });
+      err.appendChild(el("div", { class: "btn-row" }, [b]));
+    }
     err.hidden = false; $("progress").hidden = true; $("done").hidden = true;
   }
-  function showDone(count, note) {
+  function showDone(count, note, runId) {
     $("progress").hidden = true; $("runerror").hidden = true;
     var done = $("done");
-    $("donecount").textContent = String(count);
+    $("donecount").textContent = plural(count, "funding opportunity", "funding opportunities");
     $("donenote").textContent = note || "";
+    var rid = $("donerun"); if (rid) { rid.hidden = !runId; rid.textContent = runId ? "Run ID " + runId + ". Quote it if you contact the administrator about this search." : ""; }
     done.hidden = false; reveal(done);
     var next = done.querySelector("a.btn"); (next || done).focus();     // one Enter from here opens the results
-    say("Search finished. " + plural(count, "opportunity", "opportunities") + " rated.");
+    say("Search finished. " + plural(count, "funding opportunity", "funding opportunities") + " rated.");
     shellState();
   }
 
-  function sampleRun() {
-    clearInvalid(); $("runerror").hidden = true; $("done").hidden = true;
-    var prog = $("progress"), btn = $("runbtn");
-    prog.hidden = false; btn.disabled = true; $("stopwait").hidden = true;
-    $("runtimer").textContent = "Sample search: nothing is really being checked.";
-    say("Sample run started."); reveal(prog);
-    setTimeout(function () { btn.disabled = false; showDone(7); }, 1400);
-  }
+
+
 
   /* ---------------------------------------------------------------- guided search: one decision at a time
      The steps only show, hide and check the fields liveRun() reads; the request it sends is unchanged. */
   var RUNHOOK = null;                    // the guided shell follows the search: running, done or error
+  var GOTO = null;                       // opens a step of the guided search (Edit search from an error)
   var DRAFT_KEY = "signal.draft";        // the form as typed, kept in this browser tab only (owner decision)
   var DRAFT_FIELDS = ["pi-name", "lanes", "rules", "abstract", "kw", "lead", "minfit"];
   var STEPS = ["type", "details", "criteria", "review"];
+  var AT = "";                         // the step reached, kept with the draft so Find funding reopens it
+  /* each step answers: what to provide (lead), why SIGNAL needs it (why), what happens next and that answers stay editable (after) */
+  var AGAIN = " You can go back to any step; your entries stay in this tab.";
   var GUIDE = {
-    type: ["What are you seeking funding for?", "Choose a starting point for your funding search."],
+    type: ["What are you seeking funding for?", "Choose a starting point for your funding search.", "It decides what announcements are compared against.", "Next: the details of the researcher, project or topics." + AGAIN],
     details: {
-      "p-pi": ["Tell us about the researcher.", "SIGNAL compares announcements with the research areas you enter here, and nothing else."],
-      "p-project": ["What is the research project about?", "SIGNAL reads the description as written. It does not pick out key terms or add research characteristics."],
-      "p-keywords": ["What research topics are you exploring?", "An exploratory search: results show what mentions these topics, not what fits a particular person."]
+      "p-pi": ["Tell us about the researcher.", "The researcher\u2019s name and established research areas, in their own words.", "SIGNAL checks announcements only against the areas you enter. It never infers new ones.", "Next: the deadline window and other criteria." + AGAIN],
+      "p-project": ["What is the research project about?", "An abstract or a short summary of aims and methods.", "SIGNAL reads the description as written. It does not pick out key terms or add research characteristics.", "Next: the deadline window and other criteria." + AGAIN],
+      "p-keywords": ["What research topics are you exploring?", "Topics or keywords, separated by commas.", "An exploratory search: results show what mentions these topics, not what fits a particular person.", "Next: the deadline window and other criteria." + AGAIN]
     },
-    criteria: ["Refine your funding search.", "Set the boundaries of your search, or continue with the default criteria."],
-    review: ["Ready to find funding?", "Check your entries. Nothing is searched until you choose Find funding."]
+    criteria: ["Refine your funding search.", "Set the deadline window, or continue with the defaults.", "Only announcements closing in this window are read, which keeps a search to one or two minutes.", "Next: check everything before you search." + AGAIN],
+    review: ["Ready to find funding?", "Check your entries. Nothing is searched until you choose Find funding.", "Edit any group to change it; you return here afterwards.", "A search takes one to two minutes. Results open with the quoted evidence behind each rating."]
   };
   /* the engine's own limits (backend RunIn): characters per field, or [lines, characters per line] */
   var LIMITS = { "pi-name": [4000], abstract: [4000], kw: [4000], lanes: [40, 300], rules: [20, 600] };
@@ -309,13 +368,14 @@
   function modePanel() { var r = document.querySelector("[data-panel]:checked"); return r ? r.getAttribute("data-panel") : ""; }
   function n0(v) { return Number(v).toLocaleString("en-US"); }
   function saveDraft() {
-    var d = { mode: pick("mode"), stage: pick("stage"), horizon: pick("horizon") };
+    var d = { mode: pick("mode"), stage: pick("stage"), horizon: pick("horizon"), step: AT };
     DRAFT_FIELDS.forEach(function (id) { var f = $(id); if (f) d[id] = f.value; });
     try { sessionStorage.setItem(DRAFT_KEY, JSON.stringify(d)); } catch (e) { /* private mode: the draft is not kept */ }
   }
   function restoreDraft() {
     var d = null; try { d = JSON.parse(sessionStorage.getItem(DRAFT_KEY) || "null"); } catch (e) { d = null; }
     if (!d) return;
+    if (STEPS.indexOf(d.step) >= 0) AT = d.step;
     DRAFT_FIELDS.forEach(function (id) { var f = $(id); if (f && typeof d[id] === "string") f.value = d[id]; });
     ["mode", "stage", "horizon"].forEach(function (n) {
       document.querySelectorAll('input[name="' + n + '"]').forEach(function (r) { if (r.value === d[n]) r.checked = true; });
@@ -365,7 +425,6 @@
         ["Internal deadline", firstNumber($("lead").value, 14) + " days before each sponsor deadline"], ["Show results rated", $("minfit").value]]);
     }
     function steps(i) {
-      $("g-count").textContent = "Step " + (i + 1) + " of " + STEPS.length;
       $("g-steps").querySelectorAll("li").forEach(function (li, k) {
         var s = li.getAttribute("data-for"), lab = li.getAttribute("data-label") || li.textContent.replace(/^\d+/, "").trim();
         li.setAttribute("data-label", lab); clear(li);
@@ -377,14 +436,16 @@
           li.appendChild(b);
         } else li.appendChild(el("span", k === i ? { class: "gs-l", "aria-current": "step" } : { class: "gs-l" }, [lab]));
       });
+      $("g-count").textContent = "Step " + (i + 1) + " of " + STEPS.length + " \u00b7 " + $("g-steps").querySelectorAll("li")[i].getAttribute("data-label");
     }
     function show(step, focus, fromHistory) {
-      cur = step; main.setAttribute("data-step", step);
+      cur = AT = step; main.setAttribute("data-step", step);
+      if (modePanel()) saveDraft();
       STEPS.forEach(function (s) { $("step-" + s).hidden = s !== step; });
       var p = modePanel() || "p-pi", i = STEPS.indexOf(step);
       document.querySelectorAll(".input-panel").forEach(function (pn) { pn.hidden = pn.id !== p; });
       var g = step === "details" ? GUIDE.details[p] : GUIDE[step];
-      q.textContent = g[0]; lead.textContent = g[1];
+      q.textContent = g[0]; lead.textContent = g[1]; $("g-why").textContent = g[2] || ""; $("g-after").textContent = g[3] || "";
       steps(i);
       $("g-back").hidden = i === 0; $("g-next").hidden = step === "review"; $("runbtn").hidden = step !== "review";
       if (step === "review") editing = false;
@@ -427,6 +488,11 @@
     }
 
     $("g-next").addEventListener("click", next);
+    $("start-over").addEventListener("click", function () {   // the only control that discards entries (D2)
+      var b = this;
+      confirmFirst(b, "Start over?", "This clears everything you entered for this search. Results you already have stay until you search again.",
+        "Clear my entries", "Keep my entries", function () { try { sessionStorage.removeItem(DRAFT_KEY); } catch (e) { /* nothing kept */ } location.replace("match.html"); });
+    });
     $("g-back").addEventListener("click", function () { show(STEPS[STEPS.indexOf(cur) - 1], true); });
     $("g-again").addEventListener("click", function () { main.removeAttribute("data-run"); $("done").hidden = true; show("review", true); });
     form.addEventListener("input", function () { saveDraft(); advState(); counter(); });
@@ -438,22 +504,29 @@
       e.preventDefault();
       if (cur !== "review") { next(); return; }                                 // Enter in a field means Continue
       if (!reached("review")) { show(complete("type") ? "details" : "type", true); next(); return; }
-      if (LIVE) liveRun(form); else sampleRun();
+      liveRun(form);
     });
     window.addEventListener("popstate", function () {
       var h = location.hash.slice(1);
       if (main.getAttribute("data-run") === "running") { history.replaceState(null, "", "#" + cur); return; }
       if (STEPS.indexOf(h) >= 0 && reached(h)) show(h, true, true); else history.replaceState(null, "", "#" + cur);
     });
+    GOTO = function (s) { main.removeAttribute("data-run"); show(s, true); };
     RUNHOOK = function (state) {
       if (state === "running") { main.setAttribute("data-run", "running"); q.textContent = "Searching for funding"; lead.textContent = summary(); q.focus(); }   // the button it came from is hidden now
-      else if (state === "done") { main.setAttribute("data-run", "done"); q.textContent = "Your search is finished"; lead.textContent = "Open the results to see each rating and the sentence it rests on. Your entries are still here if you want to refine the search."; }
+      else if (state === "done") { main.setAttribute("data-run", "done"); q.textContent = "Your search is finished"; lead.textContent = "Open the results to see each rating and the sentence it rests on. Your entries and results stay in this tab until you close it."; }
       else { main.removeAttribute("data-run"); show("review", false); $("runerror").focus(); }
     };
 
     advState(); counter();
-    var h = location.hash.slice(1);
+    /* a Home card answers Step 1 (D1): set the type, keep any other entries, open Step 2 */
+    var start = (location.search.match(/[?&]for=(pi|project|keywords)\b/) || [])[1];
+    if (start) { form.querySelector('input[name="mode"][value="' + start + '"]').checked = true; history.replaceState(null, "", "match.html#details"); }
+    var h = location.hash.slice(1) || AT;   // Find funding (no step in the address) reopens the step reached
     show(STEPS.indexOf(h) >= 0 && reached(h) ? h : "type", false);
+    /* Rerun search (L2): the same entries at Step 4, with what running again costs; nothing is sent until Find funding */
+    var rn = $("rerun-note"), held = readRun();
+    if (rn && /[?&]rerun=1\b/.test(location.search) && held && held.response && cur === "review") rn.hidden = false;
   }
 
   function liveRun(form) {
@@ -464,7 +537,7 @@
     var body = { options: { horizon_months: horizon, lead_time_days: firstNumber($("lead").value, 14) } };
     var input = { minfit: $("minfit").value, funders: "Federal, funder list and Texas web search", horizon: horizon, name: "", lanes: [], type: "" };
     clearInvalid(); $("runerror").hidden = true; $("done").hidden = true;
-    var dup0 = $("rec-offer"); if (dup0) dup0.hidden = false;
+    var rn0 = $("rerun-note"); if (rn0) rn0.hidden = true;
 
     var bad = [];
     if (panel === "p-pi") {
@@ -495,55 +568,63 @@
     var t0 = Date.now(), ac = window.AbortController ? new AbortController() : null, over = false;
     if (RUNHOOK) RUNHOOK("running");
     prog.hidden = false; btn.disabled = true; stop.hidden = !ac; reveal(prog);
-    var rw0 = $("runwake"), st0 = $("runstill"), rb0 = $("runrecbtn"); if (rw0) rw0.hidden = true; if (st0) { st0.hidden = true; st0.textContent = ""; } if (rb0) rb0.hidden = true;
+    var rw0 = $("runwake"), st0 = $("runstill"); if (rw0) rw0.hidden = true; if (st0) { st0.hidden = true; st0.textContent = ""; }
     say("Search started. This can take a minute or more.");
     function tick() {
       var sec = Math.round((Date.now() - t0) / 1000);
       $("runtimer").textContent = "Elapsed " + fmtTime(sec);
       if (sec > 0 && sec % 30 === 0) say("Still searching. " + fmtTime(sec) + " so far.");
       var rw = $("runwake"); if (rw && ENGINE.pending && Date.now() - ENGINE.t0 >= 8000) rw.hidden = false;   // keyed to the health check only, never to how long the search takes
-      var st = $("runstill"), rb = $("runrecbtn");
+      var st = $("runstill");
       if (st && sec >= 20) {
         st.hidden = false;
-        st.textContent = sec >= 60 ? "Still working. You can keep waiting or look at the recorded example. Leaving does not cancel the search: it may still finish and count against today's limit."
+        st.textContent = sec >= 60 ? "Still working. Leaving does not cancel the search: it may still finish and count against today's limit."
                                    : "Still working. A search can take longer when several people search at once.";
       }
-      if (rb && sec >= 60 && rb.hidden) { rb.hidden = false; say("Still working. You can keep waiting or look at the recorded example."); }
+      if (sec === 60) say("Still working.");
     }
     tick(); var iv = setInterval(tick, 1000);
     stop.onclick = function () { over = true; if (ac) ac.abort(); };
-    var recbtn = $("runrecbtn"); if (recbtn) recbtn.onclick = function () { over = true; if (ac) ac.abort(); chooseRecorded(); };
+    if (!LIVE) {   // no engine behind this copy: say so; never stand in other results
+      clearInterval(iv); btn.disabled = false;
+      showError("Live search is not connected at this address", "Nothing was searched. Your entries are still here.");
+      if (RUNHOOK) RUNHOOK("error"); return;
+    }
 
     api("/api/runs", { method: "POST", body: body, headers: codeHeaders(), signal: ac ? ac.signal : undefined }).then(function (resp) {
       saveRun({ input: input, response: resp, savedAt: new Date().toISOString() });
       var keep = RANKS[input.minfit] || RANKS["All"];
       var n = resp.results.filter(function (r) { return keep.indexOf(r.fit) >= 0; }).length;
       var note = n === 0 ? " Nothing was rated at or above your setting; the results page explains why." : "";
-      note += " Federal opportunities from Grants.gov, the funders on the office\u2019s list and Texas state agency pages were searched.";
+      var gaps = coverageGaps(resp.source, resp.counters);
+      note += " Read for this search: Grants.gov, the office\u2019s funder list and a Texas state web search." + (gaps ? " " + gaps : "");
       if (resp.access && typeof resp.access.remaining === "number") {
         ACC.remaining = resp.access.remaining;
         note += " " + plural(ACC.remaining, "live search", "live searches") + " left on this code.";
         if (ACC.required || ACC.open) renderAccess("accepted", null, false);
       }
-      showDone(n, note);
+      showDone(n, note, resp.run_id);
     }, function (e) {
       if (over || (e && e.name === "AbortError")) {
-        showError("You stopped waiting", "The search may still finish on the server and appear in the run log; it was not cancelled. Your entries are still here.");
+        showError("You stopped waiting", "The search may still finish on the server and appear in the run log; it was not cancelled. Your entries are still here.", "retry");
       } else if (accessRunError(e) || publicLimitError(e)) {
         /* shown by accessRunError or publicLimitError */
-      } else if (e.status === 413) {
-        showError("Request too large", e.message);
+      } else if (e.status === 413 || e.status === 411 || e.status === 400 || e.status === 422) {
+        showError(e.status === 400 || e.status === 422 ? "Check your entries" : "Request too large", e.message, "edit");
       } else if (e.status === 429) {
-        showError("Search limit reached", e.message + " Your entries are still here."); offerInError();
+        showError("Search limit reached", sentence(e.message) + " Your entries are still here.");
       } else if (e.status === 502) {
         // every model call failed or every answer was unreadable: not the same as "no results"
-        showError("Nothing could be rated", e.message + " No results were saved. Your entries are still here. The recorded example shows what a completed search looks like.");
-        offerInError();
+        showError("Nothing could be rated", sentence(e.message) + " No results were saved. Your entries are still here.", "retry");
       } else if (e.status === 503) {
-        if (e.code === "budget_reached") { showError("Live searches are paused", e.message); offerInError(); }
-        else { showError("Service not available", e.message + " Your entries are still here."); offerInError(); }
+        if (e.code === "budget_reached") { showError("Live searches are paused", e.message); }
+        // ponytail: the daily cap answers with plain text and no code; matched by its wording until the server sends a code
+        else if (/daily search limit/i.test(e.message || "")) { showError("Daily search limit reached", e.message); }
+        else { showError("Service not available", sentence(e.message) + " Your entries are still here.", "retry"); }
+      } else if (e.status === 409) {
+        showError("Search not started", e.message);
       } else {
-        showError("The search did not finish", e.network ? "The SIGNAL server could not be reached. Your entries are still here. Check your connection, then choose Find funding again." : e.message);
+        showError("The search did not finish", e.network ? "The SIGNAL server could not be reached. Your entries are still here. Check your connection, then choose Find funding again." : e.message, "retry");
       }
       reveal($("runerror"));
     }).then(function () {
@@ -607,7 +688,7 @@
       setRun(ACC.remaining !== 0, ACC.remaining === 0 ? "This code has no live searches left." : "");
     } else {
       var text = kind === "entry" ? "Enter your access code to use its live searches. Searches without a code are limited each day."
-                                  : (msg || "Live searches are for approved testers. Enter your access code, or look at the recorded example.");
+                                  : (msg || "Live searches are for approved testers. Enter your access code.");
       host.appendChild(el("p", { class: "hint" }, [text]));
       if (kind !== "too_many_attempts" && kind !== "run_in_progress") {
         var f = el("div", { class: "field w-m" });
@@ -630,15 +711,12 @@
         host.appendChild(el("div", { class: "btn-row" }, [use, show]));
       }
       var row = el("div", { class: "btn-row" });
-      var rec = el("button", { class: "btn quiet s", type: "button" }, ["See the recorded example"]);
-      rec.addEventListener("click", chooseRecorded);
       if (ACC.open) {
         var pub = el("button", { class: "btn quiet s", type: "button" }, [kind === "entry" ? "I don’t have a code" : "Search without a code"]);
         pub.addEventListener("click", function () { setCode(""); ACC.remaining = null; ACC.expires = null; renderAccess("collapsed", null, true); });
         row.appendChild(pub);
       }
-      row.appendChild(rec);
-      host.appendChild(row);
+      if (row.childNodes.length) host.appendChild(row);
       if (ACC.open) setRun(kind === "entry", kind === "entry" ? "" : NEED_FIX);
       else setRun(false, "Enter an access code first.");
     }
@@ -647,7 +725,7 @@
 
   function openIdle() {            // open window, no code in use
     ACC.open = true; ACC.required = false; ACC.remaining = null; ACC.expires = null;
-    renderAccess("collapsed", null, false); offerRecorded();
+    renderAccess("collapsed", null, false);
   }
 
   function checkAccess(typed, quiet, afterRun) {
@@ -665,7 +743,7 @@
       if (sayN) sayN.textContent = "";
       if (e.status === 403 || e.status === 429) {
         if (!ACC.open) ACC.required = true;
-        if (typed == null && e.code === "missing") { renderAccess("missing", e.message, false); offerRecorded(); return; }
+        if (typed == null && e.code === "missing") { renderAccess("missing", e.message, false); return; }
         var hadSaved = typed == null && !!getCode();
         if (e.code === "expired" || e.code === "revoked" || e.code === "allowance_used") setCode("");
         else if (e.code === "invalid" && typed == null) setCode("");
@@ -680,7 +758,7 @@
       ACC.required = false; ACC.open = false;       // the check itself failed: do not hide the search behind it; the search will say what is wrong
       var h2 = $("access"); if (h2) { h2.hidden = true; clear(h2); }
       if ($("runbtn")) $("runbtn").disabled = false;
-      offerRecorded();
+     
     });
   }
 
@@ -698,7 +776,7 @@
 
   function accessRunError(e) {
     if (!e.code || !ACCESS_HEAD[e.code]) return false;
-    showError(ACCESS_HEAD[e.code], e.message); offerInError();
+    showError(ACCESS_HEAD[e.code], e.message);
     if (e.code === "expired" || e.code === "revoked") setCode("");
     if (e.code !== "run_in_progress" && e.code !== "too_many_attempts" && (ACC.required || ACC.open)) renderAccess(e.code, e.message, false);
     return true;
@@ -707,7 +785,7 @@
   function publicLimitError(e) {
     var reserved = e.code === "budget_reached" && e.recorded && /reserved/i.test(e.message || "");
     if (!(e.code === "public_cap_reached" || reserved)) return false;
-    showError("Search not started", e.message); offerInError();
+    showError("Search not started", e.message);
     if (ACC.open) {
       var b = el("button", { class: "btn secondary", type: "button" }, ["I have an access code"]);
       b.addEventListener("click", function () { renderAccess("entry", null, true); var h = $("access"); if (h && h.scrollIntoView) h.scrollIntoView({ block: "center" }); });
@@ -716,95 +794,6 @@
     return true;
   }
 
-  /* ---------------------------------------------------------------- recorded run
-     One real run (fictional researcher, public Grants.gov copy). The default on a deploy with no backend,
-     and an opt-in on a live deploy. A labelled strip sits under the header on every page that shows it. */
-  function loadRecorded() {
-    return new Promise(function (resolve, reject) {
-      if (window.MOCK && window.MOCK.recorded_run) { resolve(window.MOCK); return; }
-      var sc = document.createElement("script");
-      sc.src = "recorded-run.js";
-      sc.onload = function () { window.MOCK && window.MOCK.recorded_run ? resolve(window.MOCK) : reject(new Error("The recorded example is not in the expected form.")); };
-      sc.onerror = function () { reject(new Error("The recorded example could not be loaded.")); };
-      document.head.appendChild(sc);
-    });
-  }
-
-  function asOfLine() { return "Days are counted from " + dateLong(M.recorded_run.as_of_date) + ", the day this was recorded. A deadline before today shows as passed."; }
-  function recStamp(iso) { return iso ? new Date(iso).toLocaleString("en-US", { dateStyle: "medium", timeStyle: "short", timeZone: "UTC" }) + " UTC" : "unknown time"; }
-
-  function prepRecorded() {
-    var lead = (M.settings && M.settings.lead_time_days) || 14;
-    M.screened_at = (M.recorded_run || {}).recorded_at;
-    (M.results || []).forEach(function (r) {   // one day count per row, computed here in code from close_date
-      if (r.close_date) {
-        var asof = (M.recorded_run || {}).as_of_date;
-        r.days_to_deadline = Math.round((parseDay(r.close_date) - parseDay(asof)) / 864e5);   // counted from the recording date; the page says so
-        r.internal_deadline = addDays(r.close_date, -lead);
-        r.passed = daysUntil(r.close_date) < 0;                                              // passed only when the close date is before the viewer's today
-      } else { r.days_to_deadline = null; r.internal_deadline = null; r.passed = false; }
-    });
-  }
-
-  function recordedBar() {
-    var R = M.recorded_run || {}, hdr = document.querySelector(".site-header");
-    var wide = hdr && hdr.querySelector(".wrap.wide");
-    var retrieved = (R.source && R.source.retrieved_at) || M.retrieved_at;
-    var w = el("div", { class: "wrap" + (wide ? " wide" : "") });
-    w.appendChild(el("p", {}, [el("strong", {}, ["Recorded example."]),
-      document.createTextNode(" A real search made on " + dateLong((R.recorded_at || "").slice(0, 10)) + " for a fictional researcher. Not live, and not your input.")]));
-    var kv = el("dl", {});
-    [["Recorded", recStamp(R.recorded_at)], ["Researcher", (M.profile || {}).investigator], ["Model", R.model],
-     ["Opportunities retrieved", dateLong((retrieved || "").slice(0, 10))], ["Rubric version", R.rubric_version], ["Run ID", R.run_id],
-     ["Day counts", asOfLine()]].forEach(function (p) {
-      if (!p[1]) return; kv.appendChild(el("dt", {}, [p[0]])); kv.appendChild(el("dd", {}, [String(p[1])]));
-    });
-    w.appendChild(el("details", {}, [el("summary", {}, ["Recording details"]), kv]));
-    if (LIVE) {
-      var a = el("a", { class: "leave", href: "match.html" }, ["Leave the example"]);
-      a.addEventListener("click", function () { setMode(null); });
-      w.appendChild(a);
-    }
-    var strip = el("div", { class: "rec-strip", role: "region", "aria-label": "Recorded example notice" }, [w]);
-    if (hdr) hdr.parentNode.insertBefore(strip, hdr.nextSibling); else document.body.insertBefore(strip, document.body.firstChild);
-  }
-
-  function recordedChrome() {
-    recordedBar();
-    document.querySelectorAll(".live-only").forEach(function (n) { n.parentNode.removeChild(n); });
-    document.querySelectorAll(".rec-only").forEach(function (n) { n.hidden = false; });
-    document.querySelectorAll("[data-rec]").forEach(function (n) { n.textContent = n.getAttribute("data-rec"); });
-    var ed = $("edit-search"); if (ed) ed.textContent = "See the input used";
-  }
-
-  /* Home: one real rated result and the sentence it rests on, always labelled as the recorded example */
-  function homeSpecimen(data) {
-    /* the funnel band: the recorded run's own counters, never typed-in numbers */
-    var c0 = data.counters || {}, rated = (data.results || []).filter(function (x) { return x.fit; }).length, any = false;
-    document.querySelectorAll(".funnel .fig").forEach(function (f) {
-      var k = f.getAttribute("data-k"), v = k === "rated" ? rated : c0[k];
-      if (v != null) { f.textContent = Number(v).toLocaleString("en-US"); any = true; }
-    });
-    if (any && $("funnel-src")) $("funnel-src").hidden = false;
-    var fig = $("homecard"); if (!fig) return;
-    var r = (data.results || []).filter(function (x) { return x.fit === "High"; })[0] || (data.results || [])[0];
-    var c = r && (r.citations || []).filter(function (x) { return !isProfile(x); })[0];
-    if (!r || !c) { fig.hidden = true; return; }
-    var R = data.recorded_run || {};
-    clear(fig); fig.className = "specimen";
-    fig.appendChild(el("figcaption", { class: "label" }, [el("span", {}, ["Recorded example, " + (dateLong((R.recorded_at || "").slice(0, 10)) || "earlier run")]), el("span", {}, ["Fictional researcher"])]));
-    fig.appendChild(el("div", { class: "spec-row" }, [
-      el("div", { class: "spec-opp" }, [el("p", { class: "opp" }, [r.title]), el("p", { class: "opp-meta" }, [r.sponsor + ", " + r.number])]),
-      el("div", { class: "spec-cell" }, [el("span", { class: "k" }, ["Fit"]), fitLabel(r)]),
-      el("div", { class: "spec-cell" }, [el("span", { class: "k" }, ["Eligibility"]), eligLabel(r.eligibility)]),
-      el("div", { class: "spec-cell" }, [el("span", { class: "k" }, ["Sponsor deadline"]), el("span", { class: "tnum" }, [r.close_date ? dateLong(r.close_date) : "Not specified"])])]));
-    var link = el("a", { href: "results.html" }, ["See all results from this search"]);
-    link.addEventListener("click", function () { if (LIVE) setMode("recorded"); });
-    fig.appendChild(el("div", { class: "inner" }, [
-      el("div", {}, [el("blockquote", {}, [el("q", {}, [c.quote])]),
-        el("p", { class: "cite" }, ["From the announcement. Found word for word in the source, retrieved " + (dateLong((data.retrieved_at || "").slice(0, 10)) || "earlier") + "."])]),
-      el("p", { class: "todo" }, [el("strong", {}, ["Next: "]), document.createTextNode(yourCheck(r) + " "), link])]));
-  }
 
   /* Wake the engine while the form is filled: one silent, read-only GET to our own origin (no code, no spend). */
   var ENGINE = { up: false, slow: false, pending: false, t0: 0 };
@@ -816,7 +805,7 @@
     api("/api/health").then(function () { finish(true); }, function () { finish(false); });
   }
 
-  /* A fictional researcher (the one in the recorded example) so a first-time visitor can try a search without writing anything. */
+  /* A fictional researcher so a first-time visitor can try a search without writing anything. */
   var EXAMPLE = {
     name: "Dr. Sample Researcher (fictional)",
     stage: "Established investigator",
@@ -838,49 +827,7 @@
     });
   }
 
-  function chooseRecorded() { setMode("recorded"); window.location.href = "results.html"; }
-  function offerRecorded() {
-    var anchor = $("runhint") || $("runstatus"); if (!anchor || $("rec-offer")) return;
-    var b = el("button", { class: "linkbtn", type: "button" }, ["see the recorded example"]);
-    b.addEventListener("click", chooseRecorded);
-    anchor.parentNode.insertBefore(el(anchor.tagName === "LI" ? "li" : "p", { class: "hint", id: "rec-offer" }, [
-      document.createTextNode("Live searches are limited in this pilot. If one is not available, you can "), b, document.createTextNode(" instead.")]), anchor);
-  }
-  function offerInError() {
-    var dup = $("rec-offer"); if (dup) dup.hidden = true;      // the message already offers the recorded example
-    var b = el("button", { class: "btn secondary s", type: "button" }, ["See the recorded example"]);
-    b.addEventListener("click", chooseRecorded);
-    $("runerror").appendChild(el("div", { class: "btn-row" }, [b]));
-  }
 
-  function recordedInputPanel(form) {
-    var R = M.recorded_run || {}, inp = R.input_sent || {}, pr = inp.profile || {}, st = M.settings || {};
-    var lead = document.querySelector(".pagehead .lead") || $("g-lead"), gq = $("g-q"), gs = document.querySelector(".gshell");
-    if (lead) lead.textContent = "This is the input that produced the recorded example. It is shown read-only and cannot be changed or sent.";
-    if (gq) gq.textContent = "The recorded example\u2019s input";
-    if (gs) gs.setAttribute("data-run", "recorded");
-    function list(items) { return el("ul", { class: "rule-list" }, (items || []).map(function (t) { return el("li", {}, [t]); })); }
-    var kv = el("dl", { class: "rv-dl" });
-    [["Researcher", (M.profile || {}).investigator], ["Institution", (M.profile || {}).institution], ["Career stage", pr.career_stage],
-     ["Question put to the model", inp.question], ["Deadline window", st.horizon_months ? "Next " + st.horizon_months + " months" : null],
-     ["Funding sources", "Federal (Grants.gov)"], ["Opportunities checked at most", inp.max_judgments]].forEach(function (p) {
-      if (p[1] == null || p[1] === "") return;
-      kv.appendChild(el("dt", {}, [p[0]])); kv.appendChild(el("dd", {}, [String(p[1])]));
-    });
-    function group(h, body) { return el("section", { class: "rv" }, [el("div", { class: "rv-h" }, [h]), body]); }
-    var panel = el("div", {}, [group(el("h2", {}, ["Input used for this recording"]), kv),
-      group(el("h3", {}, ["Research areas"]), list(pr.lanes)), group(el("h3", {}, ["Positioning rules"]), list(pr.positioning_rules))]);
-    var btns = el("div", { class: "btn-row mt2" }, [el("a", { class: "btn", href: "results.html" }, ["See the recorded results"])]);
-    if (LIVE) {
-      var out = el("a", { class: "btn secondary", href: "match.html" }, ["Leave the example and search live"]);
-      out.addEventListener("click", function () { setMode(null); });
-      btns.appendChild(out);
-    }
-    panel.appendChild(btns);
-    panel.appendChild(el("p", { class: "hint mt2" }, [LIVE ? "Live searches are limited in this pilot. This example was made earlier by the same engine." : "Live searches are not available on this site. This example was made earlier by the same engine."]));
-    form.parentNode.insertBefore(panel, form); form.parentNode.removeChild(form);   // the live form is removed, not just hidden
-    var wn = $("wakenote"); if (wn) wn.hidden = true;
-  }
 
   /* ---------------------------------------------------------------- results: table + detail panel */
   var ICON = {
@@ -917,31 +864,36 @@
     var ids = el("p", { class: "ids" }, [el("span", {}, [r.sponsor]), funderTypeText(r) ? el("span", {}, [funderTypeText(r)]) : null, r.number ? el("span", { class: "tnum" }, [r.number]) : null,
       url ? el("a", { href: url, rel: "noopener noreferrer", target: "_blank" }, ["Official announcement", el("span", { class: "sr" }, [" (opens in a new tab)"])]) : null]);
     body.appendChild(el("header", {}, [el("h2", { id: "detail-title", tabindex: "-1" }, [r.title]), ids,
-      el("div", { class: "verdict" }, [el("span", {}, [el("span", { class: "sr" }, ["Fit: "]), fitLabel(r)]), el("span", {}, [el("span", { class: "sr" }, ["Eligibility: "]), eligLabel(r.eligibility)])])]));
+      el("div", { class: "verdict" }, [el("span", {}, [el("span", { class: "sr" }, ["Fit: "]), fitLabel(r)]), el("span", {}, [el("span", { class: "sr" }, ["Eligibility: "]), eligLabel(r.eligibility)])]),
+      el("p", { class: "hint" }, [r.fit === "High" && r.eligibility !== "Eligible"
+        ? "Fit is not eligibility. This High fit holds only if the sponsor page confirms the researcher\u2019s institution may apply."
+        : "Fit is not eligibility: they are rated separately."])]));
 
-    var why = el("section", { "aria-labelledby": "why-h" }, [el("h3", { id: "why-h" }, ["Why it matches"]), el("p", {}, [r.rationale || "No explanation was returned."])]);
-    body.appendChild(why);
+    /* three kinds of information, kept visibly apart: quoted (confirmed), SIGNAL's reading (inferred), Not stated */
+    var why = el("section", { class: "kind-inferred", "aria-labelledby": "why-h" }, [el("h3", { id: "why-h" }, ["Why it fits ", el("span", { class: "kind" }, ["SIGNAL\u2019s reading"])]),
+      el("p", {}, [r.rationale || "No explanation was returned."]), el("p", { class: "hint" }, ["A summary written by the model from the quotes above. It is not a quote, and it does not set the rating."])]);
 
     var cites = r.citations || [], src = cites.filter(function (c) { return !isProfile(c); }), mine = cites.filter(isProfile);
-    var ev = el("section", { "aria-labelledby": "ev-h" }, [el("h3", { id: "ev-h" }, ["Evidence"])]);
+    var ev = el("section", { class: "kind-confirmed", "aria-labelledby": "ev-h" }, [el("h3", { id: "ev-h" }, ["Evidence ", el("span", { class: "kind" }, ["Quoted from the source"])])]);
     if (!cites.length) ev.appendChild(el("p", { class: "nostate" }, ["No explicit support found in the provided sources."]));
     if (src.length) ev.appendChild(el("div", { class: "ev-group" }, [el("h4", {}, ["From the announcement (" + src.length + ") ", el("span", { class: "hint" }, ["found word for word in the source"])])].concat(src.map(function (c) { return citationBlock(c, r); }))));
     if (mine.length) ev.appendChild(el("div", { class: "ev-group" }, [el("h4", {}, ["From your entries (" + mine.length + ") ", el("span", { class: "hint" }, ["not counted as support from the sponsor"])])].concat(mine.map(function (c) { return citationBlock(c, r); }))));
     ev.appendChild(howCalculated(r));
     body.appendChild(ev);
+    body.appendChild(why);
 
-    var elig = el("section", { "aria-labelledby": "elig-h" }, [el("h3", { id: "elig-h" }, ["Eligibility"]),
-      el("p", {}, [eligLabel(r.eligibility)]), el("p", { class: "mt1" }, [yourCheck(r)])]);
-    if (r.fit === "High" && r.eligibility !== "Eligible") elig.appendChild(el("p", { class: "hint mt1" }, ["Fit and eligibility are separate. This High fit holds only if the sponsor page confirms the researcher’s institution may apply."]));
-    body.appendChild(elig);
     var lead = (M.settings && M.settings.lead_time_days) || 14;
     function fact(label, value, sub) { return el("div", {}, [el("dt", {}, [label]), el("dd", {}, [value, sub ? el("span", { class: "sub" }, [sub]) : null])]); }
     var st = statusText(r);
-    body.appendChild(el("dl", { class: "facts" }, [
-      fact("Sponsor deadline", orNot(dateLong(r.close_date), "Not stated"), daysText(r)),
-      fact("Internal deadline", orNot(dateLong(r.internal_deadline), "Not available"), r.internal_deadline ? lead + " days before the sponsor deadline" : "No sponsor date to count from"),
-      fact("Award", orNot(awardText(r), "Not stated"), awardText(r) && !r.amount ? "As listed on Grants.gov" : null),
-      fact("Status", orNot(st, "Not stated"), null)]));
+    body.appendChild(el("section", { class: "kind-unstated", "aria-labelledby": "facts-h" }, [el("h3", { id: "facts-h" }, ["Key facts"]),
+      el("dl", { class: "facts" }, [
+        fact("Sponsor deadline", orNot(dateLong(r.close_date), "Not stated"), daysText(r)),
+        fact("Internal deadline", orNot(dateLong(r.internal_deadline), "Not available"), r.internal_deadline ? lead + " days before the sponsor deadline" : "No sponsor date to count from"),
+        fact("Award", orNot(awardText(r), "Not stated"), awardText(r) && !r.amount ? "As listed on Grants.gov" : null),
+        fact("Status", orNot(st, "Not stated"), null)]),
+      el("p", { class: "hint" }, ["\u201cNot stated\u201d means the announcement does not give it. SIGNAL leaves it empty rather than guess."])]));
+    body.appendChild(el("section", { class: "kind-check", "aria-labelledby": "elig-h" }, [el("h3", { id: "elig-h" }, ["Eligibility ", el("span", { class: "kind" }, ["Check before applying"])]),
+      el("p", {}, [eligLabel(r.eligibility)]), el("p", { class: "mt1" }, [yourCheck(r)])]));
     var conds = (r.flags || []).map(function (f) { return el("span", { class: "tag" }, [f]); })
       .concat((r.currency_flags || []).map(function (f) { return el("span", { class: "tag warn" }, [f]); }));
     if (conds.length) body.appendChild(el("div", {}, [el("h3", {}, ["Conditions"]), el("div", { class: "conditions" }, conds)]));
@@ -952,10 +904,16 @@
     actions.appendChild(el("a", { class: "btn secondary s", href: "calendar.html" }, ["See deadlines"]));
     if (r.fit === "High" || r.fit === "Medium") actions.appendChild(el("a", { class: "btn secondary s", href: "review.html" }, ["Draft an alert"]));
     body.appendChild(el("section", { class: "next", "aria-labelledby": "next-h" }, [el("h3", { id: "next-h" }, ["Next steps"]), actions,
-      (r.fit === "High" || r.fit === "Medium") ? el("p", { class: "hint" }, ["High and Medium results are included in the alert draft."]) : el("p", { class: "hint" }, ["Low results are left out of the alert draft unless you add them yourself."])]));
+      (r.fit === "High" || r.fit === "Medium") ? el("p", { class: "hint" }, ["High and Medium results are included in the funding brief."]) : el("p", { class: "hint" }, ["Low results are left out of the funding brief unless you add them yourself."])]));
+    if (narrow) {
+      var pb = el("button", { class: "btn secondary s", type: "button" }, ["Previous"]), nb = el("button", { class: "btn secondary s", type: "button" }, ["Next"]);
+      pb.disabled = prev.disabled; nb.disabled = next.disabled;
+      pb.addEventListener("click", function () { ctx.step(-1); }); nb.addEventListener("click", function () { ctx.step(1); });
+      body.appendChild(el("div", { class: "btn-row detail-foot" }, [pb, nb]));
+    }
     host.appendChild(body);
     host.scrollTop = 0;
-    if (ctx.focus) $("detail-title").focus();
+    if (ctx.focus || narrow) $("detail-title").focus();   // full screen is a modal: focus always goes inside
   }
 
   /* ---------------------------------------------------------------- pages */
@@ -972,39 +930,47 @@
       fill(controls.sponsor, [...new Set(all.map(function (r) { return r.sponsor; }).filter(Boolean))].sort());
 
       /* context: what was searched */
-      var p = M.profile || {}, ctxN = $("context"), lanes = p.lanes || ((M.recorded_run || {}).input_sent || {}).profile && M.recorded_run.input_sent.profile.lanes || [];
+      var p = M.profile || {}, ctxN = $("context"), lanes = p.lanes || [];
       function ctxItem(label, value) { if (value) ctxN.appendChild(el("span", {}, [label + ": ", el("b", {}, [value])])); }
       var type = p.type === "project" ? "Project" : p.type === "keywords" ? "Keywords" : "Researcher";
-      ctxItem(type, p.type === "project" || p.type === "keywords" ? (lanes[0] || "").slice(0, 80) + ((lanes[0] || "").length > 80 ? "…" : "") : p.investigator);
+      var what = searchName();
+      if (what) $("run-h").textContent = "Results for " + what;   /* the title names the search (F24) */
       if (type === "Researcher" && lanes.length) ctxItem("Research areas", lanes.slice(0, 3).join("; ") + (lanes.length > 3 ? " and " + (lanes.length - 3) + " more" : ""));
       var hz = (M.settings || {}).horizon_months; ctxItem("Deadline window", hz ? "next " + hz + " months" : null);
-      ctxItem("Sources", RMODE ? "federal (Grants.gov)" : "federal (Grants.gov), the funder list and a Texas state web search");   /* the recorded search (Nov 25) read Grants.gov only */
+      ctxItem("Sources", "federal (Grants.gov), the funder list and a Texas state web search");
 
       var c = M.counters || {};
       /* the counters below already say how many were checked and rated; the lead only adds what they do not */
       $("count").textContent = all.length
-        ? (M.hidden_by_filter ? M.hidden_by_filter + " more rated below your setting are hidden." : "")
+        ? all.length + " rated" + (c.judged != null ? " of " + Number(c.judged).toLocaleString("en-US") + " read in full" : "") + "." + (M.hidden_by_filter ? " " + M.hidden_by_filter + " more rated below your setting are hidden." : "")
         : (c.judged === 0 ? "Nothing was checked in this search." : "Nothing was rated at or above your setting in this search.");
       $("count").hidden = !$("count").textContent;
       var stats = $("counters");
-      var excludedN = RMODE ? (M.excluded || []).length : M.excluded_count;
+      var excludedN = M.excluded_count;
       /* the funnel: the four narrowing steps; the side counts are stated, zeros included, in About these results */
-      [["announcements read", c.opportunities_listed], ["in deadline window", c.in_horizon], ["checked", c.judged], ["rated", all.length]].forEach(function (s) {
+      [["read", c.opportunities_listed], ["in window", c.in_horizon], ["read in full", c.judged], ["rated", all.length]].forEach(function (s) {
         if (s[1] == null) return;
         stats.appendChild(el("div", { class: "step" }, [el("dt", {}, [s[0]]), el("dd", {}, [Number(s[1]).toLocaleString("en-US")])]));
       });
       var side = [], nf = function (n) { return Number(n).toLocaleString("en-US"); };
-      if (excludedN != null) side.push(nf(excludedN) + " rated Excluded (ruled out by a stated restriction or no real overlap).");
+      if (excludedN != null) side.push(nf(excludedN) + " set aside, each with the rule that excluded it (a stated restriction or no real overlap).");
       if (c.not_judged_due_to_cap != null) side.push(nf(c.not_judged_due_to_cap) + " in the window were not checked because of the per-search limit.");
       side.push(nf((c.model_call_failures || 0) + (c.source_failures || 0)) + " could not be read.");
       $("sidecounts").textContent = side.join(" ");
-      provenance();
-      var when = M.screened_at || M.retrieved_at;
-      if (when) $("screened").textContent = (RMODE ? "Recorded " + recStamp(when) : "Searched " + new Date(when).toLocaleString("en-US", { dateStyle: "medium", timeStyle: "short" })) + ".";
-      if (M.run_id || (M.recorded_run || {}).run_id) $("runid").textContent = "Run ID " + (M.run_id || M.recorded_run.run_id) + " (quote it when asking the administrator about this search).";
+      provenance(); retrievalStatus();
+      var rid = M.run_id;   // the search's time is the server's, in Data retrieval status (E5.4)
+      if (rid) $("runid").textContent = "Run ID " + rid + " (quote it when asking the administrator about this search).";
+      $("exports-note").textContent = "These results last only while this tab is open. Download the CSV to keep them. " + (rid ? "Run ID " + rid + "." : "");
       if (c.no_term_overlap) $("sidecounts").appendChild(document.createTextNode(" " + c.no_term_overlap + " announcements in the window share no words with your entries and were not checked."));
       var fails = M.source_failures || [];
-      if (fails.length) { $("failwrap").hidden = false; fails.forEach(function (x) { $("failures").appendChild(el("li", {}, [x.source_id + ": " + x.error])); }); $("failcount").textContent = fails.length; }
+      /* a source error already starts with its address, so it is not printed twice */
+      if (fails.length) {
+        $("failwrap").hidden = false; $("failcount").textContent = fails.length;
+        fails.map(function (x) { return { k: failSource(x.source_id), x: x }; }).sort(function (a, b) { return a.k < b.k ? -1 : a.k > b.k ? 1 : 0; }).forEach(function (f) {
+          var e = String(f.x.error || "");
+          $("failures").appendChild(el("li", {}, [el("strong", {}, [f.k + ": "]), e.indexOf(f.x.source_id) === 0 ? e : f.x.source_id + ": " + e]));
+        });
+      }
 
       /* one note instead of the same caveat on every row */
       var needAll = all.length > 1 && all.every(function (r) { return r.eligibility === "Needs verification"; });
@@ -1014,20 +980,6 @@
         clear(sum); cv.classList.add("warn");
         sum.appendChild(el("span", {}, [el("strong", {}, ["Every result needs eligibility verification. "]),
           "None of these announcements clearly says whether this researcher’s institution may apply. SIGNAL does not guess; check the sponsor page before any outreach. ", more]));
-      }
-
-      /* excluded opportunities, recorded example only (live ones are kept in the run log) */
-      var ex = RMODE ? (M.excluded || []) : [];
-      if (ex.length) {
-        var ul = el("ul", { class: "rule-list" });
-        ex.forEach(function (x) {
-          var t = safeUrl(x.url) ? el("a", { href: x.url, rel: "noopener noreferrer", target: "_blank" }, [x.title]) : document.createTextNode(String(x.title));
-          var li = el("li", {}, [t, el("span", { class: "row-sub" }, [x.number || ""])]);
-          (x.reasons || []).forEach(function (why) { li.appendChild(el("div", { class: "hint" }, [why])); });
-          ul.appendChild(li);
-        });
-        $("workspace").parentNode.insertBefore(el("details", { class: "disclosure mt3" }, [el("summary", {}, ["Rated Excluded (" + ex.length + ")", el("span", { class: "hint" }, ["checked and set aside, with the rule that excluded each"])]),
-          el("div", { class: "body" }, [ul])]), $("workspace").nextSibling);
       }
 
       var shownRows = [], selected = null, lastBtn = null;
@@ -1054,14 +1006,15 @@
         b.onclick = function () { reset(); render(); controls.q.focus(); };
         cN.appendChild(b); chips.appendChild(cN);
       }
+      function keepInHash(r) { history.replaceState(null, "", location.pathname + location.search + (r ? "#r=" + encodeURIComponent(rowKey(r)) : "")); }
       function closeDetail() {
-        var host = $("detail"); host.hidden = true; clear(host); selected = null;
+        var host = $("detail"); host.hidden = true; clear(host); selected = null; keepInHash(null);
         $("workspace").classList.remove("has-detail"); document.body.classList.remove("detail-open");
         list.querySelectorAll("tr.is-selected").forEach(function (t) { t.classList.remove("is-selected"); t.querySelector(".row-open").removeAttribute("aria-current"); });
         if (lastBtn && document.contains(lastBtn)) lastBtn.focus();
       }
       function open(r, focus, byUser) {
-        selected = r;
+        selected = r; keepInHash(r);
         list.querySelectorAll("tbody tr").forEach(function (t) {
           var on = t._r === r; t.classList.toggle("is-selected", on);
           var b = t.querySelector(".row-open"); if (on) { b.setAttribute("aria-current", "true"); lastBtn = b; } else b.removeAttribute("aria-current");
@@ -1138,6 +1091,8 @@
         else if (selected) closeDetail();                        // nothing opens on its own: the table starts full width
       }
 
+      var fromHash = (location.hash.match(/^#r=(.+)$/) || [])[1];
+      if (fromHash) { fromHash = decodeURIComponent(fromHash); selected = all.filter(function (r) { return rowKey(r) === fromHash; })[0] || null; }
       Object.keys(controls).forEach(function (k) { controls[k].addEventListener(k === "q" ? "input" : "change", render); });
       sortSel.addEventListener("change", render);
       document.addEventListener("keydown", function (e) {
@@ -1151,6 +1106,29 @@
           else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
         }
       });
+      /* F22: j and k move through the rows (on wide screens the detail follows); Enter on a row opens it */
+      document.addEventListener("keydown", function (e) {
+        if (e.metaKey || e.ctrlKey || e.altKey || (e.key !== "j" && e.key !== "k")) return;
+        if (/^(INPUT|TEXTAREA|SELECT)$/.test((e.target || {}).tagName || "") || !shownRows.length || document.body.classList.contains("detail-open")) return;
+        e.preventDefault();
+        var btns = [].slice.call(list.querySelectorAll(".row-open")), cur = btns.indexOf(document.activeElement);
+        if (cur < 0 && selected) cur = shownRows.indexOf(selected);
+        var n = Math.min(btns.length - 1, Math.max(0, cur + (e.key === "j" ? 1 : -1)));
+        if (cur < 0) n = 0;
+        btns[n].focus(); btns[n].scrollIntoView({ block: "nearest" });
+        if (WIDE()) open(shownRows[n], false, false);
+      });
+      /* F22: the rows as shown (filters and sort applied), as a CSV file built here; nothing is sent */
+      $("csv").addEventListener("click", function () {
+        function cell(v) { v = v == null ? "" : String(v); if (/^[=+\-@\t\r]/.test(v)) v = "'" + v; return '"' + v.replace(/"/g, '""') + '"'; }
+        var head = ["Title", "Sponsor", "Number", "Fit", "Eligibility", "Award", "Sponsor deadline", "Status", "Announcement"];
+        var out = [head.map(cell).join(",")].concat(shownRows.map(function (r) {
+          return [r.title, r.sponsor, r.number, r.fit, r.eligibility || "Needs verification", awardText(r) || "Not stated", r.close_date || "Not stated", statusText(r) || "Not stated", r.url].map(cell).join(",");
+        }));
+        var blob = new Blob(["\ufeff" + out.join("\r\n")], { type: "text/csv;charset=utf-8" });
+        var a = el("a", { href: URL.createObjectURL(blob), download: "signal-results-" + isoDay(new Date()) + ".csv" });
+        document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.parentNode.removeChild(a); }, 0);
+      });
       render();
     },
 
@@ -1159,6 +1137,7 @@
       var lead = (M.settings && M.settings.lead_time_days) || 14;
       $("cal-lead").textContent = "Every rated opportunity in date order. Internal deadlines fall " + lead + " days before each sponsor deadline and are calculated in code. A missing sponsor date stays “Not stated” and is never guessed.";
       var rows = M.results.filter(function (r) { return r.fit; });
+      rows.forEach(function (r, i) { r._rank = i; });
       var host = $("tables");
       if (!rows.length) {
         document.querySelector(".dl-legend").hidden = true;
@@ -1179,12 +1158,12 @@
       }
       function row(r) {
         var idl = dateLong(r.internal_deadline);
-        var passed = r.internal_deadline && (RMODE ? daysUntil(r.internal_deadline) < 0 : (r.days_to_deadline != null && (r.days_to_deadline - lead) < 0));
+        var passed = r.internal_deadline && (r.days_to_deadline != null && (r.days_to_deadline - lead) < 0);
         var sd = el("td", { class: "date", "data-label": "Sponsor deadline" }, [r.close_date ? el("span", { class: "dl sponsor" }, [dateLong(r.close_date)]) : el("span", { class: "nostate" }, [r.status === "Rolling" ? "Rolling" : r.status === "Watch" ? "Not yet announced" : "Not stated"])]);
         var dt = daysText(r); if (dt) sd.appendChild(el("span", { class: "row-sub" + (dt === "Passed" ? " passed" : "") }, [dt]));
         var id = el("td", { class: "date", "data-label": "Internal deadline" }, [idl ? el("span", { class: "dl internal" }, [idl]) : el("span", { class: "nostate" }, ["No sponsor date"])]);
         if (passed) id.appendChild(el("span", { class: "row-sub passed" }, ["Passed"]));
-        var title = el("td", { class: "title" }, [safeUrl(r.url) ? el("a", { href: r.url, rel: "noopener noreferrer", target: "_blank" }, [r.title, el("span", { class: "sr" }, [" (opens in a new tab)"])]) : r.title,
+        var title = el("td", { class: "title" }, [el("a", { href: "results.html#r=" + encodeURIComponent(rowKey(r)) }, [r.title]),
           el("span", { class: "row-sub" }, [r.sponsor + ", " + r.number])]);
         var stc = el("td", { "data-label": "Status" }, [orNot(statusText(r), "Not stated")]);
         (r.flags || []).concat(r.currency_flags || []).forEach(function (f) { stc.appendChild(document.createTextNode(" ")); stc.appendChild(el("span", { class: "tag" }, [f])); });
@@ -1222,76 +1201,51 @@
       }
       fill("surfaced", surfaced, "Nothing would be included.");
       fill("held", held, "Nothing left out.");
-      var exN = RMODE ? (M.excluded || []).length : (M.excluded_count || 0);
-      $("excluded").appendChild(el("li", {}, [exN ? plural(exN, "opportunity", "opportunities") + " excluded." : "Nothing excluded."]));
+      var exN = M.excluded_count || 0;
+      $("excluded").appendChild(el("li", {}, [exN ? plural(exN, "opportunity", "opportunities") + " set aside." : "Nothing set aside."]));
+      var share = $("share");                                        // F14: one place that says how to pass the list on
+      share.appendChild(el("li", {}, [el("a", { href: "results.html" }, ["Download the CSV from Results"])]));
+      if (isLive() && M.run_id) [["calendar.xlsx", "Download spreadsheet (.xlsx)"], ["calendar.ics", "Add to calendar (.ics)"]].forEach(function (f) {
+        share.appendChild(el("li", {}, [el("a", { href: (CFG.api || "") + "/api/runs/" + encodeURIComponent(M.run_id) + "/" + f[0], download: "" }, [f[1]])]));
+      });
+      else share.appendChild(el("li", { class: "nostate" }, ["The spreadsheet and calendar file are made after a live search."]));
+      var rid = M.run_id || "", when = M.retrieved_at ? stamp(M.retrieved_at) : "";   // the viewer's local time, not the UTC date
       $("draft").value = !surfaced.length ? "" :
-        "DRAFT. Review and edit before sending.\n\n" +
-        "Subject: [DRAFT] Funding opportunities for your consideration (" + surfaced.length + " to review)\n\n" +
-        greeting() + "\n\n" +
-        (RMODE ? "I checked current federal funding opportunities against your research areas. " : "I checked current federal funding opportunities, the funders on the office\u2019s list and Texas state agency pages against your research areas. ") +
+        "FORGE SIGNAL funding brief\nSearch finished " + when + (rid ? " \u00b7 Run ID " + rid : "") + "\n\n" +
+        ("Current federal funding opportunities, the funders on the office\u2019s list and Texas state agency pages were checked against " +
+          ({ project: "the project description", keywords: "these topics" }[(M.profile || {}).type] || "these research areas") + ". ") +
         surfaced.length + " may be worth a look:\n\n" +
         surfaced.map(function (r) {
-          return "• " + r.title + " (" + r.sponsor + ", " + r.number + ")\n" +
+          return "\u2022 " + r.title + " (" + [r.sponsor, r.number].filter(Boolean).join(", ") + ")\n" +
                  "  Deadline: " + (dateLong(r.close_date) || "rolling / not stated") +
                  "  |  Internal deadline: " + (dateLong(r.internal_deadline) || "to be set") + "\n" +
-                 "  Why it may fit: " + r.rationale + "\n" +
-                 "  Eligibility: " + r.eligibility + "\n  " + r.url;
+                 (r.rationale ? "  Why it may fit: " + r.rationale + "\n" : "") +
+                 "  Eligibility: " + (r.eligibility || "Needs verification") + "\n  " + r.url;
         }).join("\n\n") +
-        "\n\nThis is an informational alert, not a recommendation to apply. Please verify every deadline and " +
-        "eligibility requirement on the sponsor page before committing time.\n\n[Your name]";
-
-      var tick = $("confirm"), to = $("to"), send = $("send"), why = $("send-why"), sent = $("sent");
+        "\n\nInformational, not a recommendation to apply. Verify every deadline and eligibility requirement on the sponsor page before committing time.";
       if (!surfaced.length) {
-        $("noalert").hidden = false; $("draft").closest(".field").hidden = true; $("sendform").hidden = true; $("draft").disabled = true;
-        tick.disabled = true; to.disabled = true;
+        $("noalert").hidden = false; $("draft").closest(".field").hidden = true; $("draft").disabled = true;
       }
-      var busy = false, recorded = false, toLeft = false;
-      function toErr(msg) {                                      // C-01: the error under the field, not only a red border
-        var e = $("to-err");
-        if (!msg) { if (e) e.parentNode.removeChild(e); to.removeAttribute("aria-invalid"); to.setAttribute("aria-describedby", "to-hint"); return; }
-        if (!e) { e = el("p", { class: "field-err", id: "to-err" }, [msg]); to.parentNode.insertBefore(e, to.nextSibling); } else e.textContent = msg;
-        to.setAttribute("aria-invalid", "true"); to.setAttribute("aria-describedby", "to-err to-hint");
-      }
-      function validTo() { return /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(to.value.trim()); }
-      function sync() {
-        var ok = surfaced.length && tick.checked && validTo() && !busy && !recorded;
-        send.disabled = !ok;
-        why.hidden = !!ok;
-        why.textContent = !validTo() && to.value.trim() ? "Enter a complete email address, such as name@university.edu." :
-          !validTo() ? "Add a recipient and tick the confirmation to continue." : !tick.checked ? "Tick the confirmation to continue." :
-          recorded ? "This alert is recorded. Change the draft or the recipient to record another." : "";
-        toErr(to.value.trim() && !validTo() && (toLeft || $("to-err")) ? "Enter a complete email address, such as name@university.edu." : null);
-      }
-      function changed() { recorded = false; sync(); }               // C-09: one recording per draft and recipient
-      tick.addEventListener("change", sync); to.addEventListener("input", changed); $("draft").addEventListener("input", changed);
-      var down = false;                                              // a click elsewhere must land before the error line moves things
-      document.addEventListener("pointerdown", function () { down = true; }, true);
-      document.addEventListener("pointerup", function () { down = false; }, true);
-      to.addEventListener("blur", function () {
-        function go() { toLeft = true; sync(); }
-        if (down) document.addEventListener("pointerup", function () { setTimeout(go, 0); }, { once: true, capture: true }); else go();
-      }); sync();
-      function done(cls, text) { sent.className = "alert " + cls + " mt2"; sent.textContent = text; sent.hidden = false; sent.focus(); }
-      $("sendform").addEventListener("submit", function (e) {
-        e.preventDefault(); if (send.disabled) return;
-        if (RMODE) { done("success", "Recorded example: nothing was recorded and no email was sent. " + to.value.trim() + " was not contacted."); return; }
-        if (isLive()) {
-          busy = true; sync();
-          api("/api/runs/" + encodeURIComponent(M.run_id) + "/email", { method: "POST", body: { draft: $("draft").value, recipient: to.value.trim(), confirmed: tick.checked } })
-            .then(function (r) { recorded = true; done("success", "Alert recorded. No email was sent. " + to.value.trim() + " is recorded in the run log as the recipient." + (r && r.message ? " (" + r.message + ")" : "")); },
-                  function (err) { done("error", "Alert not recorded: " + err.message + " Your draft is still here."); })
-            .then(function () { busy = false; sync(); });
-          return;
-        }
-        done("success", "Sample mode: nothing was recorded and no email was sent.");
+      var cp = $("copy-draft");
+      if (cp) cp.addEventListener("click", function () {
+        var d = $("draft"), done = function (ok) { $("copy-status").textContent = ok ? "Copied." : "The text is selected: copy it with your keyboard."; };
+        /* the older route when the Clipboard API is missing or refused; the text is left selected either way */
+        var legacy = function () { d.focus(); d.select(); var ok = false; try { ok = document.execCommand("copy"); } catch (e) { /* manual copy */ } done(ok); };
+        if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(d.value).then(function () { done(true); }, legacy);
+        else legacy();
+      });
+      var db = $("dl-brief");                                        // the edited text, as a file; nothing leaves the browser
+      if (db) db.addEventListener("click", function () {
+        var a = el("a", { href: URL.createObjectURL(new Blob([$("draft").value], { type: "text/plain;charset=utf-8" })), download: "signal-brief" + (rid ? "-" + rid.slice(0, 8) : "") + ".txt" });
+        document.body.appendChild(a); a.click(); a.remove();
+        $("copy-status").textContent = "Downloaded.";
       });
     },
 
     match: function () {
       var form = $("runform");
-      if (RMODE) { recordedInputPanel(form); return; }
-      if (isLive()) { wakeEngine(); setupAccess(); setupExample(); }
-      if (LIVE) ["pi-name", "lanes", "rules"].forEach(function (id) { var f = $(id); if (f) f.value = ""; });   // real searches start empty
+      if (LIVE) { wakeEngine(); setupAccess(); }
+      setupExample();
       restoreDraft();
       inlineValidation();
       guided(form);
@@ -1310,34 +1264,66 @@
     }
   };
 
-  function greeting() {
-    var pr = M.profile || {};
-    if (isLive()) return "Hello,";   // the person who sends this chooses how to address the recipient
-    var parts = (pr.investigator || "").replace(/\(fictional\)/, "").trim().split(/\s+/);
-    return "Dear Dr. " + (parts[parts.length - 1] || "") + ",";
+  /* what a live search could not read, from the server's own report: never "all sources searched" unless they were */
+  function coverageGaps(src, c) {
+    var gaps = [], tx = String((src || {}).texas_search || ""), n = (c || {}).source_failures || 0;
+    if (/^(failed|skipped)/.test(tx)) gaps.push("the Texas web search did not complete");
+    if (n) gaps.push(n + (n === 1 ? " page or announcement" : " pages or announcements") + " could not be read");
+    return gaps.length ? "Coverage may be incomplete: " + gaps.join(" and ") + "." : "";
   }
+  /* which of the three sources a page that could not be read belongs to (L3) */
+  function failSource(id) {
+    var h = (String(id).match(/^https?:\/\/([^/]+)/) || [])[1] || "";
+    if (/(^|\.)grants\.gov$/.test(h)) return "Grants.gov";
+    if (/(^|\.)(texas|txdot)\.gov$/.test(h)) return "Texas web search";
+    return h ? "Funder list" : "Other";
+  }
+  /* Data retrieval status (F10a): what this search read from each source, when, and what it missed */
+  function retrievalStatus() {
+    var line = $("retrieval-line"), dl = $("sources-read"); if (!line || !dl) return;
+    var s = M.source || {}, c = M.counters || {};
+    function row(k, v) { dl.appendChild(el("div", {}, [el("dt", {}, [k]), el("dd", {}, [v])])); }
+    if (s.mode === "live" && !s.system) {
+      var gaps = coverageGaps(s, c), t = M.retrieved_at;
+      row("Grants.gov", (s.grants_gov ? s.grants_gov + ". " : "") + "List read " + (s.grants_gov_listed_at ? stamp(s.grants_gov_listed_at) : "in the 15 minutes before the search") + "; each announcement\u2019s full text read during the search.");
+      row("The office\u2019s funder list", (s.funder_list || "Not reported") + ". Each page read during the search.");
+      row("Texas state web search", /^(failed|skipped)/.test(String(s.texas_search || "")) ? "Did not complete." : (s.texas_search || "Not reported") + (s.texas_s ? ", in " + Math.round(s.texas_s) + " s." : "."));
+      line.textContent = (t ? "Read " + stamp(t) + " \u00b7 " : "") + "3 sources \u00b7 " + (gaps ? "coverage may be incomplete" : "every source read");
+      $("retrieval").open = !!gaps;                                // a gap is shown before anyone relies on a result
+      var pv = $("provenance"); if (pv) pv.hidden = true;          // the rows above say the same, source by source
+      var rr = $("retrieval-rerun"); if (rr) rr.hidden = !gaps;
+    } else {
+      row(s.system || "Grants.gov", (s.mode || "Read") + (s.retrieved_at ? ", " + stamp(s.retrieved_at) : "") + ".");   // an engine running on its stored copy (local)
+      line.textContent = (s.retrieved_at ? "Read " + stamp(s.retrieved_at) + " \u00b7 " : "") + (s.system || "Grants.gov") + " only";
+    }
+  }
+  function stamp(t) { return new Date(t).toLocaleString("en-US", { dateStyle: "medium", timeStyle: "short" }); }
 
   function provenance() {
     var n = $("provenance"); if (!n) return;
-    var s = M.source || (M.recorded_run && M.recorded_run.source);
+    var s = M.source;
     if (!s) { n.textContent = ""; return; }
-    var when = s.retrieved_at ? (RMODE ? recStamp(s.retrieved_at) : new Date(s.retrieved_at).toLocaleString("en-US", { dateStyle: "medium", timeStyle: "short" })) : null;
+    var when = s.retrieved_at ? stamp(s.retrieved_at) : null;
+    /* a live search (backend sources/live.py) reports what it read from each of the three sources, not one system */
+    if (s.mode === "live" && !s.system) {
+      var t = M.retrieved_at || M.screened_at;
+      /* the server keeps the Grants.gov list in memory for up to 15 minutes; each announcement's full text is read during the search */
+      n.textContent = "Sources read for this search: Grants.gov (list read " + (s.grants_gov_listed_at ? stamp(s.grants_gov_listed_at) : "in the 15 minutes before the search") +
+        "; each announcement\u2019s full text read during the search), the office\u2019s funder list and a Texas state web search." +
+        (t ? " Search finished " + stamp(t) + "." : "") + (coverageGaps(s, M.counters) ? " " + coverageGaps(s, M.counters) : "");
+      return;
+    }
     n.textContent = "Source: " + s.system + " public API. " +
       (s.mode === "stored copy"
         ? "Read from a stored copy retrieved " + when + (s.records ? " (" + s.records.toLocaleString("en-US") + " records)" : "") + ". " +
           /* store.ingest keeps posted and forecasted records; a search lists only posted ones (pipeline statuses) */
           (function () { var k = (M.counters || {}).opportunities_listed; return s.records && k != null && k < s.records ? "The copy holds posted and forecasted announcements; a search reads only the posted ones, " + k.toLocaleString("en-US") + " of them here. " : ""; })() +
           "Confirm every date on the sponsor page."
-        : "Read live from Grants.gov for this search" + (function () { var t = s.retrieved_at || M.screened_at || M.retrieved_at; return t ? " on " + new Date(t).toLocaleString("en-US", { dateStyle: "medium", timeStyle: "short" }) : ""; })() + ".") +
-      (RMODE ? " " + asOfLine() : "");
+        : "Read live from Grants.gov for this search" + (function () { var t = s.retrieved_at || M.screened_at || M.retrieved_at; return t ? " on " + new Date(t).toLocaleString("en-US", { dateStyle: "medium", timeStyle: "short" }) : ""; })() + ".");
   }
 
   function downloads() {
     var h = $("dl-hint");
-    if (RMODE) {
-      ["dl-xlsx", "dl-ics"].forEach(function (id) { var b = $(id); if (b) b.parentNode.removeChild(b); });
-      if (h) h.textContent = "Downloads are not offered on the recorded example. They work after a live search.";
-    }
     if (!isLive() || !M.run_id) return;
     [["dl-xlsx", "calendar.xlsx", "Download spreadsheet (.xlsx)", "btn"],
      ["dl-ics", "calendar.ics", "Add to calendar (.ics)", "btn secondary"]].forEach(function (p) {
@@ -1372,25 +1358,12 @@
     if (document.body.getAttribute("data-page") === "about" && /^#(how|rating|trust|people)$/.test(location.hash)) { location.replace("how-it-works.html" + location.hash); return; }
     if (window.ResizeObserver) new ResizeObserver(queueHints).observe(document.body);   // also catches tables drawn later
     var p = document.body.getAttribute("data-page");
-    wireRecordedLinks();
-    function runPage() {
-      if (RMODE) recordedChrome();
-      shellState();
-      if (p === "home") homeSpecimen(M);
-      if (pages[p]) pages[p]();
-    }
-    if (!LIVE || recordedChosen()) {
-      /* a deploy without a backend, or a visitor who chose the recorded example: no search request to /api/ is made */
-      loadRecorded().then(function (m) { M = m; RMODE = true; prepRecorded(); runPage(); },
-        function (e) { shellState(); noRun(e.message + " Reload the page to try again."); });
-      return;
-    }
+    wireNewSearch(); wireShellMenu();
     shellState();
-    if (p === "home") { loadRecorded().then(homeSpecimen, function () { var f = $("homecard"); if (f) (f.closest(".hero-show") || f).hidden = true; }); return; }
     if (p === "results" || p === "calendar" || p === "review") {
       loadLive().then(function (m) {
         if (!m) { noRun(); return; }
-        M = m; pages[p]();
+        M = m; shellContext(); pages[p]();
       }, function (e) { noRun("This search could not be loaded (" + e.message + "). The server may have restarted; start a new search."); });
       return;
     }

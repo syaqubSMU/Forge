@@ -8,44 +8,59 @@
 <link rel="icon" href="assets/forge-signal-icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="app.css">
 </head>
-<body data-page="results">
+<body data-page="results" class="work">
 <a class="skip" href="#main">Skip to main content</a>
-<header class="site-header" data-shell="product"><div class="wrap wide">
+<header class="site-header" data-shell="workspace"><div class="wrap wide">
  <a class="brand" href="index.html"><img src="assets/forge-signal-logo.svg" alt="FORGE SIGNAL home" width="140" height="34"></a>
- <nav class="mainnav" aria-label="Main"><ul>
-  <li><a href="match.html">Find funding</a></li>
-  <li data-run-link hidden><a href="results.html" aria-current="page">Results</a></li>
- </ul></nav>
- <span class="status-chip" id="sys-status">Pilot</span>
- <a class="site-link" href="about.html">About SIGNAL</a>
+ <p class="shell-context" id="shell-context" hidden></p>
+ <button class="shell-menu btn ghost s" type="button" id="shell-menu" aria-expanded="false" aria-controls="shell-actions">Menu</button>
+ <div class="shell-actions" id="shell-actions">
+  <a href="match.html#review" id="edit-search">Edit search</a>
+  <a href="match.html?rerun=1#review" id="rerun-search">Rerun search</a>
+  <a href="match.html#type" id="new-search">Start new search</a>
+  <a class="help" href="how-it-works.html" target="_blank" rel="noopener">How it works<span class="sr"> (opens in a new tab)</span></a>
+ </div>
 </div></header>
 <nav class="runnav" aria-label="This search"><div class="wrap wide">
- <ul><li><a href="results.html" aria-current="page">Opportunities</a></li><li><a href="calendar.html">Deadlines</a></li><li><a href="review.html">Alert review</a></li></ul>
- <a class="edit" href="match.html#review" id="edit-search">Edit search</a>
+ <ul><li><a href="results.html" aria-current="page">Results</a></li><li><a href="calendar.html">Deadlines</a></li><li><a href="review.html">Funding brief</a></li></ul>
 </div></nav>
 <main id="main">
 <div class="wrap wide" id="run-main">
-<div class="page-head pagehead" data-run-content>
- <h1>Results</h1>
+<div class="page-head run-head" data-run-content>
+ <div class="run-title">
+  <h1 id="run-h">Results</h1>
+ </div>
  <p class="context" id="context"></p>
- <p class="prov" id="provenance"></p>
  <p class="lead" id="count">Loading the results&hellip;</p>
- <dl class="runstats" id="counters"></dl>
  <details class="caveat" id="caveat">
   <summary>These are screening results, not decisions. Confirm deadlines and eligibility on the sponsor page before acting. <span class="more">About these results</span></summary>
   <div class="body">
-   <p id="sidecounts"></p>
    <p>A High rating means the established science is central to the program. It does not mean an award is likely, and it says nothing about eligibility, which is shown separately.</p>
    <p><strong>Needs verification</strong> means the announcement does not clearly say who may apply. Read the eligibility section on the sponsor page or ask the program officer.</p>
    <p>Ratings can differ between searches on the same entries. Treat them as a screening aid.</p>
+  </div>
+ </details>
+ <details class="caveat retrieval" id="retrieval">
+  <summary><span id="retrieval-line">What this search read</span> <span class="more">Data retrieval status</span></summary>
+  <div class="body">
+   <dl class="sources-read" id="sources-read" aria-label="What this search read from each source"></dl>
+   <p class="prov" id="provenance"></p>
+   <dl class="runstats" id="counters" aria-label="How this search narrowed"></dl>
+   <p id="sidecounts"></p>
+   <div id="failwrap" hidden>
+    <h2>Could not be read (<span id="failcount">0</span>)</h2>
+    <p class="hint">Listed by source, so nothing disappears silently.</p>
+    <ul id="failures" class="rule-list mt1"></ul>
+   </div>
    <p id="screened"></p>
    <p id="runid"></p>
+   <p class="btn-row" id="retrieval-rerun" hidden><a class="btn secondary s" href="match.html?rerun=1#review">Rerun search</a></p>
   </div>
  </details>
 </div>
 
 <section data-run-content aria-labelledby="opp-h">
- <h2 class="sr" id="opp-h">Opportunities</h2>
+ <h2 class="sr" id="opp-h">Rated funding opportunities</h2>
  <div class="toolbar" role="search" aria-label="Filter results">
   <div class="field q"><label for="q">Search results</label><input id="q" type="search" placeholder="Title, sponsor or ID" aria-keyshortcuts="/"></div>
   <button class="btn secondary filt-toggle" type="button" id="filt" aria-expanded="false">Filter</button>
@@ -54,29 +69,26 @@
   <div class="field sel"><label for="f-elig">Eligibility</label><select id="f-elig"><option value="">Any</option><option>Eligible</option><option>Needs verification</option><option>Not eligible</option></select></div>
   <div class="field sel"><label for="f-status">Status</label><select id="f-status"><option value="">Any status</option></select></div>
   <div class="field sel"><label for="f-sponsor">Sponsor</label><select id="f-sponsor"><option value="">All sponsors</option></select></div>
+  <button class="btn secondary s csv" type="button" id="csv">Download CSV</button>
   <div class="field sort"><label for="sort">Sort by</label><select id="sort"><option value="fit">Fit, highest first</option><option value="deadline">Sponsor deadline, soonest first</option><option value="title">Title, A to Z</option></select></div>
  </div>
+ <p class="exports-note hint" id="exports-note"></p>
  <div id="chips" class="chips" role="group" aria-label="Active filters"></div>
+ <p class="kbd-hint" id="kbd-hint"><kbd>J</kbd> <kbd>K</kbd> move between results, <kbd>Enter</kbd> opens one, <kbd>/</kbd> searches.</p>
  <div class="workspace" id="workspace">
   <div id="list"></div>
   <section class="detail" id="detail" aria-labelledby="detail-title" hidden></section>
  </div>
 </section>
 
-<section class="mt3" data-run-content id="failwrap" hidden>
- <h2>Could not be read (<span id="failcount">0</span>)</h2>
- <p class="hint mt1">Sources that failed are listed rather than dropped, so nothing disappears silently.</p>
- <ul id="failures" class="rule-list mt1"></ul>
-</section>
 </div>
 </main>
-<footer class="site-footer" data-variant="compact"><div class="wrap wide">
-  <div class="sf-line"><img class="logo" src="assets/forge-signal-logo-on-dark.svg" alt="FORGE SIGNAL" width="140" height="34"><p>FORGE SIGNAL &middot; capstone project, SMU Cox MS in AI in Business. Not an approved or endorsed university service, and not a replacement for university systems.</p>
-   <nav class="sf-mini" aria-label="Footer"><ul><li><a href="about.html">About</a></li><li><a href="about.html#data">Privacy and data</a></li><li><a href="technical.html">For reviewers</a></li></ul></nav></div>
-  <div class="sf-util">
-   <p>FORGE SIGNAL &middot; Federal and foundation funding &middot; Pilot release</p>
-   <p>&copy; 2026&ndash;2030 Shazia Yaqub.</p>
-  </div>
+<footer class="site-footer"><div class="wrap wide">
+ <div class="sf-row">
+  <a href="index.html"><img class="logo" src="assets/forge-signal-logo.svg" alt="FORGE SIGNAL home" width="140" height="34"></a>
+  <nav aria-label="Footer"><ul><li><a href="match.html">Find funding</a></li><li><a href="how-it-works.html">How it works</a></li><li><a href="about.html">About</a></li><li><a href="about.html#data">Privacy and data</a></li><li><a href="technical.html">Technical documentation</a></li></ul></nav>
+ </div>
+ <div class="sf-fine"><p>Capstone project, SMU Cox MS in AI in Business. Not an approved or endorsed university service, and not a replacement for university systems.</p><p>&copy; 2026&ndash;2030 Shazia Yaqub.</p></div>
 </div></footer>
 <script src="config.js"></script>
 <script src="app.js"></script>

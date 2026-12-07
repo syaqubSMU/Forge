@@ -30,7 +30,7 @@ Grants.gov (public)                                  Researcher (browser)
 
 | Component | Where it runs | What it holds | Source |
 |---|---|---|---|
-| Static pages (HTML, CSS, JavaScript) | GitHub Pages: `/` is built from `main` and `/latest/` from `latest/main-2026-11-29`; both serve the redesign since the merge of 6 Dec 2026 (D-23) | No user data. Sample and recorded-run content only. `config.js` holds the engine address | `public/signal/`, `docs/BRANCH_FLOW.md` |
+| Static pages (HTML, CSS, JavaScript) | GitHub Pages: `/` is built from `main` and `/latest/` from `latest/main-2026-11-29`; both serve the redesign since the merge of 6 Dec 2026 (D-23) | No user data and no stored results: every result comes from a live search. `config.js` holds the engine address | `public/signal/`, `docs/BRANCH_FLOW.md` |
 | Engine (FastAPI, Python) | Render service (free plan, Python 3.14), deployed by the owner from branch `latest/main-2026-11-29`; it runs the version last deployed, which can be older than the release branch described here until the owner redeploys (as of 5 Dec 2026) | Nothing on disk that matters; settings and the log are in the database. The model key is a server environment variable | `backend/app/`, `docs/DEV_SETUP_CHECKLIST.md` |
 | Database | Neon Postgres, free plan, schema version 3 (as of 5 Dec 2026); SQLite file when run locally | Run log, stored Grants.gov copy, access-code hashes, settings, audit trail | `backend/app/migrations.py` |
 | AI model | Anthropic API (Claude), called by the engine with the owner's key | Receives the notice text and the researcher's typed research areas for each judgment (see section 6) | `backend/app/adapters/claude.py` |
@@ -42,7 +42,11 @@ Grants.gov (public)                                  Researcher (browser)
 
 **What leaves SMU systems.** SMU does not host this system. The engine, database and pages are on third-party services (Render, Neon, GitHub). For each search, the notice text and the user's typed research areas go to Anthropic's API. The researcher lookup is an API only (`POST /api/pi/search`, which sends a name to OpenAlex); no page calls it. Nothing else is sent to third parties. The pages load no third-party scripts, fonts or images; their only external references are links to grants.gov and the configured engine address (checked by searching `public/signal/` on 5 Dec).
 
-## 3. How a search works, step by step
+## 3. Live data pipeline: how a search works, step by step
+
+**Where it runs.** The pages are static files on Vercel. Every search goes from the browser to the engine on Render, which holds the model key, the access codes, the daily limits and the run log. Render accepts browser requests only from the listed page addresses (`FORGE_CORS_ORIGINS`), never from any site. The free Render instance sleeps when idle, so the first request after a quiet period can take about 50 seconds longer.
+
+**What a search reports.** A live response carries the run ID, the results, the counters, what each source returned (`source`) and when the search finished (`retrieved_at`). When the engine reports them, it also names each page that could not be read (`source_failures`) and when the Grants.gov list was read (`source.grants_gov_listed_at`). Until then the pages show the count of unread pages and say the list was read in the 15 minutes before the search. Results shows all of this under Data retrieval status.
 
 | Step | What happens | Code or AI | Why | Source |
 |---|---|---|---|---|
@@ -134,7 +138,7 @@ The rubric is a JSON file (`backend/rubrics/default.json`), not code. It has fiv
 | No login for visitors | The pages are public. There are no user accounts | `docs/PRD_v0.2.md` |
 | Admin | Admin endpoints need the `X-Admin-Token` header. If no token is set the admin is disabled. On a hosted database the token must be at least 32 characters or the admin is disabled. The comparison is constant-time | `main.py` |
 | Access codes (optional) | A code is a random token shown once. Only a keyed hash (HMAC-SHA-256 under a server secret) is stored. A code has an allowance, an expiry and can be revoked. Wrong guesses are throttled (20 failures per hour per address). One search at a time per code. The owner can turn the requirement off for the demo window; a code that is sent is still honoured | `backend/app/access.py`, `docs/ARCHITECTURE.md` DR-9 |
-| Limits | Built-in defaults: 3 runs per hour per visitor, 12 per day in total, 4 per day without a code, 15 model judgments per run, researcher lookups 20 per hour and 200 per day. The hosted site uses the owner's own settings, which are not published here. When a limit is reached the page says which one and offers the recorded example; the public-cap message states the daily number from the setting and that the count restarts at 18:00 Central, and the messages say that additional searches can be requested through the ITOM 6216 course | `db.py` `DEFAULT_SETTINGS`, `main.py` |
+| Limits | Built-in defaults: 3 runs per hour per visitor, 12 per day in total, 4 per day without a code, 15 model judgments per run, researcher lookups 20 per hour and 200 per day. The hosted site uses the owner's own settings, which are not published here. When a limit is reached the page says which one and keeps the entries; the public-cap message states the daily number from the setting and that the count restarts at 18:00 Central, and the messages say that additional searches can be requested through the ITOM 6216 course | `db.py` `DEFAULT_SETTINGS`, `main.py` |
 | Budget stop | The engine estimates each run's cost from reported token usage and refuses new runs when recorded spend plus reserved runs reaches the pilot budget (USD 12.00 as of 5 Dec 2026). It counts only runs in this database | `docs/ARCHITECTURE.md` DR-8 |
 | Provider spending limit | A hard monthly spending limit is set by the owner in the AI provider's console (set 4 Dec 2026; owner's statement, not verified by the project team), and the account is prepaid. The amounts are not published. The application budget is a second guard. The key belongs to the owner's personal provider account | Owner's statement, 4 Dec 2026; not verified by the project team |
 | Model key | Read only from the server environment. Never sent to the page, never returned by the API, never written to the log | `adapters/claude.py` |
@@ -146,7 +150,7 @@ The rubric is a JSON file (`backend/rubrics/default.json`), not code. It has fiv
 | Output safety on pages | Result text is inserted as text, not HTML; result links only open `https://www.grants.gov/` addresses; spreadsheet exports escape formula characters | `public/signal/app.js`, `exports.py` |
 | Visitor address | The address (read from the connection, or from a trusted proxy header only when `FORGE_TRUSTED_PROXY_HOPS` is set) is turned into the first 16 hexadecimal characters (64 bits) of SHA-256(address + server secret) and only that is stored, to count limits and to check that a run belongs to the visitor who made it. The raw address is not stored by the application. If no secret is set the code falls back to a fixed public string; the secret is set on the hosted engine (as of 5 Dec 2026) | `main.py` `visitor`, `client_ip`. The hosting provider's own request logs are outside this project's control |
 | Retention | Runs are marked archived after 90 days when the administrator runs the retention action (`POST /api/admin/retention/run`). **Archiving hides a run from the normal list; it does not delete it.** No automatic deletion and no scheduled retention job were found in the code | `db.archive_older_than`. **Not decided:** deletion at teardown (section 11) |
-| What a run stores | The research areas typed (up to 4,000 characters), the model name, rubric version, timing, token counts, matches, citations and failures. There is no researcher-profile table, but the typed text is stored as sent, and quoted fragments of it are stored in the match and citation records, for the retention period (so "the profile is never stored" would be wrong). An email recipient address typed by a user is stored in the log even though the system never sends email | `db.py`, `migrations.py` |
+| What a run stores | The research areas typed (up to 4,000 characters), the model name, rubric version, timing, token counts, matches, citations and failures. There is no researcher-profile table, but the typed text is stored as sent, and quoted fragments of it are stored in the match and citation records, for the retention period (so "the profile is never stored" would be wrong). The pages no longer ask for an email recipient: the funding brief is copied or downloaded in the browser. The engine's `/api/runs/{id}/email` endpoint remains and would store a recipient if called directly; it never sends email | `db.py`, `migrations.py` |
 
 ## 7. Claude spend and spend per search
 
@@ -198,7 +202,7 @@ All figures are **estimates by the engine's own run log**, from the token usage 
 
 **Unknown:** real December spend in the provider console (not yet confirmed by the owner). Nothing in this section is an accuracy claim about the ratings.
 
-## 8. AI-specific risks and mitigations
+## 8. Technical limitations and AI-specific risks
 
 | Risk | Mitigation | Residual |
 |---|---|---|
@@ -209,6 +213,14 @@ All figures are **estimates by the engine's own run log**, from the token usage 
 | Missed opportunities (retrieval) | Records with no shared word are skipped by design and counted; synonyms are not matched | Not measured beyond one small check (section 9) |
 | Spend | Caps, budget stop, provider limit | Provider limit unconfirmed |
 | Restricted data entered by a user | Warning on pages and in the notice | Nothing in code detects it |
+
+**Technical limitations of a live search:**
+
+- At most 15 announcements are read in full and rated per search. Others in the window are counted as not checked because of the limit.
+- Grants.gov listings with no closing date are left out by default.
+- Pages that cannot be read (blocked, timed out) are counted and, when the engine reports them, named. They are never filled in.
+- Results stay in the browser tab only. There are no accounts and no saved searches.
+- The free hosting plan sleeps when idle, which adds up to about 50 seconds to the first search.
 
 The human boundaries are written in `docs/SIGNAL_BOUNDARIES.md`: SIGNAL never sends, submits or commits anyone to anything; never invents a deadline, eligibility rule or award amount; a person owns every outward-facing message and every rating used for outreach.
 

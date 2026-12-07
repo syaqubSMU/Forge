@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Technical documentation for reviewers | FORGE SIGNAL</title>
+<title>Technical documentation | FORGE SIGNAL</title>
 <meta name="description" content="How FORGE SIGNAL works, what it does with data, how it was checked, and what is not known, for technical reviewers.">
 <link rel="icon" href="assets/forge-signal-icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="app.css">
@@ -16,13 +16,15 @@
  <nav class="mainnav" aria-label="Main"><ul>
   <li><a href="how-it-works.html">How it works</a></li>
   <li><a href="about.html">About</a></li>
+  <li data-run-link hidden><a href="results.html">Results</a></li>
  </ul></nav>
- <a class="btn site-cta" href="match.html">Open SIGNAL</a>
+ <a class="btn site-cta" href="match.html">Find funding</a>
 </div></header>
 <main id="main">
 <section class="pagehead tech-head"><div class="wrap">
- <h1>Technical documentation for reviewers</h1>
- <p class="lead">Written for an IT reviewer (for example OIT) who is not a developer. Prepared 5 Dec 2026 for reviewers; checked against the release branch <code>latest/main-2026-11-29</code> at commit <code>451be7f</code>. Every statement below points to a file or a document in the repository, or is dated and attributed to the owner or the project team. Anything that could not be confirmed is marked <strong>Unknown</strong> or <strong>Not decided</strong>. Nothing here is an accuracy claim.</p>
+ <h1>Technical documentation</h1>
+ <p class="tech-for">For capstone and IT reviewers. The method itself is explained in <a href="how-it-works.html">How it works</a>.</p>
+ <p class="lead">Written for an IT reviewer (for example OIT) who is not a developer. Prepared 5 Dec 2026 for reviewers; checked against the release branch <code>latest/main-2026-11-29</code> at commit <code>451be7f</code>. Every statement below points to a file or a document in the repository, or is dated and attributed to the owner or the project team. Anything that could not be confirmed is marked <strong>Unknown</strong> or <strong>Not decided</strong>. Nothing here is an accuracy claim. <strong>Updated 6 Dec 2026:</strong> since commit <code>bb331c0</code> every search reads its three sources at the moment it runs, so sections 1 and 3 were rewritten from <code>backend/app/sources/live.py</code>, <code>funder_list.py</code> and <code>grants_gov.py</code>. The other sections were not re-checked and can still describe the stored Grants.gov copy; spend per search (section 7) was measured before the Texas web search was added.</p>
  <p class="tech-meta"><button type="button" class="btn ghost s" id="print">Print this page</button></p>
 </div></section>
 
@@ -33,12 +35,12 @@
    <ol>
     <li><a href="#summary-and-data-flow">1. Summary and data flow</a></li>
     <li><a href="#components-where-they-run-what-data-they-hold">2. Components, where they run, what data they hold</a></li>
-    <li><a href="#how-a-search-works-step-by-step">3. How a search works, step by step</a></li>
+    <li><a href="#live-data-pipeline-how-a-search-works-step-by-step">3. Live data pipeline: how a search works, step by step</a></li>
     <li><a href="#the-prompt">4. The prompt</a></li>
     <li><a href="#the-rubric-and-how-it-is-versioned">5. The rubric and how it is versioned</a></li>
     <li><a href="#controls">6. Controls</a></li>
     <li><a href="#claude-spend-and-spend-per-search">7. Claude spend and spend per search</a></li>
-    <li><a href="#ai-specific-risks-and-mitigations">8. AI-specific risks and mitigations</a></li>
+    <li><a href="#technical-limitations-and-ai-specific-risks">8. Technical limitations and AI-specific risks</a></li>
     <li><a href="#testing-and-evidence">9. Testing and evidence</a></li>
     <li><a href="#accessibility-status">10. Accessibility status</a></li>
     <li><a href="#operations">11. Operations</a></li>
@@ -50,23 +52,27 @@
  <div class="tech-body">
   <p class="notice"><strong>Prompt and rubric are public.</strong> The exact prompt (section 4) and the fit rubric (section 5) are published here with the written permission of the customer whose method they are (given by the owner in chat, 5 Dec 2026). The repository is public, so both files, <code>backend/app/adapters/base.py</code> and <code>backend/rubrics/default.json</code>, were already readable there.</p>
   <section id="summary-and-data-flow" aria-labelledby="summary-and-data-flow-h"><h2 id="summary-and-data-flow-h">1. Summary and data flow</h2>
-<p>FORGE SIGNAL helps a university research office screen public funding opportunities against a researcher's stated research areas. It reads the public Grants.gov listings, shortlists them with plain word matching, asks an AI model (Claude) to report a few factual factors from the notice text with exact quotes, checks every quote against the source text in code, and then a fixed rubric in code turns the checked factors into a rating and a calendar. The AI proposes. Code computes the rating and the dates. A person reviews and decides. Nothing is sent to anyone and nothing is submitted anywhere.</p>
+<p>FORGE SIGNAL helps a university research office screen public funding opportunities against a researcher's stated research areas. When a search runs it reads three public sources: the Grants.gov listings, the foundation pages on the research office's funder list, and Texas state agency pages found by a web search limited to Texas government sites. It shortlists them with plain word matching, asks an AI model (Claude) to report a few factual factors from the notice text with exact quotes, checks every quote against the source text in code, and then a fixed rubric in code turns the checked factors into a rating and a calendar. The AI proposes. Code computes the rating and the dates. A person reviews and decides. Nothing is sent to anyone and nothing is submitted anywhere.</p>
 <div class="codebox">
-<pre tabindex="0" role="region" aria-label="Data flow diagram, as a text drawing. The table in section 2 holds the same facts."><code id="code-1">Grants.gov (public)                                  Researcher (browser)
-      |  list + notice text, refreshed on demand            |  types research areas
-      v                                                      v
- Stored copy in the database  ---&gt;  Engine (Render)  &lt;--- Static pages (GitHub Pages)
- (Neon Postgres)                      |
-                                      | 1. keep notices that close inside the window      [code]
-                                      | 2. rank by word matching (BM25), keep top 15      [code]
-                                      | 3. for each: ask Claude for factor values + quotes [AI]
-                                      | 4. check each quote exists in the source text      [code]
-                                      | 5. rubric turns checked factors into a tier         [code]
-                                      | 6. dates, calendar, exports; write the run log      [code]
-                                      v
-                          Rated list with quotes, &quot;Needs verification&quot; where unknown
-                                      v
-                          A person (the research development officer) reviews</code></pre>
+<pre tabindex="0" role="region" aria-label="Data flow diagram, as a text drawing. The table in section 2 holds the same facts."><code id="code-1"> Researcher (browser): types research areas
+      v
+ Static pages (GitHub Pages)
+      v
+ Engine (Render)  &lt;--- reads, at the moment of each search:
+      |                 Grants.gov (public)
+      |                 Funder list pages (funders.json)
+      |                 Texas web search [AI finds pages, code reads them]
+      |
+      | 1. keep records that close inside the window; undated pages kept   [code]
+      | 2. rank by word matching (BM25), keep top 15                       [code]
+      | 3. for each: ask Claude for factor values + quotes                 [AI]
+      | 4. check each quote exists in the source text                      [code]
+      | 5. rubric turns checked factors into a tier                        [code]
+      | 6. dates, calendar, exports; write the run log (Neon Postgres)     [code]
+      v
+ Rated list with quotes, &quot;Needs verification&quot; where unknown
+      v
+ A person (the research development officer) reviews</code></pre>
 </div>
   </section>
 
@@ -78,7 +84,7 @@
 <th scope="col">What it holds</th>
 <th scope="col">Source</th>
 </tr></thead><tbody>
-<tr><td data-label="Component">Static pages (HTML, CSS, JavaScript)</td><td data-label="Where it runs">GitHub Pages: <code>/</code> is built from <code>main</code> and <code>/latest/</code> from <code>latest/main-2026-11-29</code>; both serve the redesign since 6 Dec 2026</td><td data-label="What it holds">No user data. Sample and recorded-run content only. <code>config.js</code> holds the engine address</td><td data-label="Source"><code>public/signal/</code>, <code>docs/BRANCH_FLOW.md</code></td></tr>
+<tr><td data-label="Component">Static pages (HTML, CSS, JavaScript)</td><td data-label="Where it runs">GitHub Pages: <code>/</code> is built from <code>main</code> and <code>/latest/</code> from <code>latest/main-2026-11-29</code>; both serve the redesign since 6 Dec 2026</td><td data-label="What it holds">No user data and no stored results: every result comes from a live search. <code>config.js</code> holds the engine address</td><td data-label="Source"><code>public/signal/</code>, <code>docs/BRANCH_FLOW.md</code></td></tr>
 <tr><td data-label="Component">Engine (FastAPI, Python)</td><td data-label="Where it runs">Render service (free plan, Python 3.14), deployed by the owner from branch <code>latest/main-2026-11-29</code>; it runs the version last deployed, which can be older than the release branch described here until the owner redeploys (as of 5 Dec 2026)</td><td data-label="What it holds">Nothing on disk that matters; settings and the log are in the database. The model key is a server environment variable</td><td data-label="Source"><code>backend/app/</code>, <code>docs/DEV_SETUP_CHECKLIST.md</code></td></tr>
 <tr><td data-label="Component">Database</td><td data-label="Where it runs">Neon Postgres, free plan, schema version 3 (as of 5 Dec 2026); SQLite file when run locally</td><td data-label="What it holds">Run log, stored Grants.gov copy, access-code hashes, settings, audit trail</td><td data-label="Source"><code>backend/app/migrations.py</code></td></tr>
 <tr><td data-label="Component">AI model</td><td data-label="Where it runs">Anthropic API (Claude), called by the engine with the owner's key</td><td data-label="What it holds">Receives the notice text and the researcher's typed research areas for each judgment (see section 6)</td><td data-label="Source"><code>backend/app/adapters/claude.py</code></td></tr>
@@ -89,7 +95,9 @@
 <p><strong>What leaves SMU systems.</strong> SMU does not host this system. The engine, database and pages are on third-party services (Render, Neon, GitHub). For each search, the notice text and the user's typed research areas go to Anthropic's API. The researcher lookup is an API only (<code>POST /api/pi/search</code>, which sends a name to OpenAlex); no page calls it. Nothing else is sent to third parties. The pages load no third-party scripts, fonts or images; their only external references are links to grants.gov and the configured engine address (checked by searching <code>public/signal/</code> on 5 Dec).</p>
   </section>
 
-  <section id="how-a-search-works-step-by-step" aria-labelledby="how-a-search-works-step-by-step-h"><h2 id="how-a-search-works-step-by-step-h">3. How a search works, step by step</h2>
+  <section id="live-data-pipeline-how-a-search-works-step-by-step" aria-labelledby="live-data-pipeline-how-a-search-works-step-by-step-h"><h2 id="live-data-pipeline-how-a-search-works-step-by-step-h">3. Live data pipeline: how a search works, step by step</h2>
+<p><strong>Where it runs.</strong> The pages are static files on Vercel. Every search goes from the browser to the engine on Render, which holds the model key, the access codes, the daily limits and the run log. Render accepts browser requests only from the listed page addresses (<code>FORGE_CORS_ORIGINS</code>), never from any site. The free Render instance sleeps when idle, so the first request after a quiet period can take about 50 seconds longer.</p>
+<p><strong>What a search reports.</strong> A live response carries the run ID, the results, the counters, what each source returned (<code>source</code>) and when the search finished (<code>retrieved_at</code>). When the engine reports them, it also names each page that could not be read (<code>source_failures</code>) and when the Grants.gov list was read (<code>source.grants_gov_listed_at</code>). Until then the pages show the count of unread pages and say the list was read in the 15 minutes before the search. Results shows all of this under Data retrieval status.</p>
 <div class="table-scroll" tabindex="0" role="region" aria-label="How a search works, step by step, table 1 (Step) (table, scrolls sideways)">
 <table class="stack"><caption>How a search works, step by step, table 1 (Step)</caption><thead><tr>
 <th scope="col">Step</th>
@@ -98,8 +106,8 @@
 <th scope="col">Why</th>
 <th scope="col">Source</th>
 </tr></thead><tbody>
-<tr><td data-label="Step">0 Ingestion</td><td data-label="What happens">The engine lists every posted and forecasted opportunity from the public Grants.gov API (<code>search2</code>, 500 rows per page) and reads the full notice text for records that have none yet or close within 12 months (<code>fetchOpportunity</code>). Every request is written to <code>api_calls</code>. The stored copy is refreshed by running <code>scripts/ingest.py</code> or the admin button <code>POST /api/admin/ingest</code>. Measured on a local database on 24 and 25 Nov 2026: 1,376 records listed, 1,376 details stored, 0 failures, 68 to 72 seconds. Records that disappear from Grants.gov are not deleted from the copy. Ingest stores both posted and forecasted records, but a search reads only the posted ones <strong>Confirmed 5 Dec 2026:</strong> there is no scheduled refresh. The hosted copy was ingested once on 4 Dec through the admin endpoint and holds 1,356 opportunities with full text</td><td data-label="Code or AI">Code</td><td data-label="Why">Grants.gov keyword search was measured as too weak for narrow research terms, so the whole list is fetched and filtered in code</td><td data-label="Source"><code>backend/app/store.py</code>, <code>sources/grants_gov.py</code>, <code>backend/README.md</code></td></tr>
-<tr><td data-label="Step">1 Window filter</td><td data-label="What happens">Keeps records whose closing date falls inside the horizon (default 3 months, which the code turns into 91 days); undated records are excluded by default. Dates and "days to deadline" are computed here, never by the AI</td><td data-label="Code or AI">Code</td><td data-label="Why">Dates must be exact. The 14-day lead time is not a filter: it only sets internal deadlines and the "decide now" list in the calendar</td><td data-label="Source"><code>grants_gov.shortlist</code>, setting <code>horizon_months</code></td></tr>
+<tr><td data-label="Step">0 Sources, read at search time</td><td data-label="What happens"><strong>Grants.gov:</strong> the engine lists every posted opportunity from the public Grants.gov API (<code>search2</code>, 500 rows per page; the list is kept in memory for 15 minutes) and reads the full notice text (<code>fetchOpportunity</code>) of every record that closes inside the window. <strong>Funder list:</strong> each page in <code>backend/funders.json</code> (10 foundation pages on 6 Dec 2026, chosen by the research office) is read and cut at 30,000 characters; its deadline is only one a person entered, otherwise Not stated. <strong>Texas web search:</strong> one Claude call with the web search tool (at most 3 searches, limited to <code>texas.gov</code> and <code>txdot.gov</code> and their subdomains) returns page addresses only; up to 8 pages are then read by the engine. It starts first and runs while Grants.gov is read; if it has not finished after 150 seconds, or the model is not Claude, the search goes on without it and the run records why. A page that cannot be read is recorded as a failure. A Grants.gov outage fails the search and refunds the tester's allowance. The stored copy built by <code>scripts/ingest.py</code> and <code>POST /api/admin/ingest</code> is no longer read by searches</td><td data-label="Code or AI">Code; the Texas search uses AI to find pages</td><td data-label="Why">There is no free feed of foundation or Texas opportunities, so a person chooses the funder pages and a limited web search finds Texas pages. Every page is read by the engine, so the model quotes only text the validator can check</td><td data-label="Source"><code>backend/app/sources/live.py</code>, <code>funder_list.py</code>, <code>grants_gov.py</code>, <code>main.py</code></td></tr>
+<tr><td data-label="Step">1 Window filter</td><td data-label="What happens">Keeps records whose closing date falls inside the horizon (default 3 months, which the code turns into 91 days); undated Grants.gov records are excluded by default; funder-list and Texas pages, which rarely state one date, are kept and shown as Not stated. Dates and "days to deadline" are computed here, never by the AI</td><td data-label="Code or AI">Code</td><td data-label="Why">Dates must be exact. The 14-day lead time is not a filter: it only sets internal deadlines and the "decide now" list in the calendar</td><td data-label="Source"><code>grants_gov.shortlist</code>, setting <code>horizon_months</code></td></tr>
 <tr><td data-label="Step">2 Retrieval</td><td data-label="What happens">BM25 ranking (K1 1.5, B 0.75). It indexes each notice's title (counted 3 times) and its description plus eligibility text. The query is only the researcher's research areas. Words are lower-cased and lightly stemmed (a fixed suffix list, not a standard stemmer); common words and funding boilerplate are dropped; two-letter field names such as AI and ML count only when typed in capitals. Records that share no word with the research areas are never sent to the model and are counted in the result (<code>no_term_overlap</code>). Each distinct query term counts once. The top 15 go forward (<code>max_judgments</code>). Ties go to the nearer deadline</td><td data-label="Code or AI">Code</td><td data-label="Why">A cost control: the model is paid per call, so calls go to the most plausible records. It is not a judgment of fit. Known limit: synonym-only matches are missed by design</td><td data-label="Source"><code>backend/app/retrieval.py</code>, <code>pipeline.rank_candidates</code></td></tr>
 <tr><td data-label="Step">3 Judging</td><td data-label="What happens">For each shortlisted notice the engine sends the prompt in section 4. Calls run in parallel (default 8 workers, at most 16; at most 16 model calls at once in the whole server). A judging deadline of 90 seconds applies; calls not finished are recorded as failed and not waited for. A bad answer is retried once. If every call fails the run is reported as failed and the user's allowance is refunded when nothing was spent</td><td data-label="Code or AI">AI</td><td data-label="Why">Reading free text and finding the supporting sentence is what the model is for</td><td data-label="Source"><code>pipeline.run_match</code>, <code>adapters/base.py</code></td></tr>
 <tr><td data-label="Step">4 Quote validator</td><td data-label="What happens">Every quote must appear in its source text (case, spacing and curly quotes ignored) and be at least 12 characters. A quote that fails is discarded and counted. A factor whose evidence is required but has no valid quote falls back to a conservative value (for example <code>centrality</code> becomes <code>none</code>), so an unsupported claim can never raise a rating. Eligibility with no valid quote becomes "Needs verification"</td><td data-label="Code or AI">Code</td><td data-label="Why">Hard rule: no claim without evidence. Limit: it proves the quote exists in the source, not that the quote supports the claim; that is the reviewer's job</td><td data-label="Source"><code>backend/app/validator.py</code></td></tr>
@@ -192,7 +200,7 @@ Positioning rule: &lt;rule&gt;</code></pre>
 <tr><td data-label="Control">No login for visitors</td><td data-label="What it does">The pages are public. There are no user accounts</td><td data-label="Source"><code>docs/PRD_v0.2.md</code></td></tr>
 <tr><td data-label="Control">Admin</td><td data-label="What it does">Admin endpoints need the <code>X-Admin-Token</code> header. If no token is set the admin is disabled. On a hosted database the token must be at least 32 characters or the admin is disabled. The comparison is constant-time</td><td data-label="Source"><code>main.py</code></td></tr>
 <tr><td data-label="Control">Access codes (optional)</td><td data-label="What it does">A code is a random token shown once. Only a keyed hash (HMAC-SHA-256 under a server secret) is stored. A code has an allowance, an expiry and can be revoked. Wrong guesses are throttled (20 failures per hour per address). One search at a time per code. The owner can turn the requirement off for the demo window; a code that is sent is still honoured</td><td data-label="Source"><code>backend/app/access.py</code>, <code>docs/ARCHITECTURE.md</code> DR-9</td></tr>
-<tr><td data-label="Control">Limits</td><td data-label="What it does">Built-in defaults: 3 runs per hour per visitor, 12 per day in total, 4 per day without a code, 15 model judgments per run, researcher lookups 20 per hour and 200 per day. The hosted site uses the owner's own settings, which are not published here. When a limit is reached the page says which one and offers the recorded example; the public-cap message states the daily number from the setting and that the count restarts at 18:00 Central, and the messages say that additional searches can be requested through the ITOM 6216 course</td><td data-label="Source"><code>db.py</code> <code>DEFAULT_SETTINGS</code>, <code>main.py</code></td></tr>
+<tr><td data-label="Control">Limits</td><td data-label="What it does">Built-in defaults: 3 runs per hour per visitor, 12 per day in total, 4 per day without a code, 15 model judgments per run, researcher lookups 20 per hour and 200 per day. The hosted site uses the owner's own settings, which are not published here. When a limit is reached the page says which one and keeps the entries; the public-cap message states the daily number from the setting and that the count restarts at 18:00 Central, and the messages say that additional searches can be requested through the ITOM 6216 course</td><td data-label="Source"><code>db.py</code> <code>DEFAULT_SETTINGS</code>, <code>main.py</code></td></tr>
 <tr><td data-label="Control">Budget stop</td><td data-label="What it does">The engine estimates each run's cost from reported token usage and refuses new runs when recorded spend plus reserved runs reaches the pilot budget (USD 12.00 as of 5 Dec 2026). It counts only runs in this database</td><td data-label="Source"><code>docs/ARCHITECTURE.md</code> DR-8</td></tr>
 <tr><td data-label="Control">Provider spending limit</td><td data-label="What it does">A hard monthly spending limit is set by the owner in the AI provider's console (set 4 Dec 2026; owner's statement, not verified by the project team), and the account is prepaid. The amounts are not published. The application budget is a second guard. The key belongs to the owner's personal provider account</td><td data-label="Source">Owner's statement, 4 Dec 2026; not verified by the project team</td></tr>
 <tr><td data-label="Control">Model key</td><td data-label="What it does">Read only from the server environment. Never sent to the page, never returned by the API, never written to the log</td><td data-label="Source"><code>adapters/claude.py</code></td></tr>
@@ -204,7 +212,7 @@ Positioning rule: &lt;rule&gt;</code></pre>
 <tr><td data-label="Control">Output safety on pages</td><td data-label="What it does">Result text is inserted as text, not HTML; result links only open <code>https://www.grants.gov/</code> addresses; spreadsheet exports escape formula characters</td><td data-label="Source"><code>public/signal/app.js</code>, <code>exports.py</code></td></tr>
 <tr><td data-label="Control">Visitor address</td><td data-label="What it does">The address (read from the connection, or from a trusted proxy header only when <code>FORGE_TRUSTED_PROXY_HOPS</code> is set) is turned into the first 16 hexadecimal characters (64 bits) of SHA-256(address + server secret) and only that is stored, to count limits and to check that a run belongs to the visitor who made it. The raw address is not stored by the application. If no secret is set the code falls back to a fixed public string; the secret is set on the hosted engine (as of 5 Dec 2026)</td><td data-label="Source"><code>main.py</code> <code>visitor</code>, <code>client_ip</code>. The hosting provider's own request logs are outside this project's control</td></tr>
 <tr><td data-label="Control">Retention</td><td data-label="What it does">Runs are marked archived after 90 days when the administrator runs the retention action (<code>POST /api/admin/retention/run</code>). <strong>Archiving hides a run from the normal list; it does not delete it.</strong> No automatic deletion and no scheduled retention job were found in the code</td><td data-label="Source"><code>db.archive_older_than</code>. <strong>Not decided:</strong> deletion at teardown (section 11)</td></tr>
-<tr><td data-label="Control">What a run stores</td><td data-label="What it does">The research areas typed (up to 4,000 characters), the model name, rubric version, timing, token counts, matches, citations and failures. There is no researcher-profile table, but the typed text is stored as sent, and quoted fragments of it are stored in the match and citation records, for the retention period (so "the profile is never stored" would be wrong). An email recipient address typed by a user is stored in the log even though the system never sends email</td><td data-label="Source"><code>db.py</code>, <code>migrations.py</code></td></tr>
+<tr><td data-label="Control">What a run stores</td><td data-label="What it does">The research areas typed (up to 4,000 characters), the model name, rubric version, timing, token counts, matches, citations and failures. There is no researcher-profile table, but the typed text is stored as sent, and quoted fragments of it are stored in the match and citation records, for the retention period (so "the profile is never stored" would be wrong). The pages no longer ask for an email recipient: the funding brief is copied or downloaded in the browser. The engine&rsquo;s <code>/api/runs/{id}/email</code> endpoint remains and would store a recipient if called directly; it never sends email</td><td data-label="Source"><code>db.py</code>, <code>migrations.py</code></td></tr>
 </tbody></table></div>
   </section>
 
@@ -259,7 +267,7 @@ Positioning rule: &lt;rule&gt;</code></pre>
 <p><strong>Unknown:</strong> real December spend in the provider console (not yet confirmed by the owner). Nothing in this section is an accuracy claim about the ratings.</p>
   </section>
 
-  <section id="ai-specific-risks-and-mitigations" aria-labelledby="ai-specific-risks-and-mitigations-h"><h2 id="ai-specific-risks-and-mitigations-h">8. AI-specific risks and mitigations</h2>
+  <section id="technical-limitations-and-ai-specific-risks" aria-labelledby="technical-limitations-and-ai-specific-risks-h"><h2 id="technical-limitations-and-ai-specific-risks-h">8. Technical limitations and AI-specific risks</h2>
 <div class="table-scroll" tabindex="0" role="region" aria-label="AI-specific risks and mitigations, table 1 (Risk) (table, scrolls sideways)">
 <table class="stack"><caption>AI-specific risks and mitigations, table 1 (Risk)</caption><thead><tr>
 <th scope="col">Risk</th>
@@ -274,6 +282,14 @@ Positioning rule: &lt;rule&gt;</code></pre>
 <tr><td data-label="Risk">Spend</td><td data-label="Mitigation">Caps, budget stop, provider limit</td><td data-label="Residual">Provider limit unconfirmed</td></tr>
 <tr><td data-label="Risk">Restricted data entered by a user</td><td data-label="Mitigation">Warning on pages and in the notice</td><td data-label="Residual">Nothing in code detects it</td></tr>
 </tbody></table></div>
+<p><strong>Technical limitations of a live search:</strong></p>
+<ul>
+<li>At most 15 announcements are read in full and rated per search. Others in the window are counted as not checked because of the limit.</li>
+<li>Grants.gov listings with no closing date are left out by default.</li>
+<li>Pages that cannot be read (blocked, timed out) are counted and, when the engine reports them, named. They are never filled in.</li>
+<li>Results stay in the browser tab only. There are no accounts and no saved searches.</li>
+<li>The free hosting plan sleeps when idle, which adds up to about 50 seconds to the first search.</li>
+</ul>
 <p>The human boundaries are written in <code>docs/SIGNAL_BOUNDARIES.md</code>: SIGNAL never sends, submits or commits anyone to anything; never invents a deadline, eligibility rule or award amount; a person owns every outward-facing message and every rating used for outreach.</p>
   </section>
 
@@ -321,20 +337,12 @@ Positioning rule: &lt;rule&gt;</code></pre>
  </div>
 </div>
 </main>
-<footer class="site-footer" data-variant="full"><div class="wrap">
-  <div class="sf-top">
-   <div class="sf-brand"><img class="logo" src="assets/forge-signal-logo-on-dark.svg" alt="FORGE SIGNAL" width="140" height="34"><p>FORGE SIGNAL &middot; capstone project, SMU Cox MS in AI in Business. Not an approved or endorsed university service, and not a replacement for university systems.</p></div>
-   <nav class="sf-nav" aria-label="Footer">
-    <div><h2>Explore</h2><ul><li><a href="match.html">Find funding</a></li><li><a href="results.html" data-recorded>Recorded example</a></li></ul></div>
-    <div><h2>Resources</h2><ul><li><a href="how-it-works.html">How it works</a></li><li><a href="how-it-works.html#rating">How fit is rated</a></li><li><a href="about.html#what">Funding sources</a></li><li><a href="technical.html">For reviewers</a></li></ul></div>
-    <div><h2>Information</h2><ul><li><a href="about.html#built">About SIGNAL</a></li><li><a href="about.html#data">Privacy and data</a></li><li><a href="about.html#limits">Pilot limitations</a></li></ul></div>
-   </nav>
-  </div>
-  <div class="sf-sign"><img src="assets/forge-signal-logo-stacked-on-dark.svg" alt="" width="1100" height="640"><p class="sf-tag"><span>Research intelligence.</span> <span>Connecting opportunities.</span> <span>Grounded in evidence.</span></p></div>
-  <div class="sf-util">
-   <p>FORGE SIGNAL &middot; Federal and foundation funding &middot; Pilot release</p>
-   <p>&copy; 2026&ndash;2030 Shazia Yaqub.</p>
-  </div>
+<footer class="site-footer"><div class="wrap">
+ <div class="sf-row">
+  <a href="index.html"><img class="logo" src="assets/forge-signal-logo.svg" alt="FORGE SIGNAL home" width="140" height="34"></a>
+  <nav aria-label="Footer"><ul><li><a href="match.html">Find funding</a></li><li><a href="how-it-works.html">How it works</a></li><li><a href="about.html">About</a></li><li><a href="about.html#data">Privacy and data</a></li><li><a href="technical.html">Technical documentation</a></li></ul></nav>
+ </div>
+ <div class="sf-fine"><p>Capstone project, SMU Cox MS in AI in Business. Not an approved or endorsed university service, and not a replacement for university systems.</p><p>&copy; 2026&ndash;2030 Shazia Yaqub.</p></div>
 </div></footer>
 <script src="config.js"></script>
 <script src="app.js"></script>

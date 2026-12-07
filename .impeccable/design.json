@@ -1,0 +1,174 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-06T00:00:00Z",
+  "title": "Design System: FORGE SIGNAL",
+  "extensions": {
+    "colorMeta": {
+      "page": { "role": "neutral", "displayName": "Warm Page", "tonalRamp": ["#2B2924", "#4A4740", "#6B675E", "#8E897F", "#B3AEA3", "#D6D2C8", "#ECE9E2", "#FAF9F6"] },
+      "raised": { "role": "neutral", "displayName": "Raised White" },
+      "sunken": { "role": "neutral", "displayName": "Sunken Linen" },
+      "sunken-deep": { "role": "neutral", "displayName": "Deep Linen" },
+      "graphite": { "role": "neutral", "displayName": "Graphite", "tonalRamp": ["#1C2321", "#373D3A", "#5C605A", "#7E817B", "#A2A49F", "#C6C8C3", "#E3E4E1", "#F4F5F3"] },
+      "graphite-body": { "role": "neutral", "displayName": "Graphite Body" },
+      "graphite-quiet": { "role": "neutral", "displayName": "Graphite Quiet" },
+      "border-hairline": { "role": "neutral", "displayName": "Hairline" },
+      "border-firm": { "role": "neutral", "displayName": "Firm Border" },
+      "border-strong": { "role": "neutral", "displayName": "Strong Border" },
+      "border-control": { "role": "neutral", "displayName": "Control Border" },
+      "forest": { "role": "primary", "displayName": "Deep Forest", "tonalRamp": ["#112F22", "#173D2D", "#1F4D3A", "#3A6B56", "#6A9483", "#A3C2B3", "#D3E4D9", "#E9F1EC"] },
+      "forest-hover": { "role": "primary", "displayName": "Forest Hover" },
+      "forest-press": { "role": "primary", "displayName": "Forest Press" },
+      "forest-tint": { "role": "primary", "displayName": "Forest Tint" },
+      "forest-tint-deep": { "role": "primary", "displayName": "Forest Tint Deep" },
+      "coral": { "role": "secondary", "displayName": "Evidence Coral", "tonalRamp": ["#5E2A13", "#9A4A22", "#C2603C", "#E98262", "#F0A389", "#F5C3B1", "#F9DDD2", "#FCF0EB"] },
+      "coral-ink": { "role": "secondary", "displayName": "Evidence Ink" },
+      "coral-tint": { "role": "secondary", "displayName": "Evidence Tint" },
+      "success": { "role": "status", "displayName": "Success" },
+      "warning": { "role": "status", "displayName": "Needs Checking Amber" },
+      "error": { "role": "status", "displayName": "Error" }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Home headline only; second sentence in graphite-quiet." },
+      "headline": { "displayName": "Headline", "purpose": "Marketing page titles; 32px under 620px." },
+      "headline-work": { "displayName": "Work Headline", "purpose": "Titles on product surfaces (Results run title 22px)." },
+      "question": { "displayName": "Question", "purpose": "The one question per step in Find funding." },
+      "title": { "displayName": "Title", "purpose": "Section headings (h2)." },
+      "subtitle": { "displayName": "Subtitle", "purpose": "h3, rail and side-list headings." },
+      "body": { "displayName": "Body", "purpose": "Running text, max 62 to 72ch." },
+      "body-small": { "displayName": "Small", "purpose": "Hints and supporting copy." },
+      "label": { "displayName": "Label", "purpose": "Table headers, toolbar labels, provenance, captions." },
+      "kind-label": { "displayName": "Kind Label", "purpose": "Uppercase confirmed / inferred classifier beside evidence headings, and agenda month groups. Nowhere else." },
+      "identifier": { "displayName": "Identifier", "purpose": "Geist Mono for opportunity IDs, code and keyboard hints only." }
+    },
+    "shadows": [
+      { "name": "e1", "value": "0 0 0 1px rgba(28,35,33,.07), 0 1px 2px rgba(28,35,33,.05)", "purpose": "Controls and framed data: tables, option rows, stacked result cards, start form, funnel list, draft textarea." },
+      { "name": "e2", "value": "0 0 0 1px rgba(28,35,33,.07), 0 2px 4px rgba(28,35,33,.03), 0 18px 40px -22px rgba(28,35,33,.28)", "purpose": "Raised work surfaces: the detail panel and the home demo window." },
+      { "name": "focus-ring", "value": "outline: 2px solid #1F4D3A; outline-offset: 2px", "purpose": "Every focusable element; inputs use a forest border plus 3px #D3E4D9 halo instead." }
+    ],
+    "motion": [
+      { "name": "t-fast", "value": "120ms", "purpose": "Control hover and colour changes." },
+      { "name": "t", "value": "180ms", "purpose": "Default transitions, disclosure chevrons." },
+      { "name": "t-panel", "value": "240ms", "purpose": "Detail panel slide-in on small screens." },
+      { "name": "t-slow", "value": "420ms", "purpose": "Home reveal: rows receding, detail coming into focus." },
+      { "name": "ease", "value": "cubic-bezier(.2,.7,.2,1)", "purpose": "Standard easing." },
+      { "name": "ease-out", "value": "cubic-bezier(.16,1,.3,1)", "purpose": "The reveal and the coral underline drawing in (0.9s, 250ms delay)." },
+      { "name": "reduced-motion", "value": "@media (prefers-reduced-motion: reduce) durations 0.01ms", "purpose": "All motion collapses; the home demo renders finished." }
+    ],
+    "breakpoints": [
+      { "name": "phone", "value": "520px" },
+      { "name": "phone-wide", "value": "620px" },
+      { "name": "touch", "value": "760px" },
+      { "name": "stack-columns", "value": "960px" },
+      { "name": "stack-tables", "value": "1024px" },
+      { "name": "hero-stack", "value": "1100px" },
+      { "name": "detail-beside", "value": "1280px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The one forest action per view.",
+      "html": "<button class=\"ds-btn\">Find funding</button>",
+      "css": ".ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:0 16px;border:1px solid #1F4D3A;border-radius:8px;background:#1F4D3A;color:#fff;font:500 15px/1.2 Geist,system-ui,sans-serif;cursor:pointer;transition:background 120ms,border-color 120ms}.ds-btn:hover{background:#173D2D;border-color:#173D2D}.ds-btn:active{background:#112F22}.ds-btn:focus-visible{outline:2px solid #1F4D3A;outline-offset:2px}"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Every action that is not the primary one.",
+      "html": "<button class=\"ds-btn-secondary\">Download CSV</button>",
+      "css": ".ds-btn-secondary{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border:1px solid #D3CDC2;border-radius:8px;background:#fff;color:#1C2321;font:500 15px/1.2 Geist,system-ui,sans-serif;cursor:pointer;transition:border-color 120ms}.ds-btn-secondary:hover{border-color:#1C2321}.ds-btn-secondary:focus-visible{outline:2px solid #1F4D3A;outline-offset:2px}"
+    },
+    {
+      "name": "Text Field",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Label above, hint below; forest focus halo.",
+      "html": "<label class=\"ds-field\"><span class=\"ds-label\">Researcher name</span><input class=\"ds-input\" type=\"text\" placeholder=\"For example: Dr. Ana Ruiz\"><span class=\"ds-hint\">Used only in the alert draft.</span></label>",
+      "css": ".ds-field{display:grid;gap:6px;font-family:Geist,system-ui,sans-serif}.ds-label{font-size:15px;font-weight:500;color:#1C2321}.ds-hint{font-size:14px;color:#5C605A}.ds-input{min-height:40px;padding:9px 12px;border:1px solid #8A8378;border-radius:8px;background:#fff;color:#1C2321;font:400 15px/1.45 Geist,system-ui,sans-serif;transition:border-color 120ms,box-shadow 120ms}.ds-input:hover{border-color:#5C605A}.ds-input:focus-visible{outline:none;border-color:#1F4D3A;box-shadow:0 0 0 3px #D3E4D9}"
+    },
+    {
+      "name": "Segmented Control",
+      "kind": "custom",
+      "refersTo": "segmented",
+      "description": "Native radios in a sunken track; checked option is a white pill.",
+      "html": "<div class=\"ds-seg\"><label><input type=\"radio\" name=\"ds-s\" checked><span>A researcher</span></label><label><input type=\"radio\" name=\"ds-s\"><span>A project</span></label><label><input type=\"radio\" name=\"ds-s\"><span>Topics</span></label></div>",
+      "css": ".ds-seg{display:inline-grid;grid-auto-flow:column;grid-auto-columns:1fr;padding:3px;gap:3px;background:#F3F1EC;border:1px solid #8A8378;border-radius:12px;font-family:Geist,system-ui,sans-serif}.ds-seg label{position:relative;cursor:pointer}.ds-seg input{position:absolute;opacity:0;inset:0;margin:0}.ds-seg span{display:flex;align-items:center;justify-content:center;min-height:36px;padding:0 20px;border-radius:8px;font-size:14px;font-weight:500;color:#5C605A;white-space:nowrap;transition:background 120ms,color 120ms}.ds-seg label:hover span{color:#1C2321}.ds-seg input:checked+span{background:#fff;color:#1C2321;box-shadow:0 0 0 1px #D3CDC2,0 1px 2px rgba(28,35,33,.06)}.ds-seg input:focus-visible+span{outline:2px solid #1F4D3A;outline-offset:1px}"
+    },
+    {
+      "name": "Option Row",
+      "kind": "custom",
+      "refersTo": "option-row",
+      "description": "One choice per row in the guided search; selected fills forest-tint.",
+      "html": "<label class=\"ds-option\"><span class=\"ds-o-text\"><span class=\"ds-o-t\">Next 6 months</span><span class=\"ds-o-d\">Deadlines between now and June.</span></span><input type=\"radio\" name=\"ds-o\" checked></label>",
+      "css": ".ds-option{display:grid;grid-template-columns:minmax(0,1fr) 20px;align-items:center;gap:16px;padding:20px 20px 20px 24px;border:1px solid #D3CDC2;box-shadow:0 0 0 1px rgba(28,35,33,.07),0 1px 2px rgba(28,35,33,.05);border-radius:8px;background:#fff;cursor:pointer;font-family:Geist,system-ui,sans-serif;transition:background 120ms,border-color 120ms}.ds-option:hover{border-color:#A69F93}.ds-option:has(input:checked){background:#E9F1EC;border-color:#1F4D3A;box-shadow:0 0 0 1px #1F4D3A}.ds-option:has(input:focus-visible){outline:2px solid #1F4D3A;outline-offset:2px}.ds-option input{width:20px;height:20px;margin:0;accent-color:#1F4D3A}.ds-o-text{display:grid;gap:2px}.ds-o-t{font:500 17px/1.35 Geist,system-ui,sans-serif;color:#1C2321}.ds-o-d{font-size:14px;line-height:1.5;color:#5C605A}"
+    },
+    {
+      "name": "Header Navigation",
+      "kind": "nav",
+      "description": "64px sticky header; current page has a 2px graphite underline.",
+      "html": "<nav class=\"ds-nav\"><a href=\"#\" aria-current=\"page\">Find funding</a><a href=\"#\">Results</a></nav>",
+      "css": ".ds-nav{display:flex;gap:4px;background:#fff;border-bottom:1px solid #E7E3DB;font-family:Geist,system-ui,sans-serif}.ds-nav a{display:flex;align-items:center;min-height:64px;padding:0 12px;color:#5C605A;font-weight:500;font-size:15px;text-decoration:none;transition:color 120ms}.ds-nav a:hover{color:#1C2321}.ds-nav a[aria-current=page]{color:#1C2321;box-shadow:inset 0 -2px 0 #1C2321}.ds-nav a:focus-visible{outline:2px solid #1F4D3A;outline-offset:2px}"
+    },
+    {
+      "name": "Filter Chip",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "Active filter with a remove button.",
+      "html": "<span class=\"ds-chip\">Fit: High<button aria-label=\"Remove\">&times;</button></span>",
+      "css": ".ds-chip{display:inline-flex;align-items:center;gap:2px;font:13px Geist,system-ui,sans-serif;color:#1C2321;background:#E9F1EC;border-radius:4px;padding:2px 2px 2px 8px}.ds-chip button{display:inline-grid;place-items:center;width:24px;height:24px;border:0;background:none;color:#5C605A;border-radius:4px;cursor:pointer;font-size:16px}.ds-chip button:hover{background:#D3E4D9;color:#1C2321}.ds-chip button:focus-visible{outline:2px solid #1F4D3A}"
+    },
+    {
+      "name": "Evidence Kinds",
+      "kind": "custom",
+      "description": "Confirmed (coral rule and underline), inferred (hollow marker), not stated (dashed slot).",
+      "html": "<div class=\"ds-ev\"><h4>Evidence <span class=\"ds-kind ds-confirmed\">Quoted from the source</span></h4><blockquote class=\"ds-quote\">Applications should address <mark>early detection of cancer using biomarkers</mark>.</blockquote><h4>Why it matches <span class=\"ds-kind ds-inferred\">SIGNAL&rsquo;s reading</span></h4><p>Matches the researcher&rsquo;s biomarker work.</p><p>Who may apply: <span class=\"ds-nostate\">Not stated</span></p></div>",
+      "css": ".ds-ev{display:grid;gap:12px;font:16px/1.55 Geist,system-ui,sans-serif;color:#373D3A}.ds-ev h4{margin:0;font-size:14px;font-weight:600;color:#1C2321}.ds-ev p{margin:0}.ds-kind{display:inline-flex;align-items:center;gap:6px;margin-left:8px;font-size:11px;font-weight:600;letter-spacing:.03em;text-transform:uppercase;color:#5C605A}.ds-kind::before{content:\"\";width:6px;height:6px;border-radius:50%}.ds-confirmed{color:#9A4A22}.ds-confirmed::before{background:#E98262}.ds-inferred::before{box-shadow:inset 0 0 0 1.5px #5C605A}.ds-quote{margin:0;padding:2px 0 2px 16px;border-left:3px solid #E98262;color:#1C2321;line-height:1.6}.ds-quote mark{background:none;color:inherit;text-decoration:underline 2px #E98262;text-underline-offset:4px}.ds-nostate{display:inline-block;padding:0 6px;border:1px dashed #D3CDC2;border-radius:4px;color:#5C605A;font-size:13px}"
+    },
+    {
+      "name": "Fit Meter",
+      "kind": "custom",
+      "description": "Fit level as a word plus a three-bar meter; shape carries the level.",
+      "html": "<span class=\"ds-fit\"><span class=\"ds-meter\"><i class=\"on\"></i><i class=\"on\"></i><i></i></span>Medium</span>",
+      "css": ".ds-fit{display:inline-flex;align-items:center;gap:8px;font:600 15px Geist,system-ui,sans-serif;color:#1C2321}.ds-meter{display:inline-grid;grid-template-columns:repeat(3,5px);gap:2px;align-items:end;height:14px}.ds-meter i{display:block;background:#D3CDC2;border-radius:1px}.ds-meter i:nth-child(1){height:6px}.ds-meter i:nth-child(2){height:10px}.ds-meter i:nth-child(3){height:14px}.ds-meter i.on{background:#1F4D3A}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Institutional Intelligence",
+    "overview": "A calm, light, warm-neutral workspace that reads like a well-run research office's tools, not a pitch. Graphite type on an off-white page, white raised work surfaces, and one deep forest green reserved for the primary action and quiet selection states. The one expressive colour is coral, and it means exactly one thing: this sentence was quoted from the source.\n\nDensity follows the work. Marketing pages (Home, How it works, About, For reviewers) have a larger title and generous section padding; the product surfaces (Find funding, Results, Deadlines, Alert draft) set titles at work scale and pack data into tables and a detail panel. Both shells share one stylesheet, `public/signal/app.css`, which holds every token in `:root`.\n\nThe system keeps three kinds of information visibly apart everywhere they appear: **confirmed** (quoted word for word, coral mark), **inferred** (\"SIGNAL's reading\", hollow marker) and **not stated** (a dashed empty slot with a word in it). Status is always a word plus a shape, never colour alone.",
+    "keyCharacteristics": [
+      "Light-first warm neutrals, graphite text, one forest accent, coral only for evidence.",
+      "Geist for words, Geist Mono for identifiers only, tabular numerals for every quantity.",
+      "4 px grid; radii 4 / 8 / 12; two elevations (e1 controls, e2 raised work surfaces).",
+      "Hairline rules and tonal surfaces over boxes; tables run edge to edge inside one raised frame.",
+      "One expressive motion sequence (home reveal); everything else is a short state transition."
+    ],
+    "rules": [
+      { "name": "The Evidence Only Rule", "body": "Coral appears only beside text quoted from a source. Never on buttons, headings, charts, the guided search, or as body text; as text, only coral-ink on an evidence label.", "section": "colors" },
+      { "name": "The One Action Rule", "body": "Each view has one forest primary button. Everything else is secondary (white with a firm border), quiet (text link) or a link.", "section": "colors" },
+      { "name": "The Word And Shape Rule", "body": "Every status carries a word and a shape: fit is a word plus a three-step meter, eligibility a word plus a Lucide icon, deadlines a filled dot (sponsor) or hollow diamond (internal).", "section": "colors" },
+      { "name": "The Mono For IDs Rule", "body": "Geist Mono sets identifiers and code. Funnel figures and quantities stay in Geist with tabular numerals.", "section": "typography" },
+      { "name": "The Tabular Rule", "body": "Every quantity, date and count uses `font-variant-numeric: tabular-nums`.", "section": "typography" },
+      { "name": "The Two Levels Rule", "body": "Only e1 and e2 exist. Cards and panels with a border (`.card`, `.panel`) are flat.", "section": "elevation" }
+    ],
+    "dos": [
+      "**Do** keep confirmed, inferred and not-stated information in visibly different treatments wherever a rating is explained.",
+      "**Do** use the product vocabulary in UI copy: \"Results\", \"Set aside\", \"Alert draft\", \"Needs verification\".",
+      "**Do** pair every status colour with a word and a shape (meter, Lucide icon, dot or diamond).",
+      "**Do** use forest for one primary action per view and for selection; use forest-tint for selected rows, chips and options.",
+      "**Do** stack wide tables into labelled raised cards under 1024 px rather than scrolling them sideways.",
+      "**Do** build icons from Lucide files drawn as CSS masks so they take the text colour.",
+      "**Do** keep work-surface titles at 24 px and marketing titles at 40 px or the home display clamp."
+    ],
+    "donts": [
+      "**Don't** use coral for anything other than an evidence mark, or as text in any colour but coral-ink.",
+      "**Don't** add a third shadow level, glassmorphism, AI gradients or orbs.",
+      "**Don't** use retro, printout, tractor-feed, handwritten or highlighter metaphors; the coral mark is an underline or rule, never a highlighter fill.",
+      "**Don't** use radial charts, bento grids or gamification; quantities are figures and to-scale bars.",
+      "**Don't** set Geist Mono on prose, headings or quantities.",
+      "**Don't** let colour alone carry a status."
+    ]
+  }
+}

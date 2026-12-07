@@ -16,8 +16,6 @@ Static pages served at the site root by `.github/workflows/deploy.yml`. Scope: `
 | `settings.html` | Redirects to `admin/` |
 | `app.css` | Design tokens (mirrors `lib/tokens.ts`) and components |
 | `app.js` | Shared rendering; takes the API response shape from `backend/app/pipeline.py` |
-| `recorded-run.js` | The recorded run (one real run on a fictional researcher), shown when `config.js` is `live: false` or on request |
-| `mock-data.js` | Old fictional sample run; no page loads it |
 
 **Connected (6 Dec 2026).** With `live: true` the pages call the engine's API (searches, exports, simulated alerts). With
 `live: false`, as on GitHub Pages, they show the recorded run and call nothing.
@@ -47,7 +45,6 @@ Direction and rationale: `docs/BRAND_UX_DIAGNOSIS_AND_DIRECTION.md`; page-by-pag
 - The Home explainer video is a placeholder; a new one will replace it.
 
 
-## Recorded example
+## Live data only
 
-`recorded-run.js` is one real run (fictional researcher, stored public Grants.gov copy) and must stay byte-identical to the reviewed file (sha256 `0b8cac43862eb95409b9ef5b836c9e0c06c68747c6a740c84392b84c05ddceea`).
-It is the data for every page when `config.js` has `live:false` (no backend), and an opt-in on a live deploy ("See the recorded example", or after a 503 with code `budget_reached`). While it is shown, a label bar (model, rubric, retrieval date, run id, "Not live. Not your input.") is at the top of every page, deadlines are recomputed from today, and no `/api/` request is made. `mock-data.js` is no longer loaded by the pages.
+The pages show results only from a live search made in the same tab. There is no recorded, sample or simulated data: with `config.js` at `live:false` (no engine), Find funding says live search is not connected. The recorded run used for evaluation stays in `docs/recorded-run/`; no page loads it.

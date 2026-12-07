@@ -10,13 +10,12 @@
 </head>
 <body data-page="match" class="guided">
 <a class="skip" href="#main">Skip to main content</a>
-<header class="site-header" data-shell="product"><div class="wrap wide">
+<header class="site-header" data-shell="search"><div class="wrap wide">
  <a class="brand" href="index.html"><img src="assets/forge-signal-logo.svg" alt="FORGE SIGNAL home" width="140" height="34"></a>
  <nav class="mainnav" aria-label="Main"><ul>
   <li data-run-link hidden><a href="results.html">Your results</a></li>
-  <li><a href="about.html">About</a></li>
  </ul></nav>
- <a class="leave-search" href="index.html">Leave search</a>
+ <a class="exit-search" href="index.html">Exit search</a>
 </div></header>
 <main id="main" class="gshell" data-step="type">
 <h1 class="sr">Find funding</h1>
@@ -27,17 +26,20 @@
   <li data-for="type"><span class="gs-n" aria-hidden="true">1</span><span class="gs-l">Search type</span></li>
   <li data-for="details"><span class="gs-n" aria-hidden="true">2</span><span class="gs-l">Research details</span></li>
   <li data-for="criteria"><span class="gs-n" aria-hidden="true">3</span><span class="gs-l">Search criteria</span></li>
-  <li data-for="review"><span class="gs-n" aria-hidden="true">4</span><span class="gs-l">Review</span></li>
+  <li data-for="review"><span class="gs-n" aria-hidden="true">4</span><span class="gs-l">Review search</span></li>
  </ol>
- <h2 class="gq" id="g-q" tabindex="-1">What are you seeking funding for?</h2>
- <p class="glead" id="g-lead">Choose a starting point for your funding search.</p>
  <div class="gfoot">
-  <p>Federal opportunities from Grants.gov, and foundations from the research office’s funder list and Texas state agency pages found by a web search, all read when you search.</p>
   <p>Your entries are kept in this browser tab until you close it.</p>
+  <p class="ghelp"><a href="how-it-works.html#how" target="_blank" rel="noopener">How it works</a> (opens in a new tab)</p>
  </div>
 </aside>
 
 <div class="gpanel">
+<header class="ghead">
+ <h2 class="gq" id="g-q" tabindex="-1">What are you seeking funding for?</h2>
+ <p class="glead" id="g-lead">Choose a starting point for your funding search.</p>
+ <p class="gwhy" id="g-why"></p>
+</header>
 <p class="status wait" id="wakenote" role="status" hidden>The service is waking up after a quiet period. The first response can take up to a minute; your entries are safe.</p>
 <form id="runform" novalidate>
  <div id="runstatus">
@@ -48,13 +50,14 @@
    <p>Reading announcements in your deadline window, then checking the closest candidates against your entries. The server does not report each step, so there is no progress bar.</p>
    <p id="runwake" hidden>The service may be waking up after a quiet period. This can add up to a minute.</p>
    <p id="runstill" hidden></p>
-   <div class="btn-row"><button class="btn secondary s" type="button" id="stopwait">Stop waiting</button><button class="btn secondary s" type="button" id="runrecbtn" hidden>See the recorded example</button></div>
+   <div class="btn-row"><button class="btn secondary s" type="button" id="stopwait">Stop waiting</button></div>
   </div>
   <p class="sr" id="runsay" role="status"></p>
   <div class="status ok" id="done" tabindex="-1" hidden>
    <h2 id="donehead">Search finished</h2>
-   <p><span id="donecount" class="tnum">0</span> opportunities rated.<span id="donenote"></span></p>
-   <div class="btn-row"><a class="btn" href="results.html" aria-describedby="donehead">Review the results</a><button class="btn secondary" type="button" id="g-again">Edit this search</button></div>
+   <p><span id="donecount" class="tnum">0 funding opportunities</span> rated.<span id="donenote"></span></p>
+   <p class="hint" id="donerun" hidden></p>
+   <div class="btn-row"><a class="btn" href="results.html" aria-describedby="donehead">See results</a><button class="btn secondary" type="button" id="g-again">Edit search</button></div>
   </div>
  </div>
 
@@ -79,39 +82,35 @@
   <div class="input-panel" id="p-pi">
    <div class="example-row" id="example-row" hidden><button type="button" class="btn secondary s" id="example">Fill in the example researcher</button>
     <p class="hint" id="example-note" role="status"></p></div>
-   <div class="field"><label for="pi-name">Researcher name</label>
-    <input type="text" id="pi-name" value="Dr. R. Alvarez (fictional)" autocomplete="off" aria-describedby="pi-name-hint">
-    <p class="hint" id="pi-name-hint">Labels this search and the draft alert. SIGNAL does not look the name up. Stored with the search in the run log.</p></div>
-   <div class="field"><label for="lanes">Established research areas</label>
-    <textarea id="lanes" rows="5" placeholder="For example: Cancer early detection and biomarkers" aria-describedby="lanes-hint">Photochemistry and flavin chemistry
-Structural biology and protein dynamics
-Biological sensing and signal transduction
-Protein engineering and molecular tools</textarea>
+   <div class="field"><label for="pi-name">Researcher name <span class="opt">(required)</span></label>
+    <input type="text" id="pi-name" autocomplete="off" aria-describedby="pi-name-hint">
+    <p class="hint" id="pi-name-hint">Labels this search and the funding brief. SIGNAL does not look the name up. Stored with the search in the run log.</p></div>
+   <div class="field"><label for="lanes">Established research areas <span class="opt">(required)</span></label>
+    <textarea id="lanes" rows="5" placeholder="For example: Cancer early detection and biomarkers" aria-describedby="lanes-hint"></textarea>
     <p class="hint" id="lanes-hint">One area per line, in the researcher&rsquo;s own words. These are the only areas the search checks against.</p></div>
    <fieldset class="field" aria-describedby="stage-hint">
-    <legend class="label">Career stage</legend>
-    <div class="options compact">
-     <label class="option"><input type="radio" name="stage" value="Not stated" checked><span class="o-text"><span class="o-t">Not stated</span></span></label>
-     <label class="option"><input type="radio" name="stage" value="Established investigator"><span class="o-text"><span class="o-t">Established investigator</span></span></label>
-     <label class="option"><input type="radio" name="stage" value="Early career (within 7 years of the doctorate)"><span class="o-text"><span class="o-t">Early career</span><span class="o-d">Within 7 years of the doctorate</span></span></label>
+    <legend class="label">Career stage <span class="opt">(optional)</span></legend>
+    <div class="segmented">
+     <label><input type="radio" name="stage" value="Not stated" checked><span>Not stated</span></label>
+     <label><input type="radio" name="stage" value="Established investigator"><span>Established</span></label>
+     <label><input type="radio" name="stage" value="Early career (within 7 years of the doctorate)"><span>Early career</span></label>
     </div>
-    <p class="hint" id="stage-hint">Programs limited to another stage are excluded, with the quote that says so. SIGNAL never guesses a stage.</p>
+    <p class="hint" id="stage-hint">Early career means within 7 years of the doctorate. Programs limited to another stage are excluded, with the quote that says so. SIGNAL never guesses a stage.</p>
    </fieldset>
    <div class="field"><label for="rules">Positioning rules <span class="opt">(optional)</span></label>
-    <textarea id="rules" rows="3" aria-describedby="rules-hint">Cancer only where a real mechanism or collaborator bridge exists
-Defense only where sensing or biophysics is central</textarea>
+    <textarea id="rules" rows="3" aria-describedby="rules-hint"></textarea>
     <p class="hint" id="rules-hint">One rule per line, for example &ldquo;Clinical trials only where a named clinical collaborator is in place&rdquo;. A rule that is not met caps the rating, and the result says which rule did it.</p></div>
   </div>
 
   <div class="input-panel" id="p-project" hidden>
-   <div class="field"><label for="abstract">Project description</label>
+   <div class="field"><label for="abstract">Project description <span class="opt">(required)</span></label>
     <textarea id="abstract" rows="10" placeholder="Paste an abstract or a short summary of aims and methods." aria-describedby="abstract-hint abstract-count"></textarea>
     <p class="hint" id="abstract-hint">An abstract-length description works best: the aims, the methods and the field. Very short descriptions give the model little to compare against.</p>
     <p class="hint tnum" id="abstract-count">0 of 4,000 characters</p></div>
   </div>
 
   <div class="input-panel" id="p-keywords" hidden>
-   <div class="field"><label for="kw">Topics</label>
+   <div class="field"><label for="kw">Topics <span class="opt">(required)</span></label>
     <input type="text" id="kw" placeholder="For example: molecular biophysics, biological sensing, photochemistry" aria-describedby="kw-hint">
     <p class="hint" id="kw-hint">Separate topics with commas. Results show what mentions these topics, not what fits a particular person.</p></div>
   </div>
@@ -120,16 +119,16 @@ Defense only where sensing or biophysics is central</textarea>
  <section class="gstep" id="step-criteria" data-step="criteria" hidden>
   <fieldset class="field" aria-describedby="horizon-hint">
    <legend class="label">Deadline window</legend>
-   <div class="options compact">
-    <label class="option"><input type="radio" name="horizon" value="Next 3 months" checked><span class="o-text"><span class="o-t">Next 3 months</span></span></label>
-    <label class="option"><input type="radio" name="horizon" value="Next 6 months"><span class="o-text"><span class="o-t">Next 6 months</span></span></label>
-    <label class="option"><input type="radio" name="horizon" value="Next 12 months"><span class="o-text"><span class="o-t">Next 12 months</span></span></label>
+   <div class="segmented">
+    <label><input type="radio" name="horizon" value="Next 3 months" checked><span>Next 3 months</span></label>
+    <label><input type="radio" name="horizon" value="Next 6 months"><span>Next 6 months</span></label>
+    <label><input type="radio" name="horizon" value="Next 12 months"><span>Next 12 months</span></label>
    </div>
    <p class="hint" id="horizon-hint">Only opportunities closing in this window are checked.</p>
   </fieldset>
   <div class="field">
    <span class="label">Funding sources</span>
-   <p class="fact">Federal opportunities from Grants.gov, and foundations from the research office’s funder list and Texas state agency pages found by a web search, all read when you search.</p>
+   <p class="fact" data-scope>Live searches read three sources when you search: federal opportunities on Grants.gov, the foundations on the research office&rsquo;s funder list, and Texas state agency pages found by a web search.</p>
   </div>
   <details class="disclosure advanced" id="advanced">
    <summary>Advanced criteria <span class="hint" id="adv-state">defaults in use</span></summary>
@@ -145,18 +144,22 @@ Defense only where sensing or biophysics is central</textarea>
  </section>
 
  <section class="gstep" id="step-review" data-step="review" hidden>
+  <div class="notice warn" id="rerun-note" hidden><strong>Run this search again?</strong> Same entries. Running it again uses one of today&rsquo;s searches and replaces the results in this tab. Download the CSV from Results first if you need them. Nothing is sent until you choose Find funding.</div>
   <div id="review-list"></div>
   <div id="access-slot"></div>
   <div class="privacy" role="group" aria-labelledby="before-h">
    <h3 id="before-h">Before you search</h3>
    <ul>
-    <li class="live-only"><strong>This search is logged.</strong> What you enter, the results and the calendar are kept in the run log for 90 days for the pilot report, then archived. Only the administrator can see them.</li>
+    <li class="live-only"><strong>This search is logged.</strong> What you enter, the results and the deadlines are kept in the run log for 90 days for the pilot report, then archived. Only the administrator can see them.</li>
     <li><strong>Public information only.</strong> Do not enter student records, health information, financial account details or anything else your institution treats as restricted.</li>
+    <li><strong>This tab only.</strong> Your entries and results stay in this browser tab and are gone when you close it.</li>
     <li class="hint" id="runhint">A search can take a minute or more. Keep this tab open. Nothing is sent or submitted.</li>
    </ul>
   </div>
+  <p class="start-over"><button type="button" class="textlink" id="start-over">Start over</button></p>
  </section>
 
+ <p class="gafter" id="g-after"></p>
  <div class="gbar" id="g-bar">
   <div class="gbar-in">
    <button type="button" class="btn secondary" id="g-back" hidden>Back</button>
@@ -168,13 +171,12 @@ Defense only where sensing or biophysics is central</textarea>
 </form>
 </div>
 </main>
-<footer class="site-footer" data-variant="compact"><div class="wrap wide">
-  <div class="sf-line"><img class="logo" src="assets/forge-signal-logo-on-dark.svg" alt="FORGE SIGNAL" width="140" height="34"><p>FORGE SIGNAL &middot; capstone project, SMU Cox MS in AI in Business. Not an approved or endorsed university service, and not a replacement for university systems.</p>
-   <nav class="sf-mini" aria-label="Footer"><ul><li><a href="about.html">About</a></li><li><a href="about.html#data">Privacy and data</a></li><li><a href="technical.html">For reviewers</a></li></ul></nav></div>
-  <div class="sf-util">
-   <p>FORGE SIGNAL &middot; Federal and foundation funding &middot; Pilot release</p>
-   <p>&copy; 2026&ndash;2030 Shazia Yaqub.</p>
-  </div>
+<footer class="site-footer"><div class="wrap wide">
+ <div class="sf-row">
+  <a href="index.html"><img class="logo" src="assets/forge-signal-logo.svg" alt="FORGE SIGNAL home" width="140" height="34"></a>
+  <nav aria-label="Footer"><ul><li><a href="match.html">Find funding</a></li><li><a href="how-it-works.html">How it works</a></li><li><a href="about.html">About</a></li><li><a href="about.html#data">Privacy and data</a></li><li><a href="technical.html">Technical documentation</a></li></ul></nav>
+ </div>
+ <div class="sf-fine"><p>Capstone project, SMU Cox MS in AI in Business. Not an approved or endorsed university service, and not a replacement for university systems.</p><p>&copy; 2026&ndash;2030 Shazia Yaqub.</p></div>
 </div></footer>
 <script src="config.js"></script>
 <script src="app.js"></script>

@@ -1009,3 +1009,8 @@ body.guided .ask{bottom:96px}
 .orb-arc{stroke-width:3}
 @media(max-width:1100px){.home-hero .hero-orb,.page-hero .hero-orb{top:0;right:0;bottom:auto;width:80vw}}
 @media(max-width:620px){.home-hero .hero-orb,.page-hero .hero-orb{width:100vw;opacity:.7}}
+/* Main menu on every page (owner, 7 Dec): Home, How it works and About also sit in the search and workspace headers */
+.site-header .shell-nav{flex:none}
+.site-header .shell-nav a{min-height:var(--hdr)}
+@media(max-width:760px){.site-header .shell-nav{flex-basis:100%;order:3}.site-header .shell-nav a{min-height:44px}}
+@media(max-width:760px){.guided .site-header .wrap{flex-wrap:wrap}.guided .mainnav{display:block;order:3;flex-basis:100%;margin:var(--s1) 0 0 calc(var(--s3) * -1)}}

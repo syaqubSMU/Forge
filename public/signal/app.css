@@ -239,7 +239,7 @@ details.disclosure > .body{padding:var(--s1) 0 var(--s4) var(--s6)}
 .status.wait h2,.status.wait h3{display:flex;align-items:center;gap:var(--s2)}
 .status.wait h2::before,.status.wait h3::before{content:"";width:14px;height:14px;border-radius:50%;border:2px solid var(--brand-tint-2);border-top-color:var(--brand);animation:spin .9s linear infinite}
 .status.none{border:0;border-top:1px solid var(--ink);background:none;padding:var(--s6) 0;border-radius:0}
-.status.none h2{font:500 20px/1.3 var(--f-head);margin-bottom:var(--s2)}
+.status.none h1:not(.sr),.status.none h2{font:500 20px/1.3 var(--f-head);margin-bottom:var(--s2)}
 .status.none p{color:var(--text-2);max-width:62ch}
 .status.none p + p{margin-top:var(--s2)}
 .status.none ul{margin:var(--s2) 0 0;padding-left:20px;color:var(--text-2)}

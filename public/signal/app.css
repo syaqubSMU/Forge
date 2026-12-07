@@ -807,3 +807,7 @@ textarea.draft{background:var(--surface);box-shadow:var(--e1);border-color:var(-
 @media (max-width:640px){.sources-read div{grid-template-columns:minmax(0,1fr)}}
 .sources-read{grid-template-columns:minmax(0,1fr)}.caveat .body>*{min-width:0}
 #failures li,.caveat .body p{overflow-wrap:anywhere}
+/* home hero video (30 s, silent, owner-approved 7 Dec) */
+.hero-media{margin:0;position:relative}
+.hero-media video{display:block;width:100%;height:auto;aspect-ratio:16/9;border:1px solid var(--border);border-radius:var(--r-3,12px);background:var(--surface);box-shadow:var(--e2)}
+.hero-media .video-toggle{margin-top:var(--s3)}

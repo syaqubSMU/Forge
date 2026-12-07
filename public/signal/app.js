@@ -1415,3 +1415,16 @@
     if (pages[p]) pages[p]();
   });
 })();
+
+/* Home hero video: silent, autoplays and loops; a visible Pause button (WCAG 2.2.2); still poster when the visitor asks for reduced motion. */
+(function () {
+  var v = document.getElementById("hero-video"), b = document.getElementById("hero-video-toggle");
+  if (!v || !b) return;
+  var still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function label() { var on = !v.paused; b.textContent = on ? "Pause video" : "Play video"; b.setAttribute("aria-pressed", on ? "false" : "true"); }
+  b.hidden = false;
+  b.addEventListener("click", function () { if (v.paused) { v.play(); } else { v.pause(); } });
+  v.addEventListener("play", label); v.addEventListener("pause", label);
+  if (!still) { var p = v.play(); if (p && p.catch) p.catch(function () { label(); }); }
+  label();
+})();

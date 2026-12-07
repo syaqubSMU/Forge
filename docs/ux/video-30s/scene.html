@@ -1,0 +1,130 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Geist;src:url(geist-latin.woff2) format("woff2");font-weight:100 900}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1280px;height:720px;overflow:hidden;background:#FAF9F6;font-family:Geist,Inter,system-ui,sans-serif;color:#1C2321}
+.scene{position:absolute;inset:0;opacity:0}
+.cap{position:absolute;left:72px;right:72px;bottom:64px;font-weight:650;font-size:50px;line-height:1.12;letter-spacing:-.02em;color:#213159}
+.cap em{font-style:normal;color:#3D6098}
+/* S1 list */
+.feed{position:absolute;left:72px;right:72px;top:40px;height:430px;overflow:hidden;
+  -webkit-mask-image:linear-gradient(#000 70%,transparent)}
+.feed .row{height:58px;margin-bottom:10px;border:1px solid #E7E3DB;background:#fff;border-radius:10px;padding:0 20px;display:flex;align-items:center;gap:16px;font-size:20px;color:#373D3A;white-space:nowrap;overflow:hidden}
+.feed .row b{font-weight:600;color:#5C605A;font-size:15px;min-width:70px}
+.row.hit{border:2px solid #F04B4C;background:#FFF6F5}
+/* form */
+.card{position:absolute;background:#fff;border:1px solid #E7E3DB;border-radius:14px;box-shadow:0 10px 30px rgba(33,49,89,.08)}
+.lbl{font-size:16px;font-weight:600;color:#5C605A;margin-bottom:8px}
+.field{border:1.5px solid #D3CDC2;border-radius:8px;padding:12px 14px;font-size:20px;color:#1C2321;min-height:50px}
+.btn{display:inline-flex;align-items:center;justify-content:center;background:#3D6098;color:#fff;font-weight:600;font-size:20px;border-radius:8px;height:52px;padding:0 26px}
+.btn.press{background:#213159}
+/* results */
+.res{position:absolute;left:72px;right:72px;height:96px;background:#fff;border:1px solid #E7E3DB;border-radius:12px;padding:16px 22px;display:flex;flex-direction:column;justify-content:center;gap:10px}
+.res .t{font-size:21px;font-weight:600;color:#1C2321;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chips{display:flex;gap:10px;font-size:16px;font-weight:600}
+.chip{padding:5px 12px;border-radius:999px;border:1px solid}
+.fitH{color:#213159;border-color:#3D6098;background:#EEF2F8}
+.fitM{color:#373D3A;border-color:#A69F93;background:#F3F1EC}
+.ver{color:#7A5200;border-color:#E8CF98;background:#FBF3E1}
+.dl{color:#373D3A;border-color:#E7E3DB}
+/* quote */
+.quote{position:absolute;left:110px;right:110px;top:70px;font-size:31px;line-height:1.45;color:#373D3A;font-weight:450}
+.quote mark{background:linear-gradient(#FCE3E0,#FCE3E0) no-repeat 0 85%/var(--w,0%) 40%;color:#1C2321;padding:0 2px}
+.src{position:absolute;left:110px;top:330px;font-size:17px;color:#5C605A}
+.bar{position:absolute;left:78px;top:76px;width:6px;height:230px;background:#3D6098;border-radius:3px}
+.cursor{position:absolute;width:26px;height:26px}
+.logo{position:absolute;left:50%;transform:translateX(-50%)}
+</style></head><body>
+<script id="titles" type="application/json">__TITLES__</script>
+
+<!-- S1 0-4.2: volume -->
+<div class="scene" id="s1"><div class="feed"><div id="feedin"></div></div>
+ <div class="cap">Hundreds of new funding calls<br>every week.</div></div>
+
+<!-- S2 4-9: miss -->
+<div class="scene" id="s2"><div class="feed"><div id="feed2"></div></div>
+ <div class="cap">The one that fits <em>gets missed.</em></div></div>
+
+<!-- S3 9-14: Forge reads -->
+<div class="scene" id="s3">
+ <img class="logo" id="logo3" src="logo.svg" style="top:46px;width:330px">
+ <div class="card" style="left:250px;right:250px;top:170px;padding:26px 30px">
+  <div class="lbl">Researcher</div><div class="field" style="margin-bottom:16px">Dr. Sample Researcher (fictional)</div>
+  <div class="lbl">Research areas</div><div class="field" id="areas" style="min-height:84px"></div>
+  <div style="margin-top:18px"><span class="btn" id="find">Find opportunities</span></div>
+ </div>
+ <div class="cap" style="bottom:40px;font-size:44px">FORGE SIGNAL reads every call for you.</div>
+ <svg class="cursor" id="cur3" viewBox="0 0 24 24"><path d="M3 2l7 19 2.6-7.4L20 11z" fill="#1C2321" stroke="#fff" stroke-width="1.5"/></svg>
+</div>
+
+<!-- S4 14-19: first pass -->
+<div class="scene" id="s4">
+ <div class="res" id="r1" style="top:40px"><div class="t">Academic-Industrial Partnerships to Translate and Validate In Vivo Imaging Systems</div>
+  <div class="chips"><span class="chip fitH">High fit</span><span class="chip ver">Eligibility: needs verification</span><span class="chip dl">Deadline 7 Jan 2027</span></div></div>
+ <div class="res" id="r2" style="top:150px"><div class="t">Cancer Prevention and Control Clinical Trials Grant Program</div>
+  <div class="chips"><span class="chip fitM">Medium fit</span><span class="chip ver">Eligibility: needs verification</span><span class="chip dl">Deadline 7 Jan 2027</span></div></div>
+ <div class="res" id="r3" style="top:260px"><div class="t">Cancer Advancement through Partnerships in Research and Infrastructure (CAPRI)</div>
+  <div class="chips"><span class="chip fitM">Medium fit</span><span class="chip ver">Eligibility: needs verification</span><span class="chip dl">Deadline 25 Jan 2027</span></div></div>
+ <div class="cap">AI does the first pass:<br><em>fit, eligibility, deadline.</em></div>
+</div>
+
+<!-- S5 19-24: evidence -->
+<div class="scene" id="s5">
+ <div class="bar"></div>
+ <div class="quote">“The National Cancer Institute (NCI) intends to stimulate <mark id="mk">translation of scientific discoveries and engineering developments in imaging</mark> …”</div>
+ <div class="src">Quoted from the announcement on Grants.gov · checked word for word</div>
+ <div class="cap">Every rating shows<br><em>the sentence behind it.</em></div>
+</div>
+
+<!-- S6 24-28: people decide -->
+<div class="scene" id="s6">
+ <div class="res" style="top:90px;height:150px;left:180px;right:180px">
+  <div class="t">Academic-Industrial Partnerships to Translate and Validate In Vivo Imaging Systems</div>
+  <div class="chips"><span class="chip fitH">High fit</span><span class="chip ver">Eligibility: needs verification</span></div>
+  <div><span class="btn" id="chk" style="height:44px;font-size:18px">Check the sponsor page</span></div>
+ </div>
+ <svg class="cursor" id="cur6" viewBox="0 0 24 24"><path d="M3 2l7 19 2.6-7.4L20 11z" fill="#1C2321" stroke="#fff" stroke-width="1.5"/></svg>
+ <div class="cap">People make the decisions.</div>
+</div>
+
+<!-- S7 28-30: close -->
+<div class="scene" id="s7">
+ <img class="logo" src="logo.svg" style="top:200px;width:560px">
+ <div class="cap" style="text-align:center;bottom:200px;font-size:40px;color:#3D6098;font-weight:600">Find funding that fits.</div>
+</div>
+
+<script>
+var T=JSON.parse(document.getElementById('titles').textContent);
+var ag=["NSF","NSF","NSF","DOE","NRL","NSF","FDA","NIH","NSF","NIH","NIH","NIH","NSF","NSF","NIH","NIH","DOE","USAFA","FSIS","AFOSR","ONR","AFOSR","Army","NIH","Army","NOAA","AFOSR","NIH","NIH","FDA"];
+function rows(el,hitIdx){var h="";for(var k=0;k<3;k++)for(var i=0;i<T.length;i++){h+='<div class="row'+((k==1&&i==hitIdx)?' hit':'')+'"><b>'+ag[i]+'</b>'+T[i].replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</div>'}el.innerHTML=h}
+rows(document.getElementById('feedin'),-1);rows(document.getElementById('feed2'),2);
+var AREAS="Cancer early detection and biomarkers\nTumor imaging and image-guided therapy";
+var S=[["s1",0,4.2],["s2",4.2,9],["s3",9,14],["s4",14,19],["s5",19,24],["s6",24,28],["s7",28,30]];
+function cl(x){return Math.max(0,Math.min(1,x))}
+function ease(x){x=cl(x);return x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2}
+function $(i){return document.getElementById(i)}
+window.render=function(t){
+ S.forEach(function(s){var a=s[1],b=s[2],o=cl((t-a)/0.35)*cl((b-t)/0.35);if(s[0]=="s1")o=cl((b-t)/0.35)*(t<0.0001?1:cl(t/0.25+0.0001)||1);if(s[0]=="s7")o=cl((t-a)/0.35);$(s[0]).style.opacity=o});
+ // S1 fast scroll
+ $('feedin').style.transform='translateY('+(-t*420)+'px)';
+ // S2 scroll slows, highlighted row passes then fades
+ var u=t-4.2; var y=-(68*(T.length+2))+(-Math.min(u,3)*120+ -Math.max(0,u-3)*260);
+ $('feed2').style.transform='translateY('+y+'px)';
+ var hit=document.querySelector('#feed2 .hit'); if(hit){hit.style.opacity=1-cl((u-2.8)/1.0)*0.85}
+ // S3 typing + click
+ var tt=t-9; var n=Math.floor(cl((tt-0.6)/2.2)*AREAS.length); $('areas').innerHTML=AREAS.slice(0,n).replace(/\n/g,'<br>');
+ var cx=900-ease((tt-2.9)/1.0)*480, cy=560-ease((tt-2.9)/1.0)*130; $('cur3').style.left=cx+'px';$('cur3').style.top=cy+'px';
+ $('find').className='btn'+((tt>4.0&&tt<4.5)?' press':'');
+ // S4 cards in
+ [['r1',0.4],['r2',1.0],['r3',1.6]].forEach(function(r){var p=ease((t-14-r[1])/0.6);$(r[0]).style.opacity=p;$(r[0]).style.transform='translateY('+(1-p)*24+'px)'});
+ // S5 highlight sweep
+ $('mk').style.setProperty('--w',(ease((t-19.8)/1.6)*100)+'%');
+ // S6 cursor to button and press
+ var q=t-24; var p6=ease((q-0.3)/1.3); $('cur6').style.left=(1000-p6*640)+'px'; $('cur6').style.top=(520-p6*320)+'px';
+ $('chk').className='btn'+((q>1.9&&q<2.5)?' press':'');
+ // S7 logo rise
+ var l=document.querySelector('#s7 .logo'); l.style.transform='translateX(-50%) translateY('+(1-ease((t-28)/0.8))*16+'px)';
+};
+render(0);
+</script></body></html>

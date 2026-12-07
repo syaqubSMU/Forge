@@ -26,25 +26,22 @@
  <div class="hero-text">
   <h1 class="display" id="home-h">Find funding that fits your research. <span>With the sentence behind every rating.</span></h1>
   <p class="lead">SIGNAL reads current announcements for a researcher, a project or a topic, rates how well each one fits, and quotes the source so you can check it before you act.</p>
-  <form class="start" id="startform" action="match.html" method="get" novalidate aria-label="Start a search">
-   <fieldset class="field">
-    <legend class="label">Start from</legend>
-    <div class="segmented">
-     <label><input type="radio" name="start" value="pi" checked><span>A researcher</span></label>
-     <label><input type="radio" name="start" value="project"><span>A project</span></label>
-     <label><input type="radio" name="start" value="keywords"><span>Topics</span></label>
-    </div>
-   </fieldset>
-   <div class="field">
-    <label for="start-text" id="start-label">Established research areas</label>
-    <textarea id="start-text" rows="3" aria-describedby="start-hint" placeholder="For example: Cancer early detection and biomarkers"></textarea>
-    <p class="hint" id="start-hint">One area per line, in the researcher&rsquo;s own words. You add the name and check the criteria next.</p>
-   </div>
-   <div class="hero-act">
-    <button class="btn lg" type="submit">Find funding</button>
-    <a class="textlink" href="results.html?example=recorded" data-recorded>Explore an example</a>
-   </div>
-  </form>
+  <div class="hero-act">
+   <a class="btn lg" href="match.html">Find funding</a>
+   <a class="textlink" href="results.html?example=recorded" data-recorded>Explore an example</a>
+  </div>
+  <p class="start-h" id="start-h">Or start from</p>
+  <ul class="options start-from" aria-labelledby="start-h">
+   <li><a class="option" href="match.html?for=pi#details">
+    <svg class="o-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+    <span class="o-text"><span class="o-t">A researcher</span><span class="o-d">Opportunities that fit one investigator&rsquo;s established research areas, as you describe them.</span></span><svg class="o-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a></li>
+   <li><a class="option" href="match.html?for=project#details">
+    <svg class="o-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>
+    <span class="o-text"><span class="o-t">A research project</span><span class="o-d">Funding for a specific proposal, read from its description or abstract.</span></span><svg class="o-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a></li>
+   <li><a class="option" href="match.html?for=keywords#details">
+    <svg class="o-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+    <span class="o-text"><span class="o-t">Research topics</span><span class="o-d">An exploratory search on topics or keywords, not tied to a person.</span></span><svg class="o-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a></li>
+  </ul>
   <p class="scope" data-scope>Live searches read three sources when you search: federal opportunities on Grants.gov, the foundations on the research office&rsquo;s funder list, and Texas state agency pages found by a web search.</p>
  </div>
  <figure class="demo loading" id="homecard">Loading the recorded search&hellip;</figure>

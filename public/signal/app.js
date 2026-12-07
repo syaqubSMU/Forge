@@ -380,6 +380,7 @@
   var DRAFT_KEY = "signal.draft";        // the form as typed, kept in this browser tab only (owner decision)
   var DRAFT_FIELDS = ["pi-name", "lanes", "rules", "abstract", "kw", "lead", "minfit"];
   var STEPS = ["type", "details", "criteria", "review"];
+  var AT = "";                         // the step reached, kept with the draft so Find funding reopens it
   /* each step answers: what to provide (lead), why SIGNAL needs it (why), what happens next and that answers stay editable (after) */
   var AGAIN = " You can go back to any step; your entries stay in this tab.";
   var GUIDE = {
@@ -398,13 +399,14 @@
   function modePanel() { var r = document.querySelector("[data-panel]:checked"); return r ? r.getAttribute("data-panel") : ""; }
   function n0(v) { return Number(v).toLocaleString("en-US"); }
   function saveDraft() {
-    var d = { mode: pick("mode"), stage: pick("stage"), horizon: pick("horizon") };
+    var d = { mode: pick("mode"), stage: pick("stage"), horizon: pick("horizon"), step: AT };
     DRAFT_FIELDS.forEach(function (id) { var f = $(id); if (f) d[id] = f.value; });
     try { sessionStorage.setItem(DRAFT_KEY, JSON.stringify(d)); } catch (e) { /* private mode: the draft is not kept */ }
   }
   function restoreDraft() {
     var d = null; try { d = JSON.parse(sessionStorage.getItem(DRAFT_KEY) || "null"); } catch (e) { d = null; }
     if (!d) return;
+    if (STEPS.indexOf(d.step) >= 0) AT = d.step;
     DRAFT_FIELDS.forEach(function (id) { var f = $(id); if (f && typeof d[id] === "string") f.value = d[id]; });
     ["mode", "stage", "horizon"].forEach(function (n) {
       document.querySelectorAll('input[name="' + n + '"]').forEach(function (r) { if (r.value === d[n]) r.checked = true; });
@@ -468,7 +470,8 @@
       });
     }
     function show(step, focus, fromHistory) {
-      cur = step; main.setAttribute("data-step", step);
+      cur = AT = step; main.setAttribute("data-step", step);
+      if (modePanel()) saveDraft();
       STEPS.forEach(function (s) { $("step-" + s).hidden = s !== step; });
       var p = modePanel() || "p-pi", i = STEPS.indexOf(step);
       document.querySelectorAll(".input-panel").forEach(function (pn) { pn.hidden = pn.id !== p; });
@@ -541,7 +544,10 @@
     };
 
     advState(); counter();
-    var h = location.hash.slice(1);
+    /* a Home card answers Step 1 (D1): set the type, keep any other entries, open Step 2 */
+    var start = (location.search.match(/[?&]for=(pi|project|keywords)\b/) || [])[1];
+    if (start) { form.querySelector('input[name="mode"][value="' + start + '"]').checked = true; history.replaceState(null, "", "match.html#details"); }
+    var h = location.hash.slice(1) || AT;   // Find funding (no step in the address) reopens the step reached
     show(STEPS.indexOf(h) >= 0 && reached(h) ? h : "type", false);
   }
 
@@ -935,24 +941,6 @@
     setTimeout(play, 4000);   /* never leave the panel empty if the observer does not fire */
   }
   /* Home: the search start hands its entries to the guided search as a draft, then opens step 2 */
-  function homeStart() {
-    var form = $("startform"); if (!form) return;
-    var txt = $("start-text"), lab = $("start-label"), hint = $("start-hint");
-    var COPY = { pi: ["Established research areas", "One area per line, in the researcher\u2019s own words. You add the name and check the criteria next.", "For example: Cancer early detection and biomarkers", "lanes", "p-pi"],
-      project: ["Project description", "Paste an abstract or a short summary of aims and methods. You check the criteria next.", "The aims, the methods and the field", "abstract", "p-project"],
-      keywords: ["Topics", "Separate topics with commas. Results show what mentions these topics, not what fits a person.", "For example: molecular biophysics, biological sensing", "kw", "p-keywords"] };
-    function mode() { var r = form.querySelector('input[name="start"]:checked'); return r ? r.value : "pi"; }
-    function sync() { var m = COPY[mode()]; lab.textContent = m[0]; hint.textContent = m[1]; txt.placeholder = m[2]; txt.rows = mode() === "project" ? 5 : 3; }
-    form.addEventListener("change", sync); sync();
-    form.addEventListener("submit", function (e) {
-      e.preventDefault();
-      var m = COPY[mode()], d = null;
-      try { d = JSON.parse(sessionStorage.getItem(DRAFT_KEY) || "null"); } catch (er) { d = null; }
-      d = d || {}; d.mode = mode(); if (txt.value.trim()) d[m[3]] = txt.value.trim();
-      try { sessionStorage.setItem(DRAFT_KEY, JSON.stringify(d)); } catch (er) { /* the guided search starts empty */ }
-      window.location.href = "match.html#" + (txt.value.trim() ? "details" : "type");
-    });
-  }
 
   /* Wake the engine while the form is filled: one silent, read-only GET to our own origin (no code, no spend). */
   var ENGINE = { up: false, slow: false, pending: false, t0: 0 };
@@ -1523,7 +1511,7 @@
       if (RMODE) recordedChrome();
       shellState();
       shellContext();
-      if (p === "home") { homeSpecimen(M); homeStart(); }
+      if (p === "home") { homeSpecimen(M); }
       if (pages[p]) pages[p]();
     }
     DEMO_RUN = DEMO && WORKSPACE && !ON_EXAMPLE && (urlFlag(/[?&]demo=1\b/) || !!readDemo());
@@ -1534,7 +1522,7 @@
       return;
     }
     shellState();
-    if (p === "home") { homeStart(); loadRecorded().then(homeSpecimen, function () { var f = $("homecard"); if (f) f.hidden = true; }); return; }
+    if (p === "home") { loadRecorded().then(homeSpecimen, function () { var f = $("homecard"); if (f) f.hidden = true; }); return; }
     if (p === "results" || p === "calendar" || p === "review") {
       loadLive().then(function (m) {
         if (!m) { noRun(); return; }

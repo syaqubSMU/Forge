@@ -475,11 +475,13 @@ td .days{display:block;font-size:13px;color:var(--text-2);font-weight:400}
 .home-hero h1.display{font:580 clamp(38px,3.6vw,52px)/1.04 var(--f-head);letter-spacing:-.035em;max-width:17ch}
 .home-hero h1.display span{color:var(--fg-3)}
 .home-hero .lead{margin-top:var(--s5);max-width:44ch;color:var(--fg-2);font-size:17px;line-height:1.55}
-.start{margin-top:var(--s7);display:grid;gap:var(--s5);max-width:480px;padding:var(--s5);background:var(--surface);border-radius:var(--r-3);box-shadow:var(--e1)}
-.start .field{margin:0}
-.start .segmented{display:grid;width:100%}
-.start textarea{min-height:88px}
-.hero-act{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s3) var(--s6)}
+.hero-act{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s3) var(--s6);margin-top:var(--s7)}
+.start-h{margin-top:var(--s7);font-size:13px;font-weight:500;color:var(--fg-2)}
+.start-from{margin:var(--s2) 0 0;padding:0;list-style:none;max-width:480px}
+a.option{color:inherit;text-decoration:none}
+a.option:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+a.option:hover .o-icon,a.option:hover .o-go{color:var(--action)}
+.option .o-go{grid-column:3;grid-row:1;width:20px;height:20px;color:var(--text-2)}
 .home-hero .scope{margin-top:var(--s5);max-width:50ch;font-size:13px;line-height:1.5;color:var(--fg-3)}
 @media(max-width:1100px){.hero-grid{grid-template-columns:1fr;gap:var(--s9)}.home-hero{padding:var(--s8) 0 var(--s10)}.home-hero h1.display{max-width:18ch}}
 

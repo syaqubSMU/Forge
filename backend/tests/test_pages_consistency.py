@@ -107,3 +107,13 @@ def test_search_form_starts_empty():
 
 def test_copies_without_an_engine_are_the_demo():
     assert re.search(r"var DEMO = !LIVE;", APP_JS)
+
+
+# Step 3: Home carries Step 1 itself (D1, F6)
+def test_home_cards_open_step_two_with_the_type_set():
+    html = PUBLIC["index.html"]
+    assert 'id="startform"' not in html and "<textarea" not in html
+    hrefs = re.findall(r'<a class="option" href="([^"]+)"', html)
+    assert hrefs == ["match.html?for=pi#details", "match.html?for=project#details", "match.html?for=keywords#details"]
+    modes = re.findall(r'name="mode" value="(\w+)"', PUBLIC["match.html"])
+    assert [h.split("=")[1].split("#")[0] for h in hrefs] == modes

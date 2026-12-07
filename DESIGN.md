@@ -4,6 +4,7 @@ description: Funding screening for research offices. Modern intelligence, instit
 colors:
   page: "#FAF9F6"
   raised: "#FFFFFF"
+  on-action: "#FFFFFF"
   sunken: "#F3F1EC"
   sunken-deep: "#ECE9E2"
   graphite: "#1C2321"
@@ -191,7 +192,7 @@ components:
 
 A calm, light, warm-neutral workspace that reads like a well-run research office's tools, not a pitch. Graphite type on an off-white page, white raised work surfaces, and one deep forest green reserved for the primary action and quiet selection states. The one expressive colour is coral, and it means exactly one thing: this sentence was quoted from the source.
 
-Density follows the work. Marketing pages (Home, How it works, About, For reviewers) have a larger title and generous section padding; the product surfaces (Find funding, Results, Deadlines, Alert draft) set titles at work scale and pack data into tables and a detail panel. Both shells share one stylesheet, `public/signal/app.css`, which holds every token in `:root`.
+Density follows the work. Marketing pages (Home, How it works, About, Technical documentation) have a larger title and generous section padding; the product surfaces (Find funding, Results, Deadlines, Alert draft) set titles at work scale and pack data into tables and a detail panel. Both shells share one stylesheet, `public/signal/app.css`, which holds every token in `:root`.
 
 The system keeps three kinds of information visibly apart everywhere they appear: **confirmed** (quoted word for word, coral mark), **inferred** ("SIGNAL's reading", hollow marker) and **not stated** (a dashed empty slot with a word in it). Status is always a word plus a shape, never colour alone.
 
@@ -219,6 +220,7 @@ Warm paper-white neutrals, graphite ink, a single deep forest action colour, and
 - **Raised** (raised): cards, tables, detail panel, option rows, header (at 97% opacity), footer.
 - **Sunken** (sunken, sunken-deep): the guided-search rail, the funnel band on home, segmented-control track, disabled controls, inline `code`, the recorded-example strip.
 - **Graphite** (graphite): headings, strong text, values. **Graphite Body** (graphite-body): running text. **Graphite Quiet** (graphite-quiet): hints, labels, captions, metadata.
+- **On Action** (on-action): text on forest fills, the current step number and filled status marks. **Scrim**: graphite at 35% behind a confirmation dialog. The header's 97% white is `--header-bg`.
 - **Borders**: hairline for row and section rules; firm for tags and option rows; strong for link underlines and arrows; control for input and segmented outlines (3:1 boundary).
 
 ### Status
@@ -246,7 +248,7 @@ Success, warning and error each come as text / background / line triples. Uncert
 - **Question** (580, clamp 26 to 32 px, 1.15): the one question per step in Find funding.
 - **Title** (560, 26 px, 1.2; 22 px on phones): section headings.
 - **Subtitle** (600, 16 px): h3, rail and side-list headings; detail-panel h2 is 500, 20 px.
-- **Body** (400, 16 px, 1.55): running text; lead paragraphs 17 px (15 px on work surfaces), max 62 to 72ch.
+- **Body** (400, 16 px, 1.55): running text; lead paragraphs 17 px (15 px on work surfaces). Prose and leads are capped at 35em, about 72 characters (Geist's `ch` runs wide: 68ch came to about 95 characters). Table cells and code keep their width.
 - **Small** (400, 14 px, 1.5): hints, table-adjacent copy. Tables are 15 px.
 - **Label** (500, 13 px): table headers, field labels in toolbars, provenance lines, captions.
 - **Kind label** (600, 11 px, 0.03em, uppercase): the confirmed / inferred classifier beside an evidence heading, and agenda month group rows (12 px). Nowhere else.

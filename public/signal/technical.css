@@ -11,20 +11,20 @@
 .tech-toc a{display:block;padding:5px 0 5px var(--s4);margin-left:-1px;border-left:1px solid transparent;color:var(--text-2);text-decoration:none}
 .tech-toc a:hover{color:var(--ink);border-left-color:var(--ink)}
 .tech-body{max-width:78ch;min-width:0}
+.tech-body p,.tech-body li{max-width:35em}   /* F28: about 72 characters; tables and code keep the full width */
 .tech-body section{margin:0 0 40px}
 .tech-body h2{margin:0 0 12px;scroll-margin-top:calc(var(--hdr,67px) + 16px)}
 .tech-body h3{margin:16px 0 8px;font-size:16px}
-.tech-body p,.tech-body li{max-width:70ch}
 .tech-body p,.tech-body li,.tech-body td,.tech-body th,.tech-body figcaption{overflow-wrap:anywhere}
 .paths{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
 .todo,.todo-inline{border:1px dashed var(--border);border-radius:var(--r-2);padding:2px 8px;color:var(--muted)}
 .todo{padding:10px 12px;margin:0 0 12px}
 .diagram{margin:0 0 16px}
-.tech-body caption{caption-side:top;text-align:left;padding:var(--s3) 0 var(--s2);font-size:13px;color:var(--text-2)}
+.tech-body caption{caption-side:top;text-align:left;padding:var(--s3) var(--s4) var(--s2);font-size:13px;color:var(--text-2)}
 .diagram svg{width:100%;height:auto;max-width:640px;display:block;color:var(--fg)}
 .diagram figcaption{color:var(--muted);font-size:14px;margin-top:6px}
 .codepair{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:20px;margin:0 0 24px;align-items:start}
-.codebox pre{margin:0;background:var(--surface);border:1px solid var(--border);border-radius:var(--r-2);padding:14px;overflow:auto;max-height:28rem;font:13px/1.55 var(--f-mono);color:var(--slate,#344452);white-space:pre}
+.codebox pre{margin:0;background:var(--surface);border:1px solid var(--border);border-radius:var(--r-2);padding:14px;overflow:auto;max-height:28rem;font:13px/1.55 var(--f-mono);color:var(--fg-2);white-space:pre}
 .codebox pre:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
 .copyrow{display:flex;gap:12px;align-items:center;margin-top:8px}
 .copystatus{font-size:14px;color:var(--muted)}
@@ -40,7 +40,7 @@
   table.stack thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
   table.stack,table.stack tbody,table.stack tr,table.stack td{display:block;width:100%}
   table.stack tr{border-bottom:1px solid var(--line);padding:var(--s3) 0}
-  table.stack td{border:0;padding:4px 0}
+  table.stack td{border:0;padding:4px var(--s4)}
   table.stack caption{display:block}
   table.stack td::before{content:attr(data-label);display:block;font-size:13px;font-weight:500;color:var(--text-2)}
 }

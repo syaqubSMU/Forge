@@ -211,3 +211,14 @@ def test_technical_names_all_three_sources():
     for sec in ("summary-and-data-flow", "how-a-search-works-step-by-step"):
         body = _block(html, rf'<section id="{sec}".*?</section>')
         assert "Grants.gov" in body and "funder list" in body.lower() and "Texas" in body, sec
+
+
+# Step 9: one token set (DESIGN.md); raw colours live only in :root and print rules
+def test_colours_come_from_tokens():
+    for name in ("app.css", "technical.css"):
+        css = (PAGES / name).read_text()
+        css = re.sub(r":root\{.*?\n\}", "", css, count=1, flags=re.S)
+        css = re.sub(r"@media print\{.*?\n\}|@media print\{[^\n]*", "", css, flags=re.S)
+        raw = re.findall(r"#[0-9A-Fa-f]{3,8}\b|rgba?\(", css)
+        assert not raw, (name, raw)
+    assert ".eyebrow" not in (PAGES / "app.css").read_text()

@@ -67,3 +67,5 @@
 }
 .tech-body > .notice{margin:0 0 var(--s8)}
 @media(max-width:760px){.tech-toc a,.tech-toc summary{display:flex;align-items:center;min-height:44px;padding-top:0;padding-bottom:0}}   /* touch targets, iteration 4 */
+.tech-build{font-size:14px;color:var(--text-2);margin-top:var(--s3)}
+.tech-build [data-build]{font-weight:600;color:var(--fg)}

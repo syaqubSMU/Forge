@@ -1,6 +1,6 @@
 # FORGE SIGNAL: product architecture and UX reset (Phase 1)
 
-Status: **for approval**. Documents only. No application code, styling or preview changes are part of this phase.
+Status: **approved 6 Dec 2026**, with every decision (D1–D7) taken as recommended. Phase 2 starts only on the owner's next prompt. Documents only. No application code, styling or preview changes are part of this phase.
 Branch `ia/product-architecture`, cut from `look/institutional-intelligence` at `ffc7708`. Wireframes: [`wireframes.html`](wireframes.html).
 
 Every statement below carries one of four labels:
@@ -16,7 +16,7 @@ Every statement below carries one of four labels:
 
 ## Decisions for you
 
-Each has a recommendation. Nothing in Phase 2 depends on an answer you have not given.
+**Resolved 6 Dec 2026: all seven approved as recommended.** P-copy (U2) stays a proposal until it is approved on its own.
 
 | # | Decision | Recommendation | Why |
 |---|---|---|---|

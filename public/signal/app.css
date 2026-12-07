@@ -829,3 +829,22 @@ body[data-page="home"] .site-header .site-cta{display:none}
 .home-hero .start-from>li{display:flex}.home-hero .start-from a.option{flex:1}
 .home-hero .scope{max-width:none;margin-top:var(--s5)}
 @media(max-width:1100px){.home-hero .hero-grid{grid-template-columns:minmax(0,1fr);gap:var(--s6)}.home-hero h1.display{max-width:22ch}.home-hero .start-from{grid-template-columns:minmax(0,1fr)}.home-hero .start-row{margin-top:var(--s7)}}
+
+/* home, cleaner (proposal): start cards top-aligned, four steps in one row, principles as a 2 x 2 grid without repeated specimen boxes */
+.start-from .option{align-items:flex-start}
+.start-from .o-go{align-self:center}
+.home-funnel .narrow.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--s4);background:none;border:0;box-shadow:none;padding:0;counter-reset:none}
+.home-funnel .narrow.steps li{display:flex;flex-direction:column;align-items:flex-start;gap:var(--s2);background:var(--surface);border:1px solid var(--border);border-radius:var(--r-3);padding:var(--s5);margin:0}
+.home-funnel .narrow.steps li + li{border-top:1px solid var(--border)}
+.home-funnel .narrow.steps .fig{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--action-tint);color:var(--action);font:600 15px/1 var(--f-body)}
+.home-funnel .narrow.steps .cap strong{display:block;color:var(--fg);font-size:17px;margin-bottom:var(--s1)}
+.principles-grid{display:grid;grid-template-columns:1fr 1fr;gap:var(--s4)}
+.principles-grid > li{display:block;background:var(--surface);border:1px solid var(--border);border-radius:var(--r-3);padding:var(--s6);margin:0}
+.principles-grid > li + li{border-top:1px solid var(--border)}
+.principles-grid .pr-text{max-width:none}
+.principles-grid .elig{margin-right:var(--s1)}
+@media(max-width:900px){.home-funnel .narrow.steps{grid-template-columns:1fr 1fr}}
+@media(max-width:620px){.home-funnel .narrow.steps,.principles-grid{grid-template-columns:1fr}}
+.principles-grid{border-top:0;padding-top:0}
+.principles-grid .elig{display:inline-flex;margin:0 0 var(--s2)}
+.home-section .trust-head{border-bottom:0;padding-bottom:0;margin-bottom:var(--s6)}

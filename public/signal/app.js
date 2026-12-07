@@ -11,6 +11,10 @@
   function isLive() { return LIVE; }
   /* Only live data is shown: Results, Deadlines and the Funding brief show the search made in this tab, nothing else. */
   var WORKSPACE = /^(results|calendar|review)$/.test(document.body.getAttribute("data-page") || "");
+  /* The one saved real walkthrough (7 Dec 2026): an address, never a mode. ?example=recorded on Results, Deadlines and the Funding brief
+     reads recorded-walkthrough.json, a static copy of a real live run. It makes no engine call and never reads or writes the search in this tab. */
+  var ON_EXAMPLE = WORKSPACE && urlFlag(/[?&]example=recorded\b/);
+  var REC_LABEL = "Recorded walkthrough: a real live search on 7 Dec 2026 for a fictional example researcher. Deadlines and eligibility are as read that day; check the sponsor page before acting.";
   try { sessionStorage.removeItem("signal.mode"); } catch (e) { /* older copies remembered a mode in the tab */ }
 
   function api(path, opts) {
@@ -98,7 +102,7 @@
     if (r.days_to_deadline == null) return null;
     if (r.passed || r.days_to_deadline < 0) return "Passed";
     if (r.days_to_deadline === 0) return "Today";
-    return plural(r.days_to_deadline, "day") + " left";
+    return plural(r.days_to_deadline, "day") + " left" + (ON_EXAMPLE ? " (as of 7 Dec 2026)" : "");
   }
 
   /* links go only to Grants.gov, or to a page the server itself read for this search (a funder-list page, or a Texas government page from the web search; the server's own
@@ -176,7 +180,7 @@
     if (chip) {
       if (isLive()) { chip.textContent = "Sources: Grants.gov, funder list, Texas web search"; chip.setAttribute("data-state", "live"); }
     }
-    var hasRun = !!(readRun() && readRun().response);
+    var hasRun = ON_EXAMPLE || !!(readRun() && readRun().response);
     document.querySelectorAll("[data-run-link]").forEach(function (n) { n.hidden = !hasRun; });
   }
 
@@ -214,7 +218,7 @@
     hdr.addEventListener("keydown", function (e) { if (e.key === "Escape" && b.getAttribute("aria-expanded") === "true") { set(false); b.focus(); } });
   }
   function wireNewSearch() {
-    var a = $("new-search"); if (!a) return;
+    var a = $("new-search"); if (!a || ON_EXAMPLE) return;   // in the walkthrough it is a plain link: it never touches the search in this tab
     a.addEventListener("click", function (e) {
       var held = (readRun() && readRun().response);
       if (!held) { clearSearch(); return; }
@@ -271,6 +275,41 @@
                source_failures: resp.source_failures || [], source: resp.source, hidden_by_filter: resp.results.filter(function (r) { return r.fit && keep.indexOf(r.fit) < 0; }).length,
                screened_at: saved.savedAt };
     });
+  }
+
+  /* the saved walkthrough, shaped like loadLive's result so the same pages draw it; no calendar and no engine call */
+  function loadRecorded() {
+    return fetch("recorded-walkthrough.json").then(function (r) {
+      if (!r.ok) throw new Error("the recorded walkthrough is missing");
+      return r.json();
+    }).then(function (d) {
+      var rec = d._recording || {}, inp = rec.profile || {}, pr = inp.profile || {}, opt = inp.options || {};
+      var results = (d.results || []).filter(function (r) { return r.fit; });
+      return { run_id: d.run_id, profile: { investigator: inp.input_text || "", lanes: pr.lanes || [], type: inp.input_type },
+               settings: { lead_time_days: opt.lead_time_days || null, horizon_months: opt.horizon_months || null }, retrieved_at: d.retrieved_at, counters: d.counters,
+               results: results, excluded_count: (d.results || []).filter(function (r) { return !r.fit; }).length,
+               source_failures: d.source_failures || [], source: d.source, hidden_by_filter: 0, screened_at: rec.recorded_at };
+    });
+  }
+  var REC_PAGES = /^(results|calendar|review)\.html(?=[#?]|$)/;
+  function recHref(h) { return REC_PAGES.test(h) && !/[?&]example=recorded\b/.test(h) ? h.replace(/^([^#?]+)(\?[^#]*)?/, function (m, a, q) { return a + (q ? q + "&" : "?") + "example=recorded"; }) : h; }
+  /* the label sits on every page of the walkthrough; its links stay inside it */
+  function recordedChrome() {
+    var bar = el("p", { class: "rec-bar", role: "region", "aria-label": "Recorded walkthrough" }, [REC_LABEL]);
+    var hdr = document.querySelector(".site-header"); document.body.insertBefore(bar, hdr || document.body.firstChild);
+    var chip = $("sys-status"); if (chip) { chip.textContent = "Recorded walkthrough"; chip.setAttribute("data-state", "recorded"); }
+    ["edit-search", "rerun-search"].forEach(function (id) { var n = $(id); if (n) n.hidden = true; });
+    document.querySelectorAll("a[href]").forEach(function (a) { var h = a.getAttribute("href"); var n = recHref(h); if (n !== h) a.setAttribute("href", n); });
+    document.addEventListener("click", function (e) { var a = e.target && e.target.closest && e.target.closest("a[href]"); if (!a) return; var h = a.getAttribute("href"), n = recHref(h); if (n !== h) a.setAttribute("href", n); });
+  }
+  /* Deadlines and the Funding brief are made by the engine from a live search, so the walkthrough shows Results only */
+  function recordedNote() {
+    document.querySelectorAll("[data-run-content]").forEach(function (w) { w.hidden = true; });
+    var host = $("run-main") || document.querySelector("main");
+    host.appendChild(el("div", { class: "status none" }, [el("h1", { class: "sr" }, [document.title.split(" | ")[0]]),
+      el("h2", {}, ["Not part of the recorded walkthrough"]),
+      el("p", {}, ["The deadline calendar and the funding brief are made by the live engine from a search of your own, so this recorded walkthrough shows the results only. Deadlines in the results are as read on 7 Dec 2026."]),
+      el("div", { class: "btn-row" }, [el("a", { class: "btn", href: "results.html?example=recorded" }, ["Back to the recorded results"]), el("a", { class: "btn secondary", href: "match.html" }, ["Find funding"])])]));
   }
 
   function lines(id) { return ($(id).value || "").split("\n").map(function (x) { return x.trim(); }).filter(Boolean); }
@@ -1360,6 +1399,12 @@
     var p = document.body.getAttribute("data-page");
     wireNewSearch(); wireShellMenu();
     shellState();
+    if (ON_EXAMPLE && (p === "results" || p === "calendar" || p === "review")) {
+      recordedChrome();
+      loadRecorded().then(function (m) { M = m; shellContext(); if (p === "results") pages.results(); else recordedNote(); },
+        function (e) { noRun("The recorded walkthrough could not be loaded (" + e.message + ")."); });
+      return;
+    }
     if (p === "results" || p === "calendar" || p === "review") {
       loadLive().then(function (m) {
         if (!m) { noRun(); return; }

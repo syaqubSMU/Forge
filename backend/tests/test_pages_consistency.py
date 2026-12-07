@@ -19,13 +19,13 @@ def test_scope_sentence_is_identical_on_every_page():
     assert sum(len(v) for v in found.values()) >= 4      # home, about, how it works, the search
 
 
-def test_recorded_links_use_their_own_address():
-    links = []
-    for p in HTML:
-        links += [(p.name, m.group(0)) for m in re.finditer(r"<a\b[^>]*\bdata-recorded\b[^>]*>", p.read_text())]
-    assert links
-    bad = [(n, a) for n, a in links if 'href="results.html?example=recorded"' not in a]
-    assert not bad, bad
+def test_only_live_data_is_shown():
+    # no recorded, sample or simulated results anywhere: every result on a page comes from the live search in that tab
+    assert not (PAGES / "recorded-run.js").exists()
+    for p in list(HTML) + [PAGES / "app.js"]:
+        text = p.read_text()
+        for gone in ("example=recorded", "data-recorded", "Explore an example", "recorded-run.js", "homecard", "RMODE"):
+            assert gone not in text, (p.name, gone)
 
 
 def test_admin_page_keeps_its_base_path():
@@ -36,7 +36,7 @@ def test_admin_page_keeps_its_base_path():
 PUBLIC = {p.name: p.read_text() for p in sorted(PAGES.glob("*.html")) if p.name != "settings.html"}
 SHELL = {"index.html": "marketing", "about.html": "marketing", "how-it-works.html": "marketing", "technical.html": "marketing",
          "match.html": "search", "results.html": "workspace", "calendar.html": "workspace", "review.html": "workspace"}
-FOOTER = ["Find funding", "Explore an example", "How it works", "About", "Privacy and data", "Technical documentation"]
+FOOTER = ["Find funding", "How it works", "About", "Privacy and data", "Technical documentation"]
 RETIRED = ["Open SIGNAL", "Leave search", "For reviewers", "Review the results", "Edit this search", "Why it matches",
            "Review and confirm simulated alert", "Open the recorded example", "See the recorded example", "Data and privacy"]
 
@@ -63,7 +63,7 @@ def test_workspace_views_have_one_active_state():
         html = PUBLIC[name]
         header = _block(html, r'<header class="site-header".*?</header>')
         tabs = _block(html, r'<nav class="runnav".*?</nav>')
-        assert [_text(a) for a in re.findall(r"<a\b[^>]*>(.*?)</a>", tabs)] == ["Results", "Deadlines", "Alert draft"], name
+        assert [_text(a) for a in re.findall(r"<a\b[^>]*>(.*?)</a>", tabs)] == ["Results", "Deadlines", "Funding brief"], name
         assert "aria-current" not in header, name
         assert tabs.count('aria-current="page"') == 1 and f'href="{name}" aria-current="page"' in tabs, name
         assert 'id="edit-search"' in header and 'id="new-search"' in header, name
@@ -105,8 +105,16 @@ def test_search_form_starts_empty():
         assert re.search(rf'<textarea[^>]*id="{tid}"[^>]*></textarea>', html), tid
 
 
-def test_copies_without_an_engine_are_the_demo():
-    assert re.search(r"var DEMO = !LIVE;", APP_JS)
+def test_no_simulated_search_anywhere():
+    # live data is the product: a copy without an engine says so; it never fakes a search or stands in other results
+    for name in ("DEMO", "demoRun", "readDemo", "demo=1"):
+        assert name not in APP_JS, name
+    assert "Live search is not connected at this address" in APP_JS
+    assert "window.SIGNAL = { live: true, api: \"https://forge-signal.onrender.com\" }" in (PAGES / "config.js").read_text()
+    assert not (PAGES / "mock-data.js").exists()
+    for name, text in list(PUBLIC.items()) + [("app.js", APP_JS)]:
+        if name != "technical.html":
+            assert not re.search(r"simulat", text, re.I), name
 
 
 # Step 3: Home carries Step 1 itself (D1, F6)
@@ -144,7 +152,9 @@ def test_every_run_error_offers_a_recovery():
     run = APP_JS[APP_JS.index("function liveRun("):APP_JS.index("tester access code")]
     for call in re.findall(r"showError\((.*?)\);", run):
         line = run[run.index(call):].split("\n", 1)[0]
-        assert re.search(r'"(retry|edit)"$', call) or "offerInError()" in line or "Fix the highlighted" in call, call[:60]
+        # a limit or a missing engine cannot be retried at once: it says so and keeps the entries; it never offers other results
+        assert re.search(r'"(retry|edit)"$', call) or "Fix the highlighted" in call or "e.message" in call or "Your entries are still here" in call, call[:60]
+    assert '"The search did not finish"' in run and 'Check your connection, then choose Find funding again." : e.message, "retry"' in run
 
 
 def test_finished_and_empty_states_use_the_agreed_words():
@@ -174,14 +184,15 @@ def test_detail_labels_the_four_kinds_of_information():
 def test_deadline_titles_open_the_result_in_results():
     cal = APP_JS[APP_JS.index("    calendar: function"):APP_JS.index("    review: function")]
     assert '"results.html#r=" + encodeURIComponent(rowKey(r))' in cal
-    assert "No spreadsheet or calendar file here" in APP_JS    # example and demo say why there are no downloads
 
 
-def test_alert_draft_names_and_share_list():
+def test_funding_brief_is_copy_and_export_only():
     html = PUBLIC["review.html"]
-    assert "Simulated sending: nothing leaves SIGNAL" in html
-    assert re.search(r'<button[^>]*id="send"[^>]*aria-describedby="send-why"', html)   # the disabled reason is read with the button
-    assert ">Confirm simulated alert<" in html and 'id="send-why"' in html
+    assert "<h1>Funding brief</h1>" in html and "<title>Funding brief | FORGE SIGNAL</title>" in html
+    for gone in ('id="sendform"', 'id="to"', 'id="confirm"', 'id="send"'):   # no recipient, no confirmation, no send
+        assert gone not in html, gone
+    assert '/email"' not in APP_JS
+    assert 'id="copy-draft">Copy brief text</button>' in html and 'id="dl-brief">Download (.txt)</button>' in html
     share = _block(html, r"<section><h2>Ways to share this list</h2>.*?</section>")
     assert 'id="share"' in share
 
@@ -237,10 +248,8 @@ def test_workspace_phone_menu():
 
 # Phase 3: fixes found by running the four journeys
 def test_phase3_journey_fixes():
-    assert "see the recorded example" not in APP_JS                     # the offer is a link to the example's own address
-    assert 'el("a", { href: "results.html?example=recorded" }, ["explore an example"])' in APP_JS
     assert 's.mode === "live" && !s.system' in APP_JS                    # real live searches carry no source.system
-    assert '{ project: "your project description", keywords: "these topics" }' in APP_JS   # the draft names what was searched
+    assert '{ project: "the project description", keywords: "these topics" }' in APP_JS   # the brief names what was searched
     css = (PAGES / "app.css").read_text()
     assert re.search(r"\.site-header \.site-cta\{[^}]*background:var\(--surface\)", css)   # one filled button per page
 
@@ -251,8 +260,6 @@ def test_phase0_live_search_provenance():
     assert "were searched" not in APP_JS                                       # never claims every source was read
     assert "function coverageGaps" in APP_JS and "Coverage may be incomplete" in APP_JS
     assert "grants_gov_listed_at" in APP_JS                                    # the list's own read time, when the server sends it
-    assert re.search(r"DEMO_RUN = DEMO && ", APP_JS)                           # demo results only on a copy without an engine
-    assert "if (DEMO) { demoRun(" in APP_JS                                    # a live copy never reaches the simulated search
 
 
 def test_app_js_parses():
@@ -274,8 +281,7 @@ def test_revision2_live_data_workspace():
     for page in ("results.html", "calendar.html", "review.html"):
         assert 'href="match.html?rerun=1#review" id="rerun-search">Rerun search</a>' in PUBLIC[page]
     for page in ("calendar.html", "review.html"):
-        assert 'id="runid-line"' in PUBLIC[page]                # the same Run ID on Deadlines and Alert draft
+        assert 'id="runid-line"' in PUBLIC[page]                # the same Run ID on Deadlines and Funding brief
     assert 'id="rerun-note"' in PUBLIC["match.html"] and "uses one of today" in PUBLIC["match.html"]
-    assert 'id="copy-draft">Copy draft text</button>' in PUBLIC["review.html"]
     assert "function retrievalStatus(" in APP_JS and "function failSource(" in APP_JS
     assert 'say("");' in APP_JS[APP_JS.index("function showError("):APP_JS.index("function showDone(")]   # no stale "Search started"

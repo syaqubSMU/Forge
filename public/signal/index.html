@@ -22,13 +22,13 @@
 </div></header>
 <main id="main">
 
-<section class="home-hero" aria-labelledby="home-h"><div class="wrap hero-grid">
+<section class="home-hero" aria-labelledby="home-h"><div class="wrap">
  <div class="hero-text">
   <h1 class="display" id="home-h">Find funding that fits your research. <span>With the sentence behind every rating.</span></h1>
   <p class="lead">SIGNAL reads current announcements for a researcher, a project or a topic, rates how well each one fits, and quotes the source so you can check it before you act.</p>
   <div class="hero-act">
    <a class="btn lg" href="match.html">Find funding</a>
-   <a class="textlink" href="results.html?example=recorded" data-recorded>Explore an example</a>
+   <a class="textlink" href="how-it-works.html">How it works</a>
   </div>
   <p class="start-h" id="start-h">Or start from</p>
   <ul class="options start-from" aria-labelledby="start-h">
@@ -44,17 +44,16 @@
   </ul>
   <p class="scope" data-scope>Live searches read three sources when you search: federal opportunities on Grants.gov, the foundations on the research office&rsquo;s funder list, and Texas state agency pages found by a web search.</p>
  </div>
- <figure class="demo loading" id="homecard">Loading the recorded search&hellip;</figure>
 </div></section>
 
 <section class="home-funnel" aria-labelledby="how-h"><div class="wrap">
- <h2 id="how-h">How one search narrowed to seven</h2>
- <p class="hint" id="funnel-src">Figures from the recorded example: a real search on 25 November 2026, for a fictional researcher, reading Grants.gov only.</p>
- <ol class="narrow">
-  <li><span class="fig mono" data-k="opportunities_listed"></span><span class="bar" aria-hidden="true"></span><span class="cap"><strong>Announcements read</strong> from the public Grants.gov API</span></li>
-  <li><span class="fig mono" data-k="in_horizon"></span><span class="bar" aria-hidden="true"></span><span class="cap"><strong>In the deadline window</strong> the search asked for</span></li>
-  <li><span class="fig mono" data-k="judged"></span><span class="bar" aria-hidden="true"></span><span class="cap"><strong>Read in full</strong> and rated against a published rubric</span></li>
-  <li><span class="fig mono" data-k="rated"></span><span class="bar" aria-hidden="true"></span><span class="cap"><strong>Rated</strong>: the short list, with deadlines and an alert draft</span></li>
+ <h2 id="how-h">How a search narrows</h2>
+ <p class="hint" id="funnel-src">Every search counts these four stages from what it read that day. Your results page shows the numbers.</p>
+ <ol class="narrow steps">
+  <li><span class="fig mono">1</span><span class="cap"><strong>Announcements read</strong> from Grants.gov, the funder list and Texas state agency pages</span></li>
+  <li><span class="fig mono">2</span><span class="cap"><strong>In the deadline window</strong> the search asked for</span></li>
+  <li><span class="fig mono">3</span><span class="cap"><strong>Read in full</strong> and rated against a published rubric</span></li>
+  <li><span class="fig mono">4</span><span class="cap"><strong>Rated</strong>: the short list, with deadlines and a funding brief</span></li>
  </ol>
 </div></section>
 
@@ -66,19 +65,19 @@
  <ul class="principles">
   <li>
    <div class="pr-text"><h3>Official sources, dated</h3><p>Every result names where it was read and when. <a href="how-it-works.html#sources">Which sources are read</a></p></div>
-   <div class="crop"><p class="crop-line">Source: Grants.gov public API, stored copy retrieved <time class="tnum" datetime="2026-11-25T14:34:02Z">2026-11-25 14:34 UTC</time></p></div>
+   <div class="crop"><p class="crop-line">Data retrieval status</p><p class="crop-src">Each source, when it was read, and anything that could not be read.</p></div>
   </li>
   <li>
    <div class="pr-text"><h3>The sentence behind every rating</h3><p>Each rating quotes the announcement word for word. A quote that is not in the source is discarded. <a href="how-it-works.html#trust">How evidence is checked</a></p></div>
-   <div class="crop"><blockquote class="crop-quote"><q><mark>The proposed project must involve at least 1 clinical trial</mark> related to the scientific interests of one or more of the following research programs</q></blockquote><p class="crop-src">From the announcement <span class="id">PAR-25-081</span>, found word for word in the source</p></div>
+   <div class="crop"><p class="crop-line">From the announcement, word for word</p><p class="crop-src">A quote is shown only after it is found in the source text.</p></div>
   </li>
   <li>
-   <div class="pr-text"><h3>Eligibility is never guessed</h3><p>When an announcement does not say who may apply, the result reads &ldquo;Needs verification&rdquo;, even when the fit is high. <a href="results.html?example=recorded" data-recorded>See it in the recorded example</a></p></div>
-   <div class="crop crop-row"><span class="id">PAR-25-079</span><span class="fit high"><span class="meter" aria-hidden="true"><i></i><i></i><i></i></span>High</span><span class="elig check">Needs verification</span></div>
+   <div class="pr-text"><h3>Eligibility is never guessed</h3><p>When an announcement does not say who may apply, the result reads &ldquo;Needs verification&rdquo;, even when the fit is high.</p></div>
+   <div class="crop"><p class="crop-line"><span class="elig check">Needs verification</span></p><p class="crop-src">Shown whenever an announcement does not say who may apply.</p></div>
   </li>
   <li>
    <div class="pr-text"><h3>People decide</h3><p>Ratings are calculated in code from a fixed rubric, not chosen by the model. Nothing is sent or submitted by the system. <a href="how-it-works.html#rating">Relevance evaluation</a></p></div>
-   <div class="crop"><p class="crop-line"><strong>Alert draft</strong> <span class="sim-tag">Simulated sending</span></p><p class="crop-src">Recorded in the run log. No email was sent.</p></div>
+   <div class="crop"><p class="crop-line"><strong>Funding brief</strong></p><p class="crop-src">Copy or download it, then share it yourself. SIGNAL sends nothing.</p></div>
   </li>
  </ul>
 </div></section>
@@ -87,7 +86,7 @@
 <footer class="site-footer"><div class="wrap">
  <div class="sf-row">
   <a href="index.html"><img class="logo" src="assets/forge-signal-logo.svg" alt="FORGE SIGNAL home" width="140" height="34"></a>
-  <nav aria-label="Footer"><ul><li><a href="match.html">Find funding</a></li><li><a href="results.html?example=recorded" data-recorded>Explore an example</a></li><li><a href="how-it-works.html">How it works</a></li><li><a href="about.html">About</a></li><li><a href="about.html#data">Privacy and data</a></li><li><a href="technical.html">Technical documentation</a></li></ul></nav>
+  <nav aria-label="Footer"><ul><li><a href="match.html">Find funding</a></li><li><a href="how-it-works.html">How it works</a></li><li><a href="about.html">About</a></li><li><a href="about.html#data">Privacy and data</a></li><li><a href="technical.html">Technical documentation</a></li></ul></nav>
  </div>
  <div class="sf-fine"><p>Capstone project, SMU Cox MS in AI in Business. Not an approved or endorsed university service, and not a replacement for university systems.</p><p>&copy; 2026&ndash;2030 Shazia Yaqub.</p></div>
 </div></footer>

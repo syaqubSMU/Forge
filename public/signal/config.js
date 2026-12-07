@@ -1,8 +1,6 @@
-/* Tells the pages where the engine is.
-   live:false  a demonstration copy (GitHub Pages, the design-review preview): a blank guided search runs a simulated search,
-               then the recorded example's results are shown, labelled as demonstration results (decision D7).
-   live:true   the pages call the API. When the backend serves these pages itself it answers /config.js with
-               {live: true, api: ""} (same address). If the pages are hosted elsewhere, set api to the backend's
-               address, e.g. {live: true, api: "https://your-backend.example.com"}, and list the pages' address
-               in the backend's FORGE_CORS_ORIGINS setting. */
-window.SIGNAL = { live: false, api: "" };
+/* Tells the pages where the engine is. Live is the default: every search goes to the FORGE SIGNAL server on Render,
+   which holds the Claude key and applies its own access codes and daily limits.
+   api   the engine's address. When the engine serves these pages itself it answers /config.js with {live: true, api: ""}.
+         Pages hosted elsewhere must be listed in the engine's FORGE_CORS_ORIGINS setting.
+   live:false is only for a copy with no engine: Find funding then says live search is not connected. Nothing is ever simulated. */
+window.SIGNAL = { live: true, api: "https://forge-signal.onrender.com" };

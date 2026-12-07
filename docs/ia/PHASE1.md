@@ -19,6 +19,13 @@ Every statement below carries one of four labels:
 
 ## Decisions for you
 
+### Revision 3: live data only (decided 6 Dec 2026)
+
+| # | Decision | What changed |
+|---|---|---|
+| L6 | The third workspace view is the **Funding brief**, copy and export only | "Funding brief" is renamed. The recipient field, the review tick and "Confirm simulated alert" are gone, and the pages no longer call `POST /api/runs/{id}/email` (the endpoint stays on the engine, unused). The brief is edited, then copied or downloaded as a .txt file. SIGNAL sends nothing. Supersedes F13's send flow and L5's label. |
+| L7 | **Only live data is shown** | The simulated search (`demoRun`, `?demo=1`, `signal.demo`) and the recorded example (`?example=recorded`, `recorded-run.js`, the home page specimen and excerpts, every "Explore an example" link) are removed. A copy with no engine says "Live search is not connected at this address" and keeps the entries. `config.js` defaults to the live engine. Supersedes D7, F15, frames X1–X2 and the recorded-example parts of B2, C3, E3 and E5. The brief's section 9 allowed a labelled example; you chose to remove it. |
+
 ### Revision 2: live-data decisions (approved 6 Dec 2026, all as recommended)
 
 | # | Decision | Recommendation | Why |
@@ -27,7 +34,7 @@ Every statement below carries one of four labels:
 | L2 | What does **Rerun search** do? The brief's product sitemap lists it. | **It opens Step 4 with the same entries and a note: "Running this search again uses one of today's searches and replaces the results in this tab."** Find funding runs it. No one-click rerun. | Every search is paid (about $0.60) and counts against the daily limits (Verified). A one-click button would spend a search without the usual review. Results are tied to the moment they were read, so "rerun" means "read the sources again", which Step 4 already does. |
 | L3 | Show the names of pages that could not be read? | **Yes: list them in Data retrieval status**, by source, with each address and the error (for example `HTTP 403`). | Both live searches had 10 unread pages, shown only as a count. A count says that coverage has a gap, not where. This needs PR #27, which adds `source_failures` to the response. |
 | L4 | The 15-judgment cap | **Keep it at 15.** Show how many candidates in the window were "not checked because of the limit" in Data retrieval status, not only in the funnel. | Raising it raises the cost of every search (brief: no change without approval). In the latest search, 56 candidates were left unchecked because of the limit (Verified). |
-| L5 | "Copy or export" on Alert draft (P-copy, U2) | **Approve P-copy:** a "Copy draft text" button, front-end only. | It is still not built (Verified), and the brief lists it again. |
+| L5 | "Copy or export" on Funding brief (P-copy, U2) | **Approve P-copy:** a "Copy draft text" button, front-end only. | It is still not built (Verified), and the brief lists it again. |
 
 D6 is reaffirmed: the brief again names Step 3 "Funding requirements", but the step still has no requirement fields.
 
@@ -50,7 +57,7 @@ D6 is reaffirmed: the brief again names Step 3 "Funding requirements", but the s
 | # | From the brief | What exists | Treatment |
 |---|---|---|---|
 | U1 | Researchers "communicate relevant eligibility and funding requirements" | Career stage (researcher searches only) and positioning rules. No fields for institution type, award size or citizenship (Verified, `RunIn`). | Not added. Step 2 keeps career stage and rules. Eligibility is read from each announcement and shown as Eligible, Not eligible or Needs verification. |
-| U2 | Alert draft "Copy or export" | An editable draft, a recipient field, a "reviewed" tickbox and a **simulated** send. No copy or export control exists (Verified). | **Proposed (P-copy)**: a "Copy draft text" button, front-end only. Needs your approval. Without it, the draft can still be selected and copied by hand. |
+| U2 | Funding brief "Copy or export" | An editable draft, a recipient field, a "reviewed" tickbox and a **simulated** send. No copy or export control exists (Verified). | **Proposed (P-copy)**: a "Copy draft text" button, front-end only. Needs your approval. Without it, the draft can still be selected and copied by hand. |
 | U3 | Returning users "access existing results" | Results last only while the tab is open. There are no accounts and no server-side lookup of a run for the visitor (Verified). | Journey D ends with clear recovery, not retrieval. |
 | U4 | Researcher lookup | The backend has `/api/pi/search` and `/api/pi/{id}/expertise`. No page calls them (Verified). | Left out. The name is a label only ("SIGNAL does not look the name up", Verified). |
 | U5 | Separate journeys for faculty and administrators | PRD v0.2 has one public visitor role and one administrator (Required). | One shared experience. The journeys differ only in what each person does with the results. |
@@ -74,14 +81,14 @@ D6 is reaffirmed: the brief again names Step 3 "Funding requirements", but the s
 | Describe | Guided search, Steps 1–4 | Says who or what the funding is for, and the deadline window |
 | Find | Searching → Finished | Waits about 1.5 to 2.5 minutes (Verified, 137 s in the latest search), plus up to about 50 s if the server was asleep. The search reads three sources live. |
 | Evaluate | Results (list and detail), with evidence and eligibility | Decides which results deserve attention, and checks each claim against its quote |
-| Act | Official announcement, Deadlines, Alert draft, exports | Opens the source, plans around the internal deadline, drafts an alert, shares the list |
+| Act | Official announcement, Deadlines, Funding brief, exports | Opens the source, plans around the internal deadline, drafts an alert, shares the list |
 
 **The experience in one line.** One product with three densities:
 - **Marketing** is calm and editorial.
 - **Search** is a focused conversation, one question at a time.
 - **Workspace** is dense and precise.
 
-They share one header logic, one set of names and one footer. Results, Deadlines and Alert draft are three views of **one search**.
+They share one header logic, one set of names and one footer. Results, Deadlines and Funding brief are three views of **one search**.
 
 **Data authenticity** (revision 2). Each screen shows exactly one kind of data, and says which:
 - **Your search** was read live, when you searched:
@@ -118,7 +125,7 @@ The endpoint inventory is in [PHASE0-LIVE-DATA.md](PHASE0-LIVE-DATA.md#endpoint-
 | `match.html#type…#review` | Guided search, Steps 1–4, plus the searching, finished and error states in the same page | F2, F6, F11, F20, F22, F25 | Guided search inside the search shell | Refine |
 | `results.html` | Results workspace: tally, filters, table, detail panel | F7, F8, F13, F26 | Results view of the current search | Refine |
 | `calendar.html` | Deadlines | F8, F18 | Deadlines view of the current search | Keep (shell changes only) |
-| `review.html` | Alert draft | F8, F14, F23 | Alert draft view of the current search | Refine (names) |
+| `review.html` | Funding brief | F8, F14, F23 | Funding brief view of the current search | Refine (names) |
 | `results.html?example=recorded` (and the same on `calendar.html` and `review.html`) | The recorded example, by address only. `signal.mode` was removed in Phase 2 step 2 (`2bd31da`), and the example left a live run and draft unchanged (Phase 0). | F1, F5, F12, F16, F19 (resolved) | The recorded example workspace | Keep |
 | `?demo=1` | Only when `live:false`. Unreachable on every public address (Verified: with `live:true`, `DEMO` is false). | none | Local design review only (D7, superseded for public copies) | Internal or restricted |
 | `settings.html` | Stub: "Administration has moved" | orphan | Unlinked stub (D5) | Internal or restricted |
@@ -184,7 +191,7 @@ Search workspace (one search, one Run ID)  results.html · calendar.html · revi
 ├── Deadlines
 │   ├── Upcoming deadlines                 exists
 │   └── Calendar export                    .xlsx, .ics (live searches)
-├── Alert draft
+├── Funding brief
 │   ├── Opportunity summary                exists (the High and Medium results)
 │   └── Copy or export                     Ways to share this list (exists) + Copy draft text (L5)
 ├── Edit search                            → Step 4, entries kept
@@ -257,7 +264,7 @@ flowchart TD
   DET --> SA{"Check Set aside and the rule behind each?"}
   SA --> DL["Deadlines: closer than your internal deadline"]
   DL --> X1["Download .xlsx or add .ics (live searches)"]
-  DL --> AD[Alert draft]
+  DL --> AD[Funding brief]
   AD --> ED["Edit the draft, recipient, tick 'I have reviewed this draft'"]
   ED --> SEND["Confirm simulated alert: nothing is sent"]
   RES --> CSV[Download CSV of the shown results]
@@ -276,7 +283,7 @@ flowchart TD
   A[Home] --> X[Explore an example]
   X --> R["Recorded example: Results, with the strip 'Recorded example, not your search'"]
   R --> D[Open a result: quote, reading, eligibility]
-  D --> DL[Deadlines, example] --> AD[Alert draft, example]
+  D --> DL[Deadlines, example] --> AD[Funding brief, example]
   R --> IN["View original search inputs (read-only panel)"]
   AD --> Q{Ready to try?}
   R --> Q
@@ -291,7 +298,7 @@ flowchart TD
 flowchart TD
   A[Returns to SIGNAL] --> T{Same tab still open?}
   T -- Yes, search finished --> H["Header shows Results"] --> RES[Results, where they left off] --> E{Edit or continue?}
-  E -- Continue --> EV[Evaluate, Deadlines, Alert draft]
+  E -- Continue --> EV[Evaluate, Deadlines, Funding brief]
   E -- Edit --> S4[Step 4 with entries kept] --> RUN[New search replaces the old one]
   T -- Yes, mid-search draft --> FF[Find funding] --> STEP[Returns to the step reached, entries kept]
   T -- No, the tab was closed --> NONE["Results page: 'No search in this tab'. Results last only while the tab is open. Downloads you saved still work."]
@@ -329,11 +336,11 @@ There are three shells, one footer, and one name per destination. **Proposed** t
 - **While searching** the shell stays and the steps lock. **Stop waiting** is the only control.
 - **Mobile:** the progress becomes "Step 2 of 4 · Research details" with a thin bar. Back and Continue stay fixed to the bottom.
 
-### D3. Workspace shell: Results, Deadlines, Alert draft
+### D3. Workspace shell: Results, Deadlines, Funding brief
 
 ```
 [Logo → Home]  Results for Dr. Sample Researcher · next 3 months · read 6 Dec 2026, 8:43 PM ……  [Edit search] [Rerun search] [Start new search] [How it works ↗]
-Results (7) · Deadlines · Alert draft                                                              [view's export]
+Results (7) · Deadlines · Funding brief                                                              [view's export]
 ```
 
 - **The context line** names the search: a researcher's name, "Project: first 60 characters", or "Topics: …". It adds the deadline window and the date read. It is the same on all three views.
@@ -342,8 +349,8 @@ Results (7) · Deadlines · Alert draft                                         
 - **Each view shows its own exports** next to the tabs:
   - Results: **Download CSV** (shown rows).
   - Deadlines: **.xlsx** and **.ics** (live searches only).
-  - Alert draft: **Copy draft text** (P-copy, if approved).
-  - The Run ID and "Results last only while this tab is open" sit beside the exports on **all three views** (F13). Revision 2: Deadlines and Alert draft don't show the Run ID yet (Verified, Phase 0).
+  - Funding brief: **Copy draft text** (P-copy, if approved).
+  - The Run ID and "Results last only while this tab is open" sit beside the exports on **all three views** (F13). Revision 2: Deadlines and Funding brief don't show the Run ID yet (Verified, Phase 0).
 - **Help:** "How it works" opens the method in a new tab.
 - **Mobile:**
   - Logo · context truncated to one line · menu (Edit search, Rerun search, Start new search, How it works).
@@ -361,7 +368,7 @@ Find funding · Explore an example · How it works · About · Privacy and data 
 
 Revision 2: the "Demo results" column applies only to local `live:false` copies; no public address shows it.
 
-| Element | Home / How / About / Technical | Search, no run | Search, run exists | Searching | Results / Deadlines / Alert draft | Example workspace | Demo results (local only) |
+| Element | Home / How / About / Technical | Search, no run | Search, run exists | Searching | Results / Deadlines / Funding brief | Example workspace | Demo results (local only) |
 |---|---|---|---|---|---|---|---|
 | Marketing header | ✓ | – | – | – | – | – | – |
 | Header **Results** link | only if a run or demo exists | – | ✓ "Your results" | – | – | – | – |
@@ -382,7 +389,7 @@ Revision 2: the "Demo results" column applies only to local `live:false` copies;
 |---|---|---|---|---|
 | Draft (`signal.draft`) | sessionStorage | Home Step 1 cards, every step | the search page | this tab |
 | Step reached | URL hash `#type…#review` (pushState) | the search page | Back, Forward, refresh | this tab's history |
-| Current search (`signal.run`) | sessionStorage: `{input, response, savedAt}`, about 30 KB for 9 results | `liveRun` on success only (Verified: a failed search writes nothing) | Results, Deadlines, Alert draft, the header Results link | this tab |
+| Current search (`signal.run`) | sessionStorage: `{input, response, savedAt}`, about 30 KB for 9 results | `liveRun` on success only (Verified: a failed search writes nothing) | Results, Deadlines, Funding brief, the header Results link | this tab |
 | The run on the server | Render's run log, keyed by `run_id` | `POST /api/runs` | `GET /api/runs/{id}/calendar(.ics/.xlsx)`; the administrator | 90 days, then archived (Required) |
 | Access code (`signal.code`) | sessionStorage, else memory | Step 4 access card | `X-Access-Code` header only | this tab |
 | Demonstration (`signal.demo`) | sessionStorage, plus the `?demo=1` address | `demoRun`, only when `live:false` | demo results | this tab; never on a public address |
@@ -476,15 +483,15 @@ sequenceDiagram
   Note over R: BM25 ranks candidates; the top 15 go to judging
   R->>C: 15 judgments, quotes checked word for word
   R-->>B: {run_id, results, counters, source, retrieved_at, notice} + source_failures and grants_gov_listed_at after PR #27
-  Note over B: saved to signal.run; Results, Deadlines and Alert draft render from it
-  B->>R: GET /api/runs/{id}/calendar (Deadlines, Alert draft, exports)
+  Note over B: saved to signal.run; Results, Deadlines and Funding brief render from it
+  B->>R: GET /api/runs/{id}/calendar (Deadlines, Funding brief, exports)
 ```
 
 **What each response field drives on screen:**
 
 | Field | Shown as | Where |
 |---|---|---|
-| `run_id` | "Run ID …", to quote to the administrator | Finished, Results; Deadlines and Alert draft (to add) |
+| `run_id` | "Run ID …", to quote to the administrator | Finished, Results; Deadlines and Funding brief (to add) |
 | `retrieved_at` | "Search finished <date, time>" | Finished, Data retrieval status, context line |
 | `source.grants_gov_listed_at` (PR #27) | "Grants.gov list read <time>"; until the field arrives, "in the 15 minutes before the search" | Data retrieval status |
 | `source.grants_gov`, `funder_list`, `texas_search` | One line per source: read, the count, or "did not complete" | Data retrieval status |
@@ -705,7 +712,7 @@ The **Frame** reference points to `wireframes.html`.
   - the eligibility warning banner when every result needs verification (Verified).
 - **Action:** open a result.
 - **Other:** filters (fit, eligibility, status, sponsor, sort, search box) with chips and Clear all; **Download CSV**; the j, k and Enter keys (Verified).
-- **Exit:** detail; Deadlines; Alert draft; Edit search.
+- **Exit:** detail; Deadlines; Funding brief; Edit search.
 - **Comp.:** workspace shell, tally, filter bar, list and detail split, disclosure.
 - **Data:** `signal.run` (`counters`, `results`, `settings`); "Show results rated" from Step 3.
 - **States:**
@@ -742,7 +749,7 @@ The **Frame** reference points to `wireframes.html`.
 
 ### F11. Result detail and evidence, Frames D and D-m
 - **Obj:** answer what it is, why it fits, whether you're eligible, when it's due, what's missing, where to verify and what to do next.
-- **Entry:** a row in Results; a link from Deadlines or Alert draft.
+- **Entry:** a row in Results; a link from Deadlines or Funding brief.
 - **Primary:**
   1. title, sponsor, number, funder type;
   2. **fit** and **eligibility** as two separate badges, with "Fit is not eligibility" stated once;
@@ -754,7 +761,7 @@ The **Frame** reference points to `wireframes.html`.
 - **Second.:** "From your entries" (the line of yours it was compared with); how the rating was calculated; the facts (sponsor deadline, internal deadline, award, status); the condition tags.
 - **Action:** **Open the official announcement** (new tab).
 - **Other:** See deadlines; Draft an alert (High and Medium only, Verified); Previous / Next; Back to results.
-- **Exit:** the announcement; Deadlines; Alert draft.
+- **Exit:** the announcement; Deadlines; Funding brief.
 - **Comp.:** detail panel or dialog, the evidence blocks, fact list.
 - **Data:** one result in `signal.run.results`.
 - **States:** eligible; not eligible; needs verification; no quote for a factor (the factor shows "Not stated"); a Set aside result (shows its rule).
@@ -772,7 +779,7 @@ The **Frame** reference points to `wireframes.html`.
 - **Second.:** what an internal deadline is (Verified lead text); the sources-read and coverage sentence (Verified); **the Run ID beside the downloads** (revision 2: missing today).
 - **Action:** open a result (it opens in Results with the detail).
 - **Other:** **Download spreadsheet (.xlsx)** and **Add to calendar (.ics)**, on live searches only (Verified).
-- **Exit:** Results; Alert draft.
+- **Exit:** Results; Funding brief.
 - **Comp.:** workspace shell, an alert box, a grouped table.
 - **Data:** `signal.run`, `lead_time_days`; `/api/runs/{id}/calendar.*`.
 - **States:** deadlines; no deadlines ("No deadlines to show", Verified); example and demo (no downloads, with a note saying why).
@@ -780,10 +787,10 @@ The **Frame** reference points to `wireframes.html`.
 - **A11y:** dates in full text with tabular figures; the month headings are real headings.
 - **Outcome:** the person knows what is due first.
 
-### F13. Alert draft, Frame AD
+### F13. Funding brief, Frame AD
 - **Obj:** prepare an alert about this search's strongest results, for a person to send.
 - **Entry:** workspace tab; Draft an alert from a detail.
-- **Primary:** "Alert draft for: <context line>". The editable draft is built from High and Medium results (Verified). It is labelled **Simulated sending: nothing leaves SIGNAL** (Verified tag).
+- **Primary:** "Funding brief for: <context line>". The editable draft is built from High and Medium results (Verified). It is labelled **Simulated sending: nothing leaves SIGNAL** (Verified tag).
 - **Second.:** the side list (in this alert, left out at Low, the set-aside count, the coverage prompt, Verified); **Ways to share this list**, which links the CSV, .xlsx and .ics (F14); **the Run ID** (revision 2: missing today). The drafted text should state the search date and that eligibility needs checking.
 - **Action:** **Confirm simulated alert** (renamed from "Review and confirm simulated alert"). It is enabled only when the recipient is valid and "I have reviewed this draft" is ticked (Verified).
 - **Other:** Copy draft text (P-copy, if approved); Back to results.
@@ -805,7 +812,7 @@ The **Frame** reference points to `wireframes.html`.
 ### F15. Recorded example workspace, Frames X1 and X2
 - **Obj:** show a complete real search without running one.
 - **Entry:** Explore an example (Home, footer, errors after 60 seconds or on limits).
-- **Primary:** the strip: "Recorded example, not your search. A real search on 25 Nov 2026 for a fictional researcher, Grants.gov only." Then the same Results, Deadlines and Alert draft views. Revision 2: its Data retrieval status says "Recorded 25 Nov 2026. Not read again: deadlines and text may have changed since." It is never presented as current.
+- **Primary:** the strip: "Recorded example, not your search. A real search on 25 Nov 2026 for a fictional researcher, Grants.gov only." Then the same Results, Deadlines and Funding brief views. Revision 2: its Data retrieval status says "Recorded 25 Nov 2026. Not read again: deadlines and text may have changed since." It is never presented as current.
 - **Second.:** Recording details (Run ID, Verified).
 - **Action:** **Start your own search**.
 - **Other:** **View original search inputs** (X2, read-only panel); the view tabs.
@@ -832,7 +839,7 @@ The **Frame** reference points to `wireframes.html`.
 | F5 | Recorded strip on About, How it works, Technical and admin | Structural | D5 (strip only in the example workspace) |
 | F6 | Search reached by three names; the home button lands mid-flow | Structural | D1 (Step 1 cards), the names in the glossary |
 | F7 | Results called Results, Opportunities and Results page | Structural | Glossary; D3 view tabs |
-| F8 | Two current-page marks on Deadlines and Alert draft | Structural | D3 (the view tabs carry the only active state) |
+| F8 | Two current-page marks on Deadlines and Funding brief | Structural | D3 (the view tabs carry the only active state) |
 | F9 | Technical documentation hard to find | Structural | D4 footer, the end of How it works |
 | F10 | Method repeated on three pages | Structural | B2 (How it works is the method's single home) |
 | F11 | "Leave search" vague | Structural | D2 "Exit search", "entries stay in this tab" |
@@ -866,7 +873,7 @@ Totals: **19 structural · 7 targeted · 2 visual** (F26 counted as structural).
 | LF2 | The Finished panel claimed all sources "were searched" even when Texas failed | Done (`02a07bc`, `coverageGaps`) |
 | LF3 | `retrieved_at` read as the Grants.gov list time, but the list can be up to 15 minutes older | Done in the pages (`02a07bc`); the server field is in PR #27 |
 | LF4 | Unread pages are counted but not named (10 in each live search) | Pages done (R3): named and grouped by source when the server sends them. Real names need PR #27 (R1). |
-| LF5 | Deadlines and Alert draft don't print the Run ID | Done (R4) |
+| LF5 | Deadlines and Funding brief don't print the Run ID | Done (R4) |
 | LF6 | "Search started" stays in the screen-reader status under the connection error. It was never visible on screen; Phase 0 described it wrongly. | Done (R4): an error clears the status, so only the error is announced |
 | LF7 | 56 in-window candidates were not checked because of the 15-judgment cap, and this is visible only in the funnel | Done (R3): the panel says how many were not checked because of the per-search limit |
 | LF8 | 47 Grants.gov listings with no closing date are excluded without a mention | F10a: one line, "N listings with no closing date were not included" (needs a counter from the server, or is left unstated) |
@@ -885,7 +892,7 @@ Totals: **19 structural · 7 targeted · 2 visual** (F26 counted as structural).
 | **Search type · Research details · Search criteria · Review search** | Review (alone) | progress labels |
 | **See results** | Review the results | the Finished state |
 | **Deadlines** | calendar, agenda (as names) | tab, heading, text |
-| **Alert draft** · **Confirm simulated alert** | Review and confirm simulated alert | tab, heading, button |
+| **Funding brief** · **Confirm simulated alert** | Review and confirm simulated alert | tab, heading, button |
 | **Set aside** | Excluded, Left out (for the rule-based group) | results and alert |
 | **Explore an example** (action) · **Recorded example** (label) | Open the recorded example; See the recorded example; the other phrasings | links and strip |
 | **Edit search** · **Start new search** · **Exit search** · **Start over** | Edit this search; Leave search | shells |
@@ -926,7 +933,7 @@ Revision 1's ten steps are done (`0166c8d` to `afafd68`, checked in [PHASE3.md](
 | R1 | Merge PR #27, deploy Render, check the redirect | your merge | none (deploy) | The live commit equals `main`. A live response carries `source_failures` and `source.grants_gov_listed_at`. `/` and `/latest/results.html?x#y` redirect to forge-signal.vercel.app with the same path. | Render dashboard; curl; **one paid search, only with your OK** | S |
 | R2 | Make the public address current (L1) | your fix for the commit author | preview repo | forge-signal.vercel.app serves the same `app.js` as the preview (`coverageGaps` present) | curl both addresses | S |
 | R3 | Data retrieval status panel (F10a), unread pages named (L3), the cap count (L4) | R1 for real names; stored runs before then | `results.html`, `app.js` `provenance`, `app.css` | Every field in E4 shown as specified. Open when there is a gap. Without `source_failures`, it shows the count only and says nothing more. | Stored live run `d76818e3…` + an injected failure list on the fake server; 390 and 1440 | M |
-| R4 | Run ID on Deadlines and Alert draft; the status-line fix (F9) | none | `calendar.html`, `review.html`, `app.js` | Same Run ID on all three views. After an error, only the error is announced. | Fake server: blocked request, then a stored run | S |
+| R4 | Run ID on Deadlines and Funding brief; the status-line fix (F9) | none | `calendar.html`, `review.html`, `app.js` | Same Run ID on all three views. After an error, only the error is announced. | Fake server: blocked request, then a stored run | S |
 | R5 | Rerun search (L2) | L2 approved | `app.js` workspace shell, `match.html` | It opens Step 4 with entries kept and the cost note. Nothing is sent until Find funding. | Browser walk; check no POST is sent before Find funding | S |
 | R6 | Copy draft text (L5) | L5 approved | `review.html`, `app.js` | It copies the edited draft and announces "Copied" | Browser; clipboard check | S |
 | R7 | Documentation: How it works renames and "Live funding sources"; Technical "Live data pipeline" and "Technical limitations" | none | `how-it-works.html`, `technical.html`, `test_pages_consistency.py` | Headings as in B2. Three sources named with when each is read. Limitations name the judgment cap, undated listings, unread pages and tab-only results. | Existing consistency tests + a heading test | M |

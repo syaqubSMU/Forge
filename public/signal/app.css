@@ -136,17 +136,6 @@ dialog.confirm h2{margin:0 0 var(--s3);font-size:20px}
 dialog.confirm p{margin:0 0 var(--s5);color:var(--text-2)}
 
 /* recorded-example strip (contextual, under the header) */
-.rec-strip{background:var(--sunk);border-bottom:1px solid var(--border);font-size:13px;color:var(--fg-2)}
-.rec-strip .wrap{display:flex;flex-wrap:wrap;align-items:baseline;gap:var(--s1) var(--s4);padding-top:6px;padding-bottom:6px}
-.rec-strip strong{color:var(--ink)}
-.rec-strip summary{cursor:pointer;color:var(--brand)}
-.rec-strip details[open]{flex-basis:100%;order:3}
-.rec-strip dl{display:grid;grid-template-columns:max-content 1fr;gap:2px var(--s4);margin-top:var(--s2)}
-.rec-strip dt{color:var(--text-2)} .rec-strip dd{margin:0;color:var(--text);overflow-wrap:anywhere}
-.rec-strip .btn.s{margin-left:auto;align-self:center}
-.rec-strip h3{margin:var(--s3) 0 0;font-size:13px;font-weight:600;color:var(--ink)}
-.rec-strip ul{margin:var(--s1) 0 0;padding-left:1.2em;color:var(--text)}
-@media(max-width:1279px){.rec-strip .wrap > p{flex-basis:100%}}
 
 /* run navigation: the three views of one search ------------------------------ */
 .runnav{border-bottom:1px solid var(--line);margin-bottom:0}
@@ -225,10 +214,10 @@ input:disabled,select:disabled,textarea:disabled{background:var(--sunk);color:va
 /* disclosure */
 details.disclosure{border-top:1px solid var(--line)}
 details.disclosure > summary{display:flex;align-items:center;gap:var(--s2);list-style:none;cursor:pointer;padding:var(--s4) 0;font-weight:500;color:var(--ink);font-size:14px}
-details.disclosure > summary::-webkit-details-marker,details.calc > summary::-webkit-details-marker,.rec-strip summary::-webkit-details-marker{display:none}
-details.calc > summary,.rec-strip summary{display:flex;align-items:center;gap:var(--s2);list-style:none}
-details.disclosure > summary::before,details.calc > summary::before,.rec-strip summary::before{content:"";flex:none;width:7px;height:7px;border-right:1.5px solid var(--text-2);border-bottom:1.5px solid var(--text-2);transform:rotate(-45deg);transition:transform var(--t);margin:0 6px 0 2px}
-details.disclosure[open] > summary::before,details.calc[open] > summary::before,.rec-strip details[open] summary::before{transform:rotate(45deg)}
+details.disclosure > summary::-webkit-details-marker,details.calc > summary::-webkit-details-marker{display:none}
+details.calc > summary{display:flex;align-items:center;gap:var(--s2);list-style:none}
+details.disclosure > summary::before,details.calc > summary::before{content:"";flex:none;width:7px;height:7px;border-right:1.5px solid var(--text-2);border-bottom:1.5px solid var(--text-2);transform:rotate(-45deg);transition:transform var(--t);margin:0 6px 0 2px}
+details.disclosure[open] > summary::before,details.calc[open] > summary::before{transform:rotate(45deg)}
 details.disclosure > summary .hint{font-weight:400}
 @media(max-width:620px){details.disclosure > summary{flex-wrap:wrap;row-gap:2px}details.disclosure > summary .hint{flex-basis:calc(100% - 23px);margin-left:23px}}
 details.disclosure > .body{padding:var(--s1) 0 var(--s4) var(--s6)}
@@ -491,53 +480,6 @@ a.option:hover .o-icon,a.option:hover .o-go{color:var(--action)}
 .home-hero .scope{margin-top:var(--s5);max-width:50ch;font-size:13px;line-height:1.5;color:var(--fg-3)}
 @media(max-width:1100px){.hero-grid{grid-template-columns:1fr;gap:var(--s9)}.home-hero{padding:var(--s8) 0 var(--s10)}.home-hero h1.display{max-width:18ch}}
 
-/* the workspace demonstration */
-.demo{margin:0;min-width:0}
-.demo.loading{min-height:460px;display:grid;place-items:center;color:var(--fg-3);font-size:14px;background:var(--sunk);border-radius:var(--r-3)}
-.demo-win{background:var(--surface);border-radius:var(--r-3);box-shadow:var(--e2);overflow:hidden;font-size:13px}
-.demo-bar{display:flex;flex-wrap:wrap;align-items:baseline;gap:var(--s1) var(--s3);padding:var(--s3) var(--s4);border-bottom:1px solid var(--border);background:var(--bg)}
-.demo-name{font-weight:600;color:var(--fg)}
-.demo-who{color:var(--fg-3)}
-.demo-tally{margin-left:auto;display:flex;flex-wrap:wrap;gap:0 var(--s2);color:var(--fg-3)}
-.demo-tally b{font-weight:600;color:var(--fg)}
-.demo-tally .arrow{color:var(--border-3)}
-.demo-body{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,6fr);min-height:420px}
-.demo-list{list-style:none;margin:0;padding:var(--s2) 0;border-right:1px solid var(--border)}
-.demo-list li{display:grid;grid-template-columns:14ch minmax(0,1fr) auto;gap:var(--s3);align-items:center;min-height:28px;padding:0 var(--s4);transition:background var(--t) var(--ease)}
-.demo-list .t{transition:color var(--t-slow) var(--ease)}
-.demo-list .id{color:var(--fg-3);font-size:11.5px;white-space:nowrap}
-.demo-list .t{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;color:var(--fg)}
-.demo-list .fit{font-size:12px;gap:6px}
-.demo-list .fit .meter{height:11px;grid-template-columns:repeat(3,4px)}
-.demo-list .fit .meter i:nth-child(1){height:4px}.demo-list .fit .meter i:nth-child(2){height:7px}.demo-list .fit .meter i:nth-child(3){height:11px}
-.aside-tag{font-size:12px;color:var(--fg-3)}
-.demo-detail{padding:var(--s4) var(--s5);display:grid;align-content:start;gap:var(--s3);transition:opacity var(--t-slow) var(--ease-out),transform var(--t-slow) var(--ease-out)}
-.dd-id{color:var(--fg-3);font-size:12px}
-.dd-title{font-size:15px;font-weight:600;line-height:1.35;color:var(--fg);letter-spacing:-.01em}
-.dd-verdict{display:flex;flex-wrap:wrap;gap:var(--s2) var(--s5)}
-.dd-verdict .fit,.dd-verdict .elig{font-size:13px}
-.dd-block{display:grid;gap:var(--s1);padding-top:var(--s3);border-top:1px solid var(--border)}
-.dd-k{font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--fg-3)}
-.dd-block.confirmed .dd-k{color:var(--coral-ink)}
-.dd-block blockquote{font-size:14px;line-height:1.55;color:var(--fg);display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
-.dd-block p{font-size:13px;line-height:1.5}
-.dd-src{font-size:13px;font-weight:500}
-.demo figcaption{margin-top:var(--s3);font-size:13px;color:var(--fg-3)}
-.demo figcaption a{font-weight:500}
-/* the reveal: set-aside rows recede, rated rows stay, the best fit opens on its quote */
-.demo .demo-detail{opacity:.5}   /* present from the start, so the panel is never empty; the reveal brings it into focus */
-.demo .dd-block.confirmed mark{background:linear-gradient(var(--coral),var(--coral)) 0 100%/0% 2px no-repeat;text-decoration:none;padding-bottom:2px;transition:background-size .9s var(--ease-out) .25s}
-.demo.is-sifted li.aside .t{color:var(--fg-3)}   /* F27: set-aside rows recede by colour and keep 6.4:1; the tag says why */
-.demo.is-open li.pick{background:var(--action-tint)}
-.demo.is-open .demo-detail{opacity:1;transform:none}
-.demo.is-open .dd-block.confirmed mark{background-size:100% 2px}
-@media(max-width:760px){
-  .demo-body{grid-template-columns:1fr;min-height:0}
-  .demo-list{border-right:0;border-bottom:1px solid var(--border)}
-  .demo-list li{grid-template-columns:minmax(0,1fr) auto}
-  .demo-list .id{display:none}
-  .demo-tally{margin-left:0;flex-basis:100%}
-}
 
 /* the narrowing, drawn to scale (critique F5) */
 .home-funnel{padding:var(--s10) 0;background:var(--sunk);border-bottom:1px solid var(--border)}
@@ -551,6 +493,7 @@ a.option:hover .o-icon,a.option:hover .o-go{color:var(--action)}
 .narrow li:last-child .bar{background:var(--action)}
 .narrow .cap{font-size:15px;color:var(--fg-3)}
 .narrow .cap strong{font-weight:600}
+.narrow.steps li{grid-template-columns:3ch minmax(0,1fr)}
 @media(max-width:760px){.narrow{padding:var(--s2) var(--s4)}.narrow li{grid-template-columns:5ch minmax(0,1fr);row-gap:var(--s1);padding:var(--s3) 0}.narrow .cap{grid-column:2}.narrow .fig{font-size:19px}}
 
 /* what you can rely on: each principle beside a small piece of the product (critique F6) */
@@ -596,12 +539,10 @@ table.agenda td.title a:hover,table.agenda td.title a:focus-visible{color:var(--
 .review-layout{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:var(--s9);align-items:start}
 @media(max-width:960px){.review-layout{grid-template-columns:1fr;gap:var(--s7)}}
 textarea.draft{min-height:440px;font:400 14px/1.65 var(--f-body)}
-.confirm-box{padding:var(--s4) 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:var(--s5) 0}
 .side-list h2{font:600 16px/1.35 var(--f-body);letter-spacing:0;margin-bottom:var(--s1)}
 .side-list section + section{margin-top:var(--s6);padding-top:var(--s5);border-top:1px solid var(--line)}
 .side-list ul{list-style:none;padding:0;margin:var(--s3) 0 0;display:grid;gap:var(--s3);font-size:14px}
 .side-list li{display:grid;gap:2px}
-.sim-tag{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:500;color:var(--warning);background:var(--warning-bg);border:1px solid var(--warning-line);border-radius:var(--r-1);padding:1px 8px;vertical-align:.45em;letter-spacing:0}
 
 .doc-head{padding:var(--s9) 0 var(--s7);margin-bottom:var(--s9);border-bottom:1px solid var(--line)}
 /* methodology ------------------------------------------------------------------- */
@@ -645,7 +586,7 @@ pre code{background:none;padding:0;border-radius:0;font-size:inherit}
 
 /* motion ------------------------------------------------------------------------ */
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
-@media print{.site-header,.site-footer,.runnav,.toolbar,.rec-strip{display:none}body{background:#fff}}
+@media print{.site-header,.site-footer,.runnav,.toolbar{display:none}body{background:#fff}}
 
 /* guided search (Find funding) -------------------------------------------------------
    One decision per step. Guidance on the canvas at left (34%), the form on white at right, a sticky action bar.
@@ -776,7 +717,7 @@ button.textlink{background:none;border:0;padding:0;font-family:inherit;cursor:po
 .scroll-hint + .table-wrap,.scroll-hint + .table-scroll{margin-top:0}
 /* iteration 4: touch targets at phone widths. 44 px is the aim (DESIGN-LOOP), WCAG 2.5.8's 24 px the floor. Desktop unchanged. */
 @media(max-width:760px){
-  .site-footer a,.rec-strip summary,.textlink,.exit-search,.site-header .brand,.doc > nav a,main header p > a:only-child,.dd-src,.side-list li > a{display:inline-flex;align-items:center;min-height:44px}
+  .site-footer a,.textlink,.exit-search,.site-header .brand,.doc > nav a,main header p > a:only-child,.side-list li > a{display:inline-flex;align-items:center;min-height:44px}
   .doc > nav a{display:flex}
   .sf-nav ul{gap:0}   /* the 44 px link boxes space the list */
   input[type=checkbox]{width:24px;height:24px}

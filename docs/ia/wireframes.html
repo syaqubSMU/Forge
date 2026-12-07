@@ -82,7 +82,7 @@ tr.sel td{background:#e6e6e6;font-weight:700}
 <p class="intro">Low fidelity: grey boxes and the system font. These show hierarchy, order and actions, not styling. They go with <a href="PHASE1.md">PHASE1.md</a>; each frame's ID corresponds to a screen specification in section F. Copy is the shipped copy unless a frame is tagged <span class="chg">changed</span>. Tags marked <span class="chg">rev 2</span> are the live-data revision and await approval. Live frames use the verified live search <code>d76818e3…</code> (Dr. Sample Researcher, fictional; 6 Dec 2026; 9 rated). Example frames and the Home figure use the recorded run (25 Nov 2026; 7 rated).</p>
 <div class="key"><span class="b p">Primary action</span> one per frame · <span class="b">Secondary</span> · <span class="b hp">Header call to action</span> · <span class="n">1</span> reading order · <span class="q" style="margin:0">quoted evidence (coral in the real design)</span></div>
 <ol class="toc">
-<li><a href="#shells">Shells and sitemap</a></li><li><a href="#H">H Home</a></li><li><a href="#W">W How it works</a></li><li><a href="#A">A About</a></li><li><a href="#T">T Technical documentation</a></li><li><a href="#S1">S1 Search type</a></li><li><a href="#S2a">S2 Research details (3)</a></li><li><a href="#S3">S3 Search criteria</a></li><li><a href="#S4">S4 Review search</a></li><li><a href="#P1">P1–P3 Processing</a></li><li><a href="#R">R Results</a></li><li><a href="#RS">RS Data retrieval status · RR Rerun</a></li><li><a href="#D">D Detail and evidence</a></li><li><a href="#DL">DL Deadlines</a></li><li><a href="#AD">AD Alert draft</a></li><li><a href="#E1">E1–E3 Empty states</a></li><li><a href="#X1">X1–X2 Recorded example</a></li><li><a href="#mobile">Mobile, core journey</a></li>
+<li><a href="#shells">Shells and sitemap</a></li><li><a href="#H">H Home</a></li><li><a href="#W">W How it works</a></li><li><a href="#A">A About</a></li><li><a href="#T">T Technical documentation</a></li><li><a href="#S1">S1 Search type</a></li><li><a href="#S2a">S2 Research details (3)</a></li><li><a href="#S3">S3 Search criteria</a></li><li><a href="#S4">S4 Review search</a></li><li><a href="#P1">P1–P3 Processing</a></li><li><a href="#R">R Results</a></li><li><a href="#RS">RS Data retrieval status · RR Rerun</a></li><li><a href="#D">D Detail and evidence</a></li><li><a href="#DL">DL Deadlines</a></li><li><a href="#AD">AD Funding brief</a></li><li><a href="#E1">E1–E3 Empty states</a></li><li><a href="#X1">X1–X2 Recorded example</a></li><li><a href="#mobile">Mobile, core journey</a></li>
 </ol>
 
 <!-- ============ SHELLS ============ -->
@@ -95,9 +95,9 @@ SEARCH     match.html  #type → #details → #criteria → #review → Searchin
            1 Search type · 2 Research details · 3 Search criteria · 4 Review search
            [Back]  status  [Continue]          (Step 4: [Find funding])
 
-WORKSPACE  Results · Deadlines · Alert draft   = three views of ONE search, ONE Run ID
+WORKSPACE  Results · Deadlines · Funding brief   = three views of ONE search, ONE Run ID
            [Logo]  Results for Dr. Sample Researcher · next 3 months · read 6 Dec 2026  ……  [Edit search] [Rerun search] [Start new search] How it works ↗
-           Results (9) · Deadlines · Alert draft  ……………………………  Run ID · tab-only note · [this view's export]
+           Results (9) · Deadlines · Funding brief  ……………………………  Run ID · tab-only note · [this view's export]
 
 EXAMPLE    ?example=recorded on the same three views, plus "View original search inputs"; never touches your draft or search
 
@@ -312,7 +312,7 @@ DATA (rev 2)  forge-signal.vercel.app ──preflight + POST /api/runs──▶ 
 <div class="fh"><b>R · Results, with the detail open</b><code>results.html</code><span class="chg">changed: workspace shell, one active state (F4, F7, F8), exports line (F13)</span><span class="chg">rev 2: Data retrieval status, Rerun search</span></div>
 <div class="scr">
  <div class="hd"><span class="logo">FORGE SIGNAL</span><span class="ctx"><span class="n">1</span><b>Results for Dr. Sample Researcher</b> · next 3 months · read 6 Dec 2026</span><span class="sp"></span><span class="b">Edit search</span><span class="b">Rerun search</span><span class="b">Start new search</span><span class="lk">How it works ↗</span></div>
- <div class="tabs"><span class="on">Results (9)</span><span>Deadlines</span><span>Alert draft</span><span class="sp" style="flex:1"></span><span class="s">Run ID d76818e3… · results stay in this tab only</span><span class="b">Download CSV</span></div>
+ <div class="tabs"><span class="on">Results (9)</span><span>Deadlines</span><span>Funding brief</span><span class="sp" style="flex:1"></span><span class="s">Run ID d76818e3… · results stay in this tab only</span><span class="b">Download CSV</span></div>
  <div class="body">
   <p><span class="n">2</span><b>9 rated</b> of 15 read in full <span class="s">· Read 6 Dec 2026, 8:43 PM · 3 sources · <b>coverage may be incomplete</b> ▸ Data retrieval status (frame RS)</span></p>
   <div class="box s">Screening results, not decisions. Fit is not eligibility.</div>
@@ -377,7 +377,7 @@ DATA (rev 2)  forge-signal.vercel.app ──preflight + POST /api/runs──▶ 
 <div class="fh"><b>DL · Deadlines</b><code>calendar.html</code><span class="chg">changed: shell and naming only (F8, F18)</span><span class="chg">rev 2: Run ID, coverage sentence</span></div>
 <div class="scr">
  <div class="hd"><span class="logo">FORGE SIGNAL</span><span class="ctx"><b>Results for Dr. Sample Researcher</b> · next 3 months · read 6 Dec 2026</span><span class="sp"></span><span class="b">Edit search</span><span class="b">Rerun search</span><span class="b">Start new search</span><span class="lk">How it works ↗</span></div>
- <div class="tabs"><span>Results (9)</span><span class="on">Deadlines</span><span>Alert draft</span><span class="sp" style="flex:1"></span><span class="s">Run ID d76818e3…</span><span class="b">Download spreadsheet (.xlsx)</span><span class="b">Add to calendar (.ics)</span></div>
+ <div class="tabs"><span>Results (9)</span><span class="on">Deadlines</span><span>Funding brief</span><span class="sp" style="flex:1"></span><span class="s">Run ID d76818e3…</span><span class="b">Download spreadsheet (.xlsx)</span><span class="b">Add to calendar (.ics)</span></div>
  <div class="body">
   <p class="t1"><span class="n">1</span>Deadlines</p><p class="s">Read for this search: Grants.gov, the funder list and a Texas state web search. Coverage may be incomplete: 10 pages could not be read.</p><p class="s">Internal deadline = 14 days before each sponsor deadline (your office’s own cut-off).</p>
   <div class="box"><span class="n">2</span><b>Closer than your internal deadline</b> (2) <span class="ln" style="width:60%"></span></div>
@@ -392,18 +392,16 @@ DATA (rev 2)  forge-signal.vercel.app ──preflight + POST /api/runs──▶ 
 </section>
 
 <section class="fr" data-frame="AD" data-primary="1">
-<div class="fh"><b>AD · Alert draft</b><code>review.html</code><span class="chg">changed: “Confirm simulated alert” (F23), Ways to share (F14)</span><span class="chg">rev 2: Run ID; Copy draft text (L5)</span></div>
+<div class="fh"><b>AD · Funding brief</b><code>review.html</code><span class="chg">changed: “Confirm simulated alert” (F23), Ways to share (F14)</span><span class="chg">rev 2: Run ID; Copy draft text (L5)</span><span class="chg">rev 3: Funding brief, copy and download only (L6)</span></div>
 <div class="scr">
  <div class="hd"><span class="logo">FORGE SIGNAL</span><span class="ctx"><b>Results for Dr. Sample Researcher</b> · next 3 months · read 6 Dec 2026</span><span class="sp"></span><span class="b">Edit search</span><span class="b">Rerun search</span><span class="b">Start new search</span><span class="lk">How it works ↗</span></div>
- <div class="tabs"><span>Results (9)</span><span>Deadlines</span><span class="on">Alert draft</span><span class="sp" style="flex:1"></span><span class="s">Run ID d76818e3…</span><span class="b">Copy draft text</span></div>
+ <div class="tabs"><span>Results (9)</span><span>Deadlines</span><span class="on">Funding brief</span><span class="sp" style="flex:1"></span><span class="s">Run ID d76818e3…</span><span class="b">Copy draft text</span></div>
  <div class="body"><div class="split" style="border:0">
-  <div><p class="t1"><span class="n">1</span>Alert draft <span class="badge">Simulated sending: nothing leaves SIGNAL</span></p>
+  <div><p class="t1"><span class="n">1</span>Funding brief</p>
    <p class="s">For: Dr. Sample Researcher · built from the High and Medium results of this search</p>
-   <div class="fld"><span class="lab"><span class="n">2</span>Draft</span><div class="in ta" style="height:140px"></div></div>
-   <div class="fld"><span class="lab">Recipient email <span class="req">(required)</span></span><div class="in"></div></div>
-   <p class="s">☐ I have reviewed this draft</p>
-   <p><span class="n">3</span><span class="b p">Confirm simulated alert</span> <span class="s">Enabled after a valid recipient and the tick.</span></p></div>
-  <div><p class="t3">In this alert (5)</p><span class="ln"></span><span class="ln" style="width:80%"></span><p class="t3">Left out: Low (2)</p><p class="t3">Set aside (8)</p><p class="t3">Coverage</p><span class="ln" style="width:60%"></span>
+   <div class="fld"><span class="lab"><span class="n">2</span>Brief</span><div class="in ta" style="height:140px"></div></div>
+   <p><span class="n">3</span><span class="b">Copy brief text</span> <span class="b">Download (.txt)</span> <span class="s">SIGNAL sends nothing.</span></p></div>
+  <div><p class="t3">In this brief (5)</p><span class="ln"></span><span class="ln" style="width:80%"></span><p class="t3">Left out: Low (2)</p><p class="t3">Set aside (8)</p><p class="t3">Coverage</p><span class="ln" style="width:60%"></span>
    <div class="box"><span class="n">4</span><b>Ways to share this list</b><br><span class="lk">Results CSV</span> · <span class="lk">Deadlines .xlsx</span> · <span class="lk">Calendar .ics</span></div></div>
  </div></div>
 </div>
@@ -417,11 +415,11 @@ DATA (rev 2)  forge-signal.vercel.app ──preflight + POST /api/runs──▶ 
   <div class="body"><p class="t1" style="font-size:18px"><span class="n">1</span>No search in this tab</p><p class="s">Results last only while the tab is open. Files you downloaded still work.</p><p><span class="b p">Find funding</span> <span class="b">Explore an example</span></p></div>
  </div>
  <div class="scr" style="flex:1;min-width:300px" data-frame="E2" data-primary="1">
-  <div class="tabs"><span class="on">Results (0)</span><span>Deadlines</span><span>Alert draft</span></div>
+  <div class="tabs"><span class="on">Results (0)</span><span>Deadlines</span><span>Funding brief</span></div>
   <div class="body"><p class="t1" style="font-size:18px"><span class="n">1</span>No funding opportunities fit these criteria</p><p class="s">784 listed → 254 in window → 15 checked → 0 rated</p><p><span class="b p">Edit search</span></p></div>
  </div>
  <div class="scr" style="flex:1;min-width:300px" data-frame="E3" data-primary="1">
-  <div class="tabs"><span class="on">Results (9)</span><span>Deadlines</span><span>Alert draft</span></div>
+  <div class="tabs"><span class="on">Results (9)</span><span>Deadlines</span><span>Funding brief</span></div>
   <div class="body"><p class="s">Fit: High × · Eligibility: Eligible ×</p><p class="t1" style="font-size:18px"><span class="n">1</span>No results match these filters</p><p><span class="b p">Clear all</span></p></div>
  </div>
 </div>
@@ -429,13 +427,14 @@ DATA (rev 2)  forge-signal.vercel.app ──preflight + POST /api/runs──▶ 
 </section>
 
 <!-- ============ EXAMPLE ============ -->
-<h2 id="X1">Recorded example</h2>
+<h2 id="X1">Recorded example (retired in revision 3, L7)</h2>
+<p class="note"><b>Retired.</b> Only live data is shown (L7): these frames are kept as a record and are not built.</p>
 <section class="fr" data-frame="X1" data-primary="1">
 <div class="fh"><b>X1 · Example results</b><code>results.html?example=recorded</code><span class="chg">changed: an address, never a mode (F1, F5, F12, F16)</span><span class="chg">rev 2: “not read again” in its retrieval status</span></div>
 <div class="scr">
  <div class="hd"><span class="logo">FORGE SIGNAL</span><span class="ctx"><b>Recorded example</b> · Dr. Sample Researcher (fictional) · 25 Nov 2026</span><span class="sp"></span><span class="lk">How it works ↗</span></div>
  <div class="strip"><span class="n">1</span><b>Recorded example, not your search.</b> A real search on 25 Nov 2026 for a fictional researcher, Grants.gov only. <span class="lk">Recording details</span><span class="sp" style="flex:1"></span><span class="b">View original search inputs</span><span class="b p">Start your own search</span></div>
- <div class="tabs"><span class="on">Results (7)</span><span>Deadlines</span><span>Alert draft</span><span class="sp" style="flex:1"></span><span class="b">Download CSV</span></div>
+ <div class="tabs"><span class="on">Results (7)</span><span>Deadlines</span><span>Funding brief</span><span class="sp" style="flex:1"></span><span class="b">Download CSV</span></div>
  <div class="body"><p class="s">Same layout as frame R, from recorded-run.js only. Tabs carry ?example=recorded. Edit search, Rerun search and Start new search are not shown. Its Data retrieval status reads “Recorded 25 Nov 2026. Not read again: deadlines and text may have changed since.”</p><span class="ln"></span><span class="ln" style="width:85%"></span><span class="ln" style="width:70%"></span></div>
 </div>
 </section>
@@ -483,7 +482,7 @@ DATA (rev 2)  forge-signal.vercel.app ──preflight + POST /api/runs──▶ 
 
  <section class="fr" data-frame="R-m" data-primary="1"><div class="fh"><b>R-m Results list</b></div><div class="scr m">
   <div class="hd"><span class="logo">FS</span><span class="ctx" style="font-size:12px"><b>Dr. Sample Researcher</b> · 3 mo</span><span class="sp"></span><span>☰</span></div>
-  <div class="tabs"><span class="on">Results (9)</span><span>Deadlines</span><span>Alert draft</span></div>
+  <div class="tabs"><span class="on">Results (9)</span><span>Deadlines</span><span>Funding brief</span></div>
   <div class="body"><p class="s"><b>9 rated</b> · read 6 Dec, 8:43 PM · <b>coverage may be incomplete</b> ▸</p><p><span class="b">Filter (0)</span> <span class="b">Download CSV</span></p>
    <div class="box"><b>Research Project Grant (R01)…</b><br><span class="badge f">High</span><span class="badge">Needs verification</span><br><span class="s">7 Jan 2027 · 32 days</span></div>
    <div class="box"><b>Exploratory Grant (R21)</b><br><span class="badge f">High</span><span class="badge">Needs verification</span></div>
@@ -497,12 +496,12 @@ DATA (rev 2)  forge-signal.vercel.app ──preflight + POST /api/runs──▶ 
 
  <section class="fr" data-frame="DL-m" data-primary="1"><div class="fh"><b>DL-m Deadlines</b></div><div class="scr m">
   <div class="hd"><span class="logo">FS</span><span class="ctx" style="font-size:12px"><b>Dr. Sample Researcher</b> · 3 mo</span><span class="sp"></span><span>☰</span></div>
-  <div class="tabs"><span>Results</span><span class="on">Deadlines</span><span>Alert draft</span></div>
+  <div class="tabs"><span>Results</span><span class="on">Deadlines</span><span>Funding brief</span></div>
   <div class="body"><div class="box s"><b>Closer than your internal deadline (2)</b></div><p class="t3">January 2027</p><div class="box s"><b>Thu 7 Jan</b> · internal 24 Dec<br>R01… · High</div><div class="box s"><b>Mon 25 Jan</b> · internal 11 Jan<br>… · Medium</div><p><span class="b p">Add to calendar (.ics)</span> <span class="b">.xlsx</span></p></div></div></section>
 
- <section class="fr" data-frame="AD-m" data-primary="1"><div class="fh"><b>AD-m Alert draft</b></div><div class="scr m">
+ <section class="fr" data-frame="AD-m" data-primary="1"><div class="fh"><b>AD-m Funding brief</b></div><div class="scr m">
   <div class="hd"><span class="logo">FS</span><span class="ctx" style="font-size:12px"><b>Dr. Sample Researcher</b> · 3 mo</span><span class="sp"></span><span>☰</span></div>
-  <div class="tabs"><span>Results</span><span>Deadlines</span><span class="on">Alert draft</span></div>
+  <div class="tabs"><span>Results</span><span>Deadlines</span><span class="on">Funding brief</span></div>
   <div class="body"><span class="badge">Simulated sending</span><div class="fld"><span class="lab">Draft</span><div class="in ta" style="height:110px"></div></div><div class="fld"><span class="lab">Recipient email</span><div class="in"></div></div><p class="s">☐ I have reviewed this draft</p><p><span class="b p">Confirm simulated alert</span></p><p class="s">▸ In this alert (5) · Left out (2) · Set aside (8)</p></div></div></section>
 </div>
 

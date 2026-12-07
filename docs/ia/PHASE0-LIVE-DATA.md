@@ -118,7 +118,7 @@ No limits, caps, access-code rules or billing settings changed.
 | `GET /api/access/check` | Review step: is a code needed today? | Free |
 | `POST /api/runs` | Find funding | Paid: model judgments plus the Texas web search |
 | `GET /api/runs/{rid}/calendar`, `.ics`, `.xlsx` | Results, Deadlines, Alert draft and downloads | Free |
-| `POST /api/runs/{rid}/email` | Alert draft confirm (recorded only; nothing is sent) | Free |
+| `POST /api/runs/{rid}/email` | No: since revision 3 the Funding brief is copied or downloaded, and nothing is sent | Free |
 | `POST /api/pi/search`, `GET /api/pi/{id}/expertise` | No (researcher lookup, not wired into the pages) | Free |
 | `/api/admin/*` | No (requires `ADMIN_TOKEN`) | Free |
 

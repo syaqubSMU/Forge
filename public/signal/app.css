@@ -995,3 +995,5 @@ body.guided .ask{bottom:96px}
 .ask-ico{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .ask-open .ask-dot{position:absolute;top:9px;right:9px;border:2px solid var(--action)}
 @media(max-width:620px){.ask-open{width:48px;height:48px;padding:0}}
+/* keep the round Ask button clear of wide tables on the working pages */
+@media(min-width:1101px){body[data-page="results"] main > .wrap,body[data-page="calendar"] main > .wrap,body[data-page="review"] main > .wrap{padding-right:calc(var(--s6) + 64px)}}

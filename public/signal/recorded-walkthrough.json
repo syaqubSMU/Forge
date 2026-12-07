@@ -839,5 +839,68 @@
     "lead_time_days": 14
    }
   }
+ },
+ "_calendar": {
+  "computed_as_of": "2026-12-07",
+  "lead_days": 14,
+  "by_url": {
+   "https://www.grants.gov/search-results-detail/357018": {
+    "status": "Open",
+    "flags": [],
+    "internal_deadline": "2026-12-24",
+    "amount": "up to $500,000",
+    "next_action": "Verify eligibility on the sponsor page before any outreach."
+   },
+   "https://www.grants.gov/search-results-detail/357074": {
+    "status": "Open",
+    "flags": [],
+    "internal_deadline": "2026-12-24",
+    "amount": null,
+    "next_action": "Verify eligibility on the sponsor page before any outreach."
+   },
+   "https://www.grants.gov/search-results-detail/357075": {
+    "status": "Open",
+    "flags": [],
+    "internal_deadline": "2026-12-24",
+    "amount": "up to $499,999",
+    "next_action": "Verify eligibility on the sponsor page before any outreach."
+   },
+   "https://www.grants.gov/search-results-detail/361164": {
+    "status": "Open",
+    "flags": [],
+    "internal_deadline": "2026-12-28",
+    "amount": null,
+    "next_action": "Verify eligibility on the sponsor page before any outreach."
+   },
+   "https://www.grants.gov/search-results-detail/360393": {
+    "status": "Open",
+    "flags": [],
+    "internal_deadline": "2027-01-11",
+    "amount": null,
+    "next_action": "Verify eligibility on the sponsor page before any outreach."
+   },
+   "https://www.grants.gov/search-results-detail/361318": {
+    "status": "Open",
+    "flags": [],
+    "internal_deadline": "2027-01-28",
+    "amount": "$500,000 to $775,000",
+    "next_action": "Verify eligibility on the sponsor page before any outreach."
+   },
+   "https://www.grants.gov/search-results-detail/362952": {
+    "status": "Open",
+    "flags": [],
+    "internal_deadline": "2027-02-04",
+    "amount": "up to $2,500,000",
+    "next_action": "Verify eligibility on the sponsor page before any outreach."
+   },
+   "https://www.grants.gov/search-results-detail/361104": {
+    "status": "Open",
+    "flags": [],
+    "internal_deadline": "2027-02-15",
+    "amount": null,
+    "next_action": "Verify eligibility on the sponsor page before any outreach."
+   }
+  },
+  "note": "Computed by backend/app/calendar.py build_calendar(today=2026-12-07) from the recorded results; no engine call."
  }
 }

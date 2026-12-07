@@ -284,9 +284,14 @@
       return r.json();
     }).then(function (d) {
       var rec = d._recording || {}, inp = rec.profile || {}, pr = inp.profile || {}, opt = inp.options || {};
-      var results = (d.results || []).filter(function (r) { return r.fit; });
+      var cal = d._calendar || {}, byUrl = cal.by_url || {};      // deadlines computed by the engine's calendar code as of the recording date
+      var results = (d.results || []).filter(function (r) { return r.fit; }).map(function (r) {
+        var c = byUrl[r.url] || {};
+        ["status", "flags", "internal_deadline", "amount", "next_action"].forEach(function (k) { if (c[k] != null) r[k] = c[k]; });
+        return r;
+      });
       return { run_id: d.run_id, profile: { investigator: inp.input_text || "", lanes: pr.lanes || [], type: inp.input_type },
-               settings: { lead_time_days: opt.lead_time_days || null, horizon_months: opt.horizon_months || null }, retrieved_at: d.retrieved_at, counters: d.counters,
+               settings: { lead_time_days: opt.lead_time_days || cal.lead_days || null, horizon_months: opt.horizon_months || null }, retrieved_at: d.retrieved_at, counters: d.counters,
                results: results, excluded_count: (d.results || []).filter(function (r) { return !r.fit; }).length,
                source_failures: d.source_failures || [], source: d.source, hidden_by_filter: 0, screened_at: rec.recorded_at };
     });
@@ -302,16 +307,6 @@
     document.querySelectorAll("a[href]").forEach(function (a) { var h = a.getAttribute("href"); var n = recHref(h); if (n !== h) a.setAttribute("href", n); });
     document.addEventListener("click", function (e) { var a = e.target && e.target.closest && e.target.closest("a[href]"); if (!a) return; var h = a.getAttribute("href"), n = recHref(h); if (n !== h) a.setAttribute("href", n); });
   }
-  /* Deadlines and the Funding brief are made by the engine from a live search, so the walkthrough shows Results only */
-  function recordedNote() {
-    document.querySelectorAll("[data-run-content]").forEach(function (w) { w.hidden = true; });
-    var host = $("run-main") || document.querySelector("main");
-    host.appendChild(el("div", { class: "status none" }, [el("h1", { class: "sr" }, [document.title.split(" | ")[0]]),
-      el("h2", {}, ["Not part of the recorded walkthrough"]),
-      el("p", {}, ["The deadline calendar and the funding brief are made by the live engine from a search of your own, so this recorded walkthrough shows the results only. Deadlines in the results are as read on 7 Dec 2026."]),
-      el("div", { class: "btn-row" }, [el("a", { class: "btn", href: "results.html?example=recorded" }, ["Back to the recorded results"]), el("a", { class: "btn btn-coral", href: "match.html" }, ["Find funding"])])]));
-  }
-
   function lines(id) { return ($(id).value || "").split("\n").map(function (x) { return x.trim(); }).filter(Boolean); }
   function firstNumber(text, fallback) { var m = /(\d+)/.exec(text || ""); return m ? +m[1] : fallback; }
 
@@ -1059,16 +1054,22 @@
       $("sidecounts").textContent = side.join(" ");
       provenance(); retrievalStatus();
       var rid = M.run_id;   // the search's time is the server's, in Data retrieval status (E5.4)
-      if (rid) { $("runid").textContent = "Run ID " + rid + " (quote it when asking the administrator about this search)."; $("runid-note").textContent = $("runid").textContent; }   // also shown under the results, outside the collapsed panel
+      if (rid) { $("runid-note").textContent = "Run ID " + rid + " (quote it when asking the administrator about this search)."; $("runid").hidden = true; }   // shown once, under the results, outside the collapsed panel
       $("exports-note").textContent = "These results last only while this tab is open. Download the CSV to keep them. " + (rid ? "Run ID " + rid + "." : "");
       if (c.no_term_overlap) $("sidecounts").appendChild(document.createTextNode(" " + c.no_term_overlap + " announcements in the window share no words with your entries and were not checked."));
       var fails = M.source_failures || [];
       /* a source error already starts with its address, so it is not printed twice */
       if (fails.length) {
-        $("failwrap").hidden = false; $("failcount").textContent = fails.length;
-        fails.map(function (x) { return { k: failSource(x.source_id), x: x }; }).sort(function (a, b) { return a.k < b.k ? -1 : a.k > b.k ? 1 : 0; }).forEach(function (f) {
-          var e = String(f.x.error || "");
-          $("failures").appendChild(el("li", {}, [el("strong", {}, [f.k + ": "]), e.indexOf(f.x.source_id) === 0 ? e : f.x.source_id + ": " + e]));
+        /* the same page failing several times (retries) is listed once, with the number of attempts */
+        var seenF = {}, rows = [];
+        fails.forEach(function (x) {
+          var k = failSource(x.source_id), e = String(x.error || ""), line = e.indexOf(x.source_id) === 0 ? e : x.source_id + ": " + e, key = k + "|" + line;
+          if (seenF[key]) { seenF[key].n++; return; }
+          seenF[key] = { k: k, line: line, n: 1 }; rows.push(seenF[key]);
+        });
+        $("failwrap").hidden = false; $("failcount").textContent = rows.length + (rows.length !== fails.length ? " pages, " + fails.length + " attempts" : "");
+        rows.sort(function (a, b) { return a.k < b.k ? -1 : a.k > b.k ? 1 : 0; }).forEach(function (f) {
+          $("failures").appendChild(el("li", {}, [el("strong", {}, [f.k + ": "]), f.line + (f.n > 1 ? " (" + f.n + " attempts)" : "")]));
         });
       }
 
@@ -1305,10 +1306,10 @@
       $("excluded").appendChild(el("li", {}, [exN ? plural(exN, "opportunity", "opportunities") + " set aside." : "Nothing set aside."]));
       var share = $("share");                                        // F14: one place that says how to pass the list on
       share.appendChild(el("li", {}, [el("a", { href: "results.html" }, ["Download the CSV from Results"])]));
-      if (isLive() && M.run_id) [["calendar.xlsx", "Download spreadsheet (.xlsx)"], ["calendar.ics", "Add to calendar (.ics)"]].forEach(function (f) {
+      if (isLive() && M.run_id && !ON_EXAMPLE) [["calendar.xlsx", "Download spreadsheet (.xlsx)"], ["calendar.ics", "Add to calendar (.ics)"]].forEach(function (f) {
         share.appendChild(el("li", {}, [el("a", { href: (CFG.api || "") + "/api/runs/" + encodeURIComponent(M.run_id) + "/" + f[0], download: "" }, [f[1]])]));
       });
-      else share.appendChild(el("li", { class: "nostate" }, ["The spreadsheet and calendar file are made after a live search."]));
+      else share.appendChild(el("li", { class: "nostate" }, [ON_EXAMPLE ? "In the recorded walkthrough, deadlines are as of 7 Dec 2026; the spreadsheet and calendar file are made after a live search of your own." : "The spreadsheet and calendar file are made after a live search."]));
       var rid = M.run_id || "", when = M.retrieved_at ? stamp(M.retrieved_at) : "";   // the viewer's local time, not the UTC date
       $("draft").value = !surfaced.length ? "" :
         "FORGE SIGNAL funding brief\nSearch finished " + when + (rid ? " \u00b7 Run ID " + rid : "") + "\n\n" +
@@ -1425,6 +1426,7 @@
 
   function downloads() {
     var h = $("dl-hint");
+    if (ON_EXAMPLE) { ["dl-xlsx", "dl-ics"].forEach(function (id) { var n = $(id); if (n) n.hidden = true; }); if (h) h.textContent = "Recorded walkthrough: deadlines are as of 7 Dec 2026. The spreadsheet and calendar file are made after a live search of your own."; return; }
     if (!isLive() || !M.run_id) return;
     [["dl-xlsx", "calendar.xlsx", "Download spreadsheet (.xlsx)", "btn"],
      ["dl-ics", "calendar.ics", "Add to calendar (.ics)", "btn secondary"]].forEach(function (p) {
@@ -1463,7 +1465,7 @@
     shellState();
     if (ON_EXAMPLE && (p === "results" || p === "calendar" || p === "review")) {
       recordedChrome();
-      loadRecorded().then(function (m) { M = m; shellContext(); if (p === "results") pages.results(); else recordedNote(); },
+      loadRecorded().then(function (m) { M = m; shellContext(); pages[p](); },
         function (e) { noRun("The recorded walkthrough could not be loaded (" + e.message + ")."); });
       return;
     }

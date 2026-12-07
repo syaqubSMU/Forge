@@ -121,3 +121,14 @@ def test_rubric_preview_and_publish_gate(client, tmp_path):
     write_template(p, DEFAULT_RUBRIC)
     assert client.post("/api/admin/rubric/publish?note=first", files={"file": open(p, "rb")}, headers=H).status_code == 200
     assert client.get("/api/admin/rubric", headers=H).json()["versions"][0]["status"] == "published"
+
+
+def test_live_response_lists_what_could_not_be_read(monkeypatch):
+    from datetime import date, timedelta
+    monkeypatch.setitem(registry.PROVIDERS, "mock", lambda: MockAdapter([GOOD]))
+    rec = {"source_system": "Grants.gov", "source_record_id": "1", "number": "N-1", "title": "t", "sponsor": "s", "agency_code": "",
+           "status": "posted", "open_date": None, "close_date": date.today() + timedelta(days=10), "cfda": [], "url": "https://www.grants.gov/search-results-detail/1"}
+    c = TestClient(create_app(":memory:", lister=lambda *a, **k: [dict(rec)],
+                              detailer=lambda ids, **k: ([], [{"source_record_id": "https://x.texas.gov/p", "error": "https://x.texas.gov/p: HTTP 403"}])))
+    j = c.post("/api/runs", json={"input_type": "keywords", "input_text": "water"}).json()
+    assert j["source_failures"] == [{"source_id": "https://x.texas.gov/p", "error": "https://x.texas.gov/p: HTTP 403"}]

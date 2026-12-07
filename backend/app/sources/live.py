@@ -98,6 +98,7 @@ def sources(profile, adapter, funders=None, search=texas_search, fetch=fl.fetch_
         bg.shutdown(wait=False)
         recs = list_grants(statuses, timeout=timeout, cache_ttl_minutes=cache_ttl_minutes)
         info["grants_gov"] = f"{len(recs)} listed"
+        info["grants_gov_listed_at"] = gg.listed_at(statuses)   # None when the lister is not the real Grants.gov one
         entries = fl.load() if funders is None else funders
         info["funder_list"] = f"{len(entries)} funders listed"
         for e in entries:

@@ -159,3 +159,12 @@ def test_award_amounts_from_the_real_api_are_cleaned(api):
     assert g.parse_money("500000") == 500000 and g.parse_money(500000.0) == 500000
     d = g._normalize_detail({"synopsis": {"awardFloor": "none", "awardCeiling": "500000"}}, "1")
     assert d["award_floor"] is None and d["award_ceiling"] == 500000
+
+
+def test_listed_at_is_when_the_list_was_really_fetched(api):
+    assert g.listed_at(("posted",)) is None
+    g.list_opportunities(("posted",))
+    first = g.listed_at(("posted",))
+    assert first and first.endswith("+00:00")
+    g.list_opportunities(("posted",))                       # served from memory: the time does not move
+    assert g.listed_at(("posted",)) == first

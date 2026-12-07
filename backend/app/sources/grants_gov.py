@@ -12,7 +12,7 @@ import html
 import re
 import threading
 import time
-from datetime import date, datetime
+from datetime import date, datetime, timezone
 
 import httpx
 
@@ -155,6 +155,14 @@ def list_opportunities(statuses=("posted",), timeout=30.0, cache_ttl_minutes=15,
     with _cache_lock:
         _cache[key] = (time.time(), out)
     return out
+
+
+def listed_at(statuses=("posted",)):
+    """When the list these statuses share was actually fetched from Grants.gov (ISO, UTC), or None if it was not.
+    The list is reused from memory for up to cache_ttl_minutes, so a search's own end time is not this time."""
+    with _cache_lock:
+        hit = _cache.get(tuple(sorted(statuses)))
+    return datetime.fromtimestamp(hit[0], timezone.utc).isoformat(timespec="seconds") if hit else None
 
 
 def clear_cache():

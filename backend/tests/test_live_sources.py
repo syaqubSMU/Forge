@@ -111,3 +111,10 @@ def test_a_failed_texas_search_does_not_stop_the_search():
         raise TimeoutError("slow")
     adapter = NS(client=NS(messages=NS(create=boom)), model="m", _record=lambda u: None)
     assert live.texas_search(adapter, {"lanes": ["x"]}) == ([], "failed: TimeoutError")
+
+
+def test_info_carries_the_grants_gov_list_time_key():
+    kw, _ = fakes()
+    lister, _, info = live.sources({"lanes": ["water"]}, adapter=None, **kw)
+    lister(("posted",))
+    assert "grants_gov_listed_at" in info                    # None here: the injected lister is not the real Grants.gov one

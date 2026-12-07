@@ -131,6 +131,13 @@ Operating rules for the window: the owner sets the provider limit first; opens t
 **Status and claims.** Nothing is built. No document, page, slide or report may say SIGNAL learns or improves with use. Open owner decisions: `docs/LEARNING_MODE.md` section 10.
 **Alignment.** PRD 14.1 and hard rules, SIGNAL_BOUNDARIES (Learning Mode section), DR-8 (spend is counted in the budget stop), course rubric (roadmap only; not in the live walkthrough).
 
+### DR-11 Registry knowledge base for retrieval (**Proposed**, **not built** in this version; 7 Dec 2026)
+**Context.** The course rubric asks, if RAG is used, for a robust knowledge base tailored to the business problem. The owner states that live searches must come only from her Grant Funding Source Registry (Grants.gov, federal sponsor pages, Texas agencies, Welch, foundation official pages) and finds search slow and not accurate.
+**State of the code (7 Dec 2026).** Retrieval-grounded generation, not a standing knowledge base: sources are read live per search; only posted Grants.gov records closing within the window are ranked; details are read for at most 250 records before ranking; ranking is word matching on the typed areas; the Texas web search is an open web search; the stored copy is not used.
+**Proposal (not built).** Rank the stored copy (posted and forecasted, all dates) plus the registry funder pages, re-read the top 15 live, window as grouping, Texas search off, optional model-proposed related terms for ranking only, and an acceptance check of recall at 15 on the research office's own known-relevant opportunities.
+**Unchanged.** Quote validator, conservative defaults, rubric tier in code, Needs verification, no percentages, human review.
+**Claims.** The page and the report say what the code does (see technical documentation section 3b): no semantic search, no completeness, no accuracy figure.
+
 ## 8. What the model never decides
 Tier, word, dates, days to deadline, internal deadline, groupings, the 45-day action list, status flags. The model proposes factor values and quotes; a person decides everything outward-facing.
 

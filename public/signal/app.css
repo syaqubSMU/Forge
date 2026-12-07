@@ -1,5 +1,5 @@
 /* FORGE SIGNAL design system: Institutional Intelligence (Dec 2026). One file, no framework.
-   Light-first. Warm neutral surfaces, graphite type, deep forest for the one primary action and quiet accents.
+   Light-first. Warm neutral surfaces, graphite type, the logo blue for the one primary action and quiet accents.
    Coral is evidence and nothing else: a mark (underline, rule, dot) beside quoted source text; as text only in --coral-ink.
    Three kinds of information stay visibly apart: confirmed (quoted, coral), inferred (SIGNAL's reading, labelled) and Not stated.
    Status is always a word plus a shape, never colour alone. Elevation is purposeful: e1 for controls, e2 for raised work surfaces.
@@ -16,10 +16,10 @@
   --fg:#1C2321; --fg-2:#373D3A; --fg-3:#5C605A;
   /* borders */
   --border:#E7E3DB; --border-2:#D3CDC2; --border-3:#A69F93; --border-control:#8A8378;
-  /* action: deep forest, the one primary action per view */
-  --action:#1F4D3A; --action-hover:#173D2D; --action-press:#112F22; --action-tint:#E9F1EC; --action-tint-2:#D3E4D9;
-  /* evidence: coral marks quoted source text; coral-ink is its only text colour (5.3:1) */
-  --coral:#E98262; --coral-ink:#9A4A22; --coral-tint:#FCF0EB;
+  /* action: the logo blue, the one primary action per view; hover and press go to the logo navy */
+  --navy:#213159; --action:#3D6098; --action-hover:#213159; --action-press:#182444; --action-tint:#E8EDF5; --action-tint-2:#D3DDEE;
+  /* evidence: the logo coral marks quoted source text (a rule, underline or dot, never a fill behind text: white on it is 3.6:1); coral-ink is its only text colour (5.9:1 on the page, 6.2:1 on white) */
+  --coral:#F04B4C; --coral-ink:#B8282B; --coral-tint:#FDEDED;
   /* status */
   --success:#1F6B4A; --success-bg:#EAF3EE; --success-line:#B5D7C6;
   --warning:#7A5200; --warning-bg:#FBF3E1; --warning-line:#E8CF98;
@@ -41,7 +41,7 @@
   /* aliases for older rules and technical.css: everything resolves to the tokens above */
   --ink:var(--fg); --text:var(--fg-2); --text-2:var(--fg-3); --text-3:var(--fg-3); --canvas:var(--bg); --paper:var(--surface);
   --line:var(--border); --line-2:var(--border-2); --line-3:var(--border-3);
-  --brand:var(--fg); --brand-hover:#000; --brand-tint:var(--action-tint); --brand-tint-2:var(--action-tint-2);
+  --brand:var(--fg); --brand-hover:var(--navy); --brand-tint:var(--action-tint); --brand-tint-2:var(--action-tint-2);
   --muted:var(--fg-3);
 }
 
@@ -195,7 +195,7 @@ input:disabled,select:disabled,textarea:disabled{background:var(--sunk);color:va
 .field-err{display:flex;gap:6px;align-items:flex-start;color:var(--error);font-size:13px;font-weight:500;margin:0}
 .field-err::before{content:"!";flex:none;display:inline-grid;place-items:center;width:16px;height:16px;margin-top:1px;border-radius:50%;background:var(--error);color:var(--on-action);font-size:11px;font-weight:700}
 .choice{display:flex;gap:var(--s3);align-items:flex-start;cursor:pointer;font-size:14px}
-.choice input{width:18px;height:18px;margin:2px 0 0;accent-color:var(--brand);flex:none}
+.choice input{width:18px;height:18px;margin:2px 0 0;accent-color:var(--action);flex:none}
 .choice > span{display:grid;gap:2px}
 .w-s{max-width:260px} .w-m{max-width:440px}
 .row2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 var(--s5);align-items:start}
@@ -586,7 +586,7 @@ pre code{background:none;padding:0;border-radius:0;font-size:inherit}
 
 /* motion ------------------------------------------------------------------------ */
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
-@media print{.site-header,.site-footer,.runnav,.toolbar{display:none}body{background:#fff}}
+@media print{.site-header,.site-footer,.runnav,.toolbar{display:none}body{background:var(--surface)}}
 
 /* guided search (Find funding) -------------------------------------------------------
    One decision per step. Guidance on the canvas at left (34%), the form on white at right, a sticky action bar.
@@ -643,7 +643,7 @@ html:has(body.guided){scroll-padding-bottom:120px}   /* focus and errors stay cl
 .option:hover{border-color:var(--border-3)}
 .option:has(input:checked){background:var(--action-tint);border-color:var(--action);box-shadow:0 0 0 1px var(--action)}
 .option:has(input:focus-visible){outline:2px solid var(--focus);outline-offset:2px}
-.option input{grid-column:3;grid-row:1;width:20px;height:20px;margin:0;accent-color:var(--brand);cursor:pointer}
+.option input{grid-column:3;grid-row:1;width:20px;height:20px;margin:0;accent-color:var(--action);cursor:pointer}
 .option input:focus-visible{outline:none;box-shadow:none}   /* the row carries the ring */
 .option .o-icon{grid-column:1;grid-row:1;width:24px;height:24px;color:var(--text-2)}
 .option:has(input:checked) .o-icon{color:var(--action)}

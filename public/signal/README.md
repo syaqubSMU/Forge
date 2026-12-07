@@ -47,3 +47,23 @@ Direction and rationale: `docs/BRAND_UX_DIAGNOSIS_AND_DIRECTION.md`; page-by-pag
 ## Live data only
 
 The pages show results only from a live search made in the same tab. There is no recorded, sample or simulated data: with `config.js` at `live:false` (no engine), Find funding says live search is not connected. The recorded run used for evaluation stays in `docs/recorded-run/`; no page loads it.
+
+## Colour palette (7 Dec 2026)
+
+One palette, written once in `:root` of `app.css`, derived from the logo (navy #213159, blue #3D6098, coral #F04B4C). Nothing outside `:root` and the print blocks names a colour. Contrast is WCAG 2.x, white or the stated colour as the text.
+
+| Token | Hex | Use | Contrast |
+|---|---|---|---|
+| --navy | #213159 | Logo navy. Hover for the primary button, links on hover, dark headings where used | 12.7 with white text |
+| --action | #3D6098 | Logo blue. Every filled button, links, selected controls, focus ring | 6.3 with white text; 6.0 on --bg; 6.3 on white |
+| --action-hover | #213159 | Button hover (the navy) | 12.7 with white text |
+| --action-press | #182444 | Button pressed (a darker navy) | 15.3 with white text |
+| --action-tint | #E8EDF5 | Selected or hovered backgrounds; navy text on it | 10.8 for navy text; 5.4 for blue text |
+| --action-tint-2 | #D3DDEE | Stronger tint (borders of selected items, hover on tints) | 9.3 for navy text; 4.6 for blue text |
+| --coral | #F04B4C | Logo coral. Evidence marks only: a rule, an underline or a dot beside quoted source text. Never a fill behind text, never text | 3.6 against white (graphics need 3.0); white text on it fails (3.6), navy text on it fails (3.5) |
+| --coral-ink | #B8282B | The only coral that may be text | 5.9 on --bg; 6.2 on white; 5.5 on --coral-tint |
+| --coral-tint | #FDEDED | Quiet background behind coral-ink text | see --coral-ink |
+| --success / --warning / --error | #1F6B4A / #7A5200 / #A3261F | Status words, always with an icon and never a button | 6.4 / 6.9 / 7.4 on white (each with its own tint) |
+| Neutrals | --bg #FAF9F6, --surface #FFFFFF, --fg #1C2321, --fg-2 #373D3A, --fg-3 #5C605A, borders #E7E3DB to #8A8378 | Page, cards, text, rules. Unchanged | --fg 15.2 on --bg; --fg-3 6.1 on --bg |
+
+Rules: the primary action is the logo blue, one per view. Coral is evidence and nothing else. Green appears only in status words (Eligible, Responding, a completed check), never on anything that can be pressed. Print blocks (`@media print` in `app.css` and `technical.css`) use plain black and white for paper: that is the one documented exception to "no colour outside `:root`", and `backend/tests/test_pages_consistency.py` checks both.
